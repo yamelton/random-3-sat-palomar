@@ -35,7 +35,7 @@ theorem uniformProbability_exists_le {α β : Type*} [Fintype α] [Fintype β]
       1 = (if p a b then (1 : ℝ) else 0) := (if_pos hb).symm
       _ ≤ ∑ b, if p a b then (1 : ℝ) else 0 :=
         Finset.single_le_sum (f := fun b => if p a b then (1 : ℝ) else 0)
-          (fun b _ => by dsimp only; split_ifs <;> norm_num) (Finset.mem_univ b)
+          (fun b _ => by split_ifs <;> norm_num) (Finset.mem_univ b)
   · rw [if_neg h]
     exact Finset.sum_nonneg (fun b _ => by split_ifs <;> norm_num)
 

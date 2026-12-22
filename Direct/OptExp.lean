@@ -28,14 +28,14 @@ theorem exponential (hu : Preserves u) : Preserves (fun j => Real.exp (u j)) := 
     (fun n => (hu.pow n).scale (by positivity))
   intro j
   rw [Real.exp_eq_exp_ℝ]
-  exact (NormedSpace.expSeries_div_hasSum_exp ℝ (u j)).congr_fun (fun n => by ring)
+  exact (NormedSpace.expSeries_div_hasSum_exp (u j)).congr_fun (fun n => by ring)
 
 theorem tail (hu : Preserves u) :
     Preserves (fun j => Real.exp (u j) - 1 - u j) := by
   apply series (a:=fun n j => (((n+2).factorial:ℝ)⁻¹) * u j ^ (n+2))
     (fun n => (hu.pow (n+2)).scale (by positivity))
   intro j
-  have H := (hasSum_nat_add_iff' 2).mpr (NormedSpace.expSeries_div_hasSum_exp ℝ (u j))
+  have H := (hasSum_nat_add_iff' 2).mpr (NormedSpace.expSeries_div_hasSum_exp (u j))
   rw [← Real.exp_eq_exp_ℝ] at H
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.factorial_zero,
     Nat.factorial_one, pow_zero, pow_one, Nat.cast_one, div_one, ← sub_sub] at H
@@ -52,7 +52,7 @@ theorem excess (hu : Preserves u) :
     exact_mod_cast Nat.factorial_le (Nat.le_succ n)
   intro j
   rw [Real.exp_eq_exp_ℝ]
-  have h := NormedSpace.expSeries_div_hasSum_exp ℝ (u j)
+  have h := NormedSpace.expSeries_div_hasSum_exp (u j)
   have h' := (hasSum_nat_add_iff' 1).mpr h
   simp only [Finset.sum_range_one, Nat.factorial_zero, pow_zero, Nat.cast_one, div_one] at h'
   exact ((h.mul_left (u j)).sub h').congr_fun (fun n => by ring)

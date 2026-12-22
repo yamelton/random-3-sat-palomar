@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Limits.Fields
 import all ThreeSat.Limits.Fields
 @[expose] public section

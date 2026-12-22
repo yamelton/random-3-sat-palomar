@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Polarized.Exchange
 import all ThreeSat.Polarized.Exchange
 public import ThreeSat.Polarized.Cost

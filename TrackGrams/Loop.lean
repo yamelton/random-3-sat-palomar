@@ -18,13 +18,13 @@ def sweep {α : Type} (n : ℕ) (start : α) (next : ℕ → α → α) : α :=
 
 theorem sweep_eq {α : Type} (n : ℕ) (start : α) (next : ℕ → α → α) :
     sweep n start next = (List.range' 0 n).foldl (fun u i => next i u) start := by
-  simp only [sweep, Std.Range.forIn_eq_forIn_range', List.forIn_yield_eq_foldl]
-  simp [Std.Range.size]
+  simp only [sweep, Std.Legacy.Range.forIn_eq_forIn_range', List.forIn_yield_eq_foldl]
+  simp [Std.Legacy.Range.size]
 
 theorem sweep_from {α : Type} (b n : ℕ) (start : α) (next : ℕ → α → α) :
     (forIn (m:=Id) [b:n+b] start (fun i a => .yield (next i a))) =
     sweep n start (fun i => next (i+b)) := by
-  rw [sweep_eq, Std.Range.forIn_eq_forIn_range', List.forIn_yield_eq_foldl]
+  rw [sweep_eq, Std.Legacy.Range.forIn_eq_forIn_range', List.forIn_yield_eq_foldl]
   have step (i : ℕ) : (List.range' (i+b) n).foldl (fun u j => next j u) start =
       (List.range' i n).foldl (fun u j => next (j+b) u) start := by
     induction n generalizing start i with
@@ -32,7 +32,7 @@ theorem sweep_from {α : Type} (b n : ℕ) (start : α) (next : ℕ → α → �
     | succ n ih =>
       rw [List.range'_succ,List.range'_succ,List.foldl_cons,List.foldl_cons,
         show i+b+1=i+1+b by omega,ih]
-  simpa [Std.Range.size] using step 0
+  simpa [Std.Legacy.Range.size] using step 0
 
 @[simp] theorem sweep_zero {α : Type} (start : α) (next : ℕ → α → α) :
     sweep 0 start next = start := by rw [sweep_eq]; rfl
@@ -56,7 +56,7 @@ theorem continuing {α : Type} (P : ℕ → α → Prop) (n : ℕ) (start : α)
     (next : ℕ → α → Id (ForInStep α)) (base : P 0 start)
     (step : ∀ i < n, ∀ a, P i a → ∃ b, next i a = .yield b ∧ P (i+1) b) :
     P n (forIn (m:=Id) [:n] start next) := by
-  rw [Std.Range.forIn_eq_forIn_range']
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']
   have aux (i k : ℕ) (a : α) (h : i+k=n) (p : P i a) :
       P n (forIn (m:=Id) (List.range' i k) a next) := by
     induction k generalizing i a with
@@ -65,7 +65,7 @@ theorem continuing {α : Type} (P : ℕ → α → Prop) (n : ℕ) (start : α)
       obtain ⟨b,hb,pb⟩ := step i (by omega) a p
       rw [List.range'_succ,List.forIn_cons,hb]
       exact ih (i+1) b (by omega) pb
-  simpa [Std.Range.size] using aux 0 n start (by omega) base
+  simpa [Std.Legacy.Range.size] using aux 0 n start (by omega) base
 
 theorem get_push_lt {α : Type} [Inhabited α] {a : Array α} {i : ℕ} (x : α)
     (h : i < a.size) : (a.push x)[i]! = a[i]! := by

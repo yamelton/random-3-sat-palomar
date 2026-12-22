@@ -333,3 +333,6 @@ name = "CertifiedDecision"
 
 [[lean_lib]]
 name = "PortTests"
+
+[[lean_lib]]
+name = "MeasurePort"

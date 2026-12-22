@@ -74,7 +74,7 @@ theorem shift (k : ℕ) : Tendsto (fun n : ℕ => n+k) atTop atTop :=
 omit h in
 theorem exponential (x : ℝ) : Tendsto (sumExp x) atTop (𝓝 (exp x)) := by
   rw [Real.exp_eq_exp_ℝ]
-  exact (NormedSpace.expSeries_div_hasSum_exp ℝ x).tendsto_sum_nat.comp (shift 1)
+  exact (NormedSpace.expSeries_div_hasSum_exp x).tendsto_sum_nat.comp (shift 1)
 
 omit h in
 theorem tends : Tendsto (slope t) atTop (𝓝 t) := by

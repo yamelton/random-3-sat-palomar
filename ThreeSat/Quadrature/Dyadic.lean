@@ -35,8 +35,9 @@ theorem low_ok (h : valid D L) : valid D (low D L) := by
   obtain ⟨q,hq,rfl⟩ := List.mem_map.mp hp
   obtain ⟨h₁,h₂⟩ := List.mem_filter.mp hq
   have hn := mem_ok h h₁
-  simp only [decide_eq_true_eq,dilate] at h₂ ⊢
-  omega
+  apply decide_eq_true
+  change 0 ≤ 2*q.1 ∧ 2*q.1 ≤ D
+  exact ⟨by omega, of_decide_eq_true h₂⟩
 
 theorem high_ok (h : valid D L) : fits D (high D L) := by
   intro p hp

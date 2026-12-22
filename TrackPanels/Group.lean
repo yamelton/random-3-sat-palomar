@@ -31,7 +31,7 @@ theorem ForGroup.loop (g : ForGroup k i a) :
     simp only [f,Nat.succ_eq_add_one,Nat.add_sub_cancel,prefixAt,tab_succ,total,
       headStep,← show sample a j = interpolated a segments[j]! from rfl,q,guard,if_true,pure_bind]
     rfl)
-  rw [Std.Range.forIn_eq_forIn_range']
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']
   simpa only [f,show 1+headSize-1=headSize by omega,show 1-1=0 by decide,prefixAt,
     tab_zero,total,initHeads] using e
 

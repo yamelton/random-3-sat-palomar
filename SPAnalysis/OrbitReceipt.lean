@@ -39,9 +39,9 @@ theorem slack_coords {outer inner : Box} (i : ℕ) (hi : i < outer.size) :
     have eqn : f=fun j s => ForInStep.yield (slackStep outer inner j s) := by
       funext j s; by_cases h : inner[j]!.lo>0 <;> simp [f,slackStep,h]
     rw [eqn]
-  rw [rep,Std.Range.forIn_eq_forIn_range']
+  rw [rep,Std.Legacy.Range.forIn_eq_forIn_range']
   have h := I.nat_range_invariant P _ step 0 outer.size unit (by simp [P])
-  simpa [Std.Range.size] using h i (by omega)
+  simpa [Std.Legacy.Range.size] using h i (by omega)
 
 def startBox := orders.map fun h => rat 1 (2^h)
 
@@ -108,7 +108,7 @@ theorem orbit_trace {M : OrbitMatrices} {d : Domain} {r : OrbitResult}
       | none => simp [step,f,h]
       | some p => rcases p with ⟨b,z⟩; simp [step,f,h]
     rwa [←eqf]
-  rw [Std.Range.forIn_eq_forIn_range'] at way
+  rw [Std.Legacy.Range.forIn_eq_forIn_range'] at way
   have advance (j : ℕ) (s t : MProd I Box) (prev : Q j s) (hs : step j s=some t) : Q (j+1) t := by
     cases e : orbitImage M d s.snd with
     | none => simp [step,e] at hs

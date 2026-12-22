@@ -83,7 +83,7 @@ theorem ext [HasOuterApproxClosed Ω]
   have test (j : ι) (f) (hf : R f) : R (⟨D.funs j,D.cont j⟩*f) := by
     intro i
     obtain ⟨k,hk⟩ := D.mult i j
-    simpa only [hk,mul_assoc] using hf k
+    simpa only [hk,mul_assoc] using! hf k
   apply ext_of_forall_integral_eq_of_IsFiniteMeasure
   intro f
   apply sub_eq_zero.mp

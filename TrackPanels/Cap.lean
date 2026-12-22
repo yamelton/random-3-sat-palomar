@@ -46,7 +46,7 @@ private theorem familyLoopK (k : ℕ) (data : Panels) (start width den n : ℕ)
     ∀ d ∈ ds, d.k = k := by
   unfold familyLoop at e
   obtain ⟨_,e⟩ := guardOk e
-  rw [bind_pure,Std.Range.forIn_eq_forIn_range'] at e
+  rw [bind_pure,Std.Legacy.Range.forIn_eq_forIn_range'] at e
   let P := fun (_ : ℕ) (s : Array Domain) => ∀ d ∈ s, d.k = k
   refine runOk P (familyStep k data start width den) ?_ _ _ (by simp [P]) e
   intro i s y hs hy
@@ -115,7 +115,7 @@ private theorem cap_loop {hull : Box} {s : Heads}
     (e : forIn (m:=Option) [1:headSize+1] initHeads (headStep (inverseCap 3) hull) = some s)
     (j : ℕ) (hj : j < headSize) : B j s.1[j]! := by
   let P (i : ℕ) (t : Heads) := t.1.size+1=i ∧ ∀ l < t.1.size, l < headSize → B l t.1[l]!
-  rw [Std.Range.forIn_eq_forIn_range'] at e
+  rw [Std.Legacy.Range.forIn_eq_forIn_range'] at e
   have next (i : ℕ) (t : Heads) (y : ForInStep Heads) (ht : P i t)
       (hy : headStep (inverseCap 3) hull i t = some y) : ∃ z, y = .yield z ∧ P (i+1) z := by
     obtain ⟨sz,old⟩ := ht
@@ -138,7 +138,7 @@ private theorem cap_loop {hull : Box} {s : Heads}
   have ok := runOk P _ next _ _ (by simp [P,initHeads]) e
   have h : s.1.size=headSize := by
     have sz := ok.1
-    simp [Std.Range.size] at sz
+    simp [Std.Legacy.Range.size] at sz
     omega
   exact ok.2 j (h ▸ hj) hj
 

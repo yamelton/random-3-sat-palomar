@@ -93,11 +93,11 @@ def pow (a : R) (n : ℕ) : R :=
 @[simp] theorem pow_eq (a : R) {n : ℕ} (h : 0<n) (t : n≤3) :
     (a.pow n).asI=powI a.asI n := by
   rcases (by omega : n=1 ∨ n=2 ∨ n=3) with rfl|rfl|rfl
-  · simp [pow,powI,Bool.cond_eq_ite,Nat.beq_eq,Std.Range.forIn_eq_forIn_range',Std.Range.size,
+  · simp [pow,powI,Bool.cond_eq_ite,Nat.beq_eq,Std.Legacy.Range.forIn_eq_forIn_range',Std.Legacy.Range.size,
       show Nat.log2 1=0 by decide,List.range'_succ,List.forIn_cons]
-  · simp [pow,powI,Bool.cond_eq_ite,Nat.beq_eq,Std.Range.forIn_eq_forIn_range',Std.Range.size,
+  · simp [pow,powI,Bool.cond_eq_ite,Nat.beq_eq,Std.Legacy.Range.forIn_eq_forIn_range',Std.Legacy.Range.size,
       Nat.log2_two,List.range'_succ,List.forIn_cons]
-  · simp [pow,powI,Bool.cond_eq_ite,Nat.beq_eq,Std.Range.forIn_eq_forIn_range',Std.Range.size,
+  · simp [pow,powI,Bool.cond_eq_ite,Nat.beq_eq,Std.Legacy.Range.forIn_eq_forIn_range',Std.Legacy.Range.size,
       show Nat.log2 3=1 by decide,List.range'_succ,List.forIn_cons]
 
 end R

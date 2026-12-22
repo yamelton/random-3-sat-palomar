@@ -47,7 +47,7 @@ theorem post_arm (Q : Law ι) (P : ι → Law Ω) (f : ι → Ω → Γ)
     rw [E_joint,← Q.indicator i (fun j => (P j).E (fun y => ind (f j y = f i x) * k y))]
     simp only [g,Prod.mk.injEq,ind_and,mul_assoc,E_scale]
   have hb : ((Q.joint P).map g).atom (g (i,x)) = Q.atom i * ((P i).map (f i)).atom (f i x) := by
-    simpa only [mul_one] using he (fun _ => 1)
+    simpa only [mul_one] using! he (fun _ => 1)
   ext k
   rw [E_map,post,post,E_fiber _ g ((mul_pos hi ha).trans_eq hb.symm),E_fiber _ (f i) ha,
     he]

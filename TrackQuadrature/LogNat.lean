@@ -33,7 +33,7 @@ private theorem odds_ok {a : B} {u : I} (hu : R a u) : R (odds a) (terms u).2 :=
       rw [zero_add]
       exact ⟨h.1.times (hu.times hu),h.2.plus (h.1.over (Nat.succ_pos _))⟩)
   unfold odds terms
-  rw [Std.Range.forIn_eq_forIn_range']
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']
   exact h.2
 
 def arg (x : B) := (x.minus o).quo (x.plus o)
@@ -107,8 +107,8 @@ theorem R.logNeg {a : B} {x : I} (hx : R a x) {two : A} (ht : A.R two ln2)
   have hn : ¬bad = true := by simp [bad,hx.good,not_le.mpr lo,not_lt.mpr hi]
   have hr : Matches a.reduced (shifted x) := by
     unfold reduced shifted
-    rw [Std.Range.forIn_eq_forIn_range']
-    simpa [Std.Range.size] using norm_ok hx 0 (List.range' 0 (bits+1))
+    rw [Std.Legacy.Range.forIn_eq_forIn_range']
+    simpa [Std.Legacy.Range.size] using norm_ok hx 0 (List.range' 0 (bits+1))
   rw [he,if_neg hn,←hr.1]
   exact ((hr.2.logStep h.2).minus (ht.stretch _)).turn
 

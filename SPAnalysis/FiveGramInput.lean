@@ -121,7 +121,7 @@ private theorem pow_lo (n : ℕ) (a : I) (ha : 0≤a.lo) : 0≤(powI a n).lo := 
       · simp only [bitStep,odd,if_true]; exact ih _ _ _ (mul_lo hu hu) (mul_lo hv hu)
       · simp only [bitStep,odd,if_false]; exact ih _ _ _ (mul_lo hu hu) hv
   change 0≤(accVal (forIn (m:=Id) [:n.log2+1] (⟨n,a,one⟩ : PowLoop) bitStep)).lo
-  rw [Std.Range.forIn_eq_forIn_range']; exact loop _ n a one ha (by decide)
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']; exact loop _ n a one ha (by decide)
 
 theorem five_moment_input (x : SurveyPropagation.Law) (hx : Common.inClass 5 x) :
     Nonempty (MomentInput 5 boundsFive x) := by

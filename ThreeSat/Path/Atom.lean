@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import OAI.Probability.DilutedSpin.PoissonCompat
 public import ThreeSat.Path.Radial
 import all ThreeSat.Path.Radial
@@ -22,7 +23,7 @@ theorem compound {Ω Γ : Type*} [MeasurableSpace Ω] [MeasurableSpace Γ]
   apply (mix_series r μ ht hg hi).unique
   rw [show (r:ℝ)*((∫ z, f z ∂μ)-1) = -(r:ℝ)+r*(∫ z, f z ∂μ) by ring,exp_add]
   rw [exp_eq_exp_ℝ]
-  apply ((NormedSpace.expSeries_div_hasSum_exp ℝ ((r:ℝ)*(∫ z, f z ∂μ))).mul_left
+  apply ((NormedSpace.expSeries_div_hasSum_exp ((r:ℝ)*(∫ z, f z ∂μ))).mul_left
     (NormedSpace.exp ℝ (-(r:ℝ)))).congr_fun
   intro n
   simp_rw [hf]

@@ -14,8 +14,8 @@ theorem bounded_range {A : Type} (N : ℕ) (P : ℕ → A → Prop) (step : ℕ 
   have next (j : ℕ) (a : A) (q : Q j a) : Q (j+1) (step j a) :=
     fun bound => go j (by omega) a (q (by omega))
   have h := I.nat_range_invariant Q step next 0 N start (fun _ => init)
-  rw [Std.Range.forIn_eq_forIn_range']
-  simpa [Std.Range.size] using h (by omega)
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']
+  simpa [Std.Legacy.Range.size] using h (by omega)
 
 private def columnPass (N : ℕ) (start : Array I) (term : ℕ → I) : Array I :=
   forIn (m:=Id) [:N] start fun j a => .yield (a.modify j (add · (term j)))

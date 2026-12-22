@@ -25,8 +25,8 @@ theorem advance {S : Type} (f : ℕ → S → Id (ForInStep S)) (a : ℕ → S)
 theorem advanceZero {S : Type} (f : ℕ → S → Id (ForInStep S)) (a : ℕ → S)
     (n : ℕ) (h : ∀ i, i < n → f i (a i) = .yield (a (i+1))) :
     forIn (m:=Id) [:n] (a 0) f = a n := by
-  rw [Std.Range.forIn_eq_forIn_range']
-  simpa [Std.Range.size] using advance f a 0 n (fun i _ hi => h i (by omega))
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']
+  simpa [Std.Legacy.Range.size] using advance f a 0 n (fun i _ hi => h i (by omega))
 
 namespace Exponential
 
@@ -123,7 +123,7 @@ private theorem sums_all (x : R) (n : ℕ) :
 
 private theorem sums_eq (x : R) : (sums x 56).1.asI=terms x.asI := by
   unfold terms
-  rw [Std.Range.forIn_eq_forIn_range']
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']
   change (sums x 56).1.asI=(forIn (m:=Id) (List.range' 1 56 1) (⟨one,one⟩ : S) (term x.asI)).1
   rw [←sums_all]
   rfl
@@ -158,7 +158,7 @@ theorem fast_eq (x : R) : (fast x).asI=expNeg x.asI := by
   · exact R.asI_bad
   · split
     · simp [R.positive]
-    · rw [finish_eq,halves_eq 0,Std.Range.forIn_eq_forIn_range']
+    · rw [finish_eq,halves_eq 0,Std.Legacy.Range.forIn_eq_forIn_range']
       simp only [readH,R.asI_mk,Z.val_neg,Z.val_lower,cap_eq,H,L]
       rfl
 

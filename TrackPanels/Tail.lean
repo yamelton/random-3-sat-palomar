@@ -85,11 +85,11 @@ private theorem power_nn {v : I} (h : 0≤v.lo) (u : k=3 ∨ k=4) :
   have z : 0≤one.lo := by decide
   rcases u with rfl|rfl
   · rw [show powI v (3-2) = mul one v by
-      simp [powI,Std.Range.forIn_eq_forIn_range',Std.Range.size,
+      simp [powI,Std.Legacy.Range.forIn_eq_forIn_range',Std.Legacy.Range.size,
         show Nat.log2 1=0 by decide,List.range'_succ,List.forIn_cons]]
     exact prod_nn z h
   · rw [show powI v (4-2) = mul one (mul v v) by
-      simp [powI,Std.Range.forIn_eq_forIn_range',Std.Range.size,
+      simp [powI,Std.Legacy.Range.forIn_eq_forIn_range',Std.Legacy.Range.size,
         Nat.log2_two,List.range'_succ,List.forIn_cons]]
     exact prod_nn z (prod_nn h h)
 

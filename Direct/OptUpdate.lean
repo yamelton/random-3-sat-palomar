@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import Direct.OptComparison
 import all Direct.OptComparison
 public import Direct.Attainment

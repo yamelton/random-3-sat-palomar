@@ -58,7 +58,7 @@ theorem contains_logBelowOne {a : I} {x : ℝ} (hx : a.Contains x) (valid : ok (
   have x0 : 0<x := (div_pos (by exact_mod_cast lo) unit_pos).trans_le hx.1
   let s := scaled a
   have ss : inv x s := by
-    unfold s scaled; rw [Std.Range.forIn_eq_forIn_range']; apply scan
+    unfold s scaled; rw [Std.Legacy.Range.forIn_eq_forIn_range']; apply scan
     exact ⟨by simpa using hx,lo⟩
   rw [repr,if_neg b] at valid ⊢
   obtain ⟨vz,vs⟩ := valid_sub_parts valid

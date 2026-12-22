@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Gain.Site
 import all ThreeSat.Gain.Site
 public import ThreeSat.Weak.Cube

@@ -107,8 +107,8 @@ theorem phaseAt_eq (x : PairI) (n j : ℕ) (hj : j ≤ n) :
     exact fresh
   have run : P (1+n) (phaseRun x n) := by
     unfold phaseRun
-    rw [Std.Range.forIn_eq_forIn_range']
-    simpa only [Std.Range.size,Nat.add_sub_cancel_right,Nat.add_sub_cancel,Nat.div_one] using
+    rw [Std.Legacy.Range.forIn_eq_forIn_range']
+    simpa only [Std.Legacy.Range.size,Nat.add_sub_cancel_right,Nat.add_sub_cancel,Nat.div_one] using
       I.nat_range_invariant P _ go 1 n _ init
   have he : phases x n=(phaseRun x n).map (·.re) := rfl
   have size := run.2.1

@@ -79,7 +79,7 @@ theorem Cap.ratio_range {P U : Law Ω} (h : Cap P U B) (x : Ω) (hx : 0 < U.atom
 
 theorem kl_integral {P U : Law Ω} (h : P.AC U) :
     P.KL U = U.E fun x => phi (ratio P U x) := by
-  have hs : P.support ⊆ U.support := by simpa [Finset.subset_iff] using h
+  have hs : P.support ⊆ U.support := by simpa [Finset.subset_iff] using! h
   rw [Law.KL,Law.E_eq_on P U.support hs,U.E_eq]
   apply sum_congr rfl
   intro x hx

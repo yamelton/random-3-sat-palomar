@@ -45,7 +45,7 @@ theorem sign_log_mean (ρ : ℝ≥0) (w : Law) (hw : finiteInverse w) :
     rw [integral_map (measurable_signProduct n).aemeasurable fm.aestronglyMeasurable]
     have sv (a : Fin n → Message) : F (signProduct a)=∑ i, logCost (a i) := by
       change -Real.log (∏ i, (1-(a i:ℝ)))=_
-      rw [Real.log_prod _ _ (fun i _ => (sub_pos.mpr (a i).2.2).ne'),←Finset.sum_neg_distrib]; rfl
+      rw [Real.log_prod (fun i _ => (sub_pos.mpr (a i).2.2).ne'),←Finset.sum_neg_distrib]; rfl
     simp_rw [sv]
     change (∫ a : Fin n → Message, ∑ i, logCost (a i) ∂Measure.pi (fun _ => (w : Measure Message)))=_
     rw [integral_finset_sum _ fun i _ => integrable_comp_eval (μ := fun _ : Fin n => (w : Measure Message)) (i := i) ci]

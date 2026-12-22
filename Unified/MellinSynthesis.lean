@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import Unified.MellinEigen
 import all Unified.MellinEigen
 @[expose] public section
@@ -78,7 +79,7 @@ theorem move (d : ℕ) (hp : PriorSurvival Q) (hg : Integrable g S.μ) :
 theorem mul_integrable (d : ℕ) (hp : PriorSurvival Q) (hc : Calibrated (Q : Measure Square))
     (hg : Integrable g S.μ) (i : ℕ) :
     Integrable (fun x => S.value d Q x ^ i * g x) S.μ := by
-  refine hg.bdd_mul ((S.vm d Q).pow_const i).aestronglyMeasurable ⟨1,fun x => ?_⟩
+  refine hg.mulByBounded ((S.vm d Q).pow_const i).aestronglyMeasurable ⟨1,fun x => ?_⟩
   rw [Real.norm_eq_abs,abs_pow]
   exact pow_le_one₀ (abs_nonneg _) ((S.band x).bound d hp hc)
 

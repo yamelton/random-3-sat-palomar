@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Tree.Marked
 import all ThreeSat.Tree.Marked
 public import ThreeSat.Stability.Flexible

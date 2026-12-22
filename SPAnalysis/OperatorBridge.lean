@@ -434,11 +434,11 @@ exponent and its exact real contribution to the running product. -/
 theorem contains_powI {x : I} {a : ℝ} (h : x.Contains a) (n : ℕ) :
     (powI x n).Contains (a^n) := by
   have repr : powI x n = yOf (forIn (m := Id) [:n.log2+1] (⟨n,x,one⟩ : PowState) powStep) := rfl
-  rw [repr,Std.Range.forIn_eq_forIn_range']
+  rw [repr,Std.Legacy.Range.forIn_eq_forIn_range']
   have eno : one.Contains (1:ℝ) := by simpa [one] using contains_whole 1
   have goal := powList_correct (List.range' 0 (n.log2+1) 1) n x one a 1 h eno
     (by simpa only [List.length_range'] using (Nat.lt_log2_self (n := n)))
-  simpa [Std.Range.size] using goal
+  simpa [Std.Legacy.Range.size] using goal
 
 end SPA.I
 
@@ -563,8 +563,8 @@ theorem coefficientNode_correct {n j : ℕ} {c : CoeffNode} (hc : coefficientNod
     · simpa [init,coefficient,zero] using I.contains_whole 0
   obtain ⟨s,run,good⟩ := coeff_loop n j 0 headSize init h0
   have inRange : forIn (m := Option) [:headSize] init (stepC n j) = some s := by
-    rw [Std.Range.forIn_eq_forIn_range']
-    simpa [Std.Range.size] using run
+    rw [Std.Legacy.Range.forIn_eq_forIn_range']
+    simpa [Std.Legacy.Range.size] using run
   let amp (a : PairI) : I := sqrtI (add (powI (absI a.re) 2) (powI (absI a.im) 2))
   let last (s : CState) : Option CoeffNode := do
     let norm := amp s.1
@@ -609,8 +609,8 @@ private theorem raw_node_eq (caps : SpectralInput) (c : CoeffNode) :
        ∑ i ∈ Finset.range c.reUpper.size, termInt caps c i) unit := by
   change ceilDiv (forIn (m := Id) [:c.reUpper.size] (c.tailMod*caps.tail)
     (fun i z => pure (.yield (z+termInt caps c i)))) unit = _
-  rw [Std.Range.forIn_eq_forIn_range',for_sum]
-  simp only [Std.Range.size,Nat.sub_zero,Nat.div_one,
+  rw [Std.Legacy.Range.forIn_eq_forIn_range',for_sum]
+  simp only [Std.Legacy.Range.size,Nat.sub_zero,Nat.div_one,
     ← List.range_eq_range']
   have h := List.sum_toFinset (termInt caps c) (List.nodup_range (n := c.reUpper.size))
   have eqq : (List.range c.reUpper.size).toFinset = Finset.range c.reUpper.size := by ext; simp

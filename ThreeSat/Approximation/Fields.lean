@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Transport.Kernel
 import all ThreeSat.Transport.Kernel
 public import ThreeSat.Degree.Neighbours

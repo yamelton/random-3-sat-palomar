@@ -91,8 +91,8 @@ theorem Chain.loop {a : Model} (ha : a.Exact) {k : ℕ} (hk : k=3 ∨ k=4)
     (hi : SPA.below inv (inverseCap k)=true) :
     ∃ z, forIn (m:=Option) [:n] (⟨inv,initialBox⟩ : OrbitState)
       (update a.matrices.read (domain k i)) = some ⟨z,box x⟩ ∧ SPA.below z (inverseCap k)=true := by
-  rw [Std.Range.forIn_eq_forIn_range',initialBox,initial_eq ha.tables]
-  simpa only [Std.Range.size,Nat.sub_zero,Nat.add_zero,Nat.div_one,Nat.add_sub_cancel] using
+  rw [Std.Legacy.Range.forIn_eq_forIn_range',initialBox,initial_eq ha.tables]
+  simpa only [Std.Legacy.Range.size,Nat.sub_zero,Nat.add_zero,Nat.div_one,Nat.add_sub_cancel] using
     ch.run ha hk hi
 
 end OrbitPanel

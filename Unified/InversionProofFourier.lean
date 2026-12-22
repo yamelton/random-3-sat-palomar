@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import Mathlib.Analysis.Fourier.Inversion
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
@@ -66,7 +67,7 @@ theorem ft_integrable (hf : Integrable f) (hc : ContinuousAt f 0)
   have hF (n : ℕ) : Continuous (F n) := by unfold F; fun_prop
   have hi (n : ℕ) : Integrable (F n) := by
     simp only [F,mul_comm (Real.exp _)]
-    exact (integrable_exp_neg_mul_sq (inv_pos.mpr (cp n))).bdd_mul
+    exact (integrable_exp_neg_mul_sq (inv_pos.mpr (cp n))).mulByBounded
       hg.norm.aestronglyMeasurable ⟨_,fun x => by simpa using ft_bound f x⟩
   have ht (x : ℝ) : Tendsto (fun n => F n x) atTop (𝓝 ‖𝓕 f x‖) := by
     simpa [F] using (((tendsto_inv_atTop_zero.comp ct).neg.mul_const (x^2)).rexp.mul_const ‖𝓕 f x‖)

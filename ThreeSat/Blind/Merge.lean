@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Blind.Trace
 import all ThreeSat.Blind.Trace
 @[expose] public section

@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Alarm.Factor
 import all ThreeSat.Alarm.Factor
 @[expose] public section

@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Reference.Double
 import all ThreeSat.Reference.Double
 @[expose] public section

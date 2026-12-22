@@ -96,7 +96,7 @@ theorem out_sign (E : Experiment) (s : Front) (t : Rear) (r : ℝ≥0) :
   apply (field_sum E s t r).unique
   rw [show (r:ℂ)*(out E s t-1) = -(r:ℂ)+r*out E s t by ring,Complex.exp_add,
     Complex.exp_eq_exp_ℂ]
-  apply ((NormedSpace.expSeries_div_hasSum_exp ℂ ((r:ℂ)*out E s t)).mul_left
+  apply ((NormedSpace.expSeries_div_hasSum_exp ((r:ℂ)*out E s t)).mul_left
     (NormedSpace.exp ℂ (-(r:ℂ)))).congr_fun
   intro n
   rw [poissonPMFReal,← Complex.exp_eq_exp_ℂ]

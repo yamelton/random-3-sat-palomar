@@ -50,7 +50,7 @@ def iid {X : Type*} [MeasurableSpace X] (n : ℕ) (μ : ProbabilityMeasure X) :
   ⟨Measure.pi (fun _ : Fin n => (μ : Measure X)), inferInstance⟩
 
 def productLaw (n : ℕ) (hn : 0 < n) (x : Law) : Law :=
-  (iid n x).map (measurable_leafProduct hn).aemeasurable
+  (iid n x).map (leafProduct hn)
 
 /-- Conditional sign factor at a fixed Poisson count, including count zero. -/
 def signProduct {d : ℕ} (p : Fin d → Message) : Factor :=
@@ -65,7 +65,7 @@ def signProduct {d : ℕ} (p : Fin d → Message) : Factor :=
   fun_prop
 
 def conditionalSign (w : Law) (d : ℕ) : ProbabilityMeasure Factor :=
-  (iid d w).map (measurable_signProduct d).aemeasurable
+  (iid d w).map (@signProduct d)
 
 def signLaw (rate : ℝ≥0) (w : Law) : ProbabilityMeasure Factor := by
   let P := ProbabilityTheory.poissonMeasure rate

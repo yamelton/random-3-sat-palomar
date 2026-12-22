@@ -46,9 +46,9 @@ theorem tabulate_success {α : Type} [Inhabited α] (f : ℕ → Option α) (n :
         exact old i lt
       · have ix : i=s.size := by omega
         rw [ix,getElem!_pos _ _ (by simp),Array.getElem_push_eq,sz]; exact e
-  rw [repr,Std.Range.forIn_eq_forIn_range'] at ok
+  rw [repr,Std.Legacy.Range.forIn_eq_forIn_range'] at ok
   have q := accepted_range P step next 0 n (Array.mkEmpty n) out
-    ⟨rfl,fun _ h => False.elim (Nat.not_lt_zero _ h)⟩ (by simpa [Std.Range.size,body] using ok)
+    ⟨rfl,fun _ h => False.elim (Nat.not_lt_zero _ h)⟩ (by simpa [Std.Legacy.Range.size,body] using ok)
   simpa [P] using q
 
 theorem triangle_succ (d : ℕ) : triangle (d+1) 0 = triangle d 0+(d+1) := by

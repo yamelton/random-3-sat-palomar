@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Thin.Action
 import all ThreeSat.Thin.Action
 public import ThreeSat.Weak.Cube

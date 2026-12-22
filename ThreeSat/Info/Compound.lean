@@ -19,7 +19,7 @@ namespace ThreeSat.Info
 theorem poisson_power (r : ℝ≥0) (a : ℝ) :
     HasSum (fun n => poissonPMFReal r n * a^n) (exp (r*(a-1))) := by
   rw [show (r:ℝ)*(a-1) = -(r:ℝ)+r*a by ring,exp_add,exp_eq_exp_ℝ]
-  apply ((NormedSpace.expSeries_div_hasSum_exp ℝ ((r:ℝ)*a)).mul_left
+  apply ((NormedSpace.expSeries_div_hasSum_exp ((r:ℝ)*a)).mul_left
     (NormedSpace.exp ℝ (-(r:ℝ)))).congr_fun
   intro n
   rw [poissonPMFReal,Real.exp_eq_exp_ℝ,mul_pow]

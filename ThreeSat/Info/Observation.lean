@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Info.Entropy
 import all ThreeSat.Info.Entropy
 public import ThreeSat.Path.Atom

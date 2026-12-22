@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Extremum.Bias
 import all ThreeSat.Extremum.Bias
 public import ThreeSat.Weak.Coordinates

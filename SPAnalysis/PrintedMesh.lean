@@ -45,7 +45,7 @@ theorem printed_decay : decayGrid.size=1025 ∧ ∀ j≤1024,decayGrid[j]!.Conta
       rw [Array.getElem_push_eq,size]; exact fresh
   have rep : decayGrid=forIn (m:=Id) [1:1025] #[one] (fun j a => .yield (decayStep base j a)) := rfl
   have h : P 1025 decayGrid := by
-    rw [rep,Std.Range.forIn_eq_forIn_range']; exact I.nat_range_invariant P _ step 1 1024 _ init
+    rw [rep,Std.Legacy.Range.forIn_eq_forIn_range']; exact I.nat_range_invariant P _ step 1 1024 _ init
   exact ⟨h.2.1,fun j hj => h.2.2 j (by omega)⟩
 
 theorem printed_base_densities (j : ℕ) (jp : 0<j) (hj : j≤1024) :

@@ -69,9 +69,9 @@ theorem positive_block_facts (k : ℕ) (b : MomentBounds) (A tau : I) (out : Box
       by_cases good : activeSizeOK k s.size=true
       · have e : s=out := by simpa [t,eqn,good] using got
         subst out; refine ⟨t,?_,good,?_⟩
-        · rw [Std.Range.forIn_eq_forIn_range'] at eqn
+        · rw [Std.Legacy.Range.forIn_eq_forIn_range'] at eqn
           have start : ActiveFacts w 0 #[] := ⟨le_rfl,by simp,by simp,by simp⟩
-          exact accepted_range (ActiveFacts w) (extendActive w) (extend_sound w) 0 headSize _ s start (by simpa [body,Std.Range.size] using eqn)
+          exact accepted_range (ActiveFacts w) (extendActive w) (extend_sound w) 0 headSize _ s start (by simpa [body,Std.Legacy.Range.size] using eqn)
         · unfold activeSizeOK at good; split at good <;> simp_all [maxDim] <;> omega
       · simp [t,eqn,good] at got
   · simp [t] at got

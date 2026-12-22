@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Weak.Support
 import all ThreeSat.Weak.Support
 @[expose] public section

@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Extremum.Compact
 import all ThreeSat.Extremum.Compact
 public import ThreeSat.Extremum.Score

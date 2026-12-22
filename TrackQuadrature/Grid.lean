@@ -60,7 +60,7 @@ private theorem grid_entry (i : ℕ) (hi : i<1025) :
     obtain rfl : j=s.size := by omega
     rw [getElem!_pos _ s.size (by simp),Array.getElem_push_eq,size,if_neg hk.ne']
   have he : decayGrid = forIn (m:=Id) [1:1025] #[one] (fun k s => .yield (decayStep v k s)) := rfl
-  rw [he,Std.Range.forIn_eq_forIn_range']
+  rw [he,Std.Legacy.Range.forIn_eq_forIn_range']
   exact (I.nat_range_invariant P _ go 1 1024 _ init).2.2 i hi
 
 theorem decayN_ok {a : B} (h : B.R a (expNeg (neg (overNat pi 16))))

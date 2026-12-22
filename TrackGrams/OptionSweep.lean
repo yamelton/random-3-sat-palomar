@@ -13,7 +13,7 @@ theorem accumulatingFrom {α : Type} (P : ℕ → α → Prop) (b n : ℕ) (star
     (next : ℕ → α → Option (ForInStep α)) (base : P 0 start)
     (step : ∀ i < n, ∀ a, P i a → ∃ y, next (i+b) a = some (.yield y) ∧ P (i+1) y) :
     ∃ a, forIn (m:=Option) [b:n+b] start next = some a ∧ P n a := by
-  rw [Std.Range.forIn_eq_forIn_range']
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']
   have aux (i k : ℕ) (a : α) (h : i+k=n) (p : P i a) :
       ∃ y, forIn (m:=Option) (List.range' (i+b) k) a next = some y ∧ P n y := by
     induction k generalizing i a with
@@ -24,7 +24,7 @@ theorem accumulatingFrom {α : Type} (P : ℕ → α → Prop) (b n : ℕ) (star
       obtain ⟨y,hb,pb⟩ := step i (by omega) a p
       rw [List.range'_succ,List.forIn_cons,hb,show i+b+1=i+1+b by omega]
       exact ih (i+1) y (by omega) pb
-  simpa [Std.Range.size] using aux 0 n start (by omega) base
+  simpa [Std.Legacy.Range.size] using aux 0 n start (by omega) base
 
 theorem accumulating {α : Type} (P : ℕ → α → Prop) (n : ℕ) (start : α)
     (next : ℕ → α → Option (ForInStep α)) (base : P 0 start)

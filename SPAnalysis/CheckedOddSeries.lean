@@ -51,7 +51,7 @@ private theorem sum_correct {x q : ℝ} {v u : I} (hu : u.Contains x) (hv : v.Co
     · simpa using hu
     · simpa [zero] using contains_whole 0
   have h := (nat_range_invariant P (oddStep v) go 0 n _ init).2
-  simpa [oddRun,Std.Range.forIn_eq_forIn_range',Std.Range.size] using h
+  simpa [oddRun,Std.Legacy.Range.forIn_eq_forIn_range',Std.Legacy.Range.size] using h
 
 theorem contains_atanInv (n : ℕ) (hn : 5≤n) : (atanInv n).Contains (Real.arctan (1/(n:ℝ))) := by
   let x := rat 1 n

@@ -42,7 +42,7 @@ theorem sqrt_ok (n : ℕ) : (floorSqrt n)^2 ≤ n ∧ n < (floorSqrt n+1)^2 := b
   let r := 2^(n.log2/2+1)
   have he : floorSqrt n =
       (forIn (m:=Id) [:n.log2+3] (⟨0,r⟩ : MProd ℕ ℕ) (bisect n)).1 := rfl
-  rw [he,Std.Range.forIn_eq_forIn_range']
+  rw [he,Std.Legacy.Range.forIn_eq_forIn_range']
   apply bisect_ok
   · simp
   · unfold r
@@ -50,7 +50,7 @@ theorem sqrt_ok (n : ℕ) : (floorSqrt n)^2 ≤ n ∧ n < (floorSqrt n+1)^2 := b
     exact Nat.lt_log2_self.trans_le (Nat.pow_le_pow_right (by decide) (by omega))
   · simp only [List.length_range',zero_add]
     apply Nat.pow_le_pow_right (by decide)
-    simp [Std.Range.size]
+    simp [Std.Legacy.Range.size]
     omega
 
 private theorem sqrt_z (x : ℤ) (hx : 0 ≤ x) :

@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import Criterion.Statement
 import all Criterion.Statement
 public import ThreeSat.Info.Series

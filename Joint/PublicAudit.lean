@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import Joint.PublicDomain
 import all Joint.PublicDomain
 @[expose] public section

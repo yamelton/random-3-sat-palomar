@@ -67,8 +67,7 @@ theorem sparse (P : Law Ω) (f : Ω → J → Option A) (w : ℕ)
   have hn := (P.map f).KL_nn Q ha
   rw [Law.KL_eq _ _ ha,Law.E_map] at hn
   refine (le_of_sub_nonneg hn).trans (P.E_le fun x hx => ?_)
-  dsimp only
-  rw [he,log_prod _ _ (fun j _ => (wordPos hu _).ne'),← sum_neg_distrib]
+  rw [he,log_prod (fun j _ => (wordPos hu _).ne'),← sum_neg_distrib]
   calc
     _ ≤ ∑ j, (blank u + (if f x j ≠ none then 1 else 0)*written u A) := by
       apply sum_le_sum

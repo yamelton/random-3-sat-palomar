@@ -17,7 +17,7 @@ theorem poisson_tilt_complex (rate : ℝ≥0) (t : ℂ) :
   have ht : HasSum (fun n : ℕ => (((rate:ℝ):ℂ)*t)^n / (n.factorial:ℂ))
       (Complex.exp ((rate:ℝ)*t)) := by
     rw [Complex.exp_eq_exp_ℂ]
-    exact NormedSpace.expSeries_div_hasSum_exp ℂ _
+    exact NormedSpace.expSeries_div_hasSum_exp _
   convert ht.mul_left (Complex.exp (-(rate:ℝ))) using 1
   · ext n
     simp only [poissonPMFReal, ofReal_mul, ofReal_div, ofReal_exp, ofReal_neg, ofReal_pow,
@@ -80,7 +80,7 @@ theorem sign_mode (rate : ℝ≥0) (w : Law) {z : ℂ} (hz : 0 ≤ z.re) :
   intro n a
   unfold mode mark
   change Complex.exp (z * (Real.log (∏ i, (1-(a i:ℝ))) : ℂ)) = _
-  rw [Real.log_prod _ _ (fun i _ => (sub_pos.mpr (a i).2.2).ne'), Complex.ofReal_sum,
+  rw [Real.log_prod (fun i _ => (sub_pos.mpr (a i).2.2).ne'), Complex.ofReal_sum,
     Finset.mul_sum, Complex.exp_sum]
 
 /-- The two independent SP sign fields give the real, positive damping

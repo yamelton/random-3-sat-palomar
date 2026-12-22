@@ -22,7 +22,7 @@ theorem large_k_finite_score_bounds : largeKBase = true := by record_decision
 
 /-- Exact signed dot products, including non-dyadic coefficients, and
     deliberate failure of both the carry guard and a Schur pivot. -/
-private def arithmeticControls : Bool := Id.run do
+def arithmeticControls : Bool := Id.run do
   let cols := #[#[rat 1 3,whole (-2),whole 5],#[rat (-1) 7,whole 4,zero]]
   let some matrix := buildMap 3 2 (fun j r => cols[j]![r]!) | return false
   let some result := mapPoints matrix #[-2*gridOne,3*gridOne] | return false

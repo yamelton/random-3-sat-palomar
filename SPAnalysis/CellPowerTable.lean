@@ -68,7 +68,7 @@ private theorem needs_power (n : ℕ) (r l u : I) (checked : ok (cellWeightBox n
   have loop := I.nat_range_invariant (fun _ w => w=invalid) step (fun i w h => by subst w; apply err)
     0 ((n-baseMode n)/2) b init
   have eqn : cellWeightBox n r l u=invalid := by
-    rw [repr,Std.Range.forIn_eq_forIn_range']; simpa [Std.Range.size] using loop
+    rw [repr,Std.Legacy.Range.forIn_eq_forIn_range']; simpa [Std.Legacy.Range.size] using loop
   rw [eqn] at checked; contradiction
 
 /-- A positive weight in the stored table suffices to certify the actual

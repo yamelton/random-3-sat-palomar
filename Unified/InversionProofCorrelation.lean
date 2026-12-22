@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import Unified.InversionProofFourier
 import all Unified.InversionProofFourier
 @[expose] public section
@@ -28,7 +29,7 @@ set_option maxHeartbeats 550000 in
 theorem corr_fourier (hg : Integrable g) (w : ℝ) :
     𝓕 (corr g) w = ↑(Complex.normSq (𝓕 g w)) := by
   let f (v : ℝ) := cexp (↑(-2 * π * v * w) * I) * g v
-  have h : Integrable f := hg.bdd_mul (by apply Continuous.aestronglyMeasurable; fun_prop)
+  have h : Integrable f := hg.mulByBounded (by apply Continuous.aestronglyMeasurable; fun_prop)
     ⟨1,fun v => (Complex.norm_exp_ofReal_mul_I _).le⟩
   let j (p : ℝ × ℝ) := f p.1 * conj (f p.2)
   have hj : Integrable j (volume.prod volume) := h.mul_prod (int_conj h)

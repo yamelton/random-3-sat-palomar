@@ -40,7 +40,7 @@ private theorem small_ok {a : B} {u : I} (hu : R a u) : R (expSmall a) (smallBox
   have hh : rel (o,o) ⟨one,one⟩ := ⟨R.o,R.o,Upos⟩
   have h : rel (cycles (expStep a) (o,o) 56) (expTerms u) := by
     unfold expTerms
-    rw [Std.Range.forIn_eq_forIn_range']
+    rw [Std.Legacy.Range.forIn_eq_forIn_range']
     exact cycles_ok rel (expStep a) (powerTerm u) 1 56 hh
       (by
         intro i s v h
@@ -110,15 +110,15 @@ private theorem shrink_ok {a : B} {x : I} (hx : R a x) (h : a.l < bits*U) :
   have hh : (clipped a).h ≤ (U/32)*2^20 :=
     (min_le_right _ (bits*U)).trans (by decide)
   unfold shrink
-  rw [Std.Range.forIn_eq_forIn_range']
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']
   simpa only [reducedExp,List.length_range'] using
     halve_ok hc 0 (List.range' 0 20) (by rwa [List.length_range'])
 
 private theorem sqrs_ok {a : B} {x : I} (hx : R a x) (n : ℕ) :
     R (a.sqrs n) (squares n x) := by
   unfold sqrs squares
-  rw [Std.Range.forIn_eq_forIn_range']
-  simpa [Std.Range.size] using cycles_ok R (fun _ s => s.times s) (fun _ s => mul s s)
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']
+  simpa [Std.Legacy.Range.size] using cycles_ok R (fun _ s => s.times s) (fun _ s => mul s s)
     0 n hx (fun _ _ _ h => h.times h)
 
 private def finish (x : I) (s : S) : I :=

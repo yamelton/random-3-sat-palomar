@@ -65,7 +65,7 @@ theorem batchKillProbability_le_one {n : ℕ} [NeZero n]
 theorem poisson_power_integrable (r : ℝ≥0) {x : ℝ} (hx : 0 ≤ x) :
     Integrable (fun m : ℕ => x^m) (poissonMeasure r) := by
   rw [integrable_poissonMeasure_iff]
-  have h := ((NormedSpace.expSeries_div_hasSum_exp ℝ ((r : ℝ)*x)).mul_left
+  have h := ((NormedSpace.expSeries_div_hasSum_exp ((r : ℝ)*x)).mul_left
     (Real.exp (-(r : ℝ)))).summable
   convert h using 1
   funext m
@@ -75,7 +75,7 @@ theorem poisson_power_integrable (r : ℝ≥0) {x : ℝ} (hx : 0 ≤ x) :
 theorem poisson_power_integral (r : ℝ≥0) {x : ℝ} (hx : 0 ≤ x) :
     (∫ m : ℕ, x^m ∂poissonMeasure r) = Real.exp ((r : ℝ)*(x-1)) := by
   rw [integral_poissonMeasure' (poisson_power_integrable r hx)]
-  have h := (NormedSpace.expSeries_div_hasSum_exp ℝ ((r : ℝ)*x)).mul_left
+  have h := (NormedSpace.expSeries_div_hasSum_exp ((r : ℝ)*x)).mul_left
     (Real.exp (-(r : ℝ)))
   calc
     _ = ∑' m : ℕ, Real.exp (-(r : ℝ)) * (((r : ℝ)*x)^m / m.factorial) := by

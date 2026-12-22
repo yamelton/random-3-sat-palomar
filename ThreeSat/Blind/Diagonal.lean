@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Blind.Merge
 import all ThreeSat.Blind.Merge
 public import ThreeSat.Extremum.Stationary

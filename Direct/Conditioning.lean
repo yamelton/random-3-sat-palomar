@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import Criterion.Statement
 import all Criterion.Statement
 @[expose] public section
@@ -42,7 +43,7 @@ private theorem refined_int (hZ : Measurable Z) :
 
 private theorem refined_uncertainty_int (hZ : Measurable Z) :
     Integrable (fun w => refined (Z w)*(1-refined (Z w))) P :=
-  ((integrable_const 1).sub (refined_int hZ)).bdd_mul (refined_int hZ).aestronglyMeasurable
+  ((integrable_const 1).sub (refined_int hZ)).mulByBounded (refined_int hZ).aestronglyMeasurable
     ⟨1,fun w => by
       change ‖(Z w).2.val‖ ≤ 1
       rw [Real.norm_eq_abs,abs_of_nonneg (Z w).2.2.1]
@@ -92,7 +93,7 @@ theorem conditionalMean_iff (hZ : Measurable Z) :
       have hi := Integrable.of_bound (hf.comp hx₀).aestronglyMeasurable (μ:=P) 1
         (ae_of_all _ fun w => by
           rw [Real.norm_eq_abs,abs_of_nonneg (show 0 ≤ (f ∘ x) w from (hb (x w)).1)]; exact (hb (x w)).2)
-      exact hi.bdd_mul iq.aestronglyMeasurable ⟨1,fun w => by
+      exact hi.mulByBounded iq.aestronglyMeasurable ⟨1,fun w => by
         rw [Real.norm_eq_abs,abs_of_nonneg (show 0 ≤ (refined ∘ Z) w from (Z w).2.2.1)]; exact (Z w).2.2.2⟩
     refine (integral_condExp (f:=(refined ∘ Z) * (f ∘ x)) hm).symm.trans ?_
     apply integral_congr_ae
@@ -201,7 +202,7 @@ theorem ConditionalMean.variance_sum {ρ : Measure Observation} [IsProbabilityMe
   have mix {a b : Observation → ℝ} (ha : Measurable a) (hb : Measurable b)
       (h₁ : ∀ p, a p ∈ Icc (0:ℝ) 1) (h₂ : ∀ p, b p ∈ Icc (0:ℝ) 1) :
       Integrable (fun p => a p*b p) ρ :=
-    (bounded b hb h₂).bdd_mul ha.aestronglyMeasurable
+    (bounded b hb h₂).mulByBounded ha.aestronglyMeasurable
       ⟨1,fun p => by rw [Real.norm_eq_abs,abs_of_nonneg (h₁ p).1]; exact (h₁ p).2⟩
   have i₁ := mix hq hp hy hx
   have i₂ := mix hp hp hx hx

@@ -133,7 +133,7 @@ private theorem grid (hb : Safe root cutoff) : RangeOK 1025 decayGrid := by
     obtain rfl : i = 0 := by omega
     exact start
   have he : decayGrid = forIn (m:=Id) [1:1025] #[one] (fun j xs => .yield (step j xs)) := rfl
-  rw [he,Std.Range.forIn_eq_forIn_range']
+  rw [he,Std.Legacy.Range.forIn_eq_forIn_range']
   exact I.nat_range_invariant RangeOK step (next hb) 1 1024 _ init
 
 theorem sufficient (h : seed = true) :

@@ -69,8 +69,8 @@ private theorem pow_ok {a b : B} {x y : I} (hx : R a x) (hy : R b y) (n : ℕ) (
 
 theorem R.power {a : B} {x : I} (hx : R a x) (n : ℕ) : R (a.power n) (powI x n) := by
   have he : powI x n = out (forIn (m:=Id) [:n.log2+1] (⟨n,x,one⟩ : Pow) step) := rfl
-  rw [he,Std.Range.forIn_eq_forIn_range']
-  simpa [B.power,Std.Range.size] using pow_ok hx R.o n (List.range' 0 (n.log2+1))
+  rw [he,Std.Legacy.Range.forIn_eq_forIn_range']
+  simpa [B.power,Std.Legacy.Range.size] using pow_ok hx R.o n (List.range' 0 (n.log2+1))
 
 /-- The witness gives both integer square roots. The original executable's
 binary search is proved to produce exactly these values. -/

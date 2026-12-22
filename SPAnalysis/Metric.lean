@@ -31,10 +31,10 @@ theorem exponential_moment_series (x : Law) (z : ℂ) :
       exact mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ r.2.1 r.2.2.le)
   have hs := hasSum_integral_of_summable_integral_norm hi
     (Summable.of_nonneg_of_le (fun n => integral_nonneg fun r => norm_nonneg (term n r)) bound
-      (NormedSpace.expSeries_div_hasSum_exp ℝ ‖z‖).summable)
+      (NormedSpace.expSeries_div_hasSum_exp ‖z‖).summable)
   have ht (r : Message) : (∑' n, term n r) = Complex.exp (z*(r:ℝ)) := by
     rw [Complex.exp_eq_exp_ℂ]
-    convert (NormedSpace.expSeries_div_hasSum_exp ℂ (z*(r:ℝ))).tsum_eq using 1
+    convert (NormedSpace.expSeries_div_hasSum_exp (z*(r:ℝ))).tsum_eq using 1
     apply tsum_congr
     intro n
     unfold term c

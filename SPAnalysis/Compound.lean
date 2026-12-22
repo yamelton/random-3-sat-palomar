@@ -16,7 +16,7 @@ theorem poisson_tilt (rate : ℝ≥0) (t : ℝ) :
     HasSum (fun n => poissonPMFReal rate n * t^n) (Real.exp ((rate:ℝ)*(t-1))) := by
   have ht : HasSum (fun n : ℕ => ((rate:ℝ)*t)^n / (n.factorial:ℝ)) (Real.exp ((rate:ℝ)*t)) := by
     rw [Real.exp_eq_exp_ℝ]
-    exact NormedSpace.expSeries_div_hasSum_exp ℝ _
+    exact NormedSpace.expSeries_div_hasSum_exp _
   convert ht.mul_left (Real.exp (-(rate:ℝ))) using 1
   · ext n
     simp only [poissonPMFReal, mul_pow]

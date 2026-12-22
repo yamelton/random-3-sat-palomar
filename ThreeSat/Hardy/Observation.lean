@@ -27,8 +27,8 @@ theorem expand (hd : DifferentiableOn ℂ F (closedBall 0 1))
     (p : Msg) : HasSum (fun n => coefficient F n * (p.val)^n) (F p.val).re := by
   have hp : HasFPowerSeriesOnBall F (cauchyPowerSeries F 0 1) 0 1 :=
     hd.hasFPowerSeriesOnBall (R:=1) (by norm_num)
-  have he : (p.val:ℂ) ∈ EMetric.ball (0:ℂ) 1 := by
-    rw [EMetric.mem_ball,edist_zero_right]
+  have he : (p.val:ℂ) ∈ Metric.eball (0:ℂ) 1 := by
+    rw [Metric.mem_eball,edist_zero_right]
     change ‖(p.val:ℂ)‖ₑ < (↑(1:ℝ≥0):ENNReal)
     rw [enorm_lt_coe]
     change ‖(p.val:ℂ)‖ < (1:ℝ)

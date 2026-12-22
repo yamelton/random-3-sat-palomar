@@ -98,8 +98,8 @@ theorem insertion_series (r : ℕ) {q s w : ℝ} (q0 : 0 ≤ q) (q1 : q < 1)
     rw [deriv1]
     norm_cast
   · intro p
-    have hp : (p:ℂ) ∈ EMetric.ball (0:ℂ) 1 := by
-      rw [EMetric.mem_ball, edist_zero_right]
+    have hp : (p:ℂ) ∈ Metric.eball (0:ℂ) 1 := by
+      rw [Metric.mem_eball, edist_zero_right]
       change ‖(p:ℂ)‖ₑ < ((1 : ℝ≥0) : ℝ≥0∞)
       rw [enorm_lt_coe]
       change ‖(p:ℂ)‖ < 1

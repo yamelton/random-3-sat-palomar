@@ -28,9 +28,9 @@ theorem run {S : Type} (f : ℕ → S → Option (ForInStep S)) (a : ℕ → S)
 theorem runZero {S : Type} (f : ℕ → S → Option (ForInStep S)) (a : ℕ → S)
     (n : ℕ) (h : ∀ i, i < n → f i (a i) = some (.yield (a (i+1)))) :
     forIn (m:=Option) [:n] (a 0) f = some (a n) := by
-  rw [Std.Range.forIn_eq_forIn_range']
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']
   have r := run f a 0 n (fun i _ hi => h i (by omega))
-  simpa [Std.Range.size] using r
+  simpa [Std.Legacy.Range.size] using r
 
 def tab {α : Type} (f : ℕ → α) (n : ℕ) := Array.ofFn fun i : Fin n => f i
 

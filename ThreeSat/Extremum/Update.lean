@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Extremum.Root
 import all ThreeSat.Extremum.Root
 @[expose] public section

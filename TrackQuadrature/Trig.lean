@@ -40,7 +40,7 @@ theorem atan_ok (n : ℕ) (hn : 5 ≤ n) : A.R (arctan n) (atanInv n) := by
     rfl
   rw [he]
   unfold terms
-  rw [Std.Range.forIn_eq_forIn_range']
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']
   exact h.2.widen 1
 
 def mach := ((arctan 5).stretch 16).minus ((arctan 239).stretch 4)
@@ -111,7 +111,7 @@ theorem trig_ok {a : B} {x : I} (hx : B.R a x) (cap : a.h ≤ U) :
       exact ⟨d.1.plus c,c,d.2.2.1.plus t,t⟩)
   rw [he,if_neg good]
   unfold cisSums
-  rw [Std.Range.forIn_eq_forIn_range']
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']
   exact ⟨h.1.widen 1,h.2.2.1.widen 1⟩
 
 end TrackQuadrature

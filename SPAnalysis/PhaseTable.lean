@@ -63,8 +63,8 @@ theorem phases_contains {base : PairI} {t : ℝ} (hb : base.IsPhase t) (n : ℕ)
     · obtain rfl : l=a.size := by omega
       rw [Array.getElem_push_eq,size]; exact fresh
   have run : P (1+n) (phaseRun base n) := by
-    unfold phaseRun; rw [Std.Range.forIn_eq_forIn_range']
-    simpa only [Std.Range.size,Nat.add_sub_cancel_right,Nat.add_sub_cancel,Nat.div_one] using
+    unfold phaseRun; rw [Std.Legacy.Range.forIn_eq_forIn_range']
+    simpa only [Std.Legacy.Range.size,Nat.add_sub_cancel_right,Nat.add_sub_cancel,Nat.div_one] using
       I.nat_range_invariant P _ go 1 n _ init
   have rep : phases base n=(phaseRun base n).map (·.re) := rfl
   have size : (phaseRun base n).size=1+n := run.2.1

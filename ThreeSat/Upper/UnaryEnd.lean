@@ -143,7 +143,7 @@ theorem UnaryBound.cost {a : ℝ} (ha : 0 ≤ a) {S : Background n} {h : Gaps n}
   have h0 := H.bound 0
   simp only [hz, add_zero] at h0
   have hl := Real.log_le_log (H.valid.positive a) h0
-  rw [Real.log_prod _ _ (fun i _ => (hp i).ne')] at hl
+  rw [Real.log_prod (fun i _ => (hp i).ne')] at hl
   simp_rw [hb] at hl
   unfold potential loss
   rw [sum_neg_distrib]

@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import ThreeSat.Weak.Change
 import all ThreeSat.Weak.Change
 public import ThreeSat.Stability.Distribution

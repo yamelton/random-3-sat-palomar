@@ -41,7 +41,7 @@ theorem fact_scale (hs : Scaled l N s S) (hN : Tendsto N l atTop) (hp : ∀ i, 0
   refine (tendsto_finset_sum univ (fun i _ => fac_limit hN (hp i) (hs i))).congr ?_
   intro z
   simp only [centered,← sum_div,sum_sub_distrib,← sum_mul,fact,Nat.cast_prod,Nat.cast_sum]
-  rw [log_prod _ _ (by intro i _; exact Nat.cast_ne_zero.mpr (Nat.factorial_pos _).ne')]
+  rw [log_prod (by intro i _; exact Nat.cast_ne_zero.mpr (Nat.factorial_pos _).ne')]
 
 theorem allocation_limit [Nonempty ι] (hs : Scaled l N s S) (hN : Tendsto N l atTop)
     (hp : ∀ i, 0 < S i) :

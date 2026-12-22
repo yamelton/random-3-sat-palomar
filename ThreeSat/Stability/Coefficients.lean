@@ -134,7 +134,7 @@ theorem B_le (j : ℕ) : B j u w ≤ (2/(1-γ)) * (1-u)⁻¹ := by
 theorem C_full : HasSum (fun j => C j u w) (free u w/(1-w)/(1-a)) := by
   have h := (hasSum_geometric_of_lt_one l.c_range.1 l.c_range.2).mul_left (base₃ u w)
   rw [l.one_c, base₃] at h
-  convert h using 1
+  convert! h using 1
   field_simp [l.dena_pos.ne', l.w_gap.ne', (sub_pos.mpr a_lt_one).ne']
 
 theorem C_le (j : ℕ) : C j u w ≤ 1/(1-a) := by

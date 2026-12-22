@@ -45,7 +45,7 @@ theorem cis_of_bound {a : I} {x : ℝ} (hx : a.Contains x) (bound : (absI a).hi�
     · rw [Finset.sum_range_succ]; exact I.contains_add c even
     · rw [Finset.sum_range_succ]; exact I.contains_add t odd
   have sums : P 51 (cisSums a) := by
-    unfold cisSums; rw [Std.Range.forIn_eq_forIn_range']
+    unfold cisSums; rw [Std.Legacy.Range.forIn_eq_forIn_range']
     exact I.nat_range_invariant P _ step 1 50 _ init
   rw [cis_repr,if_neg bad]
   obtain ⟨ec,es⟩ := cis_error bx

@@ -30,7 +30,7 @@ theorem exp_repr (x : ℤ) :
   dsimp only
   split
   · rfl
-  · simp only [Std.Range.forIn_eq_forIn_range']
+  · simp only [Std.Legacy.Range.forIn_eq_forIn_range']
     rfl
 
 theorem digit_eq (a t : ℕ) : digit a t = a/2^(gridBits-8*t)%256 := by

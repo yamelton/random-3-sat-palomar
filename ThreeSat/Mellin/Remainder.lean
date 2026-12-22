@@ -19,7 +19,7 @@ def rest (z : ℂ) := Complex.exp z - 1 - z
 def seriesTerm (n : ℕ) (z : ℂ) := z^(n+2) / ((n+2).factorial:ℂ)
 
 theorem series_sum (z : ℂ) : HasSum (fun n => seriesTerm n z) (rest z) := by
-  have he := (hasSum_nat_add_iff' 2).mpr (NormedSpace.expSeries_div_hasSum_exp ℂ z)
+  have he := (hasSum_nat_add_iff' 2).mpr (NormedSpace.expSeries_div_hasSum_exp z)
   simpa [seriesTerm,rest,Complex.exp_eq_exp_ℂ,sum_range_succ,← sub_add_eq_sub_sub] using he
 
 theorem series_norm {z : ℂ} {b : ℝ} (hb : ‖z‖ ≤ b) (n : ℕ) :
@@ -31,7 +31,7 @@ theorem series_norm {z : ℂ} {b : ℝ} (hb : ‖z‖ ≤ b) (n : ℕ) :
 
 theorem real_exp_series (b : ℝ) : HasSum (fun n : ℕ => b^n / n.factorial) (exp b) := by
   rw [Real.exp_eq_exp_ℝ]
-  exact NormedSpace.expSeries_div_hasSum_exp ℝ b
+  exact NormedSpace.expSeries_div_hasSum_exp b
 
 theorem rest_bound {z : ℂ} {b : ℝ} (hb : ‖z‖ ≤ b) :
     ‖rest z‖ ≤ exp b * ‖z‖ ^ 2 :=

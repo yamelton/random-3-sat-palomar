@@ -61,8 +61,8 @@ theorem tight (a : ℤ) : Holds ⟨a,0⟩ ((a:ℝ)/D) := by
 theorem integer (a : ℤ) : Holds (Box.int a) a := by
   simp [Holds,Box.int]
 
-theorem zero : Holds 0 0 := by simpa using integer 0
-theorem one : Holds 1 1 := by simpa using integer 1
+theorem zero : Holds 0 0 := by simpa using! integer 0
+theorem one : Holds 1 1 := by simpa using! integer 1
 
 theorem Holds.neg (h : Holds a x) : Holds (-a) (-x) := by
   change |-x*D-((-a.mid:ℤ):ℝ)| ≤ (a.err:ℝ)

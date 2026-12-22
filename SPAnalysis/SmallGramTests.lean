@@ -82,8 +82,8 @@ theorem small_test_witnesses {k n : ℕ} (hk : k=3 ∨ k=4)
         by_cases prev : j < i
         · exact hs.2 j prev
         · simpa [show j=i by omega,er]
-    rw [body,Std.Range.forIn_eq_forIn_range'] at next
-    have all := accepted_range P step inc 0 N #[] rs ⟨rfl,by simp⟩ (by simpa [N,Std.Range.size] using next)
+    rw [body,Std.Legacy.Range.forIn_eq_forIn_range'] at next
+    have all := accepted_range P step inc 0 N #[] rs ⟨rfl,by simp⟩ (by simpa [N,Std.Legacy.Range.size] using next)
     have eqN : N=n := by have h := all.1; omega
     refine ⟨⟨ts,built,ds,panels,eqN,?_⟩⟩
     intro i hi

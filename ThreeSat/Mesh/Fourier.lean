@@ -36,7 +36,7 @@ theorem Regular.modulate (h : Regular d f) (t : ℝ) :
 
 theorem Regular.fourier_eq (h : Regular d f) (t : ℝ) (hu : |u| ≤ d) :
     𝓕 (sectionR f) t = ∫ x, carrier t (line u x) * f (line u x) := by
-  rw [Real.fourierIntegral_real_eq_integral_exp_smul,← (h.modulate t).shift hu]
+  rw [Real.fourier_real_eq_integral_exp_smul,← (h.modulate t).shift hu]
   apply integral_congr_ae
   filter_upwards with x
   rw [smul_eq_mul,sectionR,carrier,← Complex.ofReal_mul]
@@ -64,7 +64,7 @@ theorem Regular.big (h : Regular d f) (hd : 0 < d) :
   linarith only [show ‖f x‖*(1+x^2) ≤ C from hw,norm_nonneg (f x)]
 
 theorem Regular.continuous (h : Regular d f) (hd : 0 < d) : Continuous (sectionR f) := by
-  simpa [sectionR] using h.cont (show |(0:ℝ)| ≤ d by simpa using hd.le)
+  simpa [sectionR] using! h.cont (show |(0:ℝ)| ≤ d by simpa using hd.le)
 
 theorem Regular.coeffs (h : Regular d f) (hd : 0 < d) (n : ℕ) :
     ‖𝓕 (sectionR f) (↑n)‖ ≤ exp (-2*π*d)^n * edge f (-d) ∧

@@ -40,7 +40,7 @@ theorem completion_H :
     (x.completion D).H = (↑(Fintype.card (Place m)):ℝ) * log (n * 2 : ℝ) -
       (left x.order).card * log (n * 2 : ℝ) := by
   rw [completion,Law.draw_H (x.space_pos D),Fintype.card_piFinset,Nat.cast_prod,
-    log_prod _ _ (fun q _ => Nat.cast_ne_zero.mpr (x.choices_pos D q).card_pos.ne')]
+    log_prod (fun q _ => Nat.cast_ne_zero.mpr (x.choices_pos D q).card_pos.ne')]
   have he (q : Place m) : log (x.choices D q).card =
       log (n * 2:ℝ) - (if q ∈ left x.order then 1 else 0)*log (n * 2:ℝ) := by
     by_cases h : q ∈ left x.order <;> simp [choices,h,Lit]

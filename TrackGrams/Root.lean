@@ -47,13 +47,13 @@ theorem root_spec (n : ℕ) : rootPost n (floorSqrt n) := by
   let r := 2 ^ (n.log2 / 2 + 1)
   have E : floorSqrt n =
       (forIn (m:=Id) [:n.log2+3] (⟨0,r⟩:RootState) (rootStep n)).fst := rfl
-  rw [E,Std.Range.forIn_eq_forIn_range']
+  rw [E,Std.Legacy.Range.forIn_eq_forIn_range']
   have hr : n < r*r := by
     unfold r
     rw [←pow_add]
     exact Nat.lt_log2_self.trans_le (Nat.pow_le_pow_right (by decide) (by omega))
   have w : r-0 ≤ 2^(n.log2+3) := Nat.pow_le_pow_right (by decide) (by omega)
-  simpa [Std.Range.size] using root_loop n (n.log2+3) 0 0 r (by simp) hr w
+  simpa [Std.Legacy.Range.size] using root_loop n (n.log2+3) 0 0 r (by simp) hr w
 
 theorem root_unique {n x : ℕ} (h : rootPost n x) : floorSqrt n = x := by
   obtain ⟨l,r⟩ := root_spec n
@@ -93,7 +93,7 @@ theorem sqrt_formula {x : I} (hx : ok x=true) (hp : 0 ≤ x.lo) :
 
 theorem pow_two_I (x : I) : powI x 2 = mul one (mul x x) := by
   unfold powI
-  simp [Std.Range.forIn_eq_forIn_range',Nat.log2_two,Std.Range.size,List.range'_succ,List.forIn_cons]
+  simp [Std.Legacy.Range.forIn_eq_forIn_range',Nat.log2_two,Std.Legacy.Range.size,List.range'_succ,List.forIn_cons]
 
 theorem abs_formula {x : I} (hx : ok x=true) :
     0 ≤ (absI x).lo ∧ (absI x).hi = max (-x.lo) x.hi := by

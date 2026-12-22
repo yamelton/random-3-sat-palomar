@@ -24,7 +24,7 @@ private theorem squares_contains {b : I} {t : ℝ} (h : b.Contains (Real.exp t))
     rw [show (2:ℝ)^(i+1)*t=2^i*t+2^i*t by rw [pow_succ]; ring,Real.exp_add]
     exact contains_mul p p
   have r := nat_range_invariant P (fun _ v => mul v v) go 0 m b (by simpa [P] using h)
-  simpa [P,squares,Std.Range.forIn_eq_forIn_range',Std.Range.size] using r
+  simpa [P,squares,Std.Legacy.Range.forIn_eq_forIn_range',Std.Legacy.Range.size] using r
 
 private def Inv (x : ℝ) (s : S) := s.2.Contains (x/(2:ℝ)^s.1) ∧ 0≤s.2.lo
 private theorem reduction (x : ℝ) (ks : List ℕ) (s : S) (hs : Inv x s) :
@@ -100,7 +100,7 @@ theorem contains_expNeg {a : I} {x : ℝ} (hx : a.Contains x) (okOut : ok (expNe
       rw [Int.cast_min,←min_div_div_right unit_pos.le,Int.cast_neg,neg_div,cap]
       exact min_le_min (neg_le_neg hx.1) le_rfl
   have inv : Inv y (reduced a) := by
-    unfold reduced; rw [Std.Range.forIn_eq_forIn_range']; exact reduction y _ _ hInit
+    unfold reduced; rw [Std.Legacy.Range.forIn_eq_forIn_range']; exact reduction y _ _ hInit
   let s := reduced a
   change ok (finish a s)=true at okOut
   change (finish a s).Contains _

@@ -71,7 +71,7 @@ theorem signLaw_joint_continuous : Continuous (fun z : ℝ≥0 × Law => signLaw
     unfold poissonPMFReal
     fun_prop
   have hs : Summable (fun n : ℕ => (B^n/(n.factorial:ℝ))*‖f‖) :=
-    (NormedSpace.expSeries_div_hasSum_exp ℝ B).summable.mul_right _
+    (NormedSpace.expSeries_div_hasSum_exp B).summable.mul_right _
   have bound (n : ℕ) (v : ℝ≥0 × Law) (hv : v ∈ S) : ‖g n v‖ ≤ (B^n/(n.factorial:ℝ))*‖f‖ := by
     change ‖poissonPMFReal v.1 n * _‖ ≤ _
     rw [norm_mul,Real.norm_eq_abs,abs_of_nonneg poissonPMFReal_nonneg]

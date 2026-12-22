@@ -44,7 +44,7 @@ theorem port_count (hc : hist x.vars univ = u) :
 
 theorem order_sum (hc : hist x.vars univ = u) :
     log (fact (x.deg D)) = D.orderCost u := by
-  rw [fact,Nat.cast_prod,log_prod _ _ (by
+  rw [fact,Nat.cast_prod,log_prod (by
     intro i _
     exact Nat.cast_ne_zero.mpr (Nat.factorial_pos _).ne')]
   simp only [Page.deg,Function.comp_apply]

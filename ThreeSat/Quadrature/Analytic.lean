@@ -74,7 +74,7 @@ theorem coefficient_bound {F : ℂ → ℂ} (hd : DifferentiableOn ℂ F (closed
   rw [FormalMultilinearSeries.norm_apply_eq_norm_coef,abs_one,inv_one,one_pow,mul_one] at hk
   apply hk.trans
   rw [inv_mul_le_iff₀ Real.two_pi_pos]
-  simpa only [intervalIntegral.integral_const,sub_zero,smul_eq_mul] using hi
+  simpa only [intervalIntegral.integral_const,sub_zero,smul_eq_mul] using! hi
 
 theorem power_expansion {F : ℂ → ℂ} (hd : DifferentiableOn ℂ F (closedBall 0 1))
     (hb : ∀ z ∈ closedBall (0:ℂ) 1, ‖F z‖ ≤ M) :
@@ -84,10 +84,11 @@ theorem power_expansion {F : ℂ → ℂ} (hd : DifferentiableOn ℂ F (closedBa
   have hp : HasFPowerSeriesOnBall F P 0 1 := hd.hasFPowerSeriesOnBall (R:=1) (by norm_num)
   refine ⟨fun n => (P.coeff n).re,fun n =>
     (Complex.abs_re_le_norm _).trans (coefficient_bound hd hb n),fun x hx => ?_⟩
-  have he : (x:ℂ) ∈ EMetric.ball (0:ℂ) 1 := by
-    rw [EMetric.mem_ball,edist_zero_right]
+  have he : (x:ℂ) ∈ Metric.eball (0:ℂ) 1 := by
+    rw [Metric.mem_eball,edist_zero_right]
     change ‖(x:ℂ)‖ₑ < (↑(1:ℝ≥0):ENNReal)
     rw [enorm_lt_coe]
+    change ‖(x:ℂ)‖ < (1:ℝ)
     simpa using hx
   have hs := hp.hasSum he
   simp only [zero_add,FormalMultilinearSeries.apply_eq_pow_smul_coeff,smul_eq_mul] at hs

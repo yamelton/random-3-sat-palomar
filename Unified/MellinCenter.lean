@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import Unified.MellinKernel
 import all Unified.MellinKernel
 @[expose] public section
@@ -37,7 +38,7 @@ theorem center_integral (hp : PriorSurvival Q) (hc : Calibrated (Q : Measure Squ
       (Eventually.of_forall fun p => by rw [Real.norm_eq_abs]; exact k (p.1,y))
   have bi : Integrable (fun p : Square => b p.1) (Q : Measure Square) := (h 1).sub (h 0)
   have wi : Integrable (fun p : Square => w p.1) (Q : Measure Square) :=
-    (h 0).add (bi.bdd_mul (measurable_subtype_coe.comp measurable_fst).aestronglyMeasurable
+    (h 0).add (bi.mulByBounded (measurable_subtype_coe.comp measurable_fst).aestronglyMeasurable
       ⟨1,fun p => by rw [Real.norm_eq_abs,abs_of_nonneg p.1.property.1]; exact p.1.property.2⟩)
   have hm : Measurable[priorInfo] (Prod.fst : Square → UnitI) := comap_measurable _
   obtain ⟨ai,ae⟩ := affine_cancels hc (hb.comp hm).stronglyMeasurable bi

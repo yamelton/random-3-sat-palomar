@@ -55,7 +55,7 @@ theorem exp_sum_contains {v : I} {x : ℝ} (hv : v.Contains x) (low : 0≤v.lo) 
       exact s0.trans (le_add_of_nonneg_right lo)
   have h := nat_range_invariant P (next v) step 1 56 _ start
   change P 57 _ at h
-  unfold expSumBox; rw [Std.Range.forIn_eq_forIn_range']
+  unfold expSumBox; rw [Std.Legacy.Range.forIn_eq_forIn_range']
   exact ⟨h.2.1,h.2.2.2.2⟩
 
 def expSmallBox (v : I) := recipPos (add (expSumBox v) ⟨0,1⟩)

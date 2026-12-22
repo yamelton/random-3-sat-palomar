@@ -75,12 +75,12 @@ theorem hist_image [DecidableEq α] (a : α → ι) {t : Finset β} {f : β → 
   rfl
 
 theorem total_hist [Fintype ι] (a : α → ι) (s : Finset α) : ∑ i, hist a s i = s.card := by
-  simpa using sum_card_fiberwise_eq_card_filter s univ a
+  simpa using! sum_card_fiberwise_eq_card_filter s univ a
 
 theorem collect_hist [Fintype ι] (f : ι → κ) (a : α → ι) (s : Finset α) :
     collect f (hist a s) = hist (f ∘ a) s := by
   funext k
-  simpa [Function.comp_def] using sum_card_fiberwise_eq_card_filter s (univ.filter (fun i => f i = k)) a
+  simpa [Function.comp_def] using! sum_card_fiberwise_eq_card_filter s (univ.filter (fun i => f i = k)) a
 
 theorem erase_hist [DecidableEq α] (a : α → ι) (hx : x ∈ s) (i : ι) :
     hist a (s.erase x) i + (if a x = i then 1 else 0) = hist a s i := by

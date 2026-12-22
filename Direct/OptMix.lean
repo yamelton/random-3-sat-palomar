@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import Direct.OptExp
 import all Direct.OptExp
 public import Direct.Fields

@@ -51,7 +51,7 @@ theorem checked_cell_weight (n : ℕ) {l t r : ℝ} (l0 : 0≤l) (lt : l≤t) (t
   by_cases zeroMode : n=0
   · subst n
     have zW : cellWeightBox 0 right left u = baseWeightBox 0 right u := by
-      simp [cellWeightBox,baseMode,Std.Range.forIn_eq_forIn_range',Std.Range.size]
+      simp [cellWeightBox,baseMode,Std.Legacy.Range.forIn_eq_forIn_range',Std.Legacy.Range.size]
     rw [zW] at okW ⊢
     change (baseWeightBox 0 right u).lower ≤ t^2*density 0 t
     rcases initial with i|i
@@ -88,7 +88,7 @@ theorem checked_cell_weight (n : ℕ) {l t r : ℝ} (l0 : 0≤l) (lt : l≤t) (t
   have repr : cellWeightBox n right left u = forIn (m:=Id) [:j] (baseWeightBox b right u)
       (fun i w => .yield (stepWeight b left i w)) := rfl
   have fin : P j (cellWeightBox n right left u) := by
-    rw [repr,Std.Range.forIn_eq_forIn_range']; simpa [Std.Range.size] using h
+    rw [repr,Std.Legacy.Range.forIn_eq_forIn_range']; simpa [Std.Legacy.Range.size] using h
   rcases fin with h|⟨c,hc,d⟩
   · rw [h] at okW; contradiction
   · rw [endidx] at d

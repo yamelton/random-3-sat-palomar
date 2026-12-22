@@ -48,7 +48,7 @@ theorem continuing_one {α : Type} (P : ℕ → α → Prop) (n : ℕ) (start : 
     (next : ℕ → α → Id (ForInStep α)) (base : P 0 start)
     (step : ∀ i < n, ∀ a, P i a → ∃ b, next (i+1) a = .yield b ∧ P (i+1) b) :
     P n (forIn (m:=Id) [1:n+1] start next) := by
-  rw [Std.Range.forIn_eq_forIn_range']
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']
   have aux (i k : ℕ) (a : α) (h : i+k=n) (p : P i a) :
       P n (forIn (m:=Id) (List.range' (i+1) k) a next) := by
     induction k generalizing i a with
@@ -57,7 +57,7 @@ theorem continuing_one {α : Type} (P : ℕ → α → Prop) (n : ℕ) (start : 
       obtain ⟨b,hb,pb⟩ := step i (by omega) a p
       rw [List.range'_succ,List.forIn_cons,hb]
       exact ih (i+1) b (by omega) pb
-  simpa [Std.Range.size] using aux 0 n start (by omega) base
+  simpa [Std.Legacy.Range.size] using aux 0 n start (by omega) base
 
 def HarmAt (k : ℕ) (a : Box) := a.size=rankAt k ∧
   ∀ r < rankAt k, a[r]! = specialWeight (orders[r]!-1)

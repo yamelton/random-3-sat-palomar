@@ -42,8 +42,8 @@ theorem checked_orbit_rows {k N depth : ℕ} (pass : certifiedOrbits k N depth=t
         by_cases lower : j < i
         · exact hs j lower
         · simpa [show j=i by omega,h]
-    rw [Std.Range.forIn_eq_forIn_range'] at run
-    have all := accepted_range P step inc 0 N #[] rows (by simp [P]) (by simpa [Std.Range.size,g] using run)
+    rw [Std.Legacy.Range.forIn_eq_forIn_range'] at run
+    have all := accepted_range P step inc 0 N #[] rows (by simp [P]) (by simpa [Std.Legacy.Range.size,g] using run)
     exact ⟨ds,ms,dsok,msok,fun i hi => Option.isSome_iff_exists.mp (all i (by omega))⟩
 
 theorem small_orbit_rows {k : ℕ} (hk : k=3 ∨ k=4) :

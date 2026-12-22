@@ -104,7 +104,7 @@ theorem reduction_result (a b : ℕ) (h : a ≤ b) (p : a ≤ maxArg) :
   let v : Reduction := ⟨a,min b maxArg,0⟩
   have H := reduce_spec 20 0 v (le_min h p) ((min_le_right b _).trans cap_size)
   dsimp only
-  rw [reductionLoop,Std.Range.forIn_eq_forIn_range',←Nat.cast_min]
+  rw [reductionLoop,Std.Legacy.Range.forIn_eq_forIn_range',←Nat.cast_min]
   refine ⟨H.1,⟨?_,?_⟩,?_⟩
   · exact decide_eq_true (Int.ofNat_le.mpr H.2.1)
   · exact Int.ofNat_nonneg _

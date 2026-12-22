@@ -49,7 +49,7 @@ theorem charge_union {n : ℕ} (x : Fin n → Message) {b : ℝ} (hb : b ∈ Ico
   have hp (i : Fin n) : 0 < 1 - b*(x i:ℝ) :=
     sub_pos.mpr (Stability.mul_mem hb (Ico_subset_Icc_self (x i).2)).2
   simp only [charge, Finset.sum_neg_distrib, neg_le_neg_iff]
-  rw [← Real.log_prod _ (fun i => 1-b*(x i:ℝ)) (fun i _ => (hp i).ne')]
+  rw [← Real.log_prod (f := fun i => 1-b*(x i:ℝ)) (fun i _ => (hp i).ne')]
   exact Real.log_le_log (Finset.prod_pos fun i _ => hp i)
     (union_product univ x (Ico_subset_Icc_self hb))
 

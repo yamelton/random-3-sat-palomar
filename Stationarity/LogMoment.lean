@@ -1,4 +1,5 @@
 module
+public import MeasurePort
 public import Stationarity.Calibration
 import all Stationarity.Calibration
 public import Stationarity.Ascent
@@ -100,9 +101,9 @@ theorem affine_cancels (hc : Calibrated μ) {g : Square → ℝ}
   have hx : Continuous X := continuous_subtype_val.comp continuous_snd
   have hX : Integrable X μ := hx.integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
-  have hXg : Integrable (X * g) μ := hi.bdd_mul hx.aestronglyMeasurable
+  have hXg : Integrable (X * g) μ := hi.mulByBounded hx.aestronglyMeasurable
     ⟨1,fun p => by simp only [X,Real.norm_eq_abs,abs_of_nonneg p.2.property.1]; exact p.2.property.2⟩
-  have hxg : Integrable (x * g) μ := hi.bdd_mul
+  have hxg : Integrable (x * g) μ := hi.mulByBounded
     (continuous_subtype_val.comp continuous_fst).aestronglyMeasurable
     ⟨1,fun p => by simp only [x,Real.norm_eq_abs,abs_of_nonneg p.1.property.1]; exact p.1.property.2⟩
   have he : (∫ p, (X * g) p ∂μ) = (∫ p, (x * g) p ∂μ) := by

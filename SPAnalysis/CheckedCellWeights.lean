@@ -11,7 +11,7 @@ import all SPAnalysis.CheckedExpNeg
 noncomputable section
 open SurveyPropagation.Fourier
 namespace SPA.Global
-set_option maxRecDepth 65536
+set_option maxRecDepth 1200
 
 private theorem nullable_div {p q : I} {a b : ℝ} (hp : p.Contains a) (hq : q.Contains b) :
     divPos p q=invalid ∨ (divPos p q).Contains (a/b) := by
@@ -45,6 +45,50 @@ private theorem cell_repr (n : ℕ) (right left u : I) :
       forIn (m:=Id) [:(n-baseMode n)/2] (baseWeightBox (baseMode n) right u)
         (fun i w => .yield (stepWeight (baseMode n) left i w)) := rfl
 
+private theorem box_zero (right left u : I) :
+    cellWeightBox 0 right left u = baseWeightBox 0 right u := by
+  rw [cell_repr]
+  simp only [baseMode, if_pos rfl, Nat.zero_sub, Nat.zero_div,
+    Std.Legacy.Range.forIn_eq_forIn_range', Std.Legacy.Range.size]
+  rfl
+
+private def invariant (b : ℕ) (t : ℝ) (i : ℕ) (w : I) :=
+  w=invalid ∨ ∃ c : ℝ, w.Contains c ∧ c≤density (b+2*i) t
+
+private theorem invalid_mul (x : I) : mul invalid x = invalid := by
+  simp [mul,ok,invalid]
+
+private theorem next_box (b : ℕ) {l t : ℝ} (l0 : 0≤l) (lt : l≤t) (tp : 0<t)
+    {left : I} (hl : left.Contains l) (i : ℕ) (w : I) (h : invariant b t i w) :
+    invariant b t (i+1) (stepWeight b left i w) := by
+  rcases h with h|⟨c,hc,cBound⟩
+  · left; rw [h]; exact invalid_mul _
+  · let m := b+2*i
+    have rb : (rat (m*m) 4).Contains ((m:ℝ)^2/4) := by
+      simpa [pow_two] using I.contains_rat ((m*m:ℕ):ℤ) 4 (by decide)
+    have bounds := I.contains_overNat (I.contains_add rb (I.contains_mul hl hl)) (by positivity : 0<(m+1)*(m+2))
+    refine .inr ⟨_,I.contains_mul hc bounds,?_⟩
+    rw [show b+2*(i+1)=m+2 by dsimp [m]; omega]
+    have later := lift_cell_bound m l0 lt tp cBound
+    push_cast
+    simpa only [pow_two, mul_div_assoc] using later
+
+private theorem run_box (b j : ℕ) {l t : ℝ} (l0 : 0≤l) (lt : l≤t) (tp : 0<t)
+    {left : I} (hl : left.Contains l) (w : I) (start : invariant b t 0 w) :
+    invariant b t j (forIn (m:=Id) [:j] w (fun i a => .yield (stepWeight b left i a))) := by
+  have h := I.nat_range_invariant (invariant b t) (stepWeight b left)
+    (next_box b l0 lt tp hl) 0 j w start
+  rw [Std.Legacy.Range.forIn_eq_forIn_range']
+  simpa [Std.Legacy.Range.size] using h
+
+private theorem finish_box (b j n : ℕ) (t : ℝ) (w : I)
+    (okW : ok w=true) (zeroMode : n ≠ 0) (endidx : b+2*j=n)
+    (fin : invariant b t j w) : w.lower ≤ gramWeight n t := by
+  rcases fin with h|⟨c,hc,d⟩
+  · rw [h] at okW; contradiction
+  · rw [endidx] at d
+    simpa [gramWeight,zeroMode] using hc.1.trans d
+
 /-- At every positive frequency inside a cell, the weight passed to the matrix
 test is a lower bound for its exact density. Mode zero uses its t² weighting. -/
 theorem checked_cell_weight (n : ℕ) {l t r : ℝ} (l0 : 0≤l) (lt : l≤t) (tp : 0<t) (tr : t≤r)
@@ -54,12 +98,10 @@ theorem checked_cell_weight (n : ℕ) {l t r : ℝ} (l0 : 0≤l) (lt : l≤t) (t
   let b := baseMode n
   by_cases zeroMode : n=0
   · subst n
-    have zW : cellWeightBox 0 right left u = baseWeightBox 0 right u := by
-      simp [cellWeightBox,baseMode,Std.Legacy.Range.forIn_eq_forIn_range',Std.Legacy.Range.size]
-    rw [zW] at okW ⊢
+    rw [box_zero] at okW ⊢
     rw [gramWeight,if_pos rfl]
     rcases base_box 0 hr hu with i|i
-    · change baseWeightBox 0 right u=invalid at i; rw [i] at okW; contradiction
+    · rw [i] at okW; contradiction
     · exact i.1.trans (zero_cell_bound tp tr)
   have initial := base_box b hr hu
   have bpos : 0<b := by simp only [b,baseMode,if_neg zeroMode]; split <;> decide
@@ -69,33 +111,16 @@ theorem checked_cell_weight (n : ℕ) {l t r : ℝ} (l0 : 0≤l) (lt : l≤t) (t
     split
     · exact one_cell_bound tp.le tr
     · exact two_cell_bound tp tr
-  let P (i : ℕ) (w : I) := w=invalid ∨ ∃ c : ℝ, w.Contains c ∧ c≤density (b+2*i) t
-  have start : P 0 (baseWeightBox b right u) := by
+  have start : invariant b t 0 (baseWeightBox b right u) := by
     rcases initial with h | h
     · exact .inl h
     · exact .inr ⟨_,h,by simpa using initialBound⟩
-  have go (i : ℕ) (w : I) (h : P i w) : P (i+1) (stepWeight b left i w) := by
-    rcases h with h|⟨c,hc,cBound⟩
-    · left; simp [stepWeight,h,mul,ok,invalid]
-    · let m := b+2*i
-      have rb : (rat (m*m) 4).Contains ((m:ℝ)^2/4) := by
-        simpa [pow_two] using I.contains_rat ((m*m:ℕ):ℤ) 4 (by decide)
-      have bounds := I.contains_overNat (I.contains_add rb (I.contains_mul hl hl)) (by positivity : 0<(m+1)*(m+2))
-      refine .inr ⟨_,I.contains_mul hc bounds,?_⟩
-      rw [show b+2*(i+1)=m+2 by dsimp [m]; omega]
-      have later := lift_cell_bound m l0 lt tp cBound
-      push_cast
-      simpa only [pow_two, mul_div_assoc] using later
   let j := (n-b)/2
-  have h := I.nat_range_invariant P (stepWeight b left) go 0 j _ start
   have endidx : b+2*j=n := by
     dsimp [j,b,baseMode]; split_ifs <;> omega
-  have fin : P j (cellWeightBox n right left u) := by
-    rw [cell_repr,Std.Legacy.Range.forIn_eq_forIn_range']; simpa [Std.Legacy.Range.size] using h
-  rcases fin with h|⟨c,hc,d⟩
-  · rw [h] at okW; contradiction
-  · rw [endidx] at d
-    simpa [gramWeight,zeroMode] using hc.1.trans d
+  refine finish_box b j n t _ okW zeroMode endidx ?_
+  rw [cell_repr]
+  exact run_box b j l0 lt tp hl _ start
 
 /-- The exponential factor used in every frequency cell is enclosed at its
 true value when the executable accepts it. -/

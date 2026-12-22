@@ -44,7 +44,7 @@ theorem atomOne_le_moment (μ : Measure Square) [IsProbabilityMeasure μ] (N : �
     · rw [indicator_of_mem h]
       change (1:ℝ) ≤ (p.2:ℝ)^N
       rw [show (p.2:ℝ) = 1 from h, one_pow]
-    · rw [indicator_of_not_mem h]
+    · rw [indicator_of_notMem h]
       exact pow_nonneg p.2.property.1 _
 
 theorem no_atom {lam : ℝ} (hlam : 0 < lam)

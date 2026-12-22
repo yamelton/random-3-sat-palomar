@@ -209,7 +209,7 @@ theorem measurable_pairProduct : Measurable pairProduct := by
 def mulLaw (A Q : Law) : Law :=
   ProbabilityMeasure.map
     (⟨(A : Measure Square).prod (Q : Measure Square), inferInstance⟩ :
-      ProbabilityMeasure (Square × Square)) measurable_pairProduct.aemeasurable
+      ProbabilityMeasure (Square × Square)) pairProduct
 
 theorem mulLaw_measure (A Q : Law) :
     (mulLaw A Q : Measure Square) =

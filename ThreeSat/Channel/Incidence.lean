@@ -24,7 +24,7 @@ theorem over_classes (g : L.X → ℝ) :
     ∑ a, L.mass a * (L.prior a).E (fun y => g y.val) = ∑ y, L.d y * g y := by
   rw [← sum_colours L.S.classOf (fun y => L.d y * g y)]
   refine sum_congr rfl fun a _ => ?_
-  rw [Face.prior,prior_E,mul_sum]
+  erw [Face.prior,prior_E,mul_sum]
   exact sum_congr rfl fun y _ => by
     change L.mass a * (L.d y / L.mass a * g y) = _
     rw [← mul_assoc,mul_div_cancel₀ _ (L.pos _).ne']
@@ -33,7 +33,7 @@ theorem over_colours (P : Palette) (g : P.I → ℝ) :
     ∑ k, P.mass k * (P.prior k).E (fun i => g i.val) = ∑ i, P.e i * g i := by
   rw [← sum_colours P.f (fun i => P.e i * g i)]
   refine sum_congr rfl fun k _ => ?_
-  rw [Palette.prior,prior_E,mul_sum]
+  erw [Palette.prior,prior_E,mul_sum]
   exact sum_congr rfl fun i _ => by
     change P.mass k * (P.e i / P.mass k * g i) = _
     rw [← mul_assoc,mul_div_cancel₀ _ (P.pos _).ne']

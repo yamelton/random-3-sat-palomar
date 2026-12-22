@@ -52,7 +52,7 @@ theorem expected_site_mesh_copy_error (ρ : ℝ≥0) (w : Law) (hw : finiteInver
   have fc := field_cosh_mean ρ w hw
   have bound := fc.1.const_mul (10/den)
   have smd : AEStronglyMeasurable (fun a => (∑' j : ℤ,F j a)/D) μ := by
-    simpa only [div_eq_mul_inv] using sm.mul (g:=fun _ => D⁻¹) aestronglyMeasurable_const
+    simpa only [div_eq_mul_inv] using! sm.mul (g:=fun _ => D⁻¹) aestronglyMeasurable_const
   have ai : Integrable A μ := bound.mono' (smd.sub (ci ρ w hw N).1) (ae_of_all μ b)
   have decomp (a : Pair) : (∑' j : ℤ,F j a)/D=A a+siteCenter N a := by dsimp only [A]; ring
   have mean := (site_sample_expectation ρ w hw N d).2.2

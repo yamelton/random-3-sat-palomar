@@ -22,11 +22,11 @@ private theorem mass_size (ms : Array Mark) (n : ℕ) : (modeMass ms n).size=ms.
   | zero => simp [modeMass]
   | succ _ ih => simp [modeMass,ih]
 
-private theorem mass_at (ms : Array Mark) (i : ℕ) (hi : i<ms.size) (w v : ℝ)
+private theorem mass_at (ms : Array Mark) (i : ℕ) (hi : i< ms.size) (w v : ℝ)
     (wt : ms[i]!.weight.Contains w) (rt : ms[i]!.root.Contains v) (n : ℕ) :
     (modeMass ms n)[i]!.Contains (w*v^n) := by
   induction n with
-  | zero => simpa [modeMass,getElem!_pos,Array.size_map,hi] using wt
+  | zero => simpa [modeMass,getElem!_pos,Array.size_map,hi] using! wt
   | succ n ih =>
     have lt : i<(modeMass ms n).size := by rwa [mass_size]
     have e : (modeMass ms (n+1))[i]! = mul (modeMass ms n)[i]! ms[i]!.root := by
@@ -56,7 +56,7 @@ theorem printed_columns (r : Trial) (hr : r ∈ trials) (hk : 1<r.k) (n j : ℕ)
   obtain ⟨len,items⟩ := List.forall₂_iff_get.mp rep
   have size : ms.size=l.length := by simp [ms,mark_array]
   have guards := (Bool.and_eq_true_iff.mp (List.all_eq_true.mp printed_trial_guards r hr)).1
-  have bounds (i : ℕ) (hi : i<ms.size) (j : ℕ) (hj : j<1025) :
+  have bounds (i : ℕ) (hi : i< ms.size) (j : ℕ) (hj : j<1025) :
       (mul (modeMass ms n)[i]! ms[i]!.cosines[j]!).Contains (a[i]!.2*markValue n j a[i]!.1) := by
     have il : i<l.length := by omega
     have ia : i<a.length := by omega

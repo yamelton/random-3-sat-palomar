@@ -42,7 +42,7 @@ theorem ac_of_density {P Q : Law A} {d : A → ℝ}
 theorem E_of_density {P Q : Law A} {d : A → ℝ}
     (h : ∀ x, P.atom x = Q.atom x * d x) (f : A → ℝ) :
     P.E f = Q.E (fun x => d x * f x) := by
-  have hs : P.support ⊆ Q.support := by simpa [Finset.subset_iff] using ac_of_density h
+  have hs : P.support ⊆ Q.support := by simpa [Finset.subset_iff] using! ac_of_density h
   rw [E_eq_on P _ hs,Q.E_eq]
   simp only [h,mul_assoc]
 

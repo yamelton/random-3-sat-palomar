@@ -38,7 +38,7 @@ theorem finite_site_mesh_tail (ρ : ℝ≥0) (w : Law) (hw : finiteInverse w) (N
     rw [eqn,Real.norm_eq_abs,abs_mul,abs_of_pos (div_pos (by norm_num) d),abs_div,abs_of_pos (by norm_num : (0:ℝ)<4)]
     have v := mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs (fun n => siteSpectrum ρ w n (t j))
       (Finset.range (N+1))) (show 0≤(1/D)/2 by positivity)
-    convert v using 1 <;> dsimp only [B] <;> ring
+    convert! v using 1 <;> (try dsimp only [B]) <;> ring
   have normS := Summable.of_nonneg_of_le (fun j => norm_nonneg (2/D*f (t j))) bound sc
   dsimp only
   rw [gridSite,finiteSite,add_sub_add_left_eq_sub,h]

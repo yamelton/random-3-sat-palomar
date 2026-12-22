@@ -25,7 +25,7 @@ set_option exponentiation.threshold 512
 theorem orbit_alias :
     aliasFactor.Contains (1/(Real.exp (Real.pi*8)-1)) := by
   let e := expNeg (neg (scale SPA.pi 8))
-  have pass : ok e=true ∧ 0<(sub one e).lo := by record_decision
+  have pass : ok e=true ∧ 0<(sub one e).lo := by unfold e; record_decision
   have val := SPA.I.contains_expNeg (SPA.I.contains_neg (SPA.I.contains_scale SPA.I.contains_pi 8)) pass.1
   have oneI : one.Contains 1 := by simpa [one] using SPA.I.contains_whole 1
   have d := SPA.I.contains_divPos val (SPA.I.contains_sub oneI val) pass.2

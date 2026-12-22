@@ -68,7 +68,7 @@ private theorem term_sum {x p t : ℝ} (hx : x ∈ Ico 0 1) (hp : p ∈ Ico 0 1)
   have hm := h1.summable.mul_of_nonneg h2.summable
     (fun m => div_nonneg (pow_nonneg ht.1 _) (by positivity))
     (fun l => pow_nonneg (mul_nonneg hx.1 hp.1) _)
-  simpa only [term,logCost] using (h1.mul h2 hm).mul_left a
+  simpa only [term,logCost] using! (h1.mul h2 hm).mul_left a
 
 namespace LogRowData
 variable {ρ : ProbabilityMeasure UnitI} {Q : Law} {r e : ℝ}

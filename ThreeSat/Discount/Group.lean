@@ -38,6 +38,7 @@ open ThreeSat.Mesh ThreeSat.Blind
 def points := (List.range G).flatMap block
 def retained : Finset Pick := points.toFinset
 
+set_option maxRecDepth 65536
 theorem clean : points.Nodup := by record_decision
 theorem count : points.length = 7560 := by record_decision
 

@@ -41,7 +41,7 @@ theorem drift_joint (K L : Ω → Law Γ) :
 
 theorem drift_prod (K L : Law Γ) :
     (P.prod K).drift (Q.prod L) ≤ P.drift Q + K.drift L := by
-  simpa only [E_const] using (P.drift_joint Q (fun _ => K) (fun _ => L))
+  simpa only [E_const] using! (P.drift_joint Q (fun _ => K) (fun _ => L))
 
 variable {ι : Type*} [DecidableEq ι] [Inhabited Ω]
 

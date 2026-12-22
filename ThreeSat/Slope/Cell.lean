@@ -28,6 +28,7 @@ open ThreeSat.Tint
 def Sound (g u η z : ℝ) (c : Cell) :=
   Point g u η z (cq c) (ca c) (cb c) (cv c) (ce c)
 
+set_option maxRecDepth 4096 in
 theorem quad_ok {g u : ℝ} {x : Fixed} {y : Roof} {p v : ℤ}
     (a : Base u x) (b : Top g y) (h : GoodStep x y p) (hv : 0 ≤ mass v) (z : ℤ) :
     Sound g u (mass v) (lift z S) (quad canonical x y v z p) := by

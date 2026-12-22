@@ -32,7 +32,7 @@ private theorem balanced_formula (p : Pair) (j : ℕ) :
 private theorem balanced_point (p : Pair) (j : ℕ) (hj : j≤8) :
     sharedTest j p≤(sharedPair j).1+(sharedPair j).2*((p.1:ℝ)*p.2) := by
   have E : sharedPair (min j 4)=sharedPair j := by interval_cases j <;> decide
-  have ht : sharedTest j p≤sharedTest (min j 4) p :=
+  have ht : sharedTest j p≤ sharedTest (min j 4) p :=
     BypassNext.targ_anti (legal (balance p)) (min_le_left _ _)
   have he : (center p).val^2=(p.1:ℝ)*p.2 :=
     Real.sq_sqrt (mul_nonneg p.1.2.1.le p.2.2.1.le)

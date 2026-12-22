@@ -40,7 +40,6 @@ where
 theorem bary_posterior (ν : Law I) (K : I → Law A) :
     (posterior ν K).bind id = ν := by
   have he := congrArg (fun P : Law (A × I) => P.map Prod.snd) (swap_bayes ν K)
-  dsimp only at he
   rw [Law.map_map] at he
   exact he.trans (ν.joint_fst _)
 

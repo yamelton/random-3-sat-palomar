@@ -37,7 +37,7 @@ theorem diagonal (s : Front) (t : Rear) :
     (integral_re (char_int (diag E) s t)).symm
   rw [hw,readout,Experiment.prior]
   dsimp only [Blind.diag]
-  rw [integral_map reset_m.aemeasurable (Measurable.aestronglyMeasurable (Complex.continuous_re.measurable.comp (char_meas s t))),
+  erw [integral_map reset_m.aemeasurable (Measurable.aestronglyMeasurable (Complex.continuous_re.measurable.comp (char_meas s t))),
     integral_map measurable_fst.aemeasurable
       (Measurable.aestronglyMeasurable (by unfold probe wave; fun_prop))]
   apply integral_congr_ae

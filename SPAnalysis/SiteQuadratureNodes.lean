@@ -70,7 +70,7 @@ theorem node_value {rate ey2 psi : I} (ρ : ℝ≥0) (w : SurveyPropagation.Law)
     have q := I.contains_divPos (I.contains_scale (I.contains_mul hr h2) 2) I.contains_pi constants_valid.2.2
     have v := I.contains_neg (I.contains_overNat q (by decide : 0<64))
     simp only [nodeValue,siteValue,decide_true,Bool.and_self,if_true,Nat.cast_zero,zero_div,siteLogNode] 
-    convert v using 1; push_cast; ring
+    convert! v using 1; push_cast; ring
   · have wh := weight_contains n j hj (by omega)
     have oo : one.Contains 1 := by simpa [one] using I.contains_whole 1
     have ne : ¬((decide (n=0) && decide (j=0))=true) := by simpa using both
@@ -79,8 +79,8 @@ theorem node_value {rate ey2 psi : I} (ρ : ℝ≥0) (w : SurveyPropagation.Law)
     · subst n
       have nz : (j:ℝ)/16≠0 := div_ne_zero (by exact_mod_cast (show j≠0 by omega)) (by norm_num)
       have incl := I.contains_overNat (I.contains_mul wh (I.contains_sub hp oo)) dp
-      simpa only [siteValue,siteLogNode,if_pos rfl,if_neg nz,siteSpectrum,cast_d] using incl
+      simpa only [siteValue,siteLogNode,if_pos rfl,if_neg nz,siteSpectrum,cast_d] using! incl
     · have incl := I.contains_overNat (I.contains_mul wh hp) dp
-      simpa only [siteValue,if_neg z,siteSpectrum,sub_zero,cast_d] using incl
+      simpa only [siteValue,if_neg z,siteSpectrum,sub_zero,cast_d] using! incl
 
 end SPA.SiteQuadrature

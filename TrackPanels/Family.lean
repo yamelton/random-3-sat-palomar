@@ -104,7 +104,7 @@ theorem boxes (h : i < count k) :
     have hc : rowOK p D j = true := (v.passes h).2.2.1 j hj
     simp only [boxStep,hc,guard,if_true,pure_bind,a,tab_succ]
     rfl)
-  simpa only [a,tab_zero] using w
+  simpa only [a,tab_zero] using! w
 
 theorem stepOK (h : i < count k) (s : Array Domain) :
     familyStep k (data k) (offset k) (step k) (dens k) i s =

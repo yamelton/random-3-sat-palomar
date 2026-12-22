@@ -133,7 +133,7 @@ theorem good_eq (a : R) : a.good=ok a.asI := by
     apply Bool.eq_iff_iff.mpr
     rw [Nat.ble_eq,decide_eq_true_eq]
     omega
-  simp only [over,good_eq,Bool.cond_eq_ite,en,overNat]
+  simp only [R.over,good_eq,Bool.cond_eq_ite,en,overNat]
   split
   · next h =>
       have t := of_decide_eq_true (Bool.and_eq_true_iff.mp h).2

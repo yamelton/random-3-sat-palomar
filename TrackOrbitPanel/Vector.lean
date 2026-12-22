@@ -23,7 +23,7 @@ theorem tab_ext [Inhabited α] {a : Array α} {f : ℕ → α}
   · intro i hi _
     rw [← getElem!_pos a i hi,h i (by omega)]
     unfold tab
-    rw [Array.getElem_ofFn]
+    erw [Array.getElem_ofFn]
 
 theorem tab_congr {f g : ℕ → α} (e : ∀ i<n,f i=g i) : tab f n=tab g n := by
   unfold tab
@@ -38,7 +38,7 @@ theorem tab_map {f : ℕ → α} {g : α → β} {h : ℕ → β} (eq : ∀ i<n,
   · intro i hi _
     have lt : i<n := by simpa using hi
     unfold tab
-    rw [Array.getElem_map,Array.getElem_ofFn,Array.getElem_ofFn]
+    erw [Array.getElem_map,Array.getElem_ofFn,Array.getElem_ofFn]
     exact eq i lt
 
 theorem tab_mapIdx {f : ℕ → α} {g : ℕ → α → β} {h : ℕ → β} (eq : ∀ i<n,g i (f i)=h i) :
@@ -48,7 +48,7 @@ theorem tab_mapIdx {f : ℕ → α} {g : ℕ → α → β} {h : ℕ → β} (eq
   · intro i hi _
     have lt : i<n := by simpa using hi
     unfold tab
-    rw [Array.getElem_mapIdx,Array.getElem_ofFn,Array.getElem_ofFn]
+    erw [Array.getElem_mapIdx,Array.getElem_ofFn,Array.getElem_ofFn]
     exact eq i lt
 
 theorem tab_all {f : ℕ → α} {p : α → Bool} (h : ∀ i<n,p (f i)=true) :
@@ -57,7 +57,7 @@ theorem tab_all {f : ℕ → α} {p : α → Bool} (h : ∀ i<n,p (f i)=true) :
   intro x hx
   obtain ⟨i,lt,rfl⟩ := Array.mem_iff_getElem.mp hx
   unfold tab
-  rw [Array.getElem_ofFn]
+  erw [Array.getElem_ofFn]
   exact h i (by simpa using lt)
 
 theorem tab_back [Inhabited α] (f : ℕ → α) (hn : 0<n) :

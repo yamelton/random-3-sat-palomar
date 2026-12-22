@@ -37,7 +37,7 @@ private theorem sq_eq (p : Beam) :
   push_cast
   ring
 
-private theorem den_pos : 0 < (den:ℝ) := by norm_num [den,base]
+private theorem den_pos : 0 < (den:ℝ) := by exact_mod_cast (show 0 < den by decide)
 
 private theorem mul_min (x y : ℝ) :
     min x y * den = min (x * den) (y * den) := by

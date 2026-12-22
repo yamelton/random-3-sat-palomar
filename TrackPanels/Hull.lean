@@ -100,7 +100,7 @@ theorem Valid.accum (v : Valid k) (h : s+n<count k) :
     refine ⟨ha.joined (v.support (by omega)),?_⟩
     intro i l r
     apply joined_spans ha
-    by_cases q : i≤s+n
+    by_cases q : i≤ s+n
     · exact Or.inl (hb i l q)
     · right
       rw [show i=s+n+1 by omega]
@@ -117,7 +117,7 @@ theorem runHull (hn : 0<n) (h : s+n≤count k) :
     rw [domain_get hi,show i+1-(s+1)=i-(s+1)+1 by omega,accum,
       show s+(i-(s+1))+1=i by omega]
     rfl)
-  have size : ([s+1:s+n] : Std.Range).size=n-1 := by simp [Std.Legacy.Range.size]; omega
+  have size : ([s+1:s+n] : Std.Legacy.Range).size=n-1 := by simp [Std.Legacy.Range.size]; omega
   rw [Std.Legacy.Range.forIn_eq_forIn_range',size,domain_get (by omega : s<count k)]
   simpa only [a,Nat.sub_self,Nat.add_sub_cancel_left,accum,domain] using e
 

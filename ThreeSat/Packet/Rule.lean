@@ -94,7 +94,7 @@ theorem collect_ok {n : ℕ} {f : ℕ → Box} {g : ℕ → ℝ}
     (h : ∀ i < n, Holds (f i) (g i)) :
     Holds (collect n f) (∑ i ∈ range n, g i) := by
   induction n with
-  | zero => simpa [collect] using Enclosure.zero
+  | zero => simpa [collect] using! Enclosure.zero
   | succ n ih =>
     rw [collect,Array.range_succ,Array.foldl_append,sum_range_succ]
     exact (ih (fun _ hi => h _ (Nat.lt_succ_of_lt hi))).add (h n (Nat.lt_succ_self _))

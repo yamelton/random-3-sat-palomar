@@ -23,7 +23,6 @@ variable {Ω Γ : Type} [MeasurableSpace Ω] [TopologicalSpace Ω] [MetrizableSp
 def Limit (P : ℕ → Law Ω) (μ : Measure Ω) [IsProbabilityMeasure μ] :=
   Tendsto (fun n => (P n).probability) atTop (𝓝 (⟨μ,inferInstance⟩ : ProbabilityMeasure Ω))
 
-omit [SecondCountableTopology Ω] [SecondCountableTopology Γ] in
 theorem measure_map (P : Law Ω) {f : Ω → Γ} (hf : Measurable f) :
     (P.map f).measure = P.measure.map f := by
   haveI : IsProbabilityMeasure (P.measure.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
@@ -39,19 +38,18 @@ theorem measure_prod (P : Law Ω) (Q : Law Γ) : (P.prod Q).measure = P.measure.
   rw [integral_prod _ (g.integrable _),Law.integral_E,Law.integral_E,Law.E_prod]
   simp only [Law.integral_E]
 
-omit [SecondCountableTopology Ω] in
 theorem of_continuous (h : ∀ f : Ω → ℝ, Continuous f →
     Tendsto (fun n => (P n).E f) atTop (𝓝 (∫ x, f x ∂μ))) : Limit P μ := by
   apply ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mpr
   intro f
   exact (h f f.continuous).congr' (Eventually.of_forall fun n => ((P n).integral_E f).symm)
 
-omit [SecondCountableTopology Ω] [SecondCountableTopology Γ] in
 theorem of_inducing {f : Ω → Γ} (hf : Topology.IsInducing f)
     [IsProbabilityMeasure (μ.map f)] (h : Limit (fun n => (P n).map f) (μ.map f)) :
     Limit P μ := by
   refine ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mpr ?_
   apply BoundedContinuousFunction.tendsto_integral_of_forall_integral_le_liminf_integral
+    (μ := μ) (μs := fun n => (P n).measure)
   intro g hg
   apply integral_le_liminf_integral_of_forall_isOpen_measure_le_liminf_measure (f := g) hg
   intro U hu
@@ -72,14 +70,12 @@ theorem prod (k : Limit Q ν) : Limit (fun n => (P n).prod (Q n)) (μ.prod ν) :
   refine he.congr' (Eventually.of_forall fun n => ?_)
   exact Subtype.ext (measure_prod _ _).symm
 
-omit [SecondCountableTopology Ω] [SecondCountableTopology Γ] in
 theorem map {f : Ω → Γ} (hf : Continuous f) [IsProbabilityMeasure (μ.map f)] :
     Limit (fun n => (P n).map f) (μ.map f) := by
   have he := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ h hf
   refine he.congr' (Eventually.of_forall fun n => ?_)
   exact Subtype.ext (measure_map _ hf.measurable).symm
 
-omit [SecondCountableTopology Ω] in
 theorem integral {f : Ω → ℝ} (hf : Continuous f) {B : ℝ} (hb : ∀ x, |f x| ≤ B) :
     Tendsto (fun n => (P n).E f) atTop (𝓝 (∫ x, f x ∂μ)) := by
   let g : Ω →ᵇ ℝ := ⟨⟨f,hf⟩,2*B,fun x y => by
@@ -88,7 +84,6 @@ theorem integral {f : Ω → ℝ} (hf : Continuous f) {B : ℝ} (hb : ∀ x, |f 
   have he := ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mp h g
   exact he.congr' (Eventually.of_forall fun n => (P n).integral_E f)
 
-omit [SecondCountableTopology Ω] in
 theorem sub {m : ℕ → ℕ} (hm : Tendsto m atTop atTop) : Limit (P ∘ m) μ :=
   Tendsto.comp h hm
 

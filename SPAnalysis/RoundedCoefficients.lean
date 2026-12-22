@@ -70,7 +70,7 @@ private def block (n j a m : ℕ) := ∏ i ∈ Finset.range m, factor n j (a+i)
 private theorem block_bound {n j : ℕ} (hn : n≤32) (hj : j≤1024) (a m : ℕ) :
     ‖block n j a m‖ ≤ 2^160 := by
   rw [block,norm_prod]
-  exact (Finset.prod_le_prod (fun i _ => norm_nonneg _) (fun i _ => factor_bound hn hj (a+i))).trans
+  exact (Finset.prod_le_prod₀ (fun i _ => norm_nonneg _) (fun i _ => factor_bound hn hj (a+i))).trans
     (checked_rounding_growth a m).le
 
 def rawValue (n j h : ℕ) := raw (SPA.RoundedBinomial.value n j h)

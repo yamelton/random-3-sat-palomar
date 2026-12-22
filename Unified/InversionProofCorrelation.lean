@@ -51,8 +51,8 @@ theorem corr_fourier (hg : Integrable g) (w : ℝ) :
     rw [← h₀]
     ring
   have hi := (hk.integrable_comp hj.1).mpr hj
-  rw [Real.fourierIntegral_real_eq_integral_exp_smul,← Complex.mul_conj]
-  have eg : 𝓕 g w = ∫ x, f x := Real.fourierIntegral_real_eq_integral_exp_smul g w
+  rw [Real.fourier_real_eq_integral_exp_smul,← Complex.mul_conj]
+  have eg : 𝓕 g w = ∫ x, f x := Real.fourier_real_eq_integral_exp_smul g w
   rw [eg,← integral_conj,← integral_prod_mul,← e]
   have J : Integrable (fun p : ℝ × ℝ => j (p.1+p.2,p.2)) (volume.prod volume) := hi
   rw [integral_prod _ J]

@@ -40,7 +40,7 @@ theorem conditional_transform {g : Factor → ℝ} {u : Message → ℝ} (hg : M
   · change (∫ a, g a ∂(Measure.map signProduct (iid n w : Measure (Fin n → Message)))) = _
     rw [integral_map hm hg.aestronglyMeasurable]
     simp_rw [hp]
-    simpa only [Fintype.card_fin] using (integral_fintype_prod_eq_pow (ι := Fin n) (μ := (w : Measure Message)) u)
+    simpa only [Fintype.card_fin] using! (integral_fintype_prod_eq_pow (ι := Fin n) (μ := (w : Measure Message)) u)
 
 /-- Compound-Poisson product transform for nonnegative marks, including
 unbounded integrable marks such as the reciprocal warning factor. -/

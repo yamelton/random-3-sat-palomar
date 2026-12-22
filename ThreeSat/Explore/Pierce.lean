@@ -122,7 +122,7 @@ theorem linked_at [da : DecidableEq A] [db : DecidableEq B]
   have he : k + unitCount i = m := tsub_add_cancel_of_le (by
     intro j
     by_cases hj : i = j
-    · subst j; simpa [unitCount] using hi
+    · subst j; simpa [unitCount] using! hi
     · simp [unitCount,hj])
   have hg := linked (m := k) hp hq ha hb (by rw [he]; exact h) f
   have hk : m i = k i + 1 := by simpa [unitCount] using congrFun he.symm i

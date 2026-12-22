@@ -105,7 +105,7 @@ theorem Vary.bound {w : Decision} {x y : Point} (h : Vary w x y)
       prod_subset (focus y).other_subset fun i hi ho => by
         rw [h.eq L hi ((h.stable i hi).resolve_right (fun hr => ho hr.2.1)),sub_zero]
     rw [← he]
-    refine prod_le_prod (fun _ _ => (complement (hq _ _)).1) ?_
+    refine prod_le_prod₀ (fun _ _ => (complement (hq _ _)).1) ?_
     intro i hi
     apply sub_le_sub_left
     have hu := (focus y).other_subset hi

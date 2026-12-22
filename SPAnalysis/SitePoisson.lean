@@ -68,7 +68,7 @@ theorem site_poisson_sum {V D : ℝ} (v0 : 0≤V) (v1 : V≤1) (d : 0<D) (z : �
     simp [K]
   have ts : Summable fun j : ℤ => 𝓕 f (j:ℝ) := by simp_rw [tf]; exact (Complex.ofRealCLM.summable hn).mul_left _
   have decay := Complex.isBigO_ofReal_left.mpr (site_sample_decay z V N d)
-  have p := Real.tsum_eq_tsum_fourierIntegral_of_rpow_decay_of_summable fc
+  have p := Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable fc
     (show (1:ℝ)<2 by norm_num) decay ts 0
   have reindex : (∑' j : ℤ, K (-j))=∑' j, K j := (Equiv.neg ℤ).tsum_eq K
   simp only [zero_add,QuotientAddGroup.mk_zero,fourier_eval_zero,mul_one,tf,f,tsum_mul_left,

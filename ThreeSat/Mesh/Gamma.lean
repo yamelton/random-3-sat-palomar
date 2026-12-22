@@ -50,7 +50,7 @@ theorem gamma_bound {z : ℂ} (h : 0 < z.re) :
   filter_upwards [eventually_gt_atTop (0:ℕ)] with n hn
   simp only [seq_eq _ hn,Complex.ofReal_re]
   refine div_le_div_of_nonneg_left (by positivity) (denom_pos (by simpa) n) ?_
-  apply prod_le_prod (fun _ _ => norm_nonneg _)
+  apply prod_le_prod₀ (fun _ _ => norm_nonneg _)
   intro j hj
   rw [← Complex.ofReal_natCast,← Complex.ofReal_add,Complex.norm_real,Real.norm_eq_abs,
     abs_of_nonneg (by positivity)]

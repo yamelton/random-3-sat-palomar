@@ -59,8 +59,8 @@ theorem seed_char (x : ℝ) : charFun seed x = signal x := by
   rw [integral_withDensity_eq_integral_toReal_smul hm
     (Eventually.of_forall fun _ => ENNReal.ofReal_lt_top),
     ← signal_int.fourier_inversion density_int (signal_cont.continuousAt (x:=x)),
-    Real.fourierIntegralInv_eq_fourierIntegral_neg,
-    Real.fourierIntegral_real_eq_integral_exp_smul]
+    Real.fourierInv_eq_fourier_neg,
+    Real.fourier_real_eq_integral_exp_smul]
   congr with t
   rw [freqDensity,ENNReal.toReal_ofReal (norm_nonneg _),Complex.real_smul,smul_eq_mul,
     mul_comm,← signal_nn]

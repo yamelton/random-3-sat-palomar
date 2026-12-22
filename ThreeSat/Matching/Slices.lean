@@ -93,7 +93,6 @@ theorem edge_slice [Nonempty α] [Nonempty β]
   intro k
   have H := edge_deletion hs
   have H' := congrArg (fun Q => Law.E Q (fun z => k (z.1.erase z.2,z.2))) H
-  dsimp only at H'
   rw [Law.E_joint,Law.E_bind] at H'
   have hg (r : Edges α β) (hr : 0 < (Law.draw (batch a b s t m)).atom r) :
       (Law.draw (choices a b s t i r)).E (fun e => k ((insert e r).erase e,e)) =

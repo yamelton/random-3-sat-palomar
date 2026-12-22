@@ -65,7 +65,7 @@ theorem product_shift (n : ℕ) :
     rw [factor_prod,le_div_iff₀ (by positivity)]; linarith
   rw [← Finset.prod_pow,← prod_mul_distrib,prod_range_succ',prod_range_succ']
   simp only [Nat.cast_zero,add_zero]
-  have he := Finset.prod_le_prod (s:=range n)
+  have he := Finset.prod_le_prod₀ (s:=range n)
     (fun j _ => mul_nonneg (factor_nn j) (sq_nonneg ‖z+↑(j+1:ℕ)‖))
     (fun j _ => high_shift hz ha j)
   rw [prod_mul_distrib] at he

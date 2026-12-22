@@ -83,7 +83,7 @@ theorem Partners.posterior (h : Partners M U K L ψ B δ) (hB : 0 ≤ B) (D : I 
   have he := U.E_mono_pos (h.posterior_point hB D)
   simp only [Law.E_scale,Law.E_const,Law.E_add] at he
   refine le_trans (le_of_eq ?_) he
-  have hs : (M.bind K).support ⊆ U.support := by simpa [Finset.subset_iff] using h.cap.ac
+  have hs : (M.bind K).support ⊆ U.support := by simpa [Finset.subset_iff] using! h.cap.ac
   rw [Law.E_eq_on _ _ hs,U.E_eq]
   apply sum_congr rfl
   intro i hi

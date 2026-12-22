@@ -41,7 +41,7 @@ theorem Regular.rule (h : Regular d f) (hd : 0 < d) (x : ℝ) :
   have hu : exp (-2*π*d) < 1 := Real.exp_lt_one_iff.mpr (by nlinarith [mul_pos pi_pos hd])
   have hi := (tail_trim (g:=fun n : ℤ => 𝓕 (sectionR f) n) hp hu (by
     intro n; simpa using h.coeffs hd n)).1
-  have he := Real.tsum_eq_tsum_fourierIntegral_of_rpow_decay_of_summable
+  have he := Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable
     (h.continuous hd) (by norm_num : (1:ℝ)<2) (h.big hd) hi x
   let g (n : ℤ) := 𝓕 (sectionR f) n * fourier n (x:UnitAddCircle)
   have hg (n : ℤ) : ‖g n‖ = ‖𝓕 (sectionR f) n‖ := by
@@ -50,7 +50,7 @@ theorem Regular.rule (h : Regular d f) (hd : 0 < d) (x : ℝ) :
   have hw := (tail_trim (g:=g) (a:=edge f (-d)) (b:=edge f d) hp hu
     (fun n => by rw [hg,hg]; simpa using h.coeffs hd n)).2
   have hz : g 0 = ∫ y : ℝ, f y := by
-    simp [g,Real.fourierIntegral_real_eq_integral_exp_smul,sectionR]
+    simp [g,Real.fourier_real_eq_integral_exp_smul,sectionR]
   rw [hz,show (∑' n, g n) = _ from he.symm] at hw
   exact hw
 

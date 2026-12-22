@@ -84,7 +84,7 @@ theorem moment_secant (x : Law) {p i h j : ℕ} (hp : p < i) (hi : i ≤ h) (hj 
     have Gd (u : ℝ) : HasDerivAt G (M*u-(-y)*P u) u := by
       convert (((hasDerivAt_pow 2 u).const_mul (M/2)).sub (Pd u)) using 1; simp; ring
     have Gdd (u : ℝ) : HasDerivAt (fun s => M*s-(-y)*P s) (M-y^2*P u) u := by
-      simpa only [id_eq, mul_one, Pi.sub_apply] using (((hasDerivAt_id u).const_mul M).sub (Pdd u))
+      simpa only [id_eq, mul_one, Pi.sub_apply] using! (((hasDerivAt_id u).const_mul M).sub (Pdd u))
     have convG : ConvexOn ℝ (Icc (i:ℝ) j) G := by
       apply convexOn_of_hasDerivWithinAt2_nonneg (convex_Icc _ _) (hf := fun u _ => (Gd u).continuousAt.continuousWithinAt)
         (fun u _ => (Gd u).hasDerivWithinAt) (fun u _ => (Gdd u).hasDerivWithinAt)

@@ -78,7 +78,7 @@ theorem upperC_sum : HasSum P.upperC P.totalC := by
       (fun j hj => show correction j = _ from if_pos (mem_range.mp hj))
     exact hh ▸ he
   have h := ((P.meanC_sum.mul_left (hi 9:ℝ)).add hs).mul_right (1-a)
-  convert h using 1
+  convert! h using 1
   unfold totalC
   field_simp [(sub_pos.mpr a_lt_one).ne']
   ring

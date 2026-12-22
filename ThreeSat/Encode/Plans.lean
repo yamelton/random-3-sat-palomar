@@ -70,7 +70,8 @@ structure Fits : Prop extends Valid univ (bank (x.deg D)) x.order where
 
 theorem flag_positions : marked (x.flags D) = univ.filter (D.terminal ∘ x.vars) := by
   ext i
-  simp only [marked,flags,mem_filter,mem_univ,true_and,Function.comp_apply]
+  erw [marked, mem_filter, mem_filter]
+  simp only [flags,mem_univ,true_and,Function.comp_apply]
   split <;> simp_all
 
 theorem extraL_le : (marked (x.extraL D)).card ≤ (x.missingL D).card := by
@@ -81,8 +82,11 @@ theorem extraL_le : (marked (x.extraL D)).card ≤ (x.missingL D).card := by
 
 theorem extraR_pos : marked x.extraR = freeL univ x.order := by
   ext q
-  simp only [marked,extraR,freeL,mem_filter,mem_sdiff,mem_univ,true_and]
-  split <;> simp_all
+  erw [marked, mem_filter,freeL]
+  letI : DecidableEq (Place m) := fun a b => Classical.propDecidable (a = b)
+  refine Iff.trans ?_ (Finset.mem_sdiff (s := univ) (t := left x.order) (a := q)).symm
+  simp only [extraR,mem_univ,true_and]
+  by_cases h : q ∈ left x.order <;> simp [h]
 
 variable {x D} {f : Text n m}
 theorem Fits.filled (h : x.Fits D) (hf : x.Extends D f) :

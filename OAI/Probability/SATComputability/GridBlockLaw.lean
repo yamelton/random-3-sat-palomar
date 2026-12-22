@@ -40,7 +40,7 @@ theorem gridMaskLaw_pi_of_expect {A : Type*} [Fintype A] {n M : ℕ}
     ∂Measure.pi (fun _ : Fin M => μ)) = _
   rw [← finitePushforward_expect (Measure.pi (fun _ : Fin M => μ))
     (fun c j => countsMask mask (c j))
-    (measurable_pi_lambda _ (fun j => (measurable_of_countable (countsMask mask)).comp
+    (measurable_pi_lambda (fun j => (measurable_of_countable (countsMask mask)).comp
       (measurable_pi_apply j))) f,
     finitePushforward_pi _ _ (fun _ => measurable_of_countable _)]
   simp only [hsingle]

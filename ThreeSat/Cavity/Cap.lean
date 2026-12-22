@@ -33,7 +33,7 @@ theorem Cap.tensor [Fintype J] {P Q : J → Law Ω} (h : ∀ i, Cap (P i) (Q i) 
     Cap (Law.tensor P) (Law.tensor Q) (B^Fintype.card J) := by
   intro x
   rw [Law.tensor_atom, Law.tensor_atom]
-  have he := prod_le_prod (s := univ) (fun i _ => (P i).atom_nn (x i))
+  have he := prod_le_prod₀ (s := univ) (fun i _ => (P i).atom_nn (x i))
     (fun i _ => h i (x i))
   rwa [prod_mul_distrib,prod_const,card_univ] at he
 

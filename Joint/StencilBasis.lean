@@ -45,7 +45,7 @@ theorem step_row {a : Array ℤ} {p : ℤ[X]} (h : Encodes a p) (z : ℤ) :
   by_cases hn : n < (multiply a z).size
   · rw [read _ _ hn]
     unfold multiply
-    rw [Array.getElem_ofFn]
+    erw [Array.getElem_ofFn]
     cases n with
     | zero => simp [h 0]
     | succ n => simp [coeff_X_mul,h n,h (n+1)]

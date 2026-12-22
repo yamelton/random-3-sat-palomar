@@ -26,7 +26,9 @@ theorem Has.neg (h : Has a z) : Has (-a) (-z) := ⟨h.1.neg,h.2.neg⟩
 theorem Has.sub (h : Has a z) (k : Has b w) : Has (a-b) (z-w) := h.add k.neg
 
 theorem Has.mul (h : Has a z) (k : Has b w) : Has (a*b) (z*w) := by
-  refine ⟨(h.1.mul k.1).sub (h.2.mul k.2),?_⟩
+  refine ⟨?_,?_⟩
+  · rw [Complex.mul_re]
+    exact (h.1.mul k.1).sub (h.2.mul k.2)
   rw [Complex.mul_im,add_comm]
   exact (h.2.mul k.1).add (h.1.mul k.2)
 

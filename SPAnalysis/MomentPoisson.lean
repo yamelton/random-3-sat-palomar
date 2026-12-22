@@ -54,7 +54,7 @@ theorem moment_poisson_sum {V D : ℝ} (v0 : 0≤V) (v1 : V≤1) (d : 0<D) (z : 
   have decay := grid_decay V z r N d
   have samples : Summable fun j : ℤ => f (j:ℝ) := summable_of_isBigO
     (Real.summable_abs_int_rpow (show (1:ℝ)<2 by norm_num)) (decay.comp_tendsto Int.tendsto_coe_cofinite)
-  have poiss := Real.tsum_eq_tsum_fourierIntegral_of_rpow_decay_of_summable fc
+  have poiss := Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable fc
     (show (1:ℝ)<2 by norm_num) decay fs 0
   simp only [zero_add,QuotientAddGroup.mk_zero,fourier_eval_zero,mul_one,eqn] at poiss
   have reindex : (∑' j : ℤ, h (-j))=∑' j, h j := (Equiv.neg ℤ).tsum_eq h

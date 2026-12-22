@@ -92,7 +92,7 @@ theorem initial_bound {a : ℝ} (ha : 0 ≤ a) :
   intro z
   obtain ⟨s, hs⟩ := attained (billing z)
   simp only [pureCost, zero_add, weight, ← hs, billing, Nat.cast_sum, mul_sum, Real.exp_sum]
-  apply prod_le_prod (fun _ _ => (exp_pos _).le)
+  apply prod_le_prod₀ (fun _ _ => (exp_pos _).le)
   intro i _
   by_cases hz : z (i, !(s i)) = 0
   · cases hsi : s i <;> simp [hsi] at hz ⊢ <;> simp [factor, absent, hz]

@@ -29,7 +29,7 @@ theorem finitePushforward_pi {I : Type*} [Fintype I] [DecidableEq I]
     (μ : ∀ i, Measure (X i)) [∀ i, IsProbabilityMeasure (μ i)]
     (g : ∀ i, X i → Y i) (hg : ∀ i, Measurable (g i)) :
     finitePushforward (Measure.pi μ) (fun x i => g i (x i))
-        (measurable_pi_lambda _ (fun i => (hg i).comp (measurable_pi_apply i))) =
+        (measurable_pi_lambda (fun i => (hg i).comp (measurable_pi_apply i))) =
       FiniteLaw.pi (fun i => finitePushforward (μ i) (g i) (hg i)) := by
   classical
   let : DecidableEq ((i : I) → Y i) := Classical.decEq _

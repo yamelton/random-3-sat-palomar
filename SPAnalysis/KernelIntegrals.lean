@@ -175,7 +175,7 @@ private theorem innerReal (u w : ℝ) : inner ℝ u w = w*u := rfl
 
 private theorem fourier_spatial (m : ℕ) (w : ℝ) :
     𝓕 (spatial m) w = ((Real.pi:ℂ)/2)*(density (m+1) (2*Real.pi*w):ℂ) := by
-  rw [Real.fourierIntegral_eq']
+  rw [Real.fourier_eq']
   have h := positive_mode_transform m (-(2*Real.pi*w))
   rw [density_even] at h
   convert h using 1
@@ -206,7 +206,7 @@ theorem positive_density_reconstruction (m : ℕ) (y : ℝ) :
     simp [F,Complex.norm_exp]
   have sc : (∫ t : ℝ, F ((2*Real.pi)*t)) = |(2*Real.pi)⁻¹| • (∫ t : ℝ, F t) :=
     MeasureTheory.Measure.integral_comp_mul_left F _
-  rw [Real.fourierIntegralInv_eq'] at inv
+  rw [Real.fourierInv_eq'] at inv
   have ii : (∫ t : ℝ, Complex.exp (((2*Real.pi*(y*t):ℝ):ℂ)*I) • 𝓕 (spatial m) t)
       = ((Real.pi:ℂ)/2)*(∫ t : ℝ, F ((2*Real.pi)*t)) := by
     rw [←integral_const_mul]

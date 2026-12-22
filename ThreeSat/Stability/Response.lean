@@ -52,7 +52,7 @@ theorem inc_deriv (hz : z ∈ Ico (0:ℝ) 1) :
     HasDerivAt (inc u w) (plusSlope u w z) z := by
   have he := ((hasDerivAt_const z u).add ((hasDerivAt_id' z).const_mul (free u w))).div
     ((hasDerivAt_const z (1:ℝ)).sub ((hasDerivAt_id' z).const_mul w)) (l.swap.denom hz).ne'
-  convert he using 1
+  convert! he using 1
   simp only [Pi.sub_apply,Pi.add_apply,plusSlope,free]
   ring
 
@@ -60,7 +60,7 @@ theorem dec_deriv (hz : z ∈ Ico (0:ℝ) 1) :
     HasDerivAt (dec u) (minusSlope u z) z := by
   have he := (((hasDerivAt_const z (1:ℝ)).sub (hasDerivAt_id' z)).const_mul u).div
     ((hasDerivAt_const z (1:ℝ)).sub ((hasDerivAt_id' z).const_mul u)) (l.denom hz).ne'
-  convert he using 1
+  convert! he using 1
   simp only [Pi.sub_apply,minusSlope]
   ring
 

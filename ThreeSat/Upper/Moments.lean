@@ -63,7 +63,7 @@ theorem loss_series {a u : ℝ} (ha : 0 ≤ a) (hu : u ∈ Set.Icc (0 : ℝ) 1) 
   have ht : |attenuation a * u| < 1 := by
     rw [abs_of_nonneg (mul_nonneg (att_nonneg ha) hu.1)]
     linarith [attenuated_pos ha hu.2]
-  convert Real.hasSum_pow_div_log_of_abs_lt_one ht using 1
+  convert! Real.hasSum_pow_div_log_of_abs_lt_one ht using 1
   funext j
   rw [coeff, mul_pow, div_mul_eq_mul_div]
 

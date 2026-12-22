@@ -32,8 +32,8 @@ structure ModeValues where
 structure ModeEncloses (m : ModeTerm) (v : ModeValues) (dim : ℕ) : Prop where
   difference : m.diff.Contains v.difference
   gram : ∀ r<dim,∀ c≤r,m.gram[triangle r c]!.Contains (v.gram r c)
-  bound : ∀ j<m.cells.size,ok m.cells[j]!.bound=true
-  average : ∀ j<m.cells.size,∀ r<dim,m.cells[j]!.row[r]!.Contains (v.average j r)
+  bound : ∀ j< m.cells.size,ok m.cells[j]!.bound=true
+  average : ∀ j< m.cells.size,∀ r<dim,m.cells[j]!.row[r]!.Contains (v.average j r)
 
 def realContribution (m : ModeTerm) (v : ModeValues) (r c : ℕ) :=
   -(v.difference*v.gram r c) + ∑ j ∈ Finset.range m.cells.size,
@@ -73,7 +73,7 @@ def realEntry (modes : Array ModeTerm) (values : ℕ → ModeValues) (σ τ b : 
 theorem checked_matrix_entry {s t base : I} {σ τ b : ℝ} (ss : s.Contains σ) (st : t.Contains τ) (sb : base.Contains b)
     (ds : Box) (d : ℕ → ℝ) (active : ∀ r<ds.size, ds[r]!.Contains (d r) ∧ 0<ds[r]!.lo)
     (modes : Array ModeTerm) (values : ℕ → ModeValues)
-    (checks : ∀ n<modes.size,ModeEncloses modes[n]! (values n) ds.size)
+    (checks : ∀ n< modes.size,ModeEncloses modes[n]! (values n) ds.size)
     (r c : ℕ) (rd : r<ds.size) (cr : c≤r) :
     (checkedMatrix s t base ds modes)[triangle r c]!.Contains (realEntry modes values σ τ b d r c) := by
   rw [checkedMatrix,triangle_lookup _ _ _ _ rd cr]
@@ -83,7 +83,7 @@ theorem checked_matrix_entry {s t base : I} {σ τ b : ℝ} (ss : s.Contains σ)
 theorem checked_matrix_positive {s t base floor result : I} {σ τ b : ℝ}
     (ss : s.Contains σ) (st : t.Contains τ) (sb : base.Contains b)
     (ds : Box) (d : ℕ → ℝ) (active : ∀ r<ds.size, ds[r]!.Contains (d r) ∧ 0<ds[r]!.lo)
-    (modes : Array ModeTerm) (values : ℕ → ModeValues) (checks : ∀ n<modes.size,ModeEncloses modes[n]! (values n) ds.size)
+    (modes : Array ModeTerm) (values : ℕ → ModeValues) (checks : ∀ n< modes.size,ModeEncloses modes[n]! (values n) ds.size)
     (floor0 : 0≤floor.hi) (pivot : leastPivot ds.size (checkedMatrix s t base ds modes) floor=some result)
     (v : Fin ds.size → ℝ) (nz : v≠0) :
     0<blockForm (fun r c : Fin ds.size => realEntry modes values σ τ b d (max r.val c.val) (min r.val c.val)) v := by

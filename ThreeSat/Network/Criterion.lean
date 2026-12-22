@@ -27,7 +27,7 @@ theorem Plant.Controls.fixed {G : Plant} {n m : ℕ} {D : ℝ} (h : G.Controls n
   apply Channel.Bound.fixed
   intro ε he
   refine ⟨n,m,fun A => ?_⟩
-  rw [G.expansion]
+  erw [G.expansion]
   exact (mul_le_mul_of_nonneg_left (h _) G.unit_pos.le).trans (le_add_of_nonneg_right he.le)
 
 def Criterion (r : ℝ) :=

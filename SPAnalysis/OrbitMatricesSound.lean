@@ -42,7 +42,7 @@ structure CheckedMatrices (m : OrbitMatrices) : Prop where
   tail : ∀ i < 1235, ‖SurveyPropagation.Fourier.coefficient
     (SurveyPropagation.Fourier.node (i/65) (((i%65:ℕ):ℝ)/8)) 256‖≤value m.tail[i]!
   remainder : ∀ r < 64,(add (scale aliasFactor (20*(orders[r]!+14))) (rat 1 (10^13))).upper≤value m.remainder[r]!
-  high : ∀ n < 19,∀ r < 64,∀ s : ℕ → ℝ,(∀ j,0≤s j) → (∀ j,s j≤1) →
+  high : ∀ n < 19,∀ r < 64,∀ s : ℕ → ℝ,(∀ j,0≤ s j) → (∀ j,s j≤1) →
     (toGrid ((m.high[n]!)[r]!)).Contains (∑ j ∈ range 448,actualW n (j+65) r*s j)
 
 theorem checked_matrices {m : OrbitMatrices} (built : orbitMatrices=some m) : CheckedMatrices m := by

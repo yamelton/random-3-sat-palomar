@@ -39,7 +39,7 @@ theorem stay_E (P Q : Law Ω) (f : Ω → ℝ) :
   simp only [← mul_assoc,stay_mul]
 
 theorem stay_mean (P Q : Law Ω) : P.E (stay P Q) = 1-P.tv Q := by
-  simpa only [mul_one,product_overlap] using stay_E P Q (fun _ => 1)
+  simpa only [mul_one,product_overlap] using! stay_E P Q (fun _ => 1)
 
 theorem missing_nn (P Q : Law Ω) (x : Ω) : 0 ≤ missing P Q x :=
   sub_nonneg.mpr (min_le_right _ _)

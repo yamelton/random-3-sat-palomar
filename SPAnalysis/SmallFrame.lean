@@ -106,7 +106,7 @@ theorem small_rate_frame {k : ℕ} (hk : k=3 ∨ k=4) (i : Fin (panelCount k)) {
     nlinarith only [mul_le_mul_of_nonneg_left lt' (Nat.cast_nonneg (α:=ℝ) k)]
   have dr : (scale b.left k).Contains (2*(ρ:ℝ)) := by convert I.contains_scale lo k using 1; rw [rd]; ring
   have wa : (momentScale k b.right).Contains (panelScale k i) := by
-    convert I.contains_overNat (I.contains_scale hi (k*(k-1))) (by decide : 0<2) using 1
+    convert! I.contains_overNat (I.contains_scale hi (k*(k-1))) (by decide : 0<2) using 1
     simp [panelScale,Nat.cast_mul,mul_assoc]
   let τ : ℝ := if k=3 then 1/2 else 1/10
   have params : 0≤τ ∧ τ<panelFactor k ∧ (qBound k).Contains (panelFactor k) ∧ (smallTau k).Contains τ := by

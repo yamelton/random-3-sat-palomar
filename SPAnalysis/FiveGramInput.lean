@@ -60,11 +60,11 @@ theorem five_tail (x : SurveyPropagation.Law) (hc : Common.inClass 5 x) (H : ℕ
 private theorem low_mean_box : (lowMean 5).Contains (31/64:ℝ) := by
   have one' : one.Contains 1 := by simpa [one] using I.contains_whole 1
   have p := I.contains_rat 1 32 (by decide)
-  convert I.contains_overNat (I.contains_sub one' p) (by decide : 0<2) using 1 <;> norm_num
+  convert! I.contains_overNat (I.contains_sub one' p) (by decide : 0<2) using 1 <;> norm_num
 
 private theorem eps_five : (epsilon 5).Contains (Common.epsilon 5) := by
   have h := I.contains_mul (I.contains_rat (121*5) 100 (by decide)) (I.contains_rat 1 (2^5) (by decide))
-  convert h using 1 <;> norm_num [epsilon,prob,Common.epsilon,Common.p]
+  convert! h using 1 <;> norm_num [epsilon,prob,Common.epsilon,Common.p]
 
 private theorem cap_box (h : ℕ) (hp : 0<h) :
     (commonCap 5 h).Contains (min (Common.b 5 h) ((7:ℝ)*(h-1:ℕ)^(h-1)/(4*(h:ℝ)^h))) := by
@@ -74,7 +74,7 @@ private theorem cap_box (h : ℕ) (hp : 0<h) :
   have den : 0<2^h := Nat.pow_pos (by decide)
   apply I.contains_minI _ _
   · have h1 := I.contains_add (I.contains_overNat e (by decide : 0<2)) (I.contains_overNat num den)
-    convert h1 using 1
+    convert! h1 using 1
     simp only [Common.b,Nat.cast_ofNat,Nat.cast_pow,one_div,inv_pow]
     ring
   · have h2 := I.contains_rat (7*(h-1:ℕ)^(h-1)) (4*(h:ℤ)^h) (by positivity)
@@ -141,7 +141,7 @@ theorem five_moment_input (x : SurveyPropagation.Law) (hx : Common.inClass 5 x) 
     change _ ∧ _ ∧ 0≤boundsFive.lower[i]!.lower ∧ boundsFive.lower[i]!.lower≤_ ∧ _≤boundsFive.upper[i]!.upper
     dsimp only [low,high]; rw [bl,bu]
     simp only [lowerPt,upperPt,I.valid_of_contains bot,I.valid_of_contains top,if_true,I.Contains,I.lower,I.upper,le_refl,true_and]
-    exact ⟨div_nonneg (by exact_mod_cast p) I.unit_pos.le,bot.1.trans m,(cap_real x hx i).trans (by simpa using top.2)⟩
+    exact ⟨div_nonneg (by exact_mod_cast p) I.unit_pos.le,bot.1.trans m,(cap_real x hx i).trans (by simpa using! top.2)⟩
   · have b := five_tail x hx headSize (by decide)
     have h := I.contains_rat (7^4) (8^4*3*headSize^3) (by decide)
     exact b.trans (by convert h.2 using 1 <;> norm_num [boundsFive,headSize])

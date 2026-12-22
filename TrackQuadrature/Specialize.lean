@@ -16,13 +16,13 @@ set_option Elab.async false
 
 abbrev Redirect := NameMap Name
 
-private def swapNames (m : Redirect) (e : Expr) := e.replace fun
+def swapNames (m : Redirect) (e : Expr) := e.replace fun
   | .const n u => match m.find? n with
     | some target => if target == n then none else some (mkConst target u)
     | none => none
   | _ => none
 
-private def redirectProof (m : Redirect) (d : DefinitionVal) : CoreM Expr := do
+def redirectProof (m : Redirect) (d : DefinitionVal) : CoreM Expr := do
   let mut lhs := d.value
   let mut pr := refl d.type d.value
   for x in d.value.getUsedConstants do

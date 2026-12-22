@@ -17,7 +17,7 @@ theorem mixed_gram_cell {k T d a : ℕ} {b : MomentBounds} {tables : Array ModeT
     {sigma tau dr wr : I} {result : GramResult} (tr : GramTrace k b tables sigma tau dr wr result)
     (built : fourierTables T d=some tables) (hk : 0<k-1)
     (x y : SurveyPropagation.Law) (hx : MomentInput k b x) (hy : MomentInput k b y) (s : Icc (0:ℝ) 1)
-    (n j : ℕ) (small : n<8) (cell : j<mesh*T)
+    (n j : ℕ) (small : n<8) (cell : j< mesh*T)
     (ρ : ℝ≥0) {σ τ : ℝ} (t0 : 0≤τ) (st : τ<σ) (hs : sigma.Contains σ) (ht : tau.Contains τ)
     (hr : (scale dr k).Contains (2*(ρ:ℝ))) (v : Fin a → ℝ) :
     let w := mixedWarnings (productLaw (k-1) hk x) (productLaw (k-1) hk y) s
@@ -40,7 +40,7 @@ theorem mixed_gram_cell {k T d a : ℕ} {b : MomentBounds} {tables : Array ModeT
       | nil => exact continuous_const
       | cons a p ih => exact continuous_const.add (continuous_id.mul ih)
     exact h _
-  have m0 : (0:ℝ)<mesh := by norm_num [mesh]
+  have m0 : (0:ℝ)< mesh := by norm_num [mesh]
   have l0 : 0≤l := by dsimp [l]; positivity
   have width : r-l=1/(mesh:ℝ) := by dsimp [l,r]; push_cast; ring
   have lr : l<r := by linarith only [width,one_div_pos.mpr m0]

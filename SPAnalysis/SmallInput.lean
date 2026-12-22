@@ -81,10 +81,10 @@ theorem faceEnvelope_sound {k i d j : ℕ} {fs : Array Face} {x : SurveyPropagat
         cases ep : fs[s.prior]? with
         | none => simp [faceEnvelope,←show s=segments[j]! from rfl,el,atOrder,er,ep] at he
         | some p =>
-          by_cases ok : (p.1<l.1 ∧ l.1<j+1) ∧ j+1<r.1
+          by_cases ok : (p.1<l.1 ∧ l.1≤j) ∧ j+1<r.1
           · simp [faceEnvelope,←show s=segments[j]! from rfl,el,atOrder,er,ep,ok] at he
             obtain ⟨rfl,rfl⟩ := he
-            have h := secant_faces hp hx (member_of_lookup ep) lm (member_of_lookup er) ok.1.1 ok.1.2 ok.2
+            have h := secant_faces hp hx (member_of_lookup ep) lm (member_of_lookup er) ok.1.1 (Nat.lt_succ_of_le ok.1.2) ok.2
             exact ⟨by simpa using max_le (moment_nonneg x _) h.1,h.2⟩
           · simp [faceEnvelope,←show s=segments[j]! from rfl,el,atOrder,er,ep,ok] at he
 

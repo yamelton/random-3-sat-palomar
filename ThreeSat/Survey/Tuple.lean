@@ -123,7 +123,7 @@ theorem tuple_at {b : Bool} {v : Focus} (hv : Ready b v) (p : Rates) :
     (tuple b v.board p).map (fun c => c v.root) = edge b (send b v p) (p v.root) := by
   apply Law.ext
   intro f
-  simpa only [Law.E_const] using tuple_edge hv p (fun s _ => f s)
+  simpa only [Law.E_const] using! tuple_edge hv p (fun s _ => f s)
 
 theorem response_congr {b : Bool} {v : Focus} {p q : Rates}
     (h : ∀ j ∈ v.rest, p j = q j) (s : State) :

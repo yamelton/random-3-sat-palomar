@@ -30,7 +30,7 @@ theorem node_sums_at (tables : Array ModeTables) (caps : SpectralInput) {n j : �
     ((nodeSums tables caps)[n]!)[j]! = nodeUpper caps tables[n]!.nodes[j]! := by
   rw [nodeSums,map_at _ _ hn,map_at _ _ hj]
 
-private theorem cutoff_at {n T j : ℕ} (h : 4*T^2+n^2≤4*(headSize*(n+2)+1)) (jle : j≤mesh*T) :
+theorem cutoff_at {n T j : ℕ} (h : 4*T^2+n^2≤4*(headSize*(n+2)+1)) (jle : j≤ mesh*T) :
     ((n:ℝ)/2)^2+((j:ℝ)/64)^2≤2*headSize*((n:ℝ)/2+1)+1 := by
   have num : 4*(T:ℝ)^2+(n:ℝ)^2≤4*((headSize:ℝ)*(n+2)+1) := by exact_mod_cast h
   have jl : (j:ℝ)≤64*T := by exact_mod_cast jle
@@ -70,7 +70,7 @@ def dampingCell (sigma tau rate : I) (caps : SpectralInput) (values : Box) (j : 
 theorem stored_cell_bound {k T d : ℕ} {b : MomentBounds} {tables : Array ModeTables}
     {sigma tau dr wr : I} {result : GramResult} (tr : GramTrace k b tables sigma tau dr wr result)
     (built : fourierTables T d=some tables) (hk : 0<k-1) (x : SurveyPropagation.Law) (hx : MomentInput k b x)
-    (n j : ℕ) (small : n<8) (cell : j<mesh*T) (t : ℝ) (inside : t ∈ Ioc ((j:ℝ)/mesh) ((j+1:ℕ)/(mesh:ℝ)))
+    (n j : ℕ) (small : n<8) (cell : j< mesh*T) (t : ℝ) (inside : t ∈ Ioc ((j:ℝ)/mesh) ((j+1:ℕ)/(mesh:ℝ)))
     (ρ : ℝ≥0) {σ τ : ℝ} (t0 : 0≤τ) (st : τ<σ) (hs : sigma.Contains σ) (ht : tau.Contains τ)
     (hr : (scale dr k).Contains (2*(ρ:ℝ))) :
     let f := dampingCell sigma tau (scale dr k) tr.caps (nodeSums tables tr.caps)[n]! j

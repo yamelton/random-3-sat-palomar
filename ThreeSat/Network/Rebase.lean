@@ -44,7 +44,7 @@ theorem pair_product (k : G.K) (i : G.paint.Colour k) (A : Channel.Pair G.paint)
   let z : (b : Bool) → A.obs b := fun b => Bool.rec y x b
   refine Eq.trans (Law.atom_inj _ hf z) ?_
   change (Law.tensor (fun b => A.kernel b i.val)).atom z = _
-  rw [Law.tensor_atom,Fintype.prod_bool,Law.prod_atom]
+  erw [Law.tensor_atom,Fintype.prod_bool,Law.prod_atom]
 
 theorem edge_price (C : Code G (A.kernel true) L) (D : Code G (A.kernel false) R) :
     Channel.edges G.model A = G.volume * G.edgeMI L R := by
@@ -58,12 +58,13 @@ theorem edge_price (C : Code G (A.kernel true) L) (D : Code G (A.kernel false) R
       cases b
       · exact congrArg Prod.snd hh
       · exact congrArg Prod.fst hh)
-  simp_rw [V,G.pair_product] at he
+  dsimp only [V] at he
+  erw [show (fun i => ((G.model.pairRequest k).signal A i).map (fun x => (x true,x false))) = _ from funext (fun i => G.pair_product k i A)] at he
   exact he.symm
 
 theorem price (C : Code G (A.kernel true) L) (D : Code G (A.kernel false) R) :
     Channel.value G.model A = G.unit * G.totalMI L R := by
-  rw [Channel.value,left_price D,right_price C,edge_price C D,stock,volume,totalMI]
+  erw [Channel.value,left_price D,right_price C,edge_price C D,stock,volume,totalMI]
   simp only [Frame.mass,Bool.false_eq_true,if_false]
   ring
 
@@ -86,7 +87,7 @@ def iterCode (A : Channel.Pair G.paint) (n : ℕ) (b : Bool) :
   induction n generalizing b with
   | zero => exact G.start A b
   | succ n ih =>
-    rw [Function.iterate_succ_apply',grow]
+    erw [Function.iterate_succ_apply',grow]
     cases b
     · exact (ih true).step false
     · exact (ih false).step true

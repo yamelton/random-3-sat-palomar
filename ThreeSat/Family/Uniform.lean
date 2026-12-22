@@ -37,7 +37,9 @@ theorem padded_count (a : Board) (P : Law Configuration)
     (h u ((P.mem _).mp hu)).ext (h v ((P.mem _).mp hv)) fun i hi => congrFun e ⟨i,hi⟩
   have hh : P.support.card ≤ 3^a.n := by
     refine le_trans (card_le_card_of_injOn f (fun _ _ => mem_univ _) he) ?_
+    erw [Finset.card_univ, Fintype.card_fun]
     simp [Board.ports,show Fintype.card State = 3 by decide]
+    erw [Fintype.card_coe, Finset.card_range]
   exact_mod_cast hh.trans (Nat.pow_le_pow_left (by decide : 3 ≤ 5) _)
 
 theorem padded_tuple (b : Bool) (a : Board) (p : Rates) {c : Configuration}

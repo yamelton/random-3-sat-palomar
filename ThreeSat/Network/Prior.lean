@@ -46,7 +46,7 @@ theorem star_prior {b : Bool} (a : G.A b) :
   apply Law.atom_rigid
   intro c hc
   obtain ⟨y,_,rfl⟩ := (Law.atom_map_pos _ _ _).mp hc
-  rw [Law.atom_inj _ G.tuple_inj,Face.weight,G.face_mass]
+  erw [Law.atom_inj _ G.tuple_inj,Face.weight,G.face_mass]
   change G.stock b * (G.labels b).atom y.val.val / _ ≤ _
   rw [G.tuple_val,labels,Law.joint_atom,← mul_assoc,mul_div_cancel_left₀ _
     (mul_pos (G.stock_range b).1 a.2).ne']
@@ -56,7 +56,7 @@ theorem edge_prior (k : G.K) :
   apply Law.atom_rigid
   intro c hc
   obtain ⟨i,_,rfl⟩ := (Law.atom_map_pos _ _ _).mp hc
-  rw [Law.atom_inj _ G.colour_inj,Palette.weight,G.paint_mass]
+  erw [Law.atom_inj _ G.colour_inj,Palette.weight,G.paint_mass]
   change G.volume * G.tags.atom i.val.val / _ ≤ _
   rw [G.colour_val,tags,Law.joint_atom,← mul_assoc,mul_div_cancel_left₀ _
     (mul_pos G.volume_range.1 k.2).ne']

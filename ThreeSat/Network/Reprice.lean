@@ -56,7 +56,7 @@ theorem pair_info (k : G.K) :
   have he (i : G.paint.Colour k) : Plant.edgeRead K J k.val (G.readColour i) =
       ((L i.val).prod (R i.val)).map f := by
     unfold Plant.edgeRead
-    rw [← G.colour_val,← C.channel,← D.channel]
+    erw [← G.colour_val,← C.channel,← D.channel]
     rfl
   simp_rw [he]
   symm

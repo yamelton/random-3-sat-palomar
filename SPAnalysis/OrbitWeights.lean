@@ -67,7 +67,7 @@ theorem weight_entries (j r : ℕ) (hj : j < 1235) (hr : r < 64) :
   simp only [refW,nodes,ix _ _ hj,node,ix _ _ hr]
   exact weight_data _ _ _ (by omega) hr
 
-theorem weighted_band {v : I} {a s : ℝ} (ha : v.Contains a) (hs : 0≤s) (hu : s≤1) :
+theorem weighted_band {v : I} {a s : ℝ} (ha : v.Contains a) (hs : 0≤ s) (hu : s≤1) :
     (signedBand v).Contains (a*s) := by
   simp only [signedBand,I.Contains,I.lower,I.upper,Int.cast_min,Int.cast_max,Int.cast_zero,
     ←min_div_div_right I.unit_pos.le,←max_div_div_right I.unit_pos.le,zero_div]
@@ -77,7 +77,7 @@ theorem weighted_band {v : I} {a s : ℝ} (ha : v.Contains a) (hs : 0≤s) (hu :
   · refine ⟨(min_le_left _ _).trans (mul_nonneg h hs),?_⟩
     exact (mul_le_of_le_one_right h hu).trans (ha.2.trans (le_max_right _ _))
 
-theorem high_band (n r : ℕ) (hr : r < 64) (s : ℕ → ℝ) (s0 : ∀ j,0≤s j) (s1 : ∀ j,s j≤1) :
+theorem high_band (n r : ℕ) (hr : r < 64) (s : ℕ → ℝ) (s0 : ∀ j,0≤ s j) (s1 : ∀ j,s j≤1) :
     (highRow n)[r]!.Contains (∑ j ∈ range 448,actualW n (j+65) r*s j) := by
   have idx {X : Type} [Inhabited X] {N : ℕ} (f : Fin N → X) (i : ℕ) (hi : i < N) :
       (Array.ofFn f)[i]! = f ⟨i,hi⟩ := by rw [getElem!_pos (Array.ofFn f) i (by simpa using hi),Array.getElem_ofFn]

@@ -172,7 +172,7 @@ theorem packets (h : R d r t) (ht : d.Table keep N ps)
     (hv : ps.all (·.valid) = true) :
     ps.length=N+1 ∧ ∀ n<N+1,Packet.R ps[n]! keep (marksI r) (rateI r t) (ey2I r) n := by
   have hm : List.Forall₂ M.R d.hdr.ms (marksI r).toList := by
-    rw [marksI,makeMarks_repr,Array.toList_toArray]
+    rw [marksI,makeMarks_repr,List.toList_toArray]
     exact h.hdr.ms
   have hp : Param.R d.param (rateI r t) (ey2I r) := ⟨h.pi,h.pos,h.rate,h.hdr.ey2⟩
   unfold Table Spectral run modesFor at ht
@@ -227,7 +227,7 @@ theorem R.positive {d : Data} {r : Trial} {t : I} (h : R d r t)
   simp only [Data.positive,Bool.and_eq_true] at v
   obtain ⟨hs,hv⟩ := h.retained ht v.1.1
   have lo : B.R (B.r 1 (10^18)) (rat 1 (10^18)) := by
-    simpa using B.R.r 1 (10^18) (by decide)
+    simpa using! B.R.r 1 (10^18) (by decide)
   simp only [certifiesPositive,Bool.and_eq_true]
   exact ⟨⟨hv,(A.R.fromB lo).lt hs v.2⟩,h.field v.1.2⟩
 

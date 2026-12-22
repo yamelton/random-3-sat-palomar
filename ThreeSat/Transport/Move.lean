@@ -88,8 +88,8 @@ theorem transport (hμ : ∀ x, x ∈ μ.support) (hP : Limit P μ) (hQ : Limit 
   obtain ⟨m,hm,hu⟩ := Prepared.increasing fun i => (G i).cheap hμ hP hQ
   refine ⟨m,fun i => (G i).move (P (m i)) (Q (m i)),hm,fun n => (G n).exact_law _ _,?_⟩
   intro ε hε
-  have he := tendsto_one_div_add_atTop_nhds_zero_nat.const_mul 3
-  rw [mul_zero] at he
+  have he := tendsto_one_div_add_atTop_nhds_zero_nat.const_mul (3:ℝ)
+  erw [mul_zero] at he
   exact (he.eventually_le_const hε).mono fun n hn x => (hu n x).trans hn
 
 end ThreeSat.Transport

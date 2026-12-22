@@ -75,7 +75,6 @@ theorem counts (b : Bool) (i : G.I) :
   change (G.labels b).E _ = _ * G.tags.atom i.val at he
   rw [Law.E_live] at he
   have hh := congrArg (G.stock b * ·) he
-  dsimp only at hh
   rw [← mul_assoc,G.stock_intensity,mul_sum] at hh
   simp only [G.row,mul_assoc]
   exact hh

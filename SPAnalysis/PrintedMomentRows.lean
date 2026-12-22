@@ -37,8 +37,8 @@ theorem column_samples (r : Trial) (hr : r∈trials) (hk : 2<r.k) (n : ℕ) {rat
   have ix : j<c.size := by omega
   have ip : j<psi.size := by omega
   have look : psi[j]! = columnDamping rate (markColumns ms n)[j]! := by
-    have h : psi[j]! = damp rate c[j]! := by simp [psi,getElem!_pos,ix]
-    simpa only [c,same_columns] using h
+    have h : psi[j]! = damp rate (getElem! c j) := by simp [psi,getElem!_pos,ix]
+    simpa only [c,same_columns] using! h
   have okPsi : ok psi[j]! = true := by
     change psi.all ok=true at good
     simpa [getElem!_pos,ip] using Array.all_eq_true.mp good j ip

@@ -19,11 +19,11 @@ def physicalValues (n : ℕ) (sn base : ℝ) : ModeValues where
 
 theorem fourier_tables_facts (T d : ℕ) (tables : Array ModeTables)
     (built : fourierTables T d=some tables) :
-    (0<T ∧ T≤12 ∧ 0<d ∧ d≤maxDim) ∧ tables.size=9 ∧
+    (0<T ∧ T≤12 ∧ 0<d ∧ d≤ maxDim) ∧ tables.size=9 ∧
     ∀ n<9, modeTables n T d=some tables[n]! := by
-  by_cases good : (decide (0<T) && decide (T≤12) && decide (0<d) && decide (d≤maxDim))=true
+  by_cases good : (decide (0<T) && decide (T≤12) && decide (0<d) && decide (d≤ maxDim))=true
   · have h : tabulateM 9 (fun n => modeTables n T d)=some tables := by
-      simpa only [fourierTables,good,guard_true,pure_bind] using built
+      simpa only [fourierTables,good,guard_true,pure_bind] using! built
     exact ⟨by simpa [Bool.and_eq_true,and_assoc] using good,tabulate_success _ _ _ h⟩
   · simp only [fourierTables,good] at built
     contradiction

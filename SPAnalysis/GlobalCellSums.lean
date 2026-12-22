@@ -48,7 +48,7 @@ theorem mode_correction {k T d a : ℕ} {b : MomentBounds} {tables : Array ModeT
   obtain ⟨_,_,table⟩ := fourier_tables_facts _ _ _ built
   have av := ((accepted_mode_table n T d _ (table n n9)).regular (by omega)).2.1
   have size : m.cells.size=mesh*T := (mode_term_data ((tabulate_success _ _ _ tr.modeTable).2 n small)).2.2.1.trans (by simp [av,modeAverages])
-  have each (j : ℕ) (hj : j<m.cells.size) :
+  have each (j : ℕ) (hj : j< m.cells.size) :
       max 0 m.cells[j]!.bound.lower*(∑ i,v i*(physicalValues n 0 0).average j i.val)^2 ≤ ∫ t in grid j..grid (j+1),F t := by
     refine (mixed_gram_cell tr built hk x y hx hy s n j small (size ▸ hj) ρ t0 st hs ht hr v).trans_eq ?_
     apply intervalIntegral.integral_congr_ae

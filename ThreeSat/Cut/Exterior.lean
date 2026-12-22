@@ -87,7 +87,7 @@ theorem exterior (L : Bool → Kernel M) (b : Bool) :
   let K := G.grow L G.depth b
   let J := G.alternative H L G.depth 0 b
   have hh : G.spread b 0 (discrepancy b K J) ≤ 2*G.noise H := by
-    simpa only [Nat.zero_add] using G.total_drift H L b G.depth 0 (Nat.zero_add _)
+    simpa only [Nat.zero_add] using! G.total_drift H L b G.depth 0 (Nat.zero_add _)
   refine (G.tags.E_sq _).trans (le_trans ?_ (show 2*G.spread b 0 (discrepancy b K J) ≤
     4*G.noise H by linarith only [hh]))
   rw [spread,← Law.E_scale]

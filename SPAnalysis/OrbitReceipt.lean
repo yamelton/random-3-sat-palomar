@@ -21,7 +21,7 @@ theorem slack_coords {outer inner : Box} (i : ℕ) (hi : i < outer.size) :
     (membershipSlack outer inner).lo≤ inner[i]!.hi-outer[i]!.hi ∧
     (0< inner[i]!.lo → (membershipSlack outer inner).lo≤outer[i]!.lo-inner[i]!.lo) := by
   let P (j : ℕ) (s : ℤ) := ∀ r < j,s≤ inner[r]!.hi-outer[r]!.hi ∧ (0< inner[r]!.lo → s≤outer[r]!.lo-inner[r]!.lo)
-  have dec (j s) : slackStep outer inner j s≤s := by
+  have dec (j s) : slackStep outer inner j s≤ s := by
     unfold slackStep
     split <;> exact (min_le_left _ _).trans (by first | exact min_le_left _ _ | rfl)
   have step (j : ℕ) (s : ℤ) (old : P j s) : P (j+1) (slackStep outer inner j s) := by
@@ -67,9 +67,9 @@ private theorem accepted_list_range {S : Type} (Q : ℕ → S → Prop)
     (advance : ∀ i s t, Q i s → step i s = some t → Q (i+1) t)
     (n : ℕ) (s out : S) (base : Q 0 s)
     (ok : forIn (m:=Option)
-      (List.range' ([:n] : Std.Range).start ([:n] : Std.Range).size ([:n] : Std.Range).step)
+      (List.range' ([:n] : Std.Legacy.Range).start ([:n] : Std.Legacy.Range).size ([:n] : Std.Legacy.Range).step)
       s (fun i t => (step i t).map ForInStep.yield) = some out) : Q n out := by
-  have size_eq : ([:n] : Std.Range).size = n := by
+  have size_eq : ([:n] : Std.Legacy.Range).size = n := by
     change (n - 0 + 1 - 1) / 1 = n
     rw [Nat.sub_zero, Nat.add_sub_cancel, Nat.div_one]
   rw [size_eq] at ok
@@ -94,45 +94,45 @@ theorem orbit_trace {M : OrbitMatrices} {d : Domain} {r : OrbitResult}
     simp [guard,h] at g
   obtain ⟨pair,loop,afterFinal⟩ := extract_bind afterLoop
   obtain ⟨_,g2,_⟩ := extract_bind afterFinal
-  let step (j : ℕ) (s : MProd I Box) := (orbitImage M d s.snd).map (fun o => MProd.mk (maxI s.fst o.2) o.1)
-  let Q (j : ℕ) (s : MProd I Box) := P j s.snd
-  have way : forIn (m:=Option) [:d.entry] (MProd.mk iv startBox)
+  let step (j : ℕ) (s : Box × I) := (orbitImage M d s.fst).map (fun o => (o.1, maxI s.snd o.2))
+  let Q (j : ℕ) (s : Box × I) := P j s.fst
+  have way : forIn (m:=Option) [:d.entry] ((startBox, iv))
       (fun j s => (step j s).map ForInStep.yield)=some pair := by
-    let f (j : ℕ) (s : MProd I Box) := do
-      let (b,z) ← orbitImage M d s.snd
-      return ForInStep.yield (MProd.mk (maxI s.fst z) b)
-    change forIn (m:=Option) [:d.entry] (MProd.mk iv startBox) f=some pair at loop
+    let f (j : ℕ) (s : Box × I) := do
+      let (b,z) ← orbitImage M d s.fst
+      return ForInStep.yield ((b, maxI s.snd z))
+    change forIn (m:=Option) [:d.entry] ((startBox, iv)) f=some pair at loop
     have eqf : f=fun j s => (step j s).map ForInStep.yield := by
       funext j s
-      cases h : orbitImage M d s.snd with
+      cases h : orbitImage M d s.fst with
       | none => simp [step,f,h]
       | some p => rcases p with ⟨b,z⟩; simp [step,f,h]
     rwa [←eqf]
   rw [Std.Legacy.Range.forIn_eq_forIn_range'] at way
-  have advance (j : ℕ) (s t : MProd I Box) (prev : Q j s) (hs : step j s=some t) : Q (j+1) t := by
-    cases e : orbitImage M d s.snd with
+  have advance (j : ℕ) (s t : Box × I) (prev : Q j s) (hs : step j s=some t) : Q (j+1) t := by
+    cases e : orbitImage M d s.fst with
     | none => simp [step,e] at hs
     | some p =>
       rcases p with ⟨o,v'⟩
-      have hst : MProd.mk (maxI s.fst v') o=t := by simpa [step,e] using hs
-      exact hst ▸ oneStep j s.snd o v' prev e
-  have base : Q 0 (MProd.mk iv startBox) := by
+      have hst : (o, maxI s.snd v')=t := by simpa [step,e] using hs
+      exact hst ▸ oneStep j s.fst o v' prev e
+  have base : Q 0 ((startBox, iv)) := by
     dsimp only [Q]
     exact start
   clear accept after afterLoop afterFinal g loop
   have last : Q d.entry pair :=
-    @accepted_list_range (MProd I Box) Q step advance d.entry (MProd.mk iv startBox) pair base way
-  have gfinal : below (rat 1 (10^8)) (membershipSlack pair.snd d.inner)=true := by
+    @accepted_list_range (Box × I) Q step advance d.entry ((startBox, iv)) pair base way
+  have gfinal : below (rat 1 (10^8)) (membershipSlack pair.fst d.inner)=true := by
     by_contra h
     simp [guard] at g2
     exact h g2.1
-  have low (q s : I) (hq : 0≤q.hi) (pass : below q s=true) : 0<s.lo := by
+  have low (q s : I) (hq : 0≤q.hi) (pass : below q s=true) : 0< s.lo := by
     simp only [below,Bool.and_eq_true,decide_eq_true_eq] at pass; omega
   have vp : 0≤v.hi := by
     by_cases h : d.k=3
     · simpa only [v,if_pos h] using (show 0≤(rat 6 (10^7)).hi by record_decision)
     · simpa only [v,if_neg h] using (show 0≤(rat 19 (10^7)).hi by record_decision)
-  refine ⟨full,iv,pair.snd,first,low v _ vp g1,?_,low (rat 1 (10^8)) _ (by record_decision) gfinal⟩
+  refine ⟨full,iv,pair.fst,first,low v _ vp g1,?_,low (rat 1 (10^8)) _ (by record_decision) gfinal⟩
   exact last
 
 end

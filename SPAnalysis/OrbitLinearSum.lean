@@ -12,7 +12,7 @@ namespace SPA.Global.Reference
 the same perturbation of a survey moment is shared by all frequency nodes. -/
 theorem linear_sum_budget {m n : ℕ} (W z c L P E : ℕ → ℝ) (A : ℕ → ℕ → ℝ)
     (δ : ℕ → ℝ) (q u : ℝ) (hq : 0≤q)
-    (row : ∀ i<m, |z i-(c i+L i*q*(∑ j ∈ range n,A j i*δ j)+u*P i)|≤E i) :
+    (row : ∀ i< m, |z i-(c i+L i*q*(∑ j ∈ range n,A j i*δ j)+u*P i)|≤E i) :
     |(∑ i ∈ range m,W i*z i)-(∑ i ∈ range m,W i*c i)|≤
       (∑ i ∈ range m,|W i| *E i)+q*(∑ j ∈ range n,|(∑ i ∈ range m,W i*A j i*L i)| *|δ j|)+
       |u| *|(∑ i ∈ range m,W i*P i)| := by

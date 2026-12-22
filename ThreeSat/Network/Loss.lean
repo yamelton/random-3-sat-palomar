@@ -75,13 +75,13 @@ theorem protected_w {w : Decision} (h : Responsible G w) :
 theorem crossing {b : Bool} (f : (G.face b).X → ℕ → ℝ) (g : Point → ℝ)
     (h : ∀ (x : G.X b) (i : ℕ), f x i = g (x.val,i)) (i : G.I) :
     mix (G.face b) f i = G.cross b g i := by
-  rw [mix_E,cross,← G.drawn b i,Law.E_map]
+  erw [mix_E,cross,← G.drawn b i,Law.E_map]
   exact Law.E_congr _ fun x => h x.1 x.2
 
 theorem crossing_valid {b : Bool} (f : (G.face b).X → ℕ → ℝ) (g : Point → ℝ)
     (h : ∀ (x : G.X b) (i : ℕ), i ∈ x.val.1.1.ports → f x i = g (x.val,i)) (i : G.I) :
     mix (G.face b) f i = G.cross b g i := by
-  rw [mix_E,cross,← G.drawn b i,Law.E_map]
+  erw [mix_E,cross,← G.drawn b i,Law.E_map]
   exact Law.E_congr_pos _ fun x hx => h x.1 x.2 (G.draw_pos hx).1
 
 theorem test_eq (n : ℕ) (x : G.X true) (j : ℕ) :
@@ -114,14 +114,14 @@ theorem score_eq (n : ℕ) :
     risk G.format (G.actions w) n = G.unit * G.loss w n := by
   have he : terminalSum G.format = 0 := by
     exact sum_eq_zero fun _ _ => by simp [terminalWidth,format]
-  rw [risk,he,zero_add,loss,← mul_assoc,← volume,← G.stock_intensity true,mul_assoc,
+  erw [risk,he,zero_add,loss,← mul_assoc,← volume,← G.stock_intensity true,mul_assoc,
     ← G.visit_E,Law.E_live,mul_sum,score]
   refine sum_congr rfl fun (x : G.X true) _ => ?_
   change G.stock true * (G.labels true).atom x.val * _ = _
   rw [mul_assoc]
   refine congrArg (G.stock true * ·) (congrArg ((G.labels true).atom x.val * ·)
     (sum_congr rfl fun j _ => ?_))
-  rw [supportRate,G.test_eq]
+  erw [supportRate,G.test_eq]
   rfl
 
 end Plant

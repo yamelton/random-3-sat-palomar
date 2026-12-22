@@ -79,7 +79,7 @@ theorem line_E (b : Bool) (f : Hist → Hist → State × Point → ℝ) :
   rw [G.tags_E b] at he
   simpa only [line,silent,g,Law.E_joint,Law.E_map,inside,beyond_center,
     show ∀ (x y : Hist) (s : State), beyond b (orient b x y,s) = y from fun _ _ _ => outside _ _ _]
-    using he
+    using! he
 
 end Plant
 

@@ -4,6 +4,7 @@ import all SPAnalysis.FiveGramTests
 public import GlobalChecks
 import all GlobalChecks
 @[expose] public section
+set_option backward.do.legacy true
 
 
 namespace SPA.Global

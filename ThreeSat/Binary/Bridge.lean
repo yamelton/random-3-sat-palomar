@@ -111,7 +111,7 @@ theorem effort_limit {r B τ : ℝ} {S : ℕ → Scheme} (h : Family S r B τ) :
 
 theorem balance_limit {r B τ : ℝ} {S : ℕ → Scheme} (h : Family S r B τ) :
     Vanishes (fun n => balanceLoss (S n) n) := by
-  simpa only [Real.sqrt_zero,mul_zero,zero_add] using
+  simpa only [Real.sqrt_zero,mul_zero,zero_add] using!
     (((h.spread true).sqrt.const_mul 15).add ((effort_limit h).sqrt.const_mul 15))
 
 end Construction

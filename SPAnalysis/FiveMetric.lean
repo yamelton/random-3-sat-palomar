@@ -58,7 +58,7 @@ theorem five_contraction (data : FiveTests) {t : ℝ} (ht : t∈domain 5) {x y :
     simp only [shock,u,v,productLaw_moment,abs_mul,abs_of_nonneg ρ.coe_nonneg]
     have p' : |(SurveyPropagation.moment x (i+1))^4-(SurveyPropagation.moment y (i+1))^4| ≤
         4*max (SurveyPropagation.moment x (i+1)) (SurveyPropagation.moment y (i+1))^3*|inp i| := by
-      convert p using 1; dsimp only [inp]; norm_num; ring
+      convert! p using 1; dsimp only [inp]; norm_num; ring
     have z := mul_le_mul_of_nonneg_left (p'.trans h) ρ.coe_nonneg
     simpa only [a,fiveWeight,mul_assoc,inp] using z
   apply Real.tsum_le_of_sum_range_le (fun i => mul_nonneg (mp i).le (sq_nonneg _))
@@ -67,6 +67,6 @@ theorem five_contraction (data : FiveTests) {t : ℝ} (ht : t∈domain 5) {x y :
     (finiteInverse_productLaw _ _ x hx.2.2.1) a inp a0 (by norm_num : (0:ℝ)≤99/100) d0
     (fun z => five_rate_frame data ht y x hy hx z) gap
     (fun n => sm.sum_le_tsum (Finset.range n) (fun i _ => t0 i)) (Finset.range N)
-  simpa only [Response.output_as_mean] using bound
+  simpa only [Response.output_as_mean] using! bound
 
 end SPA.Global

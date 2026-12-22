@@ -37,7 +37,7 @@ theorem upper_of_bounds {v : Box} {p : ℤ × ℤ} (h : endpoints v = p)
 namespace Compiler.Stair
 open Lean TrackQuadrature.Kernel
 
-private def signed : ℤ → Expr
+def signedIntExpr : ℤ → Expr
   | .ofNat n => mkApp (mkConst ``Int.ofNat) (nat n)
   | .negSucc n => mkApp (mkConst ``Int.negSucc) (nat n)
 
@@ -48,7 +48,7 @@ def boundsCheck (id : String) (source target : Name) (value : Box) : CoreM Unit 
     (#[band] ++ tags.toArray ++ #[mkConst (target ++ `rows)])
   let ty := mkConst ``Int
   let pair := mkApp2 (mkConst ``Prod [.zero,.zero]) ty ty
-  let rhs := mkApp4 (mkConst ``Prod.mk [.zero,.zero]) ty ty (signed value.lo) (signed value.hi)
+  let rhs := mkApp4 (mkConst ``Prod.mk [.zero,.zero]) ty ty (signedIntExpr value.lo) (signedIntExpr value.hi)
   let key := target ++ `interval
   lit key pair lhs rhs
   yes (target ++ `passed) (mkApp (mkConst ``upperTest) (mkConst key))

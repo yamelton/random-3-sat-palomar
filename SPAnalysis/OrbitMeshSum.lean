@@ -57,7 +57,7 @@ theorem high_cell_bound (m : OrbitMatrices) (checked : CheckedMatrices m) (ρ : 
   let D := damping ρ w n 0
   have dp : 0<D := Real.exp_pos _
   let s (j : ℕ) := damping ρ w n (((65+j:ℕ):ℝ)/8)/D
-  have s0 (j : ℕ) : 0≤s j := div_nonneg (Real.exp_nonneg _) dp.le
+  have s0 (j : ℕ) : 0≤ s j := div_nonneg (Real.exp_nonneg _) dp.le
   have s1 (j : ℕ) : s j≤1 := (div_le_one dp).mpr (damping_frequency ρ w n _).2
   have B := checked.high n hn r hr s s0 s1
   let g := toGrid ((m.high[n]!)[r]!)

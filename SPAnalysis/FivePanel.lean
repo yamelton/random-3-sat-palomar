@@ -12,7 +12,7 @@ open scoped NNReal Topology
 namespace SurveyPropagation
 open SPA.Global
 
-private theorem five_mean_pos {x : Law} (hx : Common.inClass 5 x) : 0<moment x 1 :=
+theorem five_mean_pos {x : Law} (hx : Common.inClass 5 x) : 0< moment x 1 :=
   lt_of_lt_of_le (by norm_num [Common.p] : (0:ℝ)<(1-Common.p 5)/2) hx.1
 
 def fivePanel (data : FiveTests) {t : ℝ} (ht : t ∈ domain 5) : PanelData 5 (by decide) t where
@@ -61,7 +61,7 @@ theorem selection_of_cover {k : ℕ} {hk : 2<k}
   obtain ⟨n,P,cover⟩ := cov
   have pick (t : ℝ) (ht : t ∈ domain k) : ∃ x : Law,
       Tendsto (ordinary k hk t.toNNReal) atTop (𝓝 x) ∧ update k hk t.toNNReal x=x ∧
-      finiteInverse x ∧ 0<moment x 1 := by
+      finiteInverse x ∧ 0< moment x 1 := by
     rw [←cover,mem_iUnion] at ht
     obtain ⟨i,hi⟩ := ht
     obtain ⟨p,_⟩ := (P i).panel t hi

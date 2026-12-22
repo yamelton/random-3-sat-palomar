@@ -82,7 +82,7 @@ theorem table_gram (n T d : ℕ) (v : ModeTables) (got : modeTables n T d=some v
   rw [eqn,item]; exact checked_full_gram n d r s g
 
 theorem table_average (n T d : ℕ) (v : ModeTables) (got : modeTables n T d=some v) (low : n≠8)
-    (i : Fin d) (j : ℕ) (hj : j<mesh*T) :
+    (i : Fin d) (j : ℕ) (hj : j< mesh*T) :
     (v.averages[j]!)[i.val]!.Contains ((mesh:ℝ)*∫ t in ((j:ℝ)/mesh)..((j+1:ℕ)/(mesh:ℝ)),gramFeature n (i.val+1) t) := by
   obtain ⟨_,eqn,_,_,_⟩ := (accepted_mode_table n T d v got).regular low
   have u : ((rat (j+1) mesh)).Contains ((j+1:ℕ)/(mesh:ℝ)) := by simpa using I.contains_rat ((j:ℤ)+1) mesh (by decide)
@@ -103,7 +103,7 @@ theorem table_average (n T d : ℕ) (v : ModeTables) (got : modeTables n T d=som
   exact h
 
 theorem table_weight (n T d : ℕ) (v : ModeTables) (got : modeTables n T d=some v) (low : n≠8)
-    (j : ℕ) (hj : j<mesh*T) :
+    (j : ℕ) (hj : j< mesh*T) :
     ∃ z : ℝ,v.weight[j]!.Contains z ∧ 0<z ∧
       ∀ t ∈ Ioc ((j:ℝ)/mesh) ((j+1:ℕ)/(mesh:ℝ)),z≤gramWeight n t := by
   obtain ⟨_,_,eqn,_,check⟩ := (accepted_mode_table n T d v got).regular low

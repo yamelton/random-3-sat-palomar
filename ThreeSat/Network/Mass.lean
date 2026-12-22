@@ -56,7 +56,7 @@ theorem paint_sum (f : Key → ℝ) :
   rw [G.paint_mass,Law.E_live,mul_sum]; simp only [mul_assoc]
 
 theorem total (b : Bool) : ∑ a, (G.face b).mass a = G.stock b := by
-  simpa only [Law.E_const,mul_one] using G.face_sum b (fun _ => 1)
+  simpa only [Law.E_const,mul_one] using! G.face_sum b (fun _ => 1)
 
 theorem v_mass : variableMass G.model = G.unit :=
   (G.total true).trans (mul_one G.unit)
@@ -65,13 +65,13 @@ theorem c_mass : clauseMass G.model = G.unit * G.ratio := G.total false
 
 theorem e_mass : wireMass G.model = G.volume := by
   change ∑ k, G.paint.mass k = _
-  simpa only [Law.E_const,mul_one] using G.paint_sum (fun _ => 1)
+  simpa only [Law.E_const,mul_one] using! G.paint_sum (fun _ => 1)
 
 theorem face_H (b : Bool) : massH (G.face b).mass = G.stock b * (G.stars b).H := by
-  rw [G.face_mass,massH_Live _ (G.stock_range b).1]
+  erw [G.face_mass,massH_Live _ (G.stock_range b).1]
 
 theorem paint_H : massH G.paint.mass = G.volume * G.keys.H := by
-  rw [G.paint_mass,massH_Live _ G.volume_range.1]
+  erw [G.paint_mass,massH_Live _ G.volume_range.1]
 
 end Plant
 

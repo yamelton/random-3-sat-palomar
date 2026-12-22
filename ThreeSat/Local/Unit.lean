@@ -54,7 +54,6 @@ theorem product_overlap {Ω : Type} (P Q : Law Ω) :
     (f := fun x => 2 * min (P.atom x) (Q.atom x))
     (g := fun x => P.atom x + Q.atom x - |P.atom x - Q.atom x|)
     (fun x _ => by
-      dsimp only
       cases le_total (P.atom x) (Q.atom x) with
       | inl h => rw [min_eq_left h,abs_of_nonpos (sub_nonpos.mpr h)]; ring
       | inr h => rw [min_eq_right h,abs_of_nonneg (sub_nonneg.mpr h)]; ring)

@@ -44,7 +44,7 @@ theorem mark_inequalities (s : Finset ι) (k : ι → ℝ) (hk : ∀ i, k i ∈ 
       show misses (insert i s) k = (1-k i)*misses s k from prod_insert hi]
     have h₀ := mul_le_mul_of_nonneg_left ih.1 (sub_nonneg.mpr (hk i).2)
     have h₁ := mul_le_mul_of_nonneg_left ih.1 (hk i).1
-    have h₂ : misses s k ≤ 1 := prod_le_one (fun j _ => sub_nonneg.mpr (hk j).2)
+    have h₂ : misses s k ≤ 1 := prod_le_one₀ (fun j _ => sub_nonneg.mpr (hk j).2)
       (fun j _ => sub_le_self _ (hk j).1)
     have h₃ := mul_le_mul_of_nonneg_left h₂ (hk i).1
     constructor <;> linarith only [h₀,h₁,ih.2,h₃]

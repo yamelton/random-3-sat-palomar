@@ -32,7 +32,7 @@ def initial : Law := diracProba half
 def leafProduct {n : ℕ} (hn : 0 < n) (x : Fin n → Message) : Message := by
   let j : Fin n := ⟨0, hn⟩
   refine ⟨∏ i, (x i : ℝ), Finset.prod_nonneg (fun i _ => (x i).2.1), ?_⟩
-  have rest := Finset.prod_le_one (s := Finset.univ.erase j)
+  have rest := Finset.prod_le_one₀ (s := Finset.univ.erase j)
     (f := fun i => (x i : ℝ)) (fun i _ => (x i).2.1) (fun i _ => (x i).2.2.le)
   calc ∏ i, (x i : ℝ) = (∏ i ∈ Finset.univ.erase j, (x i : ℝ)) * (x j : ℝ) :=
           (Finset.prod_erase_mul _ _ (Finset.mem_univ j)).symm
@@ -56,7 +56,7 @@ def productLaw (n : ℕ) (hn : 0 < n) (x : Law) : Law :=
 def signProduct {d : ℕ} (p : Fin d → Message) : Factor :=
   ⟨∏ i, (1 - (p i : ℝ)),
    Finset.prod_pos (fun i _ => sub_pos.mpr (p i).2.2),
-   Finset.prod_le_one (fun i _ => (sub_pos.mpr (p i).2.2).le)
+   Finset.prod_le_one₀ (fun i _ => (sub_pos.mpr (p i).2.2).le)
                      (fun i _ => sub_le_self _ (p i).2.1)⟩
 
 @[fun_prop] theorem measurable_signProduct (d : ℕ) : Measurable (@signProduct d) := by

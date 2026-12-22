@@ -66,7 +66,7 @@ theorem empty_pack (n : ℕ) (x : Fin n → Msg) :
   push_neg at he
   obtain ⟨i,hi⟩ := he
   have hp : (signOutput n x).val < 1 := by
-    have hu := Finset.prod_le_one (s := Finset.univ.erase i)
+    have hu := Finset.prod_le_one₀ (s := Finset.univ.erase i)
       (f := fun j => 1-(x j).val) (fun j _ => sub_nonneg.mpr (x j).2.2.le)
       (fun j _ => sub_le_self _ (x j).2.1)
     change ∏ j, (1-(x j).val) < 1

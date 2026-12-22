@@ -21,7 +21,7 @@ instance (μ : Literal) : IsProbabilityMeasure μ.val := μ.property.1
 
 def product {d : ℕ} (x : Fin d → I) : I :=
   ⟨∏ i, (x i : ℝ), Finset.prod_nonneg (fun i _ => (x i).2.1),
-    Finset.prod_le_one (fun i _ => (x i).2.1) (fun i _ => (x i).2.2)⟩
+    Finset.prod_le_one₀ (fun i _ => (x i).2.1) (fun i _ => (x i).2.2)⟩
 
 variable {d : ℕ} {r : ℝ}
 
@@ -33,7 +33,7 @@ lemma product_le (x : Fin d → I) (i : Fin d) : (product x : ℝ) ≤ (x i : �
   change ∏ j, (x j : ℝ) ≤ (x i : ℝ)
   rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
   exact mul_le_of_le_one_right (x i).2.1
-    (Finset.prod_le_one (fun j _ => (x j).2.1) (fun j _ => (x j).2.2))
+    (Finset.prod_le_one₀ (fun j _ => (x j).2.1) (fun j _ => (x j).2.2))
 
 def iid (d : ℕ) (μ : Literal) : Measure (Fin d → I) := Measure.pi (fun _ => μ.val)
 def raw (d : ℕ) (μ : Literal) : Measure I := (iid d μ).map product

@@ -50,7 +50,7 @@ private theorem eval_range {h r : ℕ} (hr : r < h) :
     have mem := Finset.mem_range.mp hj
     rw [product_at (by omega)]
     exact sub_pos.mpr (pow_lt_one₀ (by norm_num : 0 ≤ (1/2:ℝ)) (by norm_num) (by omega))
-  refine ⟨Finset.prod_pos pos,Finset.prod_le_one (fun j hj => (pos j hj).le) (fun j _ => ?_)⟩
+  refine ⟨Finset.prod_pos pos,Finset.prod_le_one₀ (fun j hj => (pos j hj).le) (fun j _ => ?_)⟩
   exact sub_le_self _ (by unfold nodePower; positivity)
 
 theorem leading_pos (r : ℕ) : 0 < leading r := (eval_range (by omega : r < r+1)).1

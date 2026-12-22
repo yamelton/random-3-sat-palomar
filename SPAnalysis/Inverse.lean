@@ -45,7 +45,7 @@ theorem finiteInverse_productLaw (n : ℕ) (hn : 0 < n) (x : Law) (hi : finiteIn
   rw [Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (sub_pos.mpr (leafProduct hn a).2.2).le)]
   apply inv_anti₀ (sub_pos.mpr (a j).2.2)
   apply sub_le_sub_left
-  have hprod := Finset.prod_le_one (s := Finset.univ.erase j) (f := fun i => (a i : ℝ))
+  have hprod := Finset.prod_le_one₀ (s := Finset.univ.erase j) (f := fun i => (a i : ℝ))
     (fun i _ => (a i).2.1) (fun i _ => (a i).2.2.le)
   change (∏ i, (a i:ℝ)) ≤ (a j:ℝ)
   rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ j)]

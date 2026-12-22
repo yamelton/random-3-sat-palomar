@@ -26,7 +26,7 @@ def strengthGap (p : Msg) : Factor :=
 
 def signOutput : Output Msg Factor := fun _ p =>
   ⟨∏ i, (1-(p i:ℝ)), Finset.prod_pos (fun i _ => sub_pos.mpr (p i).2.2),
-    Finset.prod_le_one (fun i _ => sub_nonneg.mpr (p i).2.2.le)
+    Finset.prod_le_one₀ (fun i _ => sub_nonneg.mpr (p i).2.2.le)
       (fun i _ => sub_le_self _ (p i).2.1)⟩
 
 @[fun_prop] theorem strength_meas : Measurable strength := by unfold strength; fun_prop

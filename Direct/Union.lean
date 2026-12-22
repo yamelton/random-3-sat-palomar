@@ -38,7 +38,7 @@ theorem union_product {ι : Type*} (s : Finset ι) (x : ι → Message)
     have hn : 0 ≤ 1 - b*(x a:ℝ) :=
       sub_nonneg.mpr (mul_le_one₀ hb.2 (x a).2.1 (x a).2.2.le)
     have hu : 0 ≤ 1 - ∏ i ∈ s, (1-(x i:ℝ)) :=
-      sub_nonneg.mpr (prod_le_one (fun i _ => sub_nonneg.mpr (x i).2.2.le)
+      sub_nonneg.mpr (prod_le_one₀ (fun i _ => sub_nonneg.mpr (x i).2.2.le)
         (fun i _ => sub_le_self _ (x i).2.1))
     apply le_trans (mul_le_mul_of_nonneg_left ih hn)
     linarith only [mul_nonneg (mul_nonneg (mul_nonneg hb.1 (sub_nonneg.mpr hb.2)) (x a).2.1) hu]

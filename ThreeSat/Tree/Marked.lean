@@ -48,10 +48,10 @@ attribute [fun_prop] mg mh
 def pack : Output Ω Summary := fun _ x =>
   (⟨∏ i, (M.gap (x i):ℝ),
     prod_pos (fun i _ => (M.gap (x i)).2.1),
-    prod_le_one (fun i _ => (M.gap (x i)).2.1.le) (fun i _ => (M.gap (x i)).2.2)⟩,
+    prod_le_one₀ (fun i _ => (M.gap (x i)).2.1.le) (fun i _ => (M.gap (x i)).2.2)⟩,
    ⟨∏ i, (1-M.hit (x i)),
     prod_nonneg (fun i _ => sub_nonneg.mpr (M.range (x i)).2),
-    prod_le_one (fun i _ => sub_nonneg.mpr (M.range (x i)).2)
+    prod_le_one₀ (fun i _ => sub_nonneg.mpr (M.range (x i)).2)
       (fun i _ => sub_le_self _ (M.range (x i)).1)⟩)
 
 @[fun_prop] theorem pack_meas (n : ℕ) : Measurable (M.pack n) := by

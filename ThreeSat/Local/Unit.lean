@@ -20,7 +20,7 @@ theorem complement {p : ℝ} (hp : Valid p) : Valid (1-p) :=
 theorem ok_prod {ι : Type} {s : Finset ι} {f : ι → ℝ} (hf : ∀ i ∈ s, Valid (f i)) :
     Valid (∏ i ∈ s, f i) :=
   ⟨prod_nonneg fun i hi => (hf i hi).1,
-    prod_le_one (fun i hi => (hf i hi).1) (fun i hi => (hf i hi).2)⟩
+    prod_le_one₀ (fun i hi => (hf i hi).1) (fun i hi => (hf i hi).2)⟩
 
 theorem ok_mean {Ω : Type} (P : Law Ω) {f : Ω → ℝ} (hf : ∀ x, Valid (f x)) :
     Valid (P.E f) :=

@@ -32,7 +32,7 @@ theorem marks_support (w : Intensity) :
 
 def absence : Output I I := fun _ p =>
   ⟨∏ i, (1-(p i:ℝ)), Finset.prod_nonneg (fun i _ => sub_nonneg.mpr (p i).2.2),
-    Finset.prod_le_one (fun i _ => sub_nonneg.mpr (p i).2.2)
+    Finset.prod_le_one₀ (fun i _ => sub_nonneg.mpr (p i).2.2)
       (fun i _ => sub_le_self _ (p i).2.1)⟩
 
 @[fun_prop] theorem absence_meas (n : ℕ) : Measurable (absence n) := by

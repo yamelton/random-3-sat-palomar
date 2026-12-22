@@ -39,7 +39,7 @@ def clauseTerm (a : ℝ) := (iid T.law 3).expect (fun y => loss a (T.product y))
 
 theorem product_unit {k : ℕ} (y : Fin k → A) : T.product y ∈ Set.Icc (0 : ℝ) 1 :=
   ⟨prod_nonneg (fun _ _ => (T.unit _).1),
-    prod_le_one (fun _ _ => (T.unit _).1) (fun _ _ => (T.unit _).2)⟩
+    prod_le_one₀ (fun _ _ => (T.unit _).1) (fun _ _ => (T.unit _).2)⟩
 
 theorem moment_nonneg (h : ℕ) : 0 ≤ T.moment h :=
   T.law.expect_nonneg (fun _ => pow_nonneg (T.unit _).1 _)

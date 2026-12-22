@@ -18,7 +18,7 @@ def atLeastOne : Output Point Point := fun _ p =>
   let A := signOutput _ (fun i => (p i).1)
   (⟨1-A.val,sub_nonneg.mpr A.2.2,sub_lt_self _ A.2.1⟩,
     ⟨1-∏ i, (1-X (p i)),
-      sub_nonneg.mpr (Finset.prod_le_one
+      sub_nonneg.mpr (Finset.prod_le_one₀
         (fun i _ => sub_nonneg.mpr (Xr _).2) (fun i _ => sub_le_self _ (Xr _).1)),
       sub_le_self _ (Finset.prod_nonneg (fun _ _ => sub_nonneg.mpr (Xr _).2))⟩)
 

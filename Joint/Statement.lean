@@ -27,7 +27,7 @@ def productLaw (x : Input) : Measure I :=
   (poissonMeasure x.rate.toNNReal).bind fun n =>
     (Measure.pi (fun _ : Fin n => (x.law : Measure Mark))).map (fun p =>
       ⟨∏ i, (1-(p i:ℝ)), Finset.prod_nonneg (fun i _ => sub_nonneg.mpr (p i).2.2.le),
-       Finset.prod_le_one (fun i _ => sub_nonneg.mpr (p i).2.2.le)
+       Finset.prod_le_one₀ (fun i _ => sub_nonneg.mpr (p i).2.2.le)
          (fun i _ => sub_le_self _ (p i).2.1.le)⟩)
 
 def S (x : Input) : ℝ :=

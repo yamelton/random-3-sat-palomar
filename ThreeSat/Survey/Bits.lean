@@ -97,7 +97,7 @@ theorem absent_range (s : Finset ℕ) (a : Board) (d : Bool) (p : Rates) :
     split
     · exact ⟨sub_pos.mpr (p i).2.2,sub_le_self _ (p i).2.1⟩
     · exact ⟨zero_lt_one,le_rfl⟩
-  exact ⟨prod_pos fun i _ => (hr i).1,prod_le_one (fun i _ => (hr i).1.le)
+  exact ⟨prod_pos fun i _ => (hr i).1,prod_le_one₀ (fun i _ => (hr i).1.le)
     (fun i _ => (hr i).2)⟩
 
 theorem prod_range {s : Finset ℕ} (h : s.Nonempty) (p : Rates) :

@@ -37,7 +37,7 @@ def anyWarning {n : ℕ} (p : Fin n → Observation) : Observation :=
   let a := absence (fun i => (p i).1)
   (⟨1-(a:ℝ), sub_nonneg.mpr a.2.2, sub_lt_self _ a.2.1⟩,
    ⟨1-∏ i, (1-refined (p i)),
-      sub_nonneg.mpr (Finset.prod_le_one
+      sub_nonneg.mpr (Finset.prod_le_one₀
         (fun i _ => sub_nonneg.mpr (p i).2.2.2) (fun i _ => sub_le_self _ (p i).2.2.1)),
       sub_le_self _ (Finset.prod_nonneg (fun i _ => sub_nonneg.mpr (p i).2.2.2))⟩)
 

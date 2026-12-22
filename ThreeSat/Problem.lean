@@ -44,7 +44,7 @@ def pair (x : Fin 2 → Message) : Message :=
 
 def absence {d : ℕ} (x : Fin d → Message) : Factor :=
   ⟨∏ i, (1 - (x i : ℝ)), Finset.prod_pos fun i _ => sub_pos.mpr (x i).2.2,
-    Finset.prod_le_one (fun i _ => (sub_pos.mpr (x i).2.2).le)
+    Finset.prod_le_one₀ (fun i _ => (sub_pos.mpr (x i).2.2).le)
       (fun i _ => sub_le_self _ (x i).2.1)⟩
 
 /-- Each of the two signs uses an independent Poisson number of

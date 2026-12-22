@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Edit
+import all ThreeSat.Survey.Edit
 @[expose] public section
 
 

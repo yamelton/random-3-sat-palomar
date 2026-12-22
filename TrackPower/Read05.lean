@@ -1,7 +1,9 @@
 module
 public import TrackSlope.PriceCheck
+import all TrackSlope.PriceCheck
 public meta import TrackSlope.PriceCheck
 public import TrackPower.Point05
+import all TrackPower.Point05
 public meta import TrackPower.Point05
 @[expose] public section
 

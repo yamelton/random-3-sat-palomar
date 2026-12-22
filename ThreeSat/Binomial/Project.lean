@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binomial.Columns
+import all ThreeSat.Binomial.Columns
 @[expose] public section
 
 

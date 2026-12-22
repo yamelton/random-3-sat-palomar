@@ -1,7 +1,10 @@
 module
 public import Stationarity.LogRow
+import all Stationarity.LogRow
 public import Stationarity.LogTail
+import all Stationarity.LogTail
 public import Stationarity.Clause
+import all Stationarity.Clause
 @[expose] public section
 
 

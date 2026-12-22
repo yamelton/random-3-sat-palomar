@@ -1,6 +1,8 @@
 module
 public import TrackMidpoint.LowOptimize
+import all TrackMidpoint.LowOptimize
 public import TrackMidpoint.LowDirect
+import all TrackMidpoint.LowDirect
 @[expose] public section
 
 

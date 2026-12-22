@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.CheckedLogRange
+import all SPAnalysis.CheckedLogRange
 public import SPAnalysis.GramCellDensity
+import all SPAnalysis.GramCellDensity
 public import EndpointAudit.MarkGuards
+import all EndpointAudit.MarkGuards
 @[expose] public section
 
 

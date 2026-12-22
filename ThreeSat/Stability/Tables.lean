@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Stability.Model
+import all ThreeSat.Stability.Model
 @[expose] public section
 
 

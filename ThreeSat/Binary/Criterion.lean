@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binary.Uniform
+import all ThreeSat.Binary.Uniform
 @[expose] public section
 
 

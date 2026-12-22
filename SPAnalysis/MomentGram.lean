@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.DampedGram
+import all SPAnalysis.DampedGram
 public import SPAnalysis.SeedExpansion
+import all SPAnalysis.SeedExpansion
 public import SPAnalysis.InsertionKernel
+import all SPAnalysis.InsertionKernel
 @[expose] public section
 
 

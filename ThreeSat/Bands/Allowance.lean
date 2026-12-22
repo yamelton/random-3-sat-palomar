@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Bands.Tensor
+import all ThreeSat.Bands.Tensor
 @[expose] public section
 
 

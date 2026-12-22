@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.CheckedExpSeries
+import all SPAnalysis.CheckedExpSeries
 @[expose] public section
 
 

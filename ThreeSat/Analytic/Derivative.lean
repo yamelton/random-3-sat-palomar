@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Analytic.Motion
+import all ThreeSat.Analytic.Motion
 @[expose] public section
 
 

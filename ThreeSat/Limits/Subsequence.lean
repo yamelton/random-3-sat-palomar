@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Limits.Signs
+import all ThreeSat.Limits.Signs
 @[expose] public section
 
 

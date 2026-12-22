@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Upper.Insertion
+import all ThreeSat.Upper.Insertion
 @[expose] public section
 
 

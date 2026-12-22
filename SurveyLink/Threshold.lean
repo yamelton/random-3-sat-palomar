@@ -1,6 +1,8 @@
 module
 public import SurveyLink.Statement
+import all SurveyLink.Statement
 public import ThreeSat.Windows.All
+import all ThreeSat.Windows.All
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.ThreeAccum
+import all SPAnalysis.ThreeAccum
 public import SPAnalysis.ThreeSamples
+import all SPAnalysis.ThreeSamples
 @[expose] public section
 
 

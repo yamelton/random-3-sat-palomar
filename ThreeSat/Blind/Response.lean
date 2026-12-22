@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Blind.Branch
+import all ThreeSat.Blind.Branch
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.FrequencyGrowth
+import all SPAnalysis.FrequencyGrowth
 public import SPAnalysis.FieldModes
+import all SPAnalysis.FieldModes
 @[expose] public section
 
 

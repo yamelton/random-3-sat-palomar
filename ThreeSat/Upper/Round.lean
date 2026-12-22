@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Upper.FiniteTrial
+import all ThreeSat.Upper.FiniteTrial
 public import OAI.Probability.SATComputability.FinitePushforward
+import all OAI.Probability.SATComputability.FinitePushforward
 @[expose] public section
 
 

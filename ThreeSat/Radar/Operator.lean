@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Radar.Beam
+import all ThreeSat.Radar.Beam
 public import ThreeSat.Linear.Check
+import all ThreeSat.Linear.Check
 public import SatOperator
+import all SatOperator
 @[expose] public section
 
 

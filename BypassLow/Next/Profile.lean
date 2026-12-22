@@ -1,7 +1,10 @@
 module
 public import BypassLow.Next.Form
+import all BypassLow.Next.Form
 public import BypassLow.Next.Integer
+import all BypassLow.Next.Integer
 public import ThreeSat.Profile.Cost
+import all ThreeSat.Profile.Cost
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import Criterion.Logarithms
+import all Criterion.Logarithms
 public import SurveyLink.Statement
+import all SurveyLink.Statement
 @[expose] public section
 
 

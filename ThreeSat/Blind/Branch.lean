@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Blind.Envelope
+import all ThreeSat.Blind.Envelope
 @[expose] public section
 
 

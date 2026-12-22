@@ -1,6 +1,8 @@
 module
 public import TrackGrams.Build
+import all TrackGrams.Build
 public import TrackGrams.RawWeights
+import all TrackGrams.RawWeights
 @[expose] public section
 
 

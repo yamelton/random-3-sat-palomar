@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Update
+import all SPAnalysis.Update
 public import Mathlib.Topology.MetricSpace.Contracting
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Topology.Order.IntermediateValue

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SharpFieldResponse
+import all SPAnalysis.SharpFieldResponse
 public import SPAnalysis.LargeResponseGaps
+import all SPAnalysis.LargeResponseGaps
 @[expose] public section
 
 

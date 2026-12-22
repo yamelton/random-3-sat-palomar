@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binary.Scalar
+import all ThreeSat.Binary.Scalar
 @[expose] public section
 
 

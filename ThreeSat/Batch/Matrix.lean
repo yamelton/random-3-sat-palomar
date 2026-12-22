@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Batch.Rounding
+import all ThreeSat.Batch.Rounding
 @[expose] public section
 
 

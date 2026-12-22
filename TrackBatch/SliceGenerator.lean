@@ -1,7 +1,10 @@
 module
 public import TrackBatch.SliceCheck
+import all TrackBatch.SliceCheck
 public import TrackBatch.ColumnGenerator
+import all TrackBatch.ColumnGenerator
 public import TrackBatch.Index
+import all TrackBatch.Index
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import TrackSlope.FactorData
+import all TrackSlope.FactorData
 public meta import TrackSlope.FactorData
 @[expose] public section
 

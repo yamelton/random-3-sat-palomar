@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Tint.Table
+import all ThreeSat.Tint.Table
 public import ThreeSat.Midpoint.Grid
+import all ThreeSat.Midpoint.Grid
 public import ThreeSat.Thin.Derivative
+import all ThreeSat.Thin.Derivative
 @[expose] public section
 
 open Set Filter Finset Real Metric

@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Tree.Marks
+import all ThreeSat.Tree.Marks
 public import ThreeSat.Tree.Distinguish
+import all ThreeSat.Tree.Distinguish
 public import ThreeSat.Stability.Distribution
+import all ThreeSat.Stability.Distribution
 @[expose] public section
 
 

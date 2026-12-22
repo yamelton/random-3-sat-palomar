@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ZeroCoefficient
+import all SPAnalysis.ZeroCoefficient
 @[expose] public section
 
 

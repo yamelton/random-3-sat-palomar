@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SecondResponse
+import all SPAnalysis.SecondResponse
 public import SPAnalysis.FieldResponse
+import all SPAnalysis.FieldResponse
 @[expose] public section
 
 

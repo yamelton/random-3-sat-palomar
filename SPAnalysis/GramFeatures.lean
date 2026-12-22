@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.CheckedGramMoments
+import all SPAnalysis.CheckedGramMoments
 @[expose] public section
 
 

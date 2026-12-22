@@ -1,7 +1,10 @@
 module
 public import TrackPower.Path
+import all TrackPower.Path
 public import TrackSlope.Quick
+import all TrackSlope.Quick
 public import TrackSlope.RoofTable
+import all TrackSlope.RoofTable
 @[expose] public section
 
 

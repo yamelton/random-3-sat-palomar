@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Prior
+import all ThreeSat.Model.Prior
 @[expose] public section
 
 

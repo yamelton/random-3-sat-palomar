@@ -1,7 +1,10 @@
 module
 public import TrackMidpoint.Merge
+import all TrackMidpoint.Merge
 public import TrackMidpoint.Unique
+import all TrackMidpoint.Unique
 public import TrackMidpoint.WeightTable
+import all TrackMidpoint.WeightTable
 @[expose] public section
 
 

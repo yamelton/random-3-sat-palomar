@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Mixture
+import all ThreeSat.Model.Mixture
 public import ThreeSat.Model.PairLimit
+import all ThreeSat.Model.PairLimit
 @[expose] public section
 
 

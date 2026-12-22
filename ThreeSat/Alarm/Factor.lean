@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Alarm.Transport
+import all ThreeSat.Alarm.Transport
 @[expose] public section
 
 

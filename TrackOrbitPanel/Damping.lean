@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.Digital
+import all TrackOrbitPanel.Digital
 @[expose] public section
 
 

@@ -1,7 +1,9 @@
 module
 public import Shards.Bridge
+import all Shards.Bridge
 public meta import Shards.Bridge
 public import Joint.StencilCost
+import all Joint.StencilCost
 public meta import Joint.StencilCost
 @[expose] public section
 

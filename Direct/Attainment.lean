@@ -1,5 +1,6 @@
 module
 public import Direct.Margin
+import all Direct.Margin
 @[expose] public section
 
 

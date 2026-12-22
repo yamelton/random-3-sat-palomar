@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.EdgeLaw
+import all ThreeSat.Model.EdgeLaw
 public import ThreeSat.Matching.Invoice
+import all ThreeSat.Matching.Invoice
 @[expose] public section
 
 

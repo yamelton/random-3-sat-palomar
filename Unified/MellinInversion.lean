@@ -1,5 +1,6 @@
 module
 public import Unified.MellinDiagonal
+import all Unified.MellinDiagonal
 @[expose] public section
 
 

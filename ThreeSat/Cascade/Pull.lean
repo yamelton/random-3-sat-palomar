@@ -1,6 +1,8 @@
 module
 public import SatLow
+import all SatLow
 public import ThreeSat.Cascade.Flatten
+import all ThreeSat.Cascade.Flatten
 @[expose] public section
 
 open Set Filter Finset Real Metric

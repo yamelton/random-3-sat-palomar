@@ -1,5 +1,6 @@
 module
 public import Joint.Bounds
+import all Joint.Bounds
 @[expose] public section
 
 

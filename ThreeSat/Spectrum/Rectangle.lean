@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Spectrum.Density
+import all ThreeSat.Spectrum.Density
 @[expose] public section
 
 

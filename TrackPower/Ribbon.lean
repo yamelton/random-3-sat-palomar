@@ -1,5 +1,6 @@
 module
 public import TrackPower.Stream
+import all TrackPower.Stream
 @[expose] public section
 
 

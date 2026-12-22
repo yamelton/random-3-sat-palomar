@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.FourResidual
+import all SPAnalysis.FourResidual
 public import SPAnalysis.FiveZero
+import all SPAnalysis.FiveZero
 @[expose] public section
 
 

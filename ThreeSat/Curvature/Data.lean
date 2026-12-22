@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Curvature.Price
+import all ThreeSat.Curvature.Price
 @[expose] public section
 
 

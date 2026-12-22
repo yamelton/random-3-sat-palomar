@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Lower
+import all ThreeSat.Lower
 @[expose] public section
 
 

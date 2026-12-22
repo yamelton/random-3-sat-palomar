@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.Scalars
+import all TrackOrbitPanel.Scalars
 @[expose] public section
 
 

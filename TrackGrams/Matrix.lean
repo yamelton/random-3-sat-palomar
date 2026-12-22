@@ -1,6 +1,8 @@
 module
 public import TrackGrams.Flatten
+import all TrackGrams.Flatten
 public import TrackGrams.BuildMap
+import all TrackGrams.BuildMap
 @[expose] public section
 
 

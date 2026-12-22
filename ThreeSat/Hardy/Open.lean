@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Hardy.Accurate
+import all ThreeSat.Hardy.Accurate
 @[expose] public section
 
 

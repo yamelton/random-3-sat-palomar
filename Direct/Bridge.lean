@@ -1,6 +1,8 @@
 module
 public import Direct.Fields
+import all Direct.Fields
 public import Criterion.Lower
+import all Criterion.Lower
 @[expose] public section
 
 

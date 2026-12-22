@@ -1,5 +1,6 @@
 module
 public import TrackTint.Matrix
+import all TrackTint.Matrix
 public meta import TrackTint.Matrix
 @[expose] public section
 

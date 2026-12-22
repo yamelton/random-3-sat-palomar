@@ -1,5 +1,6 @@
 module
 public import Joint.Encoding
+import all Joint.Encoding
 @[expose] public section
 
 

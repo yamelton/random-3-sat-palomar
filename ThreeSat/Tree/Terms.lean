@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Tree.Contract
+import all ThreeSat.Tree.Contract
 @[expose] public section
 
 

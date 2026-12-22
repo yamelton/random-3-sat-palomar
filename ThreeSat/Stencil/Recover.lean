@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Stencil.Identity
+import all ThreeSat.Stencil.Identity
 public import ThreeSat.Stencil.Tail
+import all ThreeSat.Stencil.Tail
 @[expose] public section
 
 

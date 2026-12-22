@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Kernels
+import all SPAnalysis.Kernels
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 @[expose] public section

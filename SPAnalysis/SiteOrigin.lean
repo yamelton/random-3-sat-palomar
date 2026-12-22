@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SitePoisson
+import all SPAnalysis.SitePoisson
 public import SPAnalysis.ExpectedSite
+import all SPAnalysis.ExpectedSite
 @[expose] public section
 
 

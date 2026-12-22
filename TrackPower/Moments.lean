@@ -1,6 +1,8 @@
 module
 public import TrackPower.Values
+import all TrackPower.Values
 public import ThreeSat.Prior.Check
+import all ThreeSat.Prior.Check
 @[expose] public section
 
 

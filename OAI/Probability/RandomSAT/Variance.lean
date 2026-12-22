@@ -1,5 +1,6 @@
 module
 public import OAI.Probability.RandomSAT.Forcing
+import all OAI.Probability.RandomSAT.Forcing
 @[expose] public section
 
 

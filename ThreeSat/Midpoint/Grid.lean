@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Midpoint.Reflect
+import all ThreeSat.Midpoint.Reflect
 public import ThreeSat.Midpoint.Loss
+import all ThreeSat.Midpoint.Loss
 @[expose] public section
 
 open Set Filter Finset Real Metric

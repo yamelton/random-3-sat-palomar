@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.ScoreGain
+import all SPAnalysis.ScoreGain
 public import SPAnalysis.LargeSlope
+import all SPAnalysis.LargeSlope
 public import SPAnalysis.Global
+import all SPAnalysis.Global
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import TrackSharpSum.Words
+import all TrackSharpSum.Words
 public import TrackMidpoint.RearChecks
+import all TrackMidpoint.RearChecks
 @[expose] public section
 
 

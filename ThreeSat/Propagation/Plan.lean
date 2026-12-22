@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Propagation.Vector
+import all ThreeSat.Propagation.Vector
 @[expose] public section
 
 

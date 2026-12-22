@@ -1,5 +1,6 @@
 module
 public import Direct.OptCut
+import all Direct.OptCut
 @[expose] public section
 
 

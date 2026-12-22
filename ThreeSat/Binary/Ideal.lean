@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binary.Read
+import all ThreeSat.Binary.Read
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Law.Entropy
+import all ThreeSat.Law.Entropy
 @[expose] public section
 
 

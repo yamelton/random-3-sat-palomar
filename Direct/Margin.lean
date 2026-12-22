@@ -1,6 +1,8 @@
 module
 public import Direct.LogBound
+import all Direct.LogBound
 public import ThreeSat.Lower
+import all ThreeSat.Lower
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import TrackSlope.ProductProgram
+import all TrackSlope.ProductProgram
 public meta import TrackSlope.ProductProgram
 @[expose] public section
 

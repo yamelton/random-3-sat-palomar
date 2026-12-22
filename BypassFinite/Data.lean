@@ -1,5 +1,6 @@
 module
 public import BypassFinite.Control
+import all BypassFinite.Control
 @[expose] public section
 
 

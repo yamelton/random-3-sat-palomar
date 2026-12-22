@@ -1,6 +1,8 @@
 module
 public import Consequences.Transfer
+import all Consequences.Transfer
 public import Consequences.Decay
+import all Consequences.Decay
 @[expose] public section
 
 

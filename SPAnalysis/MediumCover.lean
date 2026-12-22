@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.FiniteResponseGaps
+import all SPAnalysis.FiniteResponseGaps
 public import SPAnalysis.LargeCover
+import all SPAnalysis.LargeCover
 @[expose] public section
 
 

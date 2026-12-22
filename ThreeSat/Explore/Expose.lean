@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Explore.Heads
+import all ThreeSat.Explore.Heads
 @[expose] public section
 
 

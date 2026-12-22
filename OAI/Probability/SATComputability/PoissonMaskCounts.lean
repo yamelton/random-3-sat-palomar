@@ -2,8 +2,11 @@ module
 /- Adapted from OpenAI's openai/math (Apache-2.0). Changes for Lean 4.24 and
    the selection of lemmas used here are documented in OAI/PORT.md. -/
 public import OAI.Probability.SATComputability.MaskLaw
+import all OAI.Probability.SATComputability.MaskLaw
 public import OAI.Probability.SATComputability.FinitePushforward
+import all OAI.Probability.SATComputability.FinitePushforward
 public import OAI.Probability.SATComputability.ClauseRestoration
+import all OAI.Probability.SATComputability.ClauseRestoration
 @[expose] public section
 
 

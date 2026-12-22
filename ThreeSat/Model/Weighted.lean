@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.OpenTest
+import all ThreeSat.Model.OpenTest
 public import ThreeSat.Model.Proportions
+import all ThreeSat.Model.Proportions
 @[expose] public section
 
 

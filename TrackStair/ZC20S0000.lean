@@ -1,9 +1,12 @@
 module
 public import TrackStair.Rows
+import all TrackStair.Rows
 public meta import TrackStair.Rows
 public import TrackStair.ZPoint20
+import all TrackStair.ZPoint20
 public meta import TrackStair.ZPoint20
 public import TrackPower.Read20
+import all TrackPower.Read20
 public meta import TrackPower.Read20
 @[expose] public section
 

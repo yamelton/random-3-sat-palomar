@@ -8,6 +8,7 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.GCongr
 public import SatBall
+import all SatBall
 @[expose] public section
 
 

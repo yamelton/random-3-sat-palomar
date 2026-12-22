@@ -1,6 +1,8 @@
 module
 public import Direct.RationalClause
+import all Direct.RationalClause
 public import Direct.RationalSite
+import all Direct.RationalSite
 @[expose] public section
 
 

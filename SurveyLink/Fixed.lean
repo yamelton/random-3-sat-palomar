@@ -1,6 +1,8 @@
 module
 public import SurveyLink.Lower
+import all SurveyLink.Lower
 public import ThreeSat.Extremum.Maximum
+import all ThreeSat.Extremum.Maximum
 @[expose] public section
 
 

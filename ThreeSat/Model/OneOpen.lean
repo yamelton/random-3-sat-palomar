@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Displacement
+import all ThreeSat.Model.Displacement
 @[expose] public section
 
 

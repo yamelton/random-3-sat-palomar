@@ -1,7 +1,9 @@
 module
 public import TrackBatch.ColumnTablesA
+import all TrackBatch.ColumnTablesA
 public meta import TrackBatch.ColumnTablesA
 public import TrackBatch.WideGenerator
+import all TrackBatch.WideGenerator
 public meta import TrackBatch.WideGenerator
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.Spectral
+import all SPAnalysis.Spectral
 public import SPAnalysis.Score
+import all SPAnalysis.Score
 @[expose] public section
 
 

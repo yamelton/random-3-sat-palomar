@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.Weights
+import all TrackOrbitPanel.Weights
 @[expose] public section
 
 namespace OrbitPanel

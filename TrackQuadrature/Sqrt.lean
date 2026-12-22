@@ -1,5 +1,6 @@
 module
 public import TrackQuadrature.Basic
+import all TrackQuadrature.Basic
 @[expose] public section
 
 

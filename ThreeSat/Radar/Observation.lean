@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Radar.Apply
+import all ThreeSat.Radar.Apply
 public import ThreeSat.Analytic.Cover
+import all ThreeSat.Analytic.Cover
 @[expose] public section
 
 

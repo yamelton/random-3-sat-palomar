@@ -1,5 +1,6 @@
 module
 public import BypassPrice.Scalar
+import all BypassPrice.Scalar
 @[expose] public section
 
 

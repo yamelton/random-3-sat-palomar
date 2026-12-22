@@ -1,7 +1,9 @@
 module
 public import TrackSlope.PricePrograms
+import all TrackSlope.PricePrograms
 public meta import TrackSlope.PricePrograms
 public import TrackMidpoint.Inputs
+import all TrackMidpoint.Inputs
 public meta import TrackMidpoint.Inputs
 @[expose] public section
 

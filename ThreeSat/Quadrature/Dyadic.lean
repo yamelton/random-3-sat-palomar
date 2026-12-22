@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Quadrature.Rule
+import all ThreeSat.Quadrature.Rule
 @[expose] public section
 
 

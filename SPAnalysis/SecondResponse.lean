@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ResponseSeries
+import all SPAnalysis.ResponseSeries
 @[expose] public section
 
 

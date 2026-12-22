@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Dissipation.Tangent
+import all ThreeSat.Dissipation.Tangent
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SeedExpansion
+import all SPAnalysis.SeedExpansion
 public import SPAnalysis.CoefficientMeasure
+import all SPAnalysis.CoefficientMeasure
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import Consequences.Counts
+import all Consequences.Counts
 @[expose] public section
 
 

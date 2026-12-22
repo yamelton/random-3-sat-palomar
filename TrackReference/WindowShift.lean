@@ -1,8 +1,12 @@
 module
 public import TrackReference.WindowBase
+import all TrackReference.WindowBase
 public import TrackReference.WindowRows
+import all TrackReference.WindowRows
 public import TrackReference.WindowCap
+import all TrackReference.WindowCap
 public import TrackMidpoint.Packed
+import all TrackMidpoint.Packed
 @[expose] public section
 
 

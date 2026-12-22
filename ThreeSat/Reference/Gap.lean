@@ -1,7 +1,10 @@
 module
 public import SatResidual
+import all SatResidual
 public import ThreeSat.Reference.Double
+import all ThreeSat.Reference.Double
 public import ThreeSat.Reference.Tensor
+import all ThreeSat.Reference.Tensor
 @[expose] public section
 
 

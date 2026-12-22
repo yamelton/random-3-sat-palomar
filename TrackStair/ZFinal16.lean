@@ -1,7 +1,9 @@
 module
 public import TrackStair.ZMix16
+import all TrackStair.ZMix16
 public meta import TrackStair.ZMix16
 public import TrackSlope.FinalBuild
+import all TrackSlope.FinalBuild
 public meta import TrackSlope.FinalBuild
 @[expose] public section
 

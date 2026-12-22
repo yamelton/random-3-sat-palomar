@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.OrbitMatrixTests
+import all SPAnalysis.OrbitMatrixTests
 public import SPAnalysis.OrbitMatrixSemantics
+import all SPAnalysis.OrbitMatrixSemantics
 public import SPAnalysis.OrbitWeights
+import all SPAnalysis.OrbitWeights
 @[expose] public section
 
 

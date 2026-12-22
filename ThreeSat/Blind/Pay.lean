@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Blind.Maps
+import all ThreeSat.Blind.Maps
 public import ThreeSat.Blind.Product
+import all ThreeSat.Blind.Product
 @[expose] public section
 
 

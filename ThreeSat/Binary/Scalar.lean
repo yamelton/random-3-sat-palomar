@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binary.Average
+import all ThreeSat.Binary.Average
 @[expose] public section
 
 

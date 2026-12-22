@@ -1,5 +1,6 @@
 module
 public import BypassPrice.Charge
+import all BypassPrice.Charge
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Survey.Balance
+import all ThreeSat.Survey.Balance
 public import ThreeSat.Path.Main
+import all ThreeSat.Path.Main
 @[expose] public section
 
 

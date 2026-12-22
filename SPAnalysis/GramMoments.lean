@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.LowSpectralMoments
+import all SPAnalysis.LowSpectralMoments
 public import SPAnalysis.FourierUpdates
+import all SPAnalysis.FourierUpdates
 @[expose] public section
 
 

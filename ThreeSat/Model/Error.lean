@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Combine
+import all ThreeSat.Model.Combine
 @[expose] public section
 
 

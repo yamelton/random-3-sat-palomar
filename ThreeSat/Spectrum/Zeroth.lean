@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Spectrum.Primitive
+import all ThreeSat.Spectrum.Primitive
 @[expose] public section
 
 

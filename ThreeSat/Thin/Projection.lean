@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Thin.Action
+import all ThreeSat.Thin.Action
 public import ThreeSat.Thin.Derivative
+import all ThreeSat.Thin.Derivative
 @[expose] public section
 
 

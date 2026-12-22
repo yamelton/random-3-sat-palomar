@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.PivotForm
+import all SPAnalysis.PivotForm
 public import GlobalAudit.Spectral
+import all GlobalAudit.Spectral
 @[expose] public section
 
 

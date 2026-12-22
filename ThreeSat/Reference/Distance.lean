@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Reference.Kernel
+import all ThreeSat.Reference.Kernel
 public import ThreeSat.Reference.Round
+import all ThreeSat.Reference.Round
 @[expose] public section
 
 

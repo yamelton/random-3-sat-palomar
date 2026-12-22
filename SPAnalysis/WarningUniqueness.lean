@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ProbeLimit
+import all SPAnalysis.ProbeLimit
 @[expose] public section
 
 

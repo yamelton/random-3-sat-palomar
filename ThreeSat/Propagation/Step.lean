@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Propagation.Plan
+import all ThreeSat.Propagation.Plan
 @[expose] public section
 
 

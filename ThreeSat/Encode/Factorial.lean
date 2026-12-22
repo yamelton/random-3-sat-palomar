@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Matching.Limits
+import all ThreeSat.Matching.Limits
 public import ThreeSat.Matching.Ways
+import all ThreeSat.Matching.Ways
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 @[expose] public section
 

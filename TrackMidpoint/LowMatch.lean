@@ -1,5 +1,6 @@
 module
 public import TrackMidpoint.LowTrim
+import all TrackMidpoint.LowTrim
 @[expose] public section
 
 

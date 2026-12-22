@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Cut.Erase
+import all ThreeSat.Cut.Erase
 @[expose] public section
 
 

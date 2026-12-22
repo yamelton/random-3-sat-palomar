@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Info.Compound
+import all ThreeSat.Info.Compound
 public import ThreeSat.Info.Binomial
+import all ThreeSat.Info.Binomial
 @[expose] public section
 
 

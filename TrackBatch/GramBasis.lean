@@ -1,6 +1,8 @@
 module
 public import SatPos
+import all SatPos
 public import ThreeSat.Linear.Split
+import all ThreeSat.Linear.Split
 @[expose] public section
 
 

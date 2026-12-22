@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Linear.Gram
+import all ThreeSat.Linear.Gram
 @[expose] public section
 
 

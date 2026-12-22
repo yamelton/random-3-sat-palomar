@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Forecast
+import all ThreeSat.Model.Forecast
 @[expose] public section
 
 

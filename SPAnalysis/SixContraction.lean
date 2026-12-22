@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.CommonGram
+import all SPAnalysis.CommonGram
 public import SPAnalysis.GramIntegration
+import all SPAnalysis.GramIntegration
 @[expose] public section
 
 

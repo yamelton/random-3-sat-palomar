@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Law.Discrimination
+import all ThreeSat.Law.Discrimination
 public import ThreeSat.Law.Kernels
+import all ThreeSat.Law.Kernels
 @[expose] public section
 
 

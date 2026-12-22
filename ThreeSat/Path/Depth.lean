@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Path.Halves
+import all ThreeSat.Path.Halves
 @[expose] public section
 
 

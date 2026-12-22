@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Analytic.Test
+import all ThreeSat.Analytic.Test
 @[expose] public section
 
 

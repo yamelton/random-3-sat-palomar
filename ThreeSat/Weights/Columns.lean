@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Weights.Samples
+import all ThreeSat.Weights.Samples
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import TrackGrams.HornerProof
+import all TrackGrams.HornerProof
 @[expose] public section
 
 

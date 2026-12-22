@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Queries
+import all ThreeSat.Model.Queries
 @[expose] public section
 
 

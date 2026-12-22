@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.OrbitSecant
+import all SPAnalysis.OrbitSecant
 public import SPAnalysis.MomentQuadratureNodes
+import all SPAnalysis.MomentQuadratureNodes
 public import GlobalAudit.OrbitReference
+import all GlobalAudit.OrbitReference
 @[expose] public section
 
 

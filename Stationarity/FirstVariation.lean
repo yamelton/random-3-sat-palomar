@@ -1,5 +1,6 @@
 module
 public import Stationarity.OneClause
+import all Stationarity.OneClause
 @[expose] public section
 
 

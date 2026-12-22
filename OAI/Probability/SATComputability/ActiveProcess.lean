@@ -2,7 +2,9 @@ module
 /- Adapted from OpenAI's openai/math (Apache-2.0). Changes for Lean 4.24 and
    the selection of lemmas used here are documented in OAI/PORT.md. -/
 public import OAI.Probability.SATComputability.IncidentRates
+import all OAI.Probability.SATComputability.IncidentRates
 public import OAI.Probability.SATComputability.GridBlockLaw
+import all OAI.Probability.SATComputability.GridBlockLaw
 @[expose] public section
 
 

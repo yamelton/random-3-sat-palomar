@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Weak.Change
+import all ThreeSat.Weak.Change
 @[expose] public section
 
 

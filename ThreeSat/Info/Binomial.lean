@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Info.Observation
+import all ThreeSat.Info.Observation
 public import ThreeSat.Upper.Transforms
+import all ThreeSat.Upper.Transforms
 @[expose] public section
 
 

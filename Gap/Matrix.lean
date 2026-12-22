@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Batch.Endpoint
+import all ThreeSat.Batch.Endpoint
 @[expose] public section
 
 

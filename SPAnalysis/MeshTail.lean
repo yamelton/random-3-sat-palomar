@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.FrequencyTail
+import all SPAnalysis.FrequencyTail
 public import SPAnalysis.FourierUpdates
+import all SPAnalysis.FourierUpdates
 @[expose] public section
 
 

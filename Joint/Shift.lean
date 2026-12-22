@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Reference.Table
+import all ThreeSat.Reference.Table
 @[expose] public section
 
 

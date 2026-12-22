@@ -1,5 +1,6 @@
 module
 public import SatPrior
+import all SatPrior
 @[expose] public section
 
 

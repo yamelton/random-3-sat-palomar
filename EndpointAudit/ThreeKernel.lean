@@ -1,5 +1,6 @@
 module
 public import EndpointAudit.Verify
+import all EndpointAudit.Verify
 @[expose] public section
 
 

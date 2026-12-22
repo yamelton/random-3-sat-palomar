@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Sockets
+import all ThreeSat.Matching.Sockets
 @[expose] public section
 
 

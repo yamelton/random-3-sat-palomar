@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Approximation.Column
+import all ThreeSat.Approximation.Column
 public import ThreeSat.Upper.Round
+import all ThreeSat.Upper.Round
 @[expose] public section
 
 

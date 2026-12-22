@@ -1,5 +1,7 @@
 module
+public import CertifiedDecision
 public import EndpointAudit.Verify
+import all EndpointAudit.Verify
 public meta import EndpointAudit.Verify
 @[expose] public section
 
@@ -15,7 +17,7 @@ def trialGuards (r : Trial) : Bool :=
   let w := products (atoms r) (r.k-1)
   (w.all fun p => markGuard p.1) && ok (expectation (products (atoms r) r.k) logCost)
 
-theorem printed_trial_guards : trials.all trialGuards=true := by native_decide
+theorem printed_trial_guards : trials.all trialGuards=true := by record_decision
 
 def meshGuard (j : Nat) : Bool :=
   let u := decayGrid[j]!
@@ -23,6 +25,6 @@ def meshGuard (j : Nat) : Bool :=
   ok (divPos (scale u 4) (add one (mul u u)))
 
 theorem printed_mesh_guards : ok (expNeg (neg (overNat pi 16)))=true ∧
-    ((List.range 1024).all fun i => meshGuard (i+1))=true := by native_decide
+    ((List.range 1024).all fun i => meshGuard (i+1))=true := by record_decision
 
 end SPA

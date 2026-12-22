@@ -1,7 +1,9 @@
 module
 public import Shards.Bridge
+import all Shards.Bridge
 public meta import Shards.Bridge
 public import TrackPower.T061
+import all TrackPower.T061
 public meta import TrackPower.T061
 @[expose] public section
 

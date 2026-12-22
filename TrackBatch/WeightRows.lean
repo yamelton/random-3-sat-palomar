@@ -1,6 +1,8 @@
 module
 public import TrackBatch.WeightPrice
+import all TrackBatch.WeightPrice
 public import TrackBatch.Index
+import all TrackBatch.Index
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import TrackGrams.Score
+import all TrackGrams.Score
 @[expose] public section
 
 

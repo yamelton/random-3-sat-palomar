@@ -1,7 +1,10 @@
 module
 public import SatRoll
+import all SatRoll
 public import ThreeSat.Tint.Round
+import all ThreeSat.Tint.Round
 public import ThreeSat.Radar.Displacement
+import all ThreeSat.Radar.Displacement
 @[expose] public section
 
 open Set Filter Finset Real Metric

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Gain.Extract
+import all ThreeSat.Gain.Extract
 public import ThreeSat.Limits.Subsequence
+import all ThreeSat.Limits.Subsequence
 @[expose] public section
 
 

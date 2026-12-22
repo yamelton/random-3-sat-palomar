@@ -1,5 +1,6 @@
 module
 public import TrackPower.Invoice
+import all TrackPower.Invoice
 @[expose] public section
 
 

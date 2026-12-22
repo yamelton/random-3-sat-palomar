@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.OneInsertion
+import all SPAnalysis.OneInsertion
 public import SPAnalysis.RootRadial
+import all SPAnalysis.RootRadial
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binary.Box
+import all ThreeSat.Binary.Box
 @[expose] public section
 
 

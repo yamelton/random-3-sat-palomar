@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Blind.TwoSigns
+import all ThreeSat.Blind.TwoSigns
 @[expose] public section
 
 

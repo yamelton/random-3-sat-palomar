@@ -1,7 +1,10 @@
 module
 public import Manuscript.Statement
+import all Manuscript.Statement
 public import ThreeSat.Signed
+import all ThreeSat.Signed
 public import ThreeSat.SetModel
+import all ThreeSat.SetModel
 @[expose] public section
 
 

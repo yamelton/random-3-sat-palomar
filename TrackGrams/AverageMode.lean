@@ -1,5 +1,6 @@
 module
 public import TrackGrams.AverageProof
+import all TrackGrams.AverageProof
 @[expose] public section
 
 

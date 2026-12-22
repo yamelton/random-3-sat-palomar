@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Quadrature.Cell
+import all ThreeSat.Quadrature.Cell
 @[expose] public section
 
 

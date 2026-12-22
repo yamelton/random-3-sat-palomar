@@ -1,6 +1,8 @@
 module
 public import TrackBatch.WeightRows
+import all TrackBatch.WeightRows
 public import TrackBatch.Lanes
+import all TrackBatch.Lanes
 @[expose] public section
 
 

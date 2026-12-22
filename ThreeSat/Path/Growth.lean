@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Path.LogGap
+import all ThreeSat.Path.LogGap
 @[expose] public section
 
 

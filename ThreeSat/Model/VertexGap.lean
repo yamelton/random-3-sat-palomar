@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.VertexPublic
+import all ThreeSat.Model.VertexPublic
 @[expose] public section
 
 

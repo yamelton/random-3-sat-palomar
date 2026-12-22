@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Extremum.Adjoint
+import all ThreeSat.Extremum.Adjoint
 public import ThreeSat.Thin.Derivative
+import all ThreeSat.Thin.Derivative
 @[expose] public section
 
 

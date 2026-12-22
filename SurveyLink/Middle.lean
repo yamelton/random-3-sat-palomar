@@ -1,5 +1,6 @@
 module
 public import SurveyLink.Uninformative
+import all SurveyLink.Uninformative
 @[expose] public section
 
 

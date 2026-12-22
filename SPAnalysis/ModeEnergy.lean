@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.GramBound
+import all SPAnalysis.GramBound
 public import SPAnalysis.ModeDamping
+import all SPAnalysis.ModeDamping
 @[expose] public section
 
 

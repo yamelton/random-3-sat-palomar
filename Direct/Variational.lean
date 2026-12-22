@@ -1,7 +1,10 @@
 module
 public import Direct.Attainment
+import all Direct.Attainment
 public import ThreeSat.Signed
+import all ThreeSat.Signed
 public import ThreeSat.Sequences
+import all ThreeSat.Sequences
 @[expose] public section
 
 

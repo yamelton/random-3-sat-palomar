@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Hardy.Pair
+import all ThreeSat.Hardy.Pair
 public import ThreeSat.Polarized.Balance
+import all ThreeSat.Polarized.Balance
 @[expose] public section
 
 

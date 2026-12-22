@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Cavity.Posterior
+import all ThreeSat.Cavity.Posterior
 public import ThreeSat.Law.Decorrelate
+import all ThreeSat.Law.Decorrelate
 @[expose] public section
 
 

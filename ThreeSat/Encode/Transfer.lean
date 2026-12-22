@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Encode.Growth
+import all ThreeSat.Encode.Growth
 public import ThreeSat.Model.Fixed
+import all ThreeSat.Model.Fixed
 @[expose] public section
 
 

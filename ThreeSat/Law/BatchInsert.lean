@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Law.Batch
+import all ThreeSat.Law.Batch
 @[expose] public section
 
 

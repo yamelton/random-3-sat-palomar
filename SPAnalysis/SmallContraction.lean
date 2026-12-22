@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SmallFrame
+import all SPAnalysis.SmallFrame
 public import SPAnalysis.GramIntegration
+import all SPAnalysis.GramIntegration
 @[expose] public section
 
 

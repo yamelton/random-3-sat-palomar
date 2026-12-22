@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.CommonInverse
+import all SPAnalysis.CommonInverse
 public import SPAnalysis.FieldBounds
+import all SPAnalysis.FieldBounds
 @[expose] public section
 
 

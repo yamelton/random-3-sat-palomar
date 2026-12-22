@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Explore.Fault
+import all ThreeSat.Explore.Fault
 public import ThreeSat.Explore.Survive
+import all ThreeSat.Explore.Survive
 public import ThreeSat.Encode.Transfer
+import all ThreeSat.Encode.Transfer
 @[expose] public section
 
 

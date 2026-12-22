@@ -1,5 +1,6 @@
 module
 public import Unified.InversionProofSeed
+import all Unified.InversionProofSeed
 @[expose] public section
 
 /-! The n-th probability kernel power uses n+1 copies of the seed,

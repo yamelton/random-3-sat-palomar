@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.MomentGram
+import all SPAnalysis.MomentGram
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 @[expose] public section
 

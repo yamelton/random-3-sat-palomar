@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.MomentGram
+import all SPAnalysis.MomentGram
 public import SPAnalysis.FieldResponse
+import all SPAnalysis.FieldResponse
 @[expose] public section
 
 

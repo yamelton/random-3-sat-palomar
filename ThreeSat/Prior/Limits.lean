@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Prior.Moment
+import all ThreeSat.Prior.Moment
 public import ThreeSat.Prior.Check
+import all ThreeSat.Prior.Check
 public import ThreeSat.Curvature.Bounds
+import all ThreeSat.Curvature.Bounds
 @[expose] public section
 
 open Set Filter Finset Real Metric

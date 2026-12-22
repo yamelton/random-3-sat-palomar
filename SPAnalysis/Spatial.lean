@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Kernels
+import all SPAnalysis.Kernels
 public import Mathlib.Analysis.SpecialFunctions.Sigmoid
 public import Mathlib.MeasureTheory.Function.JacobianOneDim
 @[expose] public section

@@ -1,6 +1,8 @@
 module
 public import Direct.OptDescent
+import all Direct.OptDescent
 public import Direct.Variational
+import all Direct.Variational
 @[expose] public section
 
 

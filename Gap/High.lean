@@ -1,8 +1,12 @@
 module
 public import Gap.Column
+import all Gap.Column
 public import Gap.Matrix
+import all Gap.Matrix
 public import Gap.Residual
+import all Gap.Residual
 public import SurveyLink.Uninformative
+import all SurveyLink.Uninformative
 @[expose] public section
 
 

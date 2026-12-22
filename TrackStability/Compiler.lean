@@ -1,5 +1,6 @@
 module
 public import TrackStability.Square
+import all TrackStability.Square
 @[expose] public section
 
 

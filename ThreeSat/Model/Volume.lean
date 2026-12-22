@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Law
+import all ThreeSat.Model.Law
 public import ThreeSat.Model.Scaling
+import all ThreeSat.Model.Scaling
 @[expose] public section
 
 

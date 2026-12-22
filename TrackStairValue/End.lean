@@ -1,7 +1,10 @@
 module
 public import TrackStairValue.Spec
+import all TrackStairValue.Spec
 public import TrackStairGrid.Grid
+import all TrackStairGrid.Grid
 public import ThreeSat.Value.End
+import all ThreeSat.Value.End
 @[expose] public section
 
 

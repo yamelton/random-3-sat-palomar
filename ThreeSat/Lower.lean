@@ -1,6 +1,8 @@
 module
 public import ThreeSat.PoissonTransfer
+import all ThreeSat.PoissonTransfer
 public import OAI.Probability.SATComputability.SupercriticalEnergy
+import all OAI.Probability.SATComputability.SupercriticalEnergy
 @[expose] public section
 
 

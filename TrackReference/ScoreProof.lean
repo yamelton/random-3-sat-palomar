@@ -1,6 +1,8 @@
 module
 public import TrackReference.Score
+import all TrackReference.Score
 public import TrackReference.NormProof
+import all TrackReference.NormProof
 @[expose] public section
 
 

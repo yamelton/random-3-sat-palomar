@@ -1,6 +1,8 @@
 module
 public import TrackReference.WindowCodec
+import all TrackReference.WindowCodec
 public import TrackReference.Pivot
+import all TrackReference.Pivot
 @[expose] public section
 
 

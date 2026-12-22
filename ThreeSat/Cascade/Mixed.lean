@@ -1,6 +1,8 @@
 module
 public import SatCondense
+import all SatCondense
 public import ThreeSat.Cascade.High
+import all ThreeSat.Cascade.High
 @[expose] public section
 
 open Set Filter Finset Real Metric

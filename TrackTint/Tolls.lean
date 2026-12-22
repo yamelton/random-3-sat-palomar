@@ -1,5 +1,6 @@
 module
 public import TrackTint.Toll
+import all TrackTint.Toll
 public meta import TrackTint.Toll
 @[expose] public section
 

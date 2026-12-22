@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Approximation.Criterion
+import all ThreeSat.Approximation.Criterion
 public import ThreeSat.Extremum.Close
+import all ThreeSat.Extremum.Close
 @[expose] public section
 
 

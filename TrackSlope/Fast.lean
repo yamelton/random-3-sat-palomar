@@ -1,11 +1,15 @@
 module
 public import TrackSlope.FactorData
+import all TrackSlope.FactorData
 public meta import TrackSlope.FactorData
 public import TrackSlope.GammaData
+import all TrackSlope.GammaData
 public meta import TrackSlope.GammaData
 public import TrackSlope.CatalogData
+import all TrackSlope.CatalogData
 public meta import TrackSlope.CatalogData
 public import TrackSlope.Program
+import all TrackSlope.Program
 public meta import TrackSlope.Program
 @[expose] public section
 

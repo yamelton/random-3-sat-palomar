@@ -1,5 +1,6 @@
 module
 public import TrackStair.Proposals
+import all TrackStair.Proposals
 @[expose] public section
 
 

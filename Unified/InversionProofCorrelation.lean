@@ -1,5 +1,6 @@
 module
 public import Unified.InversionProofFourier
+import all Unified.InversionProofFourier
 @[expose] public section
 
 

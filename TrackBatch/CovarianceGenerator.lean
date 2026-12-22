@@ -1,6 +1,8 @@
 module
 public import TrackBatch.Covariance
+import all TrackBatch.Covariance
 public import TrackBatch.WeightedGenerator
+import all TrackBatch.WeightedGenerator
 @[expose] public section
 
 

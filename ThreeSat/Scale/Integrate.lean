@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Scale.Linearity
+import all ThreeSat.Scale.Linearity
 @[expose] public section
 
 

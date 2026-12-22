@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Ways
+import all ThreeSat.Matching.Ways
 @[expose] public section
 
 

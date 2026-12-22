@@ -1,6 +1,8 @@
 module
 public import SurveyLink.Panel
+import all SurveyLink.Panel
 public import ThreeSat.Stability.Verified
+import all ThreeSat.Stability.Verified
 @[expose] public section
 
 

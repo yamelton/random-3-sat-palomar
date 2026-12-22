@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Thin.Convolution
+import all ThreeSat.Thin.Convolution
 @[expose] public section
 
 

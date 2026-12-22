@@ -1,7 +1,9 @@
 module
 public import TrackGrams.SmallProbe
+import all TrackGrams.SmallProbe
 public meta import TrackGrams.SmallProbe
 public import TrackGrams.SmallBridge
+import all TrackGrams.SmallBridge
 public meta import TrackGrams.SmallBridge
 @[expose] public section
 

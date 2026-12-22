@@ -1,6 +1,8 @@
 module
 public import ThreeSat.MeanSeries
+import all ThreeSat.MeanSeries
 public import ThreeSat.Linear.Gram
+import all ThreeSat.Linear.Gram
 @[expose] public section
 
 

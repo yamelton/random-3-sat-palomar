@@ -1,6 +1,8 @@
 module
 public import TrackMidpoint.ChargeBound
+import all TrackMidpoint.ChargeBound
 public import TrackMidpoint.Vector
+import all TrackMidpoint.Vector
 @[expose] public section
 
 

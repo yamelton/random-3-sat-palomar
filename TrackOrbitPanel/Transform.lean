@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.Coordinate
+import all TrackOrbitPanel.Coordinate
 @[expose] public section
 
 

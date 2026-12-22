@@ -1,6 +1,8 @@
 module
 public import TrackStairGrid.Spec
+import all TrackStairGrid.Spec
 public import ThreeSat.Midpoint.Grid
+import all ThreeSat.Midpoint.Grid
 @[expose] public section
 
 

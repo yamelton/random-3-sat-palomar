@@ -1,7 +1,10 @@
 module
 public import TrackMidpoint.Charge21
+import all TrackMidpoint.Charge21
 public import TrackMidpoint.Move21
+import all TrackMidpoint.Move21
 public import TrackMidpoint.HighDiscount
+import all TrackMidpoint.HighDiscount
 @[expose] public section
 
 

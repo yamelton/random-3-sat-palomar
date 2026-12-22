@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mesh.Fourier
+import all ThreeSat.Mesh.Fourier
 @[expose] public section
 
 

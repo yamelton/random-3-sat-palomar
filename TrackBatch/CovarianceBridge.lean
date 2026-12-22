@@ -1,7 +1,10 @@
 module
 public import TrackBatch.Covariance
+import all TrackBatch.Covariance
 public import TrackBatch.SliceBridge
+import all TrackBatch.SliceBridge
 public import TrackBatch.ProposedCheck
+import all TrackBatch.ProposedCheck
 @[expose] public section
 
 

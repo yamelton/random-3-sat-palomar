@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Network.Loss
+import all ThreeSat.Network.Loss
 public import ThreeSat.Network.Shape
+import all ThreeSat.Network.Shape
 public import ThreeSat.Network.Rebase
+import all ThreeSat.Network.Rebase
 @[expose] public section
 
 

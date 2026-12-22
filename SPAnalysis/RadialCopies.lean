@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.ExpectedRadial
+import all SPAnalysis.ExpectedRadial
 public import SPAnalysis.SpatialCopies
+import all SPAnalysis.SpatialCopies
 @[expose] public section
 
 

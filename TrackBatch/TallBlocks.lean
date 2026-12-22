@@ -1,5 +1,6 @@
 module
 public import TrackBatch.TallGenerator
+import all TrackBatch.TallGenerator
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import BypassShared.Analytic
+import all BypassShared.Analytic
 @[expose] public section
 
 

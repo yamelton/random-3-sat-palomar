@@ -2,6 +2,7 @@ module
 /- Adapted from OpenAI's openai/math (Apache-2.0). Changes for Lean 4.24
    are documented in OAI/PORT.md. -/
 public import OAI.Probability.RandomSAT.Transfer
+import all OAI.Probability.RandomSAT.Transfer
 @[expose] public section
 
 

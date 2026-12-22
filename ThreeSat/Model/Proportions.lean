@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Reversal
+import all ThreeSat.Model.Reversal
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import TrackQuadrature.Header
+import all TrackQuadrature.Header
 public import TrackQuadrature.Damp
+import all TrackQuadrature.Damp
 @[expose] public section
 
 

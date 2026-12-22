@@ -1,5 +1,6 @@
 module
 public import Direct.Exponential
+import all Direct.Exponential
 @[expose] public section
 
 

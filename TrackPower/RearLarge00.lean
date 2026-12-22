@@ -1,7 +1,9 @@
 module
 public import TrackPower.RearBase
+import all TrackPower.RearBase
 public meta import TrackPower.RearBase
 public import TrackPower.Ribbon
+import all TrackPower.Ribbon
 public meta import TrackPower.Ribbon
 @[expose] public section
 

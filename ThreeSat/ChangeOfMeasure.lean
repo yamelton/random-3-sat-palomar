@@ -1,5 +1,6 @@
 module
 public import OAI.Probability.DilutedSpin.FiniteLaw
+import all OAI.Probability.DilutedSpin.FiniteLaw
 @[expose] public section
 
 

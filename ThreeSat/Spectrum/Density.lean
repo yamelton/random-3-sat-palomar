@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mellin.Gram
+import all ThreeSat.Mellin.Gram
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import TrackPower.Blocks
+import all TrackPower.Blocks
 public import TrackMidpoint.Charge
+import all TrackMidpoint.Charge
 @[expose] public section
 
 

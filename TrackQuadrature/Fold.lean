@@ -1,6 +1,8 @@
 module
 public import TrackQuadrature.Dot
+import all TrackQuadrature.Dot
 public import TrackQuadrature.Site
+import all TrackQuadrature.Site
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SatCap
+import all SatCap
 public import ThreeSat.Prior.Budget
+import all ThreeSat.Prior.Budget
 @[expose] public section
 
 open Set Filter Finset Real Metric

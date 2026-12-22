@@ -1,9 +1,12 @@
 module
 public import TrackSlope.MaxQBuild
+import all TrackSlope.MaxQBuild
 public meta import TrackSlope.MaxQBuild
 public import ThreeSat.Windows.B11
+import all ThreeSat.Windows.B11
 public meta import ThreeSat.Windows.B11
 public import TrackPower.Point11
+import all TrackPower.Point11
 public meta import TrackPower.Point11
 @[expose] public section
 

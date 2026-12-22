@@ -1,5 +1,6 @@
 module
 public import Direct.General
+import all Direct.General
 @[expose] public section
 
 

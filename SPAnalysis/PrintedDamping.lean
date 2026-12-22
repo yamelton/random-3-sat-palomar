@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.PrintedColumns
+import all SPAnalysis.PrintedColumns
 @[expose] public section
 
 

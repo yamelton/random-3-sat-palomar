@@ -1,7 +1,10 @@
 module
 public import TrackOrbitPanel.Bands
+import all TrackOrbitPanel.Bands
 public import TrackGrams.Matrix
+import all TrackGrams.Matrix
 public import TrackGrams.PackedProof
+import all TrackGrams.PackedProof
 @[expose] public section
 
 

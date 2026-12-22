@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.FieldBounds
+import all SPAnalysis.FieldBounds
 public import SPAnalysis.FieldModes
+import all SPAnalysis.FieldModes
 public import SPAnalysis.OperatorBridge
+import all SPAnalysis.OperatorBridge
 @[expose] public section
 
 

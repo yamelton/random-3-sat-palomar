@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Extremum.Column
+import all ThreeSat.Extremum.Column
 @[expose] public section
 
 

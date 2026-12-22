@@ -37,7 +37,7 @@ private partial def visit (env : Environment) (modules : Array Name) (n : Name) 
   for d in deps do
     visit env modules d
     if (← get).tainted.contains d then changed := true
-  if deps.contains `Lean.ofReduceBool then
+  if deps.contains `CertifiedDecision.record then
     unless (if let .thmInfo _ := ci then true else false) && ci.levelParams.isEmpty && !changed do
       throwError "Unexpected native proof {n}"
     modify fun s => {s with tests := s.tests.push n, tainted := s.tainted.insert n}
@@ -74,7 +74,7 @@ private partial def group (names : Array Name) : CoreM Bundle := do
     let n := names[0]!
     let .thmInfo info ← getConstInfo n | throwError "Expected theorem {n}"
     let v := info.value
-    unless v.isAppOfArity `of_decide_eq_true 3 && v.appArg!.isAppOfArity `Lean.ofReduceBool 3 do
+    unless v.isAppOfArity `of_decide_eq_true 3 && v.appArg!.isAppOfArity `CertifiedDecision.record 3 do
       throwError "Unexpected native decision {n}"
     let test := v.appArg!.getAppArgs[0]!
     unless test.isConst do throwError "Expected a constant Bool test at {n}"
@@ -157,3 +157,23 @@ def isolate (root condition certificate result code codeSpec : Name) : CoreM Uni
   clean codeSpec
 
 end Isolate
+
+/- Traverse the kernel environment, including temporary declarations that
+   have not been exported. The conversion audit needs both the set of
+   dependencies and the list of axioms. -/
+namespace ReplayDependencies
+
+structure Report where
+  visited : NameSet := {}
+  axioms : Array Name := #[]
+
+partial def collect (n : Name) : ReaderT Environment (StateM Report) Unit := do
+  if (← get).visited.contains n then return
+  modify fun r => { r with visited := r.visited.insert n }
+  let some info := (← read).toKernelEnv.find? n
+    | modify fun r => { r with axioms := r.axioms.push n }
+  if let .axiomInfo _ := info then
+    modify fun r => { r with axioms := r.axioms.push n }
+  for dep in info.getUsedConstantsAsSet do collect dep
+
+end ReplayDependencies

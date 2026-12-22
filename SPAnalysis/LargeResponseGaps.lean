@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.ResponseMetric
+import all SPAnalysis.ResponseMetric
 public import SPAnalysis.FieldResponse
+import all SPAnalysis.FieldResponse
 public import SPAnalysis.InverseCaps
+import all SPAnalysis.InverseCaps
 @[expose] public section
 
 

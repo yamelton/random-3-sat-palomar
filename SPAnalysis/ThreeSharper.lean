@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.AllK
+import all SPAnalysis.AllK
 public import EndpointAudit.ThreeSharperCheck
+import all EndpointAudit.ThreeSharperCheck
 @[expose] public section
 
 

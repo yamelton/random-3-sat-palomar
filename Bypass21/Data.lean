@@ -1,7 +1,9 @@
 module
 public import ThreeSat.Curvature.Columns
+import all ThreeSat.Curvature.Columns
 public meta import ThreeSat.Curvature.Columns
 public import Bypass21.GridData
+import all Bypass21.GridData
 public meta import Bypass21.GridData
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Weak.Full
+import all ThreeSat.Weak.Full
 public import ThreeSat.Survey.Adjust
+import all ThreeSat.Survey.Adjust
 @[expose] public section
 
 

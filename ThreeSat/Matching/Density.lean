@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Matching.Pattern
+import all ThreeSat.Matching.Pattern
 public import ThreeSat.Cavity.Partners
+import all ThreeSat.Cavity.Partners
 @[expose] public section
 
 

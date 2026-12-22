@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.ResidualScalars
+import all SPAnalysis.ResidualScalars
 public import SPAnalysis.ResidualTail
+import all SPAnalysis.ResidualTail
 @[expose] public section
 
 

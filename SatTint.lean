@@ -1,6 +1,8 @@
 module
 public import SatRadar
+import all SatRadar
 public import SatPhase
+import all SatPhase
 @[expose] public section
 
 

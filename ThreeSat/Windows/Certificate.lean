@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Windows.Correct
+import all ThreeSat.Windows.Correct
 public import ThreeSat.Windows.Verify
+import all ThreeSat.Windows.Verify
 public import ThreeSat.Tint.Paid
+import all ThreeSat.Tint.Paid
 @[expose] public section
 
 open Set Filter Finset Real Metric

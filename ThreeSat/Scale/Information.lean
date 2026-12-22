@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Scale.Asymptotic
+import all ThreeSat.Scale.Asymptotic
 public import ThreeSat.Cavity.Increment
+import all ThreeSat.Cavity.Increment
 @[expose] public section
 
 

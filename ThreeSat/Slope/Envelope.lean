@@ -1,6 +1,8 @@
 module
 public import SatSlope
+import all SatSlope
 public import ThreeSat.Tint.Round
+import all ThreeSat.Tint.Round
 @[expose] public section
 
 open Set Filter Finset Real Metric

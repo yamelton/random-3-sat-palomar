@@ -1,7 +1,9 @@
 module
 public import Shards.Bridge
+import all Shards.Bridge
 public meta import Shards.Bridge
 public import TrackMidpoint.RearFees
+import all TrackMidpoint.RearFees
 public meta import TrackMidpoint.RearFees
 @[expose] public section
 

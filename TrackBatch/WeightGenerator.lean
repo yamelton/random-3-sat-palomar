@@ -1,6 +1,8 @@
 module
 public import TrackBatch.WeightBands
+import all TrackBatch.WeightBands
 public import TrackBatch.Proposed
+import all TrackBatch.Proposed
 @[expose] public section
 
 

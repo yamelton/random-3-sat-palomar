@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.CheckedExpNeg
+import all SPAnalysis.CheckedExpNeg
 public import SPAnalysis.Resolvent
+import all SPAnalysis.Resolvent
 @[expose] public section
 
 

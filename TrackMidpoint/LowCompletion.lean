@@ -1,6 +1,8 @@
 module
 public import TrackMidpoint.LowAfter
+import all TrackMidpoint.LowAfter
 public import TrackMidpoint.Wide
+import all TrackMidpoint.Wide
 @[expose] public section
 
 

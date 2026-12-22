@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Polarized.Polynomial
+import all ThreeSat.Polarized.Polynomial
 public import ThreeSat.Polarized.Schur
+import all ThreeSat.Polarized.Schur
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import BypassPrice.Valid
+import all BypassPrice.Valid
 @[expose] public section
 
 

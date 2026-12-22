@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.OrbitGridArith
+import all SPAnalysis.OrbitGridArith
 public import SPAnalysis.OrbitLinearization
+import all SPAnalysis.OrbitLinearization
 public import GlobalAudit.Orbit
+import all GlobalAudit.Orbit
 @[expose] public section
 
 

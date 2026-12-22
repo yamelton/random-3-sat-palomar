@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.OrbitLanes
+import all SPAnalysis.OrbitLanes
 public import GlobalAudit.OrbitReference
+import all GlobalAudit.OrbitReference
 public import Batteries.Tactic.OpenPrivate
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.FiveMetric
+import all SPAnalysis.FiveMetric
 public import SPAnalysis.SixCover
+import all SPAnalysis.SixCover
 @[expose] public section
 
 

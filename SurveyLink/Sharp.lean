@@ -1,5 +1,6 @@
 module
 public import SurveyLink.Probe
+import all SurveyLink.Probe
 @[expose] public section
 
 

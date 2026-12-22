@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Propagation.Shift
+import all ThreeSat.Propagation.Shift
 @[expose] public section
 
 

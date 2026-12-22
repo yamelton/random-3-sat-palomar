@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Enclosure.Algebra
+import all ThreeSat.Enclosure.Algebra
 @[expose] public section
 
 

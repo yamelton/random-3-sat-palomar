@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Weak.Moments
+import all ThreeSat.Weak.Moments
 @[expose] public section
 
 

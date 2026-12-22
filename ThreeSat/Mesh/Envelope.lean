@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mesh.Finite
+import all ThreeSat.Mesh.Finite
 @[expose] public section
 
 

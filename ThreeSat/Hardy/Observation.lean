@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Hardy.Bessel
+import all ThreeSat.Hardy.Bessel
 @[expose] public section
 
 

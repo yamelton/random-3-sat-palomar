@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Permutation
+import all ThreeSat.Matching.Permutation
 @[expose] public section
 
 

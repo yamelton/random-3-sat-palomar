@@ -1,5 +1,7 @@
 module
+public import CertifiedDecision
 public import GlobalAudit
+import all GlobalAudit
 public meta import GlobalAudit
 public import Lean
 @[expose] public section
@@ -7,16 +9,16 @@ public import Lean
 
 namespace SPA.Global
 
-theorem three_entry_and_invariance : certifiedOrbits 3 40 49 = true := by native_decide
-theorem four_entry_and_invariance : certifiedOrbits 4 16 31 = true := by native_decide
+theorem three_entry_and_invariance : certifiedOrbits 3 40 49 = true := by record_decision
+theorem four_entry_and_invariance : certifiedOrbits 4 16 31 = true := by record_decision
 
-theorem three_four_gram_blocks : certifiedBlocks 3 4 = true := by native_decide
-theorem four_sixteen_gram_blocks : certifiedBlocks 4 16 = true := by native_decide
-theorem five_two_gram_blocks : certifiedBlocks 5 2 = true := by native_decide
+theorem three_four_gram_blocks : certifiedBlocks 3 4 = true := by record_decision
+theorem four_sixteen_gram_blocks : certifiedBlocks 4 16 = true := by record_decision
+theorem five_two_gram_blocks : certifiedBlocks 5 2 = true := by record_decision
 
-theorem common_class_finite_checks : (#[5,6,7].all commonInvariance && uniformInvariance) = true := by native_decide
-theorem common_contraction_bases : uniformContraction = true := by native_decide
-theorem large_k_finite_score_bounds : largeKBase = true := by native_decide
+theorem common_class_finite_checks : (#[5,6,7].all commonInvariance && uniformInvariance) = true := by record_decision
+theorem common_contraction_bases : uniformContraction = true := by record_decision
+theorem large_k_finite_score_bounds : largeKBase = true := by record_decision
 
 /-- Exact signed dot products, including non-dyadic coefficients, and
     deliberate failure of both the carry guard and a Schur pivot. -/
@@ -32,6 +34,6 @@ private def arithmeticControls : Bool := Id.run do
     (leastPivot 2 #[one,whole 2,one] zero).isNone &&
     (leastPivot 2 #[whole 2,one,whole 2] one).isSome
 
-theorem signed_products_and_rejection_controls : arithmeticControls = true := by native_decide
+theorem signed_products_and_rejection_controls : arithmeticControls = true := by record_decision
 
 end SPA.Global

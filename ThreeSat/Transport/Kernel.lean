@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Transport.Move
+import all ThreeSat.Transport.Move
 public import ThreeSat.Limits.Envelope
+import all ThreeSat.Limits.Envelope
 @[expose] public section
 
 

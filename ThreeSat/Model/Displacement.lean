@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Model.Readings
+import all ThreeSat.Model.Readings
 public import ThreeSat.Model.PoolLimit
+import all ThreeSat.Model.PoolLimit
 public import ThreeSat.Model.Smooth
+import all ThreeSat.Model.Smooth
 @[expose] public section
 
 

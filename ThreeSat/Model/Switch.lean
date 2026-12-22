@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Couple
+import all ThreeSat.Model.Couple
 public import ThreeSat.Matching.RenameWorld
+import all ThreeSat.Matching.RenameWorld
 @[expose] public section
 
 

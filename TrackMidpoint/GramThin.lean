@@ -1,5 +1,6 @@
 module
 public import TrackMidpoint.GramFast
+import all TrackMidpoint.GramFast
 @[expose] public section
 
 

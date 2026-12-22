@@ -1,9 +1,12 @@
 module
 public import TrackGrams.PanelProof
+import all TrackGrams.PanelProof
 public meta import TrackGrams.PanelProof
 public import TrackGrams.FrameBridge
+import all TrackGrams.FrameBridge
 public meta import TrackGrams.FrameBridge
 public import TrackGrams.Slice
+import all TrackGrams.Slice
 public meta import TrackGrams.Slice
 @[expose] public section
 

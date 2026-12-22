@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Twins
+import all ThreeSat.Survey.Twins
 @[expose] public section
 
 

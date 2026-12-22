@@ -1,7 +1,10 @@
 module
+public import CertifiedDecision
 public import ThreeSat.Batch.Verify
+import all ThreeSat.Batch.Verify
 public meta import ThreeSat.Batch.Verify
 public import ThreeSat.Batch.Samples
+import all ThreeSat.Batch.Samples
 public meta import ThreeSat.Batch.Samples
 @[expose] public section
 
@@ -39,7 +42,7 @@ theorem ready (i : ℕ) (hi : i < positions.size) :
     Ready (posn i) ∧ |readU (Phase.lookup sizes i)| ≤ 9 := by
   have hc : positions.all (fun p => decide
       (p.1 < orders true ∧ p.2 < orders false ∧ Curvature.U p.1 p.2 ≤ 9*10^9)) = true := by
-    native_decide
+    record_decision
   have he := of_decide_eq_true (all_lookup hc hi)
   refine ⟨⟨he.1,he.2.1⟩,?_⟩
   have hx (a : ℕ) (ha : a ≤ 9*10^9) : |readU a| ≤ 9 := by

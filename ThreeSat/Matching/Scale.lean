@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Pattern
+import all ThreeSat.Matching.Pattern
 @[expose] public section
 
 

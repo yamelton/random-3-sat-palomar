@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.FeatureSpace
+import all SPAnalysis.FeatureSpace
 public import SPAnalysis.ProbeLimit
+import all SPAnalysis.ProbeLimit
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 @[expose] public section
 

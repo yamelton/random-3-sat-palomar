@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Upper.Interpolation
+import all ThreeSat.Upper.Interpolation
 @[expose] public section
 
 

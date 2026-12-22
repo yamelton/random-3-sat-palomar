@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SpatialCopies
+import all SPAnalysis.SpatialCopies
 public import SPAnalysis.SingularLimits
+import all SPAnalysis.SingularLimits
 @[expose] public section
 
 

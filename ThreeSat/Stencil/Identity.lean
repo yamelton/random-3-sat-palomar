@@ -1,7 +1,10 @@
 module
+public import CertifiedDecision
 public import ThreeSat.Stencil.Tables
+import all ThreeSat.Stencil.Tables
 public meta import ThreeSat.Stencil.Tables
 public import ThreeSat.Quadrature.Analytic
+import all ThreeSat.Quadrature.Analytic
 public meta import ThreeSat.Quadrature.Analytic
 @[expose] public section
 
@@ -24,13 +27,13 @@ theorem ok (k j : Fin size) :
     ∑ i ∈ range size, entry i j.val * point i ^ k.val =
       if k.val = j.val then common else 0 := by
   revert k j
-  native_decide
+  record_decision
 
 theorem budget : (∑ i ∈ range size, ∑ j ∈ range size, |entry i j|) ≤ 6*common := by
-  native_decide
+  record_decision
 
 theorem common_pos : (0:ℝ) < common := by
-  have h : 0 < common := by native_decide
+  have h : 0 < common := by record_decision
   exact_mod_cast h
 
 def loc (i : ℕ) : ℝ := point i / (240:ℝ)

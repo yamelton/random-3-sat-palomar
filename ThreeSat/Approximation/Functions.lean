@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Approximation.Sequence
+import all ThreeSat.Approximation.Sequence
 public import ThreeSat.Weak.Operator
+import all ThreeSat.Weak.Operator
 @[expose] public section
 
 

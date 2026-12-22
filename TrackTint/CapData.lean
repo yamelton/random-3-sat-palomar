@@ -1,9 +1,12 @@
 module
 public import TrackTint.Caps
+import all TrackTint.Caps
 public meta import TrackTint.Caps
 public import TrackTint.RealData
+import all TrackTint.RealData
 public meta import TrackTint.RealData
 public import TrackTint.Imag20Data
+import all TrackTint.Imag20Data
 public meta import TrackTint.Imag20Data
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Slope.Scale
+import all ThreeSat.Slope.Scale
 public import ThreeSat.Slope.Fixed
+import all ThreeSat.Slope.Fixed
 @[expose] public section
 
 open Set Filter Finset Real Metric

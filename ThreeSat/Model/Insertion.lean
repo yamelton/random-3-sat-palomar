@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Model.Request
+import all ThreeSat.Model.Request
 public import ThreeSat.Matching.Density
+import all ThreeSat.Matching.Density
 public import ThreeSat.Matching.Collision
+import all ThreeSat.Matching.Collision
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.GaussianField
+import all SPAnalysis.GaussianField
 public import SPAnalysis.GaussianComparison
+import all SPAnalysis.GaussianComparison
 public import SPAnalysis.SmallFieldSums
+import all SPAnalysis.SmallFieldSums
 @[expose] public section
 
 

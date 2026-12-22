@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Model.Pins
+import all ThreeSat.Model.Pins
 public import ThreeSat.Cavity.Cap
+import all ThreeSat.Cavity.Cap
 public import ThreeSat.Law.Array
+import all ThreeSat.Law.Array
 @[expose] public section
 
 

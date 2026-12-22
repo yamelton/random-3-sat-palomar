@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Degree.Signs
+import all ThreeSat.Degree.Signs
 @[expose] public section
 
 

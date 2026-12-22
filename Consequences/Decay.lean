@@ -1,5 +1,6 @@
 module
 public import Manuscript.Limits
+import all Manuscript.Limits
 @[expose] public section
 
 

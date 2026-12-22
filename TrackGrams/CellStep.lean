@@ -1,6 +1,8 @@
 module
 public import TrackGrams.Signed
+import all TrackGrams.Signed
 public import TrackGrams.Walk
+import all TrackGrams.Walk
 @[expose] public section
 
 

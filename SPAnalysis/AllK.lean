@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.OrbitOutput
+import all SPAnalysis.OrbitOutput
 @[expose] public section
 
 

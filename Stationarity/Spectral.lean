@@ -1,6 +1,8 @@
 module
 public import Stationarity.Ascent
+import all Stationarity.Ascent
 public import Stationarity.Convex
+import all Stationarity.Convex
 @[expose] public section
 
 

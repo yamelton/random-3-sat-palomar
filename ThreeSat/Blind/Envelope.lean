@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Blind.Geometric
+import all ThreeSat.Blind.Geometric
 @[expose] public section
 
 

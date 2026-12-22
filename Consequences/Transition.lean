@@ -1,6 +1,8 @@
 module
 public import Consequences.Growth
+import all Consequences.Growth
 public import Manuscript.Analytic
+import all Manuscript.Analytic
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.ResponseVariation
+import all SPAnalysis.ResponseVariation
 public import SPAnalysis.ResponseSeries
+import all SPAnalysis.ResponseSeries
 @[expose] public section
 
 

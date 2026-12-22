@@ -1,5 +1,6 @@
 module
 public import TrackGrams.Fourier
+import all TrackGrams.Fourier
 @[expose] public section
 
 

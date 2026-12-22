@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.RationalSeries
+import all SPAnalysis.RationalSeries
 public import SPAnalysis.WarningUniqueness
+import all SPAnalysis.WarningUniqueness
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Weights.Initial
+import all ThreeSat.Weights.Initial
 public import ThreeSat.Mesh.Tensor
+import all ThreeSat.Mesh.Tensor
 public import ThreeSat.Binomial.Basis
+import all ThreeSat.Binomial.Basis
 @[expose] public section
 
 

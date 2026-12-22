@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Packet.Moment
+import all ThreeSat.Packet.Moment
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.OutputSpectrum
+import all SPAnalysis.OutputSpectrum
 public import SPAnalysis.FrequencyBaseline
+import all SPAnalysis.FrequencyBaseline
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Cut.Population
+import all ThreeSat.Cut.Population
 public import ThreeSat.Law.Marginal
+import all ThreeSat.Law.Marginal
 @[expose] public section
 
 

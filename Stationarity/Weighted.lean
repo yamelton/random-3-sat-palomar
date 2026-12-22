@@ -1,5 +1,6 @@
 module
 public import Stationarity.TwoSigns
+import all Stationarity.TwoSigns
 @[expose] public section
 
 

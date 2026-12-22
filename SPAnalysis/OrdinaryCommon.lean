@@ -1,8 +1,12 @@
 module
 public import SPAnalysis.CompactCarriers
+import all SPAnalysis.CompactCarriers
 public import SPAnalysis.CommonInvariance
+import all SPAnalysis.CommonInvariance
 public import SPAnalysis.SevenInvariance
+import all SPAnalysis.SevenInvariance
 public import SPAnalysis.ScoreGain
+import all SPAnalysis.ScoreGain
 @[expose] public section
 
 

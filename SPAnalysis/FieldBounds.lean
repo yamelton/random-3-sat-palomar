@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.Inverse
+import all SPAnalysis.Inverse
 public import SPAnalysis.Score
+import all SPAnalysis.Score
 @[expose] public section
 
 

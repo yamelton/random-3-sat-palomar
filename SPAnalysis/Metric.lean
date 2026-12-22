@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Score
+import all SPAnalysis.Score
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction
 @[expose] public section
 

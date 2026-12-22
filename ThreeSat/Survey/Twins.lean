@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Decide
+import all ThreeSat.Survey.Decide
 @[expose] public section
 
 

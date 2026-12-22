@@ -1,7 +1,10 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.OrbitRows
+import all SPAnalysis.OrbitRows
 public meta import SPAnalysis.OrbitRows
 public import SPAnalysis.OrbitSecant
+import all SPAnalysis.OrbitSecant
 public meta import SPAnalysis.OrbitSecant
 @[expose] public section
 
@@ -51,7 +54,7 @@ private theorem dirac_row (vs : Array ℕ) (i : ℕ) (hi : i < vs.size) :
 
 theorem start_contains : MomentBox startBox initial := by
   intro i hi
-  have sz : orders.size=64 := by native_decide
+  have sz : orders.size=64 := by record_decision
   exact dirac_row orders i (by simpa only [sz] using hi)
 
 private theorem extract_bind {a : Option α} {g : α → Option β} {v : β}
@@ -127,9 +130,9 @@ theorem orbit_trace {M : OrbitMatrices} {d : Domain} {r : OrbitResult}
     simp only [below,Bool.and_eq_true,decide_eq_true_eq] at pass; omega
   have vp : 0≤v.hi := by
     by_cases h : d.k=3
-    · simpa only [v,if_pos h] using (show 0≤(rat 6 (10^7)).hi by native_decide)
-    · simpa only [v,if_neg h] using (show 0≤(rat 19 (10^7)).hi by native_decide)
-  refine ⟨full,iv,pair.snd,first,low v _ vp g1,?_,low (rat 1 (10^8)) _ (by native_decide) gfinal⟩
+    · simpa only [v,if_pos h] using (show 0≤(rat 6 (10^7)).hi by record_decision)
+    · simpa only [v,if_neg h] using (show 0≤(rat 19 (10^7)).hi by record_decision)
+  refine ⟨full,iv,pair.snd,first,low v _ vp g1,?_,low (rat 1 (10^8)) _ (by record_decision) gfinal⟩
   exact last
 
 end

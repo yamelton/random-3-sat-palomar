@@ -1,5 +1,6 @@
 module
 public import TrackPower.Moments
+import all TrackPower.Moments
 @[expose] public section
 
 

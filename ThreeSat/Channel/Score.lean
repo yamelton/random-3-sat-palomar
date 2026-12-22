@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Channel.Weak
+import all ThreeSat.Channel.Weak
 @[expose] public section
 
 

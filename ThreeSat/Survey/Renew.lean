@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Wave
+import all ThreeSat.Survey.Wave
 @[expose] public section
 
 

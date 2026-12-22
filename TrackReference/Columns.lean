@@ -1,8 +1,12 @@
 module
 public import TrackReference.Grid
+import all TrackReference.Grid
 public import TrackReference.Scatter
+import all TrackReference.Scatter
 public import TrackReference.Proposals
+import all TrackReference.Proposals
 public import TrackReference.StatesMeta
+import all TrackReference.StatesMeta
 @[expose] public section
 
 

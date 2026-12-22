@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.DensityPanels
+import all SPAnalysis.DensityPanels
 public import SPAnalysis.CompactLaws
+import all SPAnalysis.CompactLaws
 public import Mathlib.MeasureTheory.Measure.Portmanteau
 @[expose] public section
 

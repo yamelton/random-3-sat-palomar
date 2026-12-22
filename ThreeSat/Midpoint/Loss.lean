@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Midpoint.Omission
+import all ThreeSat.Midpoint.Omission
 public import ThreeSat.Midpoint.Toll
+import all ThreeSat.Midpoint.Toll
 @[expose] public section
 
 open Set Filter Finset Real Metric

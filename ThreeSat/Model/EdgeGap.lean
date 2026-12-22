@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.EdgePublic
+import all ThreeSat.Model.EdgePublic
 @[expose] public section
 
 

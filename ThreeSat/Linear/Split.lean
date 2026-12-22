@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Linear.Dot
+import all ThreeSat.Linear.Dot
 @[expose] public section
 
 

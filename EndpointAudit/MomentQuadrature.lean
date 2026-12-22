@@ -1,6 +1,8 @@
 module
 public import EndpointAudit.SiteQuadrature
+import all EndpointAudit.SiteQuadrature
 public import GlobalAudit.GramData
+import all GlobalAudit.GramData
 @[expose] public section
 
 

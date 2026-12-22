@@ -1,7 +1,10 @@
 module
 public import SatPacket
+import all SatPacket
 public import SatGrid
+import all SatGrid
 public import SatPos
+import all SatPos
 @[expose] public section
 
 

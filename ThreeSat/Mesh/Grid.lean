@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mesh.Sum
+import all ThreeSat.Mesh.Sum
 @[expose] public section
 
 

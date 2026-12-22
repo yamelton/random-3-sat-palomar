@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.FiniteMesh
+import all SPAnalysis.FiniteMesh
 public import SPAnalysis.MomentGridError
+import all SPAnalysis.MomentGridError
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.MomentPoisson
+import all SPAnalysis.MomentPoisson
 public import SPAnalysis.PoissonCopies
+import all SPAnalysis.PoissonCopies
 @[expose] public section
 
 

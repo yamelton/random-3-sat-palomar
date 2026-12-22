@@ -1,8 +1,12 @@
 module
 public import SPAnalysis.OrbitLow
+import all SPAnalysis.OrbitLow
 public import SPAnalysis.OrbitMeshTail
+import all SPAnalysis.OrbitMeshTail
 public import SPAnalysis.OrbitImageTrace
+import all SPAnalysis.OrbitImageTrace
 public import SPAnalysis.OrbitToTheorem
+import all SPAnalysis.OrbitToTheorem
 @[expose] public section
 
 

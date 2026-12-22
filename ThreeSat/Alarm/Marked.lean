@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Alarm.Factor
+import all ThreeSat.Alarm.Factor
 @[expose] public section
 
 

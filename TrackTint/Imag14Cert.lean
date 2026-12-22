@@ -1,9 +1,12 @@
 module
 public import TrackTint.Compiler
+import all TrackTint.Compiler
 public meta import TrackTint.Compiler
 public import TrackTint.Inputs
+import all TrackTint.Inputs
 public meta import TrackTint.Inputs
 public import TrackTint.Imag14Data
+import all TrackTint.Imag14Data
 public meta import TrackTint.Imag14Data
 @[expose] public section
 

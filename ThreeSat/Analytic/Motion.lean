@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Mesh.Test
+import all ThreeSat.Mesh.Test
 public import ThreeSat.Coordinate.Height
+import all ThreeSat.Coordinate.Height
 @[expose] public section
 
 

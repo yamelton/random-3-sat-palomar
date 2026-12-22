@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Stability.Rates
+import all ThreeSat.Stability.Rates
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.SiteQuadratureNodes
+import all SPAnalysis.SiteQuadratureNodes
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Polarized.Comparison
+import all ThreeSat.Polarized.Comparison
 @[expose] public section
 
 

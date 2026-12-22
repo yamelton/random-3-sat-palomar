@@ -1,8 +1,12 @@
 module
 public import TrackSlope.Fast
+import all TrackSlope.Fast
 public import TrackSlope.GridCert
+import all TrackSlope.GridCert
 public import TrackSlope.GammaCert
+import all TrackSlope.GammaCert
 public import TrackSlope.CatalogCert
+import all TrackSlope.CatalogCert
 @[expose] public section
 
 

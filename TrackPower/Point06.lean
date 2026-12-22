@@ -1,7 +1,9 @@
 module
 public import TrackPower.PointData
+import all TrackPower.PointData
 public meta import TrackPower.PointData
 public import TrackReference.W06
+import all TrackReference.W06
 public meta import TrackReference.W06
 @[expose] public section
 

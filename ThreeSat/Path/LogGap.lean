@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Path.Combined
+import all ThreeSat.Path.Combined
 @[expose] public section
 
 

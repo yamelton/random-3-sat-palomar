@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Profile.Regular
+import all ThreeSat.Profile.Regular
 @[expose] public section
 
 

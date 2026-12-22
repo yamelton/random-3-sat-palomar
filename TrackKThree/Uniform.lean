@@ -1,7 +1,9 @@
 module
 public import TrackKThree.Pivot
+import all TrackKThree.Pivot
 public meta import TrackKThree.Pivot
 public import SurveyLink.Window
+import all SurveyLink.Window
 public meta import SurveyLink.Window
 @[expose] public section
 

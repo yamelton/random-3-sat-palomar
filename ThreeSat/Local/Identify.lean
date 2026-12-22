@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Local.Twin
+import all ThreeSat.Local.Twin
 @[expose] public section
 
 

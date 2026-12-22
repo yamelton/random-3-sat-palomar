@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Law.Measure
+import all ThreeSat.Law.Measure
 @[expose] public section
 
 

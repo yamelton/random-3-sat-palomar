@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.KernelIntegrals
+import all SPAnalysis.KernelIntegrals
 public import SPAnalysis.SiteTail
+import all SPAnalysis.SiteTail
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 @[expose] public section
 

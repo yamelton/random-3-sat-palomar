@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.SpectralCell
+import all SPAnalysis.SpectralCell
 public import SPAnalysis.FeatureCellAverages
+import all SPAnalysis.FeatureCellAverages
 public import SPAnalysis.CoefficientMeasure
+import all SPAnalysis.CoefficientMeasure
 @[expose] public section
 
 

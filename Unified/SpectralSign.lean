@@ -1,5 +1,6 @@
 module
 public import Unified.SpectralInsert
+import all Unified.SpectralInsert
 @[expose] public section
 
 

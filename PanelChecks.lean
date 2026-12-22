@@ -1,6 +1,8 @@
 module
+public import CertifiedDecision
 public import Lean
 public import EndpointAudit.Inputs
+import all EndpointAudit.Inputs
 public meta import EndpointAudit.Inputs
 public section
 
@@ -669,7 +671,7 @@ def check (k : Nat) : Except String Bool := do
       trialHits := trialHits+1
   return trialHits == (if k == 4 then 1 else 0)
 
-theorem all_three_panel_anchors : (check 3).toOption = some true := by native_decide
-theorem all_four_panel_anchors_and_printed_trial : (check 4).toOption = some true := by native_decide
+theorem all_three_panel_anchors : (check 3).toOption = some true := by record_decision
+theorem all_four_panel_anchors_and_printed_trial : (check 4).toOption = some true := by record_decision
 
 end PanelChecks

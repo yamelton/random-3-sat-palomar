@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Weak.Compact
+import all ThreeSat.Weak.Compact
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import EndpointAudit.Inputs
+import all EndpointAudit.Inputs
 @[expose] public section
 
 

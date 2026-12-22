@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Sequences
+import all ThreeSat.Sequences
 @[expose] public section
 
 

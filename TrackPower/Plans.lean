@@ -1,7 +1,9 @@
 module
 public import TrackPower.Programs
+import all TrackPower.Programs
 public meta import TrackPower.Programs
 public import TrackMidpoint.Inputs
+import all TrackMidpoint.Inputs
 public meta import TrackMidpoint.Inputs
 @[expose] public section
 

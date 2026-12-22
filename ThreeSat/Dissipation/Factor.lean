@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Dissipation.Deletion
+import all ThreeSat.Dissipation.Deletion
 @[expose] public section
 
 

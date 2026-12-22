@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.QuickRun
+import all TrackOrbitPanel.QuickRun
 public meta import TrackOrbitPanel.QuickRun
 @[expose] public section
 

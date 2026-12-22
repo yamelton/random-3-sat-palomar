@@ -1,7 +1,10 @@
 module
 public import TrackMidpoint.LowWord
+import all TrackMidpoint.LowWord
 public import TrackMidpoint.LowAggregate
+import all TrackMidpoint.LowAggregate
 public import TrackPower.Window
+import all TrackPower.Window
 @[expose] public section
 
 

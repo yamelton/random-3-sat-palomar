@@ -1,6 +1,8 @@
 module
 public import SatHigh
+import all SatHigh
 public import ThreeSat.Limit.Full
+import all ThreeSat.Limit.Full
 @[expose] public section
 
 open Set Filter Finset Real Metric

@@ -1,7 +1,10 @@
 module
 public import TrackTint.Bounds
+import all TrackTint.Bounds
 public import TrackTint.Panel
+import all TrackTint.Panel
 public import SatPrice
+import all SatPrice
 @[expose] public section
 
 

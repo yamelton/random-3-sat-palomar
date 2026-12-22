@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.Intervals
+import all SPAnalysis.Intervals
 public import SPAnalysis.Binomial
+import all SPAnalysis.Binomial
 public import EndpointAudit.ThreeKernel
+import all EndpointAudit.ThreeKernel
 @[expose] public section
 
 

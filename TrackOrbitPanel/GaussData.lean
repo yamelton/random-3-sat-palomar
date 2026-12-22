@@ -1,7 +1,9 @@
 module
 public import TrackOrbitPanel.Bands
+import all TrackOrbitPanel.Bands
 public meta import TrackOrbitPanel.Bands
 public import TrackOrbitPanel.ScalarData
+import all TrackOrbitPanel.ScalarData
 public meta import TrackOrbitPanel.ScalarData
 @[expose] public section
 

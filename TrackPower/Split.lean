@@ -1,5 +1,6 @@
 module
 public import TrackPower.Pass
+import all TrackPower.Pass
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Analytic.Derivative
+import all ThreeSat.Analytic.Derivative
 public import ThreeSat.Coordinate.Tighter
+import all ThreeSat.Coordinate.Tighter
 @[expose] public section
 
 

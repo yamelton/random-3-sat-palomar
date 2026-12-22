@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Mellin.Gram
+import all ThreeSat.Mellin.Gram
 public import ThreeSat.Mellin.Field
+import all ThreeSat.Mellin.Field
 @[expose] public section
 
 

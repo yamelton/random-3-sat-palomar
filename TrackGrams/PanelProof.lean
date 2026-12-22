@@ -1,5 +1,6 @@
 module
 public import TrackGrams.Panel
+import all TrackGrams.Panel
 @[expose] public section
 
 

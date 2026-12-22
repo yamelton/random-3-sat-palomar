@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Packet.Domain
+import all ThreeSat.Packet.Domain
 public import ThreeSat.Coordinate.Height
+import all ThreeSat.Coordinate.Height
 @[expose] public section
 
 

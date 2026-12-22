@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Gain.Clause
+import all ThreeSat.Gain.Clause
 public import ThreeSat.Upper.Bound
+import all ThreeSat.Upper.Bound
 @[expose] public section
 
 

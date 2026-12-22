@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Law.Continuity
+import all ThreeSat.Law.Continuity
 @[expose] public section
 
 

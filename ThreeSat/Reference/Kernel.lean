@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Reference.GapData
+import all ThreeSat.Reference.GapData
 public import ThreeSat.FixedLog.Average
+import all ThreeSat.FixedLog.Average
 @[expose] public section
 
 

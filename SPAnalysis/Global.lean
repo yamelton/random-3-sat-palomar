@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.Statement
+import all SPAnalysis.Statement
 public import SPAnalysis.VariationalPanel
+import all SPAnalysis.VariationalPanel
 @[expose] public section
 
 

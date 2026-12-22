@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Cascade.Gram
+import all ThreeSat.Cascade.Gram
 @[expose] public section
 
 open Set Filter Finset Real Metric

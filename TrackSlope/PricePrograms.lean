@@ -1,7 +1,9 @@
 module
 public import TrackSlope.PriceSegments
+import all TrackSlope.PriceSegments
 public meta import TrackSlope.PriceSegments
 public import TrackSlope.PriceCert
+import all TrackSlope.PriceCert
 public meta import TrackSlope.PriceCert
 @[expose] public section
 

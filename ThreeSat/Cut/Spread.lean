@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Cut.Renew
+import all ThreeSat.Cut.Renew
 @[expose] public section
 
 

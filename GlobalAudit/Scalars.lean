@@ -1,5 +1,6 @@
 module
 public import EndpointAudit.ThreeKernel
+import all EndpointAudit.ThreeKernel
 @[expose] public section
 
 

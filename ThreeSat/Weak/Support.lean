@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Weak.Coordinates
+import all ThreeSat.Weak.Coordinates
 public import ThreeSat.Tree.Decay
+import all ThreeSat.Tree.Decay
 @[expose] public section
 
 

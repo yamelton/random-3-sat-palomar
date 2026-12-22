@@ -2,7 +2,9 @@ module
 /- Adapted from OpenAI's openai/math (Apache-2.0). Changes for Lean 4.24 and
    the selection of lemmas used here are documented in OAI/PORT.md. -/
 public import OAI.Probability.SATComputability.CandidateEnergy
+import all OAI.Probability.SATComputability.CandidateEnergy
 public import OAI.Probability.SATComputability.DeletionScaling
+import all OAI.Probability.SATComputability.DeletionScaling
 @[expose] public section
 
 

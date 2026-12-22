@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Blind.Merge
+import all ThreeSat.Blind.Merge
 @[expose] public section
 
 

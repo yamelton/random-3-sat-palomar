@@ -1,6 +1,8 @@
 module
 public import TrackMidpoint.Lanes
+import all TrackMidpoint.Lanes
 public import TrackBatch.Gram
+import all TrackBatch.Gram
 public import Mathlib.Algebra.BigOperators.Intervals
 @[expose] public section
 

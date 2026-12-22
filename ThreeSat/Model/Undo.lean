@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Distinguish
+import all ThreeSat.Model.Distinguish
 public import ThreeSat.Model.Avoid
+import all ThreeSat.Model.Avoid
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.RadialReciprocity
+import all SPAnalysis.RadialReciprocity
 public import SPAnalysis.ModeSeries
+import all SPAnalysis.ModeSeries
 @[expose] public section
 
 

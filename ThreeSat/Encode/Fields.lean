@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Encode.Publish
+import all ThreeSat.Encode.Publish
 @[expose] public section
 
 

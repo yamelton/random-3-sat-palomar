@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Matching.Batch
+import all ThreeSat.Matching.Batch
 public import ThreeSat.Law.Uniform
+import all ThreeSat.Law.Uniform
 @[expose] public section
 
 

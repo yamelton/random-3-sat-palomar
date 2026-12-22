@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mesh.Density
+import all ThreeSat.Mesh.Density
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Stencil.Recover
+import all ThreeSat.Stencil.Recover
 @[expose] public section
 
 

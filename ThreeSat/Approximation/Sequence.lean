@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Approximation.Pool
+import all ThreeSat.Approximation.Pool
 public import ThreeSat.Approximation.Site
+import all ThreeSat.Approximation.Site
 public import ThreeSat.Limits.Subsequence
+import all ThreeSat.Limits.Subsequence
 @[expose] public section
 
 

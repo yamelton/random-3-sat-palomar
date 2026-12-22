@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Upper.Moments
+import all ThreeSat.Upper.Moments
 @[expose] public section
 
 

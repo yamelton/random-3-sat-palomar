@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.OrbitTaylor
+import all SPAnalysis.OrbitTaylor
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Linarith
 @[expose] public section

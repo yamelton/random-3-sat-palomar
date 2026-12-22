@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SignLog
+import all SPAnalysis.SignLog
 public import SPAnalysis.FeatureSpace
+import all SPAnalysis.FeatureSpace
 @[expose] public section
 
 

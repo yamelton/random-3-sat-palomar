@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Reference.Measure
+import all ThreeSat.Reference.Measure
 public import ThreeSat.Reference.Distribution
+import all ThreeSat.Reference.Distribution
 @[expose] public section
 
 

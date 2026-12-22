@@ -1,6 +1,8 @@
 module
 public import TrackSlope.PriceData
+import all TrackSlope.PriceData
 public import TrackPower.Parts
+import all TrackPower.Parts
 @[expose] public section
 
 

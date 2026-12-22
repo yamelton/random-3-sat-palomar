@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Scale.Shift
+import all ThreeSat.Scale.Shift
 public import ThreeSat.Scale.Differentiation
+import all ThreeSat.Scale.Differentiation
 public import ThreeSat.Scale.Concentration
+import all ThreeSat.Scale.Concentration
 @[expose] public section
 
 

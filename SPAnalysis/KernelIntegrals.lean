@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Spatial
+import all SPAnalysis.Spatial
 public import Mathlib.Analysis.Fourier.Inversion
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv

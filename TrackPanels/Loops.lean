@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.SmallFrame
+import all SPAnalysis.SmallFrame
 @[expose] public section
 
 

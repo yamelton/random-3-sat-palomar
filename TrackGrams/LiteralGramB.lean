@@ -1,7 +1,9 @@
 module
 public import TrackGrams.SeedCheck
+import all TrackGrams.SeedCheck
 public meta import TrackGrams.SeedCheck
 public import TrackGrams.GramSeeds
+import all TrackGrams.GramSeeds
 public meta import TrackGrams.GramSeeds
 @[expose] public section
 

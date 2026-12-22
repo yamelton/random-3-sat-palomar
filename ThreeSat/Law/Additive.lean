@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Law.Drift
+import all ThreeSat.Law.Drift
 public import ThreeSat.Law.BatchCost
+import all ThreeSat.Law.BatchCost
 @[expose] public section
 
 

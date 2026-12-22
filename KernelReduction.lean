@@ -1,5 +1,6 @@
 module
 public import Reduction
+import all Reduction
 public meta import Reduction
 @[expose] public section
 
@@ -155,7 +156,7 @@ def run (env : Environment) (tests : List Name) : IO State := do
     throw <| IO.userError "Unexpected set of tests with well-founded recursion"
   let (_,s) ← (init *> tests.forM prove).run {env}
   for n in tests do
-    let (_,deps) := ((CollectAxioms.collect (target n)).run s.env).run {}
+    let (_,deps) := ((ReplayDependencies.collect (target n)).run s.env).run {}
     for a in deps.axioms do
       unless [`propext,`Classical.choice,`Quot.sound].contains a do
         throw <| IO.userError s!"Unexpected axiom {a} in the proof for {n}"
@@ -250,7 +251,7 @@ partial def combine (e : Expr) (dict : NameMap Expr) : IO Expr := do
   return proof
 
 def validate (env : Environment) (n : Name) : IO Unit := do
-  let (_, report) := ((CollectAxioms.collect n).run env).run {}
+  let (_, report) := ((ReplayDependencies.collect n).run env).run {}
   IO.println s!"Direct proof {n} depends on {report.axioms}"
   for a in report.axioms do
     unless [`propext,`Classical.choice,`Quot.sound].contains a do
@@ -265,7 +266,7 @@ def nativeProofs (rest : List Name) : CoreM (NameMap Expr) := do
   for n in report.tests do
     let .thmInfo info ← getConstInfo n | throwError "Expected theorem {n}"
     let v := info.value
-    unless v.isAppOfArity `of_decide_eq_true 3 && v.appArg!.isAppOfArity `Lean.ofReduceBool 3 do
+    unless v.isAppOfArity `of_decide_eq_true 3 && v.appArg!.isAppOfArity `CertifiedDecision.record 3 do
       throwError "Unexpected native proof {n}"
     let test := v.appArg!.getAppArgs[0]!
     let .const t [] := test | throwError "Not a closed test in {n}"

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Encode.Sparse
+import all ThreeSat.Encode.Sparse
 public import ThreeSat.Matching.Multiplicity
+import all ThreeSat.Matching.Multiplicity
 @[expose] public section
 
 

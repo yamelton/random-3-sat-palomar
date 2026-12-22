@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Batch.Certificate
+import all ThreeSat.Batch.Certificate
 @[expose] public section
 
 

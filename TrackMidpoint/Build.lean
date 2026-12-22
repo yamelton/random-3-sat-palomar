@@ -1,5 +1,6 @@
 module
 public import TrackMidpoint.Rows
+import all TrackMidpoint.Rows
 public import Lean
 @[expose] public section
 

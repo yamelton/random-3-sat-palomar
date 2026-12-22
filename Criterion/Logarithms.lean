@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Signed
+import all ThreeSat.Signed
 public import SurveyLink.Score
+import all SurveyLink.Score
 public import SPAnalysis.SiteSeries
+import all SPAnalysis.SiteSeries
 @[expose] public section
 
 

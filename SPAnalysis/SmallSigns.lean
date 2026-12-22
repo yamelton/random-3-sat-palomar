@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.ThreeLeft
+import all SPAnalysis.ThreeLeft
 public import SPAnalysis.FourLeft
+import all SPAnalysis.FourLeft
 public import SPAnalysis.SmallRegions
+import all SPAnalysis.SmallRegions
 @[expose] public section
 
 

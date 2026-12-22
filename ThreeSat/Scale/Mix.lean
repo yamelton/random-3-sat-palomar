@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Scale.Integrate
+import all ThreeSat.Scale.Integrate
 @[expose] public section
 
 

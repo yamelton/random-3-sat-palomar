@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Scale.Rate
+import all ThreeSat.Scale.Rate
 @[expose] public section
 
 

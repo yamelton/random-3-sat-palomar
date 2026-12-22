@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ThreeResidual
+import all SPAnalysis.ThreeResidual
 @[expose] public section
 
 

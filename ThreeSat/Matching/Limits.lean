@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Scale
+import all ThreeSat.Matching.Scale
 @[expose] public section
 
 

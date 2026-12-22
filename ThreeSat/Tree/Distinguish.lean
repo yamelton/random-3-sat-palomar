@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Tree.Mixture
+import all ThreeSat.Tree.Mixture
 public import ThreeSat.MeanSeries
+import all ThreeSat.MeanSeries
 @[expose] public section
 
 

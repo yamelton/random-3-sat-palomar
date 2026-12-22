@@ -1,7 +1,9 @@
 module
 public import TrackGrams.Data
+import all TrackGrams.Data
 public meta import TrackGrams.Data
 public import TrackGrams.Accessibility
+import all TrackGrams.Accessibility
 public meta import TrackGrams.Accessibility
 @[expose] public section
 

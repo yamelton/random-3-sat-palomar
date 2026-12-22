@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Polarized.Kernel
+import all ThreeSat.Polarized.Kernel
 @[expose] public section
 
 

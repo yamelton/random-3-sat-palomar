@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Network.Point
+import all ThreeSat.Network.Point
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Tree.Process
+import all ThreeSat.Tree.Process
 public import SPAnalysis.Update
+import all SPAnalysis.Update
 @[expose] public section
 
 

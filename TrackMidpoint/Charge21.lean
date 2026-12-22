@@ -1,6 +1,8 @@
 module
 public import TrackMidpoint.Grid21
+import all TrackMidpoint.Grid21
 public import ThreeSat.Curvature.Bounds
+import all ThreeSat.Curvature.Bounds
 @[expose] public section
 
 

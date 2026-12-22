@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Blind.Function
+import all ThreeSat.Blind.Function
 @[expose] public section
 
 

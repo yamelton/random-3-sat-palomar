@@ -1,5 +1,6 @@
 module
 public import Joint.Agreement
+import all Joint.Agreement
 @[expose] public section
 
 

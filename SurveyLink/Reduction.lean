@@ -1,6 +1,8 @@
 module
 public import SurveyLink.Zero
+import all SurveyLink.Zero
 public import ThreeSat.Encode.Criterion
+import all ThreeSat.Encode.Criterion
 @[expose] public section
 
 

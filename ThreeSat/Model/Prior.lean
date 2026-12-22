@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Selection
+import all ThreeSat.Model.Selection
 @[expose] public section
 
 

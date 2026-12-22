@@ -1,5 +1,6 @@
 module
 public import TrackSlope.QuickBase
+import all TrackSlope.QuickBase
 @[expose] public section
 
 

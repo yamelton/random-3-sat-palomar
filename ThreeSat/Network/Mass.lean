@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Network.Finite
+import all ThreeSat.Network.Finite
 @[expose] public section
 
 

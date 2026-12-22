@@ -1,5 +1,6 @@
 module
 public import TrackQuadrature.Circuit
+import all TrackQuadrature.Circuit
 @[expose] public section
 
 

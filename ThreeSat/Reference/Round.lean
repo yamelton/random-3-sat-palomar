@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Reference.Gap
+import all ThreeSat.Reference.Gap
 public import ThreeSat.Reference.GapData
+import all ThreeSat.Reference.GapData
 public import ThreeSat.Reference.Value
+import all ThreeSat.Reference.Value
 @[expose] public section
 
 

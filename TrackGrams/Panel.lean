@@ -1,8 +1,12 @@
 module
 public import TrackPanels.Proofs
+import all TrackPanels.Proofs
 public import TrackOrbitPanel.SegmentData
+import all TrackOrbitPanel.SegmentData
 public import TrackGrams.CellBound
+import all TrackGrams.CellBound
 public import TrackGrams.Table
+import all TrackGrams.Table
 @[expose] public section
 
 

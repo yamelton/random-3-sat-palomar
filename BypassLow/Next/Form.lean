@@ -1,6 +1,8 @@
 module
 public import BypassLow.Next.Schur
+import all BypassLow.Next.Schur
 public import ThreeSat.Polarized.Cost
+import all ThreeSat.Polarized.Cost
 @[expose] public section
 
 

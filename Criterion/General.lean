@@ -1,5 +1,6 @@
 module
 public import Criterion.Statement
+import all Criterion.Statement
 @[expose] public section
 
 

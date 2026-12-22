@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Explore.Job
+import all ThreeSat.Explore.Job
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
 public import TrackStair.Proof
+import all TrackStair.Proof
 public import TrackPower.TallyGen
+import all TrackPower.TallyGen
 public import TrackSlope.Fragments
+import all TrackSlope.Fragments
 @[expose] public section
 
 

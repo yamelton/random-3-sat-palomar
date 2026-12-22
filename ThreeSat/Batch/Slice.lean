@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Batch.Aggregate
+import all ThreeSat.Batch.Aggregate
 @[expose] public section
 
 

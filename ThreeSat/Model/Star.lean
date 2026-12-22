@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Group
+import all ThreeSat.Model.Group
 @[expose] public section
 
 

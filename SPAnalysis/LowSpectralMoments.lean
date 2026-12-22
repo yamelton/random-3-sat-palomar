@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.KernelIntegrals
+import all SPAnalysis.KernelIntegrals
 @[expose] public section
 
 

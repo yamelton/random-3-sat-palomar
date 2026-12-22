@@ -1,5 +1,7 @@
 module
+public import CertifiedDecision
 public import ThreeSat.Phase.Power
+import all ThreeSat.Phase.Power
 public meta import ThreeSat.Phase.Power
 @[expose] public section
 
@@ -51,7 +53,7 @@ theorem term (h : Site p) (hn : 0 < N) (j k : ℕ) :
 def Sites (L : Panel) := ∀ p ∈ L, Site p
 
 theorem atoms_ok : Sites (marks atoms) := by
-  have he : (marks atoms).all (fun p => decide (0 < p.1 ∧ p.1 ≤ square)) = true := by native_decide
+  have he : (marks atoms).all (fun p => decide (0 < p.1 ∧ p.1 ≤ square)) = true := by record_decision
   simpa only [Sites,Site,List.all_eq_true,decide_eq_true_eq] using he
 
 theorem eval_ok (hn : 0 < N) (j k : ℕ) {L : Panel} (hl : Sites L) {a : Box} {x : ℝ}

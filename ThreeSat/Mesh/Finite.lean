@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mesh.Test
+import all ThreeSat.Mesh.Test
 @[expose] public section
 
 

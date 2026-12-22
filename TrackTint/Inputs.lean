@@ -1,5 +1,6 @@
 module
 public import TrackTint.Sequence
+import all TrackTint.Sequence
 public meta import TrackTint.Sequence
 @[expose] public section
 

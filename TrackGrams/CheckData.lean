@@ -1,6 +1,8 @@
 module
 public import TrackGrams.TestSegments
+import all TrackGrams.TestSegments
 public import TrackGrams.ScalarOrbit
+import all TrackGrams.ScalarOrbit
 @[expose] public section
 
 

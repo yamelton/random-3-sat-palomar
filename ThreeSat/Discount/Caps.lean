@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Phase.Anchor
+import all ThreeSat.Phase.Anchor
 public import SatPrice
+import all SatPrice
 @[expose] public section
 
 

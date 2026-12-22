@@ -1,7 +1,9 @@
 module
 public import TrackStair.ZPoint16
+import all TrackStair.ZPoint16
 public meta import TrackStair.ZPoint16
 public import TrackStair.MixBuild
+import all TrackStair.MixBuild
 public meta import TrackStair.MixBuild
 @[expose] public section
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Batch.Series
+import all ThreeSat.Batch.Series
 @[expose] public section
 
 

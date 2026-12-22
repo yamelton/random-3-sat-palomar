@@ -1,9 +1,12 @@
 module
 public import ThreeSat.Batch.Verify
+import all ThreeSat.Batch.Verify
 public meta import ThreeSat.Batch.Verify
 public import TrackBatch.Index
+import all TrackBatch.Index
 public meta import TrackBatch.Index
 public import TrackPower.Dense
+import all TrackPower.Dense
 public meta import TrackPower.Dense
 @[expose] public section
 

@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Split.Payment
+import all ThreeSat.Split.Payment
 public import ThreeSat.Analytic.Amplitude
+import all ThreeSat.Analytic.Amplitude
 public import ThreeSat.Polarized.Chord
+import all ThreeSat.Polarized.Chord
 @[expose] public section
 
 

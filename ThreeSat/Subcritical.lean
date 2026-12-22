@@ -1,6 +1,8 @@
 module
 public import ThreeSat.PoissonTransfer
+import all ThreeSat.PoissonTransfer
 public import OAI.Probability.RandomSAT.Main
+import all OAI.Probability.RandomSAT.Main
 @[expose] public section
 
 

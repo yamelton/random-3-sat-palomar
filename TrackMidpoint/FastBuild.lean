@@ -1,6 +1,8 @@
 module
 public import TrackMidpoint.Program
+import all TrackMidpoint.Program
 public import TrackMidpoint.Fast
+import all TrackMidpoint.Fast
 @[expose] public section
 
 

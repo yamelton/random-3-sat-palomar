@@ -1,6 +1,8 @@
 module
 public import PanelChecks
+import all PanelChecks
 public import EndpointAudit.ThreeKernel
+import all EndpointAudit.ThreeKernel
 @[expose] public section
 
 

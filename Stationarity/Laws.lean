@@ -1,6 +1,8 @@
 module
 public import Stationarity.MomentTail
+import all Stationarity.MomentTail
 public import Stationarity.Spectral
+import all Stationarity.Spectral
 public import Mathlib.Analysis.NormedSpace.FunctionSeries
 @[expose] public section
 

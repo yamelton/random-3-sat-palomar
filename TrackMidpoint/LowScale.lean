@@ -1,6 +1,8 @@
 module
 public import SatLow
+import all SatLow
 public import TrackPower.Dense
+import all TrackPower.Dense
 @[expose] public section
 
 

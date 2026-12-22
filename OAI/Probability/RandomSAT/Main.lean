@@ -1,5 +1,6 @@
 module
 public import OAI.Probability.RandomSAT.Convergence
+import all OAI.Probability.RandomSAT.Convergence
 @[expose] public section
 
 

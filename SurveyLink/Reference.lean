@@ -1,11 +1,16 @@
 module
+public import CertifiedDecision
 public import SurveyLink.Trial
+import all SurveyLink.Trial
 public meta import SurveyLink.Trial
 public import SPAnalysis.SignLog
+import all SPAnalysis.SignLog
 public meta import SPAnalysis.SignLog
 public import SPAnalysis.VariationalPanel
+import all SPAnalysis.VariationalPanel
 public meta import SPAnalysis.VariationalPanel
 public import ThreeSat.Reference.Distance
+import all ThreeSat.Reference.Distance
 public meta import ThreeSat.Reference.Distance
 @[expose] public section
 
@@ -20,10 +25,10 @@ noncomputable section
 namespace ThreeSat.Link
 
 
-theorem atom_total : mass (singles atoms) = Reference.unit := by native_decide
+theorem atom_total : mass (singles atoms) = Reference.unit := by record_decision
 theorem atom_sites : OnMsg Reference.unit (singles atoms) := by
   have hh : (singles atoms).all
-      (fun p => decide (0 ≤ p.1 ∧ p.1 < Reference.unit ∧ 0 ≤ p.2)) = true := by native_decide
+      (fun p => decide (0 ≤ p.1 ∧ p.1 < Reference.unit ∧ 0 ≤ p.2)) = true := by record_decision
   simpa only [List.all_eq_true,decide_eq_true_eq] using hh
 
 theorem atom_moments (i : ℕ) :

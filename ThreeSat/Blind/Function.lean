@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Blind.Diagonal
+import all ThreeSat.Blind.Diagonal
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import TrackOrbitPanel.ScalarData
+import all TrackOrbitPanel.ScalarData
 public import TrackGrams.Slice
+import all TrackGrams.Slice
 @[expose] public section
 
 

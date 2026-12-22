@@ -1,7 +1,10 @@
 module
 public import SurveyLink.Middle
+import all SurveyLink.Middle
 public import ThreeSat.Limit.Full
+import all ThreeSat.Limit.Full
 public import ThreeSat.Tint.Paid
+import all ThreeSat.Tint.Paid
 @[expose] public section
 
 open SurveyPropagation SurveyPropagation.TrialLaw MeasureTheory Set Real

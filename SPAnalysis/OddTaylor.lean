@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Intervals
+import all SPAnalysis.Intervals
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 @[expose] public section

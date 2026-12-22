@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mesh.Canonical
+import all ThreeSat.Mesh.Canonical
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SharpMean
+import all SPAnalysis.SharpMean
 public import SPAnalysis.Global
+import all SPAnalysis.Global
 @[expose] public section
 
 

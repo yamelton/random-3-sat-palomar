@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Stencil.Patch
+import all ThreeSat.Stencil.Patch
 @[expose] public section
 
 

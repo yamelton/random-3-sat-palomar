@@ -1,7 +1,10 @@
 module
 public import TrackGrams.RawWeights
+import all TrackGrams.RawWeights
 public import TrackGrams.Flatten
+import all TrackGrams.Flatten
 public import TrackGrams.CellBound
+import all TrackGrams.CellBound
 @[expose] public section
 
 

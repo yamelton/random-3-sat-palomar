@@ -1,7 +1,10 @@
 module
 public import TrackPower.PointData
+import all TrackPower.PointData
 public import TrackSlope.Compute
+import all TrackSlope.Compute
 public import TrackMidpoint.RearChecks
+import all TrackMidpoint.RearChecks
 @[expose] public section
 
 

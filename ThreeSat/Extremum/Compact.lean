@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Extremum.Close
+import all ThreeSat.Extremum.Close
 @[expose] public section
 
 

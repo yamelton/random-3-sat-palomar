@@ -1,5 +1,6 @@
 module
 public import Stationarity.Crossing
+import all Stationarity.Crossing
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 @[expose] public section
 

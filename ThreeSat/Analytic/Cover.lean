@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Analytic.Major
+import all ThreeSat.Analytic.Major
 @[expose] public section
 
 

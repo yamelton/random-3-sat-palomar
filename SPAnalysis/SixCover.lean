@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SixContraction
+import all SPAnalysis.SixContraction
 public import SPAnalysis.MediumCover
+import all SPAnalysis.MediumCover
 @[expose] public section
 
 

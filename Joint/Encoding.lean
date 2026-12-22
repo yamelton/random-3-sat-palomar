@@ -1,6 +1,8 @@
 module
 public import Joint.Energy
+import all Joint.Energy
 public import Consequences.Decay
+import all Consequences.Decay
 @[expose] public section
 
 

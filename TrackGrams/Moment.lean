@@ -1,6 +1,7 @@
 module
 public import Mathlib.Tactic
 public import TrackGrams.RawGram
+import all TrackGrams.RawGram
 @[expose] public section
 
 

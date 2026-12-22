@@ -1,7 +1,10 @@
 module
 public import BypassFinite.Shared
+import all BypassFinite.Shared
 public import BypassFinite.Spec
+import all BypassFinite.Spec
 public import BypassLow.Next.Profile
+import all BypassLow.Next.Profile
 @[expose] public section
 
 

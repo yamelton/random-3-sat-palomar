@@ -1,5 +1,6 @@
 module
 public import TrackGrams.PackedRow
+import all TrackGrams.PackedRow
 public import Lean
 @[expose] public section
 

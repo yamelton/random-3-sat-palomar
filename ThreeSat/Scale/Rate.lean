@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Scale.Uniform
+import all ThreeSat.Scale.Uniform
 public import ThreeSat.Matching.Limits
+import all ThreeSat.Matching.Limits
 @[expose] public section
 
 

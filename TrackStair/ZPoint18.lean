@@ -1,9 +1,12 @@
 module
 public import TrackStair.Proposals
+import all TrackStair.Proposals
 public meta import TrackStair.Proposals
 public import TrackStair.ZWidths18
+import all TrackStair.ZWidths18
 public meta import TrackStair.ZWidths18
 public import TrackPower.Point18
+import all TrackPower.Point18
 public meta import TrackPower.Point18
 @[expose] public section
 

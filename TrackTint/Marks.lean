@@ -1,6 +1,8 @@
 module
 public import TrackTint.Panel
+import all TrackTint.Panel
 public import TrackTint.Powers
+import all TrackTint.Powers
 @[expose] public section
 
 

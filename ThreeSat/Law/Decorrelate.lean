@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Law.Pinning
+import all ThreeSat.Law.Pinning
 public import ThreeSat.Law.Discrimination
+import all ThreeSat.Law.Discrimination
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import TrackReference.Combine
+import all TrackReference.Combine
 public import ThreeSat.Reference.GapData
+import all ThreeSat.Reference.GapData
 @[expose] public section
 
 

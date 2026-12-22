@@ -1,5 +1,6 @@
 module
 public import TrackReference.BaseNumbers
+import all TrackReference.BaseNumbers
 @[expose] public section
 
 namespace TrackReference

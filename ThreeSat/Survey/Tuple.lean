@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Split
+import all ThreeSat.Survey.Split
 @[expose] public section
 
 

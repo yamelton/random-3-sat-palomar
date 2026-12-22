@@ -1,8 +1,12 @@
 module
 public import SPAnalysis.FeatureSpace
+import all SPAnalysis.FeatureSpace
 public import SPAnalysis.ZeroKernel
+import all SPAnalysis.ZeroKernel
 public import ThreeSat.Spectrum.Frame
+import all ThreeSat.Spectrum.Frame
 public import ThreeSat.Mellin.Real
+import all ThreeSat.Mellin.Real
 @[expose] public section
 
 

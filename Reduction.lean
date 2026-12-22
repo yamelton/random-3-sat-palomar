@@ -1,7 +1,9 @@
 module
 public import Manuscript
+import all Manuscript
 public meta import Manuscript
 public import Isolate
+import all Isolate
 public meta import Isolate
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Couple
+import all ThreeSat.Model.Couple
 public import ThreeSat.Model.Barycentre
+import all ThreeSat.Model.Barycentre
 @[expose] public section
 
 

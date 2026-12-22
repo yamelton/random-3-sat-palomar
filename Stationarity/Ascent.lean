@@ -1,5 +1,6 @@
 module
 public import Stationarity.Path
+import all Stationarity.Path
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Tactic.Positivity
 @[expose] public section

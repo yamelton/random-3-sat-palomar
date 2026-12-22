@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.DensityDerivative
+import all SPAnalysis.DensityDerivative
 public import SPAnalysis.Selection
+import all SPAnalysis.Selection
 @[expose] public section
 
 

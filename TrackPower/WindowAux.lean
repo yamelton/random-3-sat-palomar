@@ -1,5 +1,6 @@
 module
 public import TrackPower.Window
+import all TrackPower.Window
 @[expose] public section
 
 

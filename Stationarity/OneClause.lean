@@ -1,5 +1,6 @@
 module
 public import Stationarity.Tree
+import all Stationarity.Tree
 @[expose] public section
 
 

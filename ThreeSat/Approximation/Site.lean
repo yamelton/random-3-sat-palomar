@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Approximation.Insert
+import all ThreeSat.Approximation.Insert
 @[expose] public section
 
 

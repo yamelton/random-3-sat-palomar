@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Family.Small
+import all ThreeSat.Family.Small
 @[expose] public section
 
 

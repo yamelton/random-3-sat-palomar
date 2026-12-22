@@ -1,5 +1,6 @@
 module
 public import Joint.Energy
+import all Joint.Energy
 @[expose] public section
 
 

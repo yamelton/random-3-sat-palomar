@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Volume
+import all ThreeSat.Model.Volume
 @[expose] public section
 
 

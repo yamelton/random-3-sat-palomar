@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binary.Pair
+import all ThreeSat.Binary.Pair
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Analytic.Central
+import all ThreeSat.Analytic.Central
 public import ThreeSat.Tint.Anchor
+import all ThreeSat.Tint.Anchor
 @[expose] public section
 
 

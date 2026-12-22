@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Template
+import all ThreeSat.Model.Template
 @[expose] public section
 
 

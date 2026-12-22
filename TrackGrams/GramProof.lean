@@ -1,5 +1,6 @@
 module
 public import TrackGrams.MatrixProof
+import all TrackGrams.MatrixProof
 @[expose] public section
 
 

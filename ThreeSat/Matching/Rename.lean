@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Exchange
+import all ThreeSat.Matching.Exchange
 @[expose] public section
 
 

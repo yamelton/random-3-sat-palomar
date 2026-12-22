@@ -1,6 +1,8 @@
 module
 public import Stationarity.Spectral
+import all Stationarity.Spectral
 public import Stationarity.Gram
+import all Stationarity.Gram
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Selection
+import all ThreeSat.Model.Selection
 public import ThreeSat.Matching.Exchange
+import all ThreeSat.Matching.Exchange
 @[expose] public section
 
 

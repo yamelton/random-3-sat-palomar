@@ -1,6 +1,8 @@
 module
 public import Direct.OptExp
+import all Direct.OptExp
 public import Direct.Fields
+import all Direct.Fields
 @[expose] public section
 
 

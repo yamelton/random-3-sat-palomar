@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Path.Odds
+import all ThreeSat.Path.Odds
 @[expose] public section
 
 

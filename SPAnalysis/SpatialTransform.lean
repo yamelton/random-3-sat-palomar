@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.PositiveModeIdentity
+import all SPAnalysis.PositiveModeIdentity
 public import SPAnalysis.ZeroModeIdentity
+import all SPAnalysis.ZeroModeIdentity
 public import SPAnalysis.RadialCopies
+import all SPAnalysis.RadialCopies
 @[expose] public section
 
 

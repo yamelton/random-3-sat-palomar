@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Ranks
+import all ThreeSat.Model.Ranks
 @[expose] public section
 
 open Filter Finset ThreeSat.Discrete Real ThreeSat.Matching ThreeSat.Scale

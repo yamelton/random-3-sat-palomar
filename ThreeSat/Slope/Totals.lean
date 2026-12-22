@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Slope.Cell
+import all ThreeSat.Slope.Cell
 public import ThreeSat.Roll.Reverse
+import all ThreeSat.Roll.Reverse
 @[expose] public section
 
 open Set Filter Finset Real Metric

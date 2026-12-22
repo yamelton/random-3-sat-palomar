@@ -1,5 +1,6 @@
 module
 public import TrackGrams.FrameTable
+import all TrackGrams.FrameTable
 public meta import TrackGrams.FrameTable
 @[expose] public section
 

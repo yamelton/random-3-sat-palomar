@@ -1,5 +1,6 @@
 module
 public import Direct.OptUpdate
+import all Direct.OptUpdate
 @[expose] public section
 
 

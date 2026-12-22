@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Thin.Reveal
+import all ThreeSat.Thin.Reveal
 @[expose] public section
 
 

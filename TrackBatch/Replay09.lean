@@ -1,7 +1,9 @@
 module
 public import TrackBatch.FormsGenerator
+import all TrackBatch.FormsGenerator
 public meta import TrackBatch.FormsGenerator
 public import TrackBatch.Proposal09
+import all TrackBatch.Proposal09
 public meta import TrackBatch.Proposal09
 @[expose] public section
 

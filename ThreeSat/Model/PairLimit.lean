@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Pair
+import all ThreeSat.Model.Pair
 @[expose] public section
 
 

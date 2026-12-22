@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Model.Template
+import all ThreeSat.Model.Template
 public import ThreeSat.Encode.Multinomial
+import all ThreeSat.Encode.Multinomial
 public import ThreeSat.Explore.Pierce
+import all ThreeSat.Explore.Pierce
 @[expose] public section
 
 

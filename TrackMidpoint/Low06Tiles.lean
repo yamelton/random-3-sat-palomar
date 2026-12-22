@@ -1,9 +1,12 @@
 module
 public import TrackMidpoint.TileGroups
+import all TrackMidpoint.TileGroups
 public meta import TrackMidpoint.TileGroups
 public import TrackMidpoint.Wide
+import all TrackMidpoint.Wide
 public meta import TrackMidpoint.Wide
 public import TrackBatch.Proposal06
+import all TrackBatch.Proposal06
 public meta import TrackBatch.Proposal06
 @[expose] public section
 

@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Model.Symmetry
+import all ThreeSat.Model.Symmetry
 public import ThreeSat.Model.OpenTest
+import all ThreeSat.Model.OpenTest
 public import ThreeSat.Model.PortSum
+import all ThreeSat.Model.PortSum
 @[expose] public section
 
 

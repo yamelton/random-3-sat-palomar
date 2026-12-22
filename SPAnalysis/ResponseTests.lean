@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ScoreGain
+import all SPAnalysis.ScoreGain
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 @[expose] public section
 

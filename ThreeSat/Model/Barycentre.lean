@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Proportions
+import all ThreeSat.Model.Proportions
 public import ThreeSat.Model.UniformDelta
+import all ThreeSat.Model.UniformDelta
 @[expose] public section
 
 

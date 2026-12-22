@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.Image
+import all TrackOrbitPanel.Image
 @[expose] public section
 
 

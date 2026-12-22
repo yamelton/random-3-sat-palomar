@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Windows.Verify
+import all ThreeSat.Windows.Verify
 public import TrackBatch.Radix
+import all TrackBatch.Radix
 public import TrackPower.Dense
+import all TrackPower.Dense
 @[expose] public section
 
 

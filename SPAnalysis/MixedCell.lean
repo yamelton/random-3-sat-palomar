@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SpectralCell
+import all SPAnalysis.SpectralCell
 public import SPAnalysis.ScoreGain
+import all SPAnalysis.ScoreGain
 @[expose] public section
 
 

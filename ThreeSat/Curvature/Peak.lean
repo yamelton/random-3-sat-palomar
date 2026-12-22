@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Curvature.Tangent
+import all ThreeSat.Curvature.Tangent
 @[expose] public section
 
 

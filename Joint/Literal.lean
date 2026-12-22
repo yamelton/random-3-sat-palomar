@@ -1,7 +1,10 @@
 module
 public import Unified.QuotientFirstZero
+import all Unified.QuotientFirstZero
 public import Direct.General
+import all Direct.General
 public import Criterion.Variational
+import all Criterion.Variational
 @[expose] public section
 
 

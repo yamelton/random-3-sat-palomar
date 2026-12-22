@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Alarm.Layer
+import all ThreeSat.Alarm.Layer
 @[expose] public section
 
 

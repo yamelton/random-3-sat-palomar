@@ -1,6 +1,8 @@
 module
 public import TrackSlope.Acc
+import all TrackSlope.Acc
 public import TrackSlope.Program
+import all TrackSlope.Program
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Explore.Root
+import all ThreeSat.Explore.Root
 public import ThreeSat.Encode.Growth
+import all ThreeSat.Encode.Growth
 @[expose] public section
 
 

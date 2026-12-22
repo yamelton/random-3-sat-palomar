@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.VertexScale
+import all ThreeSat.Model.VertexScale
 public import ThreeSat.Matching.Invoice
+import all ThreeSat.Matching.Invoice
 @[expose] public section
 
 

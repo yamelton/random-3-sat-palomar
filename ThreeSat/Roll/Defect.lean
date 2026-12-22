@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Roll.Shift
+import all ThreeSat.Roll.Shift
 @[expose] public section
 
 open Set Filter Finset Real Metric

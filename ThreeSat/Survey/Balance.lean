@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Arrival
+import all ThreeSat.Survey.Arrival
 @[expose] public section
 
 

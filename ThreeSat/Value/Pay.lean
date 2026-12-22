@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Value.Bill
+import all ThreeSat.Value.Bill
 @[expose] public section
 
 open Set Filter Finset Real Metric

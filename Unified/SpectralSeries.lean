@@ -1,5 +1,6 @@
 module
 public import Stationarity.Conclusion
+import all Stationarity.Conclusion
 public import Mathlib.Analysis.Calculus.SmoothSeries
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 @[expose] public section

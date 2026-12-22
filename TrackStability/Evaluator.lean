@@ -1,6 +1,8 @@
 module
 public import TrackStability.Box
+import all TrackStability.Box
 public import ThreeSat.Stability.Checks
+import all ThreeSat.Stability.Checks
 @[expose] public section
 
 

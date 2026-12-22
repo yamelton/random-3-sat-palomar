@@ -1,5 +1,6 @@
 module
 public import TrackSlope.Fast
+import all TrackSlope.Fast
 @[expose] public section
 
 

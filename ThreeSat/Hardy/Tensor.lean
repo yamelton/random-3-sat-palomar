@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Hardy.Observation
+import all ThreeSat.Hardy.Observation
 @[expose] public section
 
 

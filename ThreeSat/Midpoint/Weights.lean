@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Midpoint.Sets
+import all ThreeSat.Midpoint.Sets
 @[expose] public section
 
 open Set Filter Finset Real Metric

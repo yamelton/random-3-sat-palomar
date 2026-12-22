@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.ThreeOmissions
+import all SPAnalysis.ThreeOmissions
 public import SPAnalysis.ColumnLoops
+import all SPAnalysis.ColumnLoops
 @[expose] public section
 
 

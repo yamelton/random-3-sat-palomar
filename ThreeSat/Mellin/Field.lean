@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mellin.Powers
+import all ThreeSat.Mellin.Powers
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Caps
+import all SPAnalysis.Caps
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.PSeries

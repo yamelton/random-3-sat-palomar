@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Curvature.Moments
+import all ThreeSat.Curvature.Moments
 public import ThreeSat.Split.Payment
+import all ThreeSat.Split.Payment
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Stability.Verified
+import all ThreeSat.Stability.Verified
 public import ThreeSat.Thin.Generating
+import all ThreeSat.Thin.Generating
 @[expose] public section
 
 

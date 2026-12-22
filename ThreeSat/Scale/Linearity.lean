@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Scale.Step
+import all ThreeSat.Scale.Step
 @[expose] public section
 
 

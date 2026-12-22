@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Law.Hellinger
+import all ThreeSat.Law.Hellinger
 @[expose] public section
 
 

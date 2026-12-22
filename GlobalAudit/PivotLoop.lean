@@ -1,5 +1,6 @@
 module
 public import GlobalAudit.GramData
+import all GlobalAudit.GramData
 @[expose] public section
 
 

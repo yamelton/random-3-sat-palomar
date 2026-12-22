@@ -1,9 +1,12 @@
 module
 public import TrackSlope.FactorCert
+import all TrackSlope.FactorCert
 public meta import TrackSlope.FactorCert
 public import TrackSlope.ProductProgram
+import all TrackSlope.ProductProgram
 public meta import TrackSlope.ProductProgram
 public import TrackSlope.Tables
+import all TrackSlope.Tables
 public meta import TrackSlope.Tables
 @[expose] public section
 

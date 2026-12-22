@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Reference.GapData
+import all ThreeSat.Reference.GapData
 @[expose] public section
 
 

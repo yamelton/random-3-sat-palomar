@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Batch.Cache
+import all ThreeSat.Batch.Cache
 @[expose] public section
 
 

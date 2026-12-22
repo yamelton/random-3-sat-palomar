@@ -1,8 +1,12 @@
 module
 public import SPAnalysis.CheckerTables
+import all SPAnalysis.CheckerTables
 public import SPAnalysis.FeatureGramIntegral
+import all SPAnalysis.FeatureGramIntegral
 public import SPAnalysis.GramCellIntegral
+import all SPAnalysis.GramCellIntegral
 public import SPAnalysis.CellPowerTable
+import all SPAnalysis.CellPowerTable
 @[expose] public section
 
 

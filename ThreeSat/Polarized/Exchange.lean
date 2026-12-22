@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Polarized.Phase
+import all ThreeSat.Polarized.Phase
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Info.Comparison
+import all ThreeSat.Info.Comparison
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
 public import TrackGrams.FamilyProof
+import all TrackGrams.FamilyProof
 public import TrackGrams.SmallBridge
+import all TrackGrams.SmallBridge
 public import TrackGrams.PanelUpper
+import all TrackGrams.PanelUpper
 @[expose] public section
 
 

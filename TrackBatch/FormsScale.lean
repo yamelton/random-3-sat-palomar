@@ -1,6 +1,8 @@
 module
 public import TrackBatch.FormsFold
+import all TrackBatch.FormsFold
 public import TrackMidpoint.Vector
+import all TrackMidpoint.Vector
 @[expose] public section
 
 

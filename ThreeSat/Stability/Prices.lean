@@ -1,9 +1,13 @@
 module
+public import CertifiedDecision
 public import ThreeSat.Stability.Cap
+import all ThreeSat.Stability.Cap
 public meta import ThreeSat.Stability.Cap
 public import ThreeSat.Stability.Checks
+import all ThreeSat.Stability.Checks
 public meta import ThreeSat.Stability.Checks
 public import ThreeSat.Stability.Rates
+import all ThreeSat.Stability.Rates
 public meta import ThreeSat.Stability.Rates
 @[expose] public section
 
@@ -36,13 +40,13 @@ private def itest (j : ℕ) : Bool :=
 private def jtest (j : ℕ) : Bool :=
   decide (0 ≤ priceJ j ∧ hi 9 ≤ hi (j+1))
 
-private theorem icheck : (List.range 50).all itest = true := by native_decide
-private theorem jcheck : (List.range 8).all jtest = true := by native_decide
+private theorem icheck : (List.range 50).all itest = true := by record_decision
+private theorem jcheck : (List.range 8).all jtest = true := by record_decision
 
-private theorem jzero : (12801/1000:ℚ)*hi 1*priceJ 0 ≤ 99/100 := by native_decide
+private theorem jzero : (12801/1000:ℚ)*hi 1*priceJ 0 ≤ 99/100 := by record_decision
 private theorem jone : (12801/1000:ℚ) * ((1-2/5) *
     (∑ j ∈ range 8, (hi (j+1) - hi 9) * priceJ j) + hi 9*fu) ≤ 99/100 := by
-  native_decide
+  record_decision
 
 noncomputable section
 
@@ -58,7 +62,7 @@ theorem priceI_bound {j : ℕ} (hj : j < 50) :
 theorem priceI_tail {j : ℕ} (hj : 50 ≤ j) :
     β * (hi 52:ℝ) * ((28/3)/(1-γ)) ≤ q * geo j := by
   have he : (hi 52:ℝ) = 8240999/10^9 := by
-    have e : hi 52 = 8240999/10^9 := by native_decide
+    have e : hi 52 = 8240999/10^9 := by record_decision
     rw [e]
     push_cast
     rfl

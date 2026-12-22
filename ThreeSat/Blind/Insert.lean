@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Blind.Pay
+import all ThreeSat.Blind.Pay
 @[expose] public section
 
 

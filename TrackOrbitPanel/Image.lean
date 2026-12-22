@@ -1,6 +1,8 @@
 module
 public import TrackOrbitPanel.Projection
+import all TrackOrbitPanel.Projection
 public import TrackOrbitPanel.Damping
+import all TrackOrbitPanel.Damping
 @[expose] public section
 
 

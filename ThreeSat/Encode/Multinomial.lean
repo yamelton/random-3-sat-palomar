@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Encode.Format
+import all ThreeSat.Encode.Format
 public import ThreeSat.Encode.Factorial
+import all ThreeSat.Encode.Factorial
 @[expose] public section
 
 

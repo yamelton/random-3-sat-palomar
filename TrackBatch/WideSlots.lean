@@ -1,5 +1,6 @@
 module
 public import TrackBatch.WideProduct
+import all TrackBatch.WideProduct
 @[expose] public section
 
 

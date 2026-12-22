@@ -1,6 +1,8 @@
 module
 public import Consequences.Transition
+import all Consequences.Transition
 public import Gap
+import all Gap
 @[expose] public section
 
 

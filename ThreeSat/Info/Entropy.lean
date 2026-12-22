@@ -1,5 +1,6 @@
 module
 public import ThreeSat.MeanSeries
+import all ThreeSat.MeanSeries
 @[expose] public section
 
 

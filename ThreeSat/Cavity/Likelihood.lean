@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Cavity.Increment
+import all ThreeSat.Cavity.Increment
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import SatLinear
+import all SatLinear
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Int.Cast.Lemmas

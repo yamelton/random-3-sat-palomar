@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Totals
+import all ThreeSat.Model.Totals
 public import ThreeSat.Model.Flip
+import all ThreeSat.Model.Flip
 @[expose] public section
 
 

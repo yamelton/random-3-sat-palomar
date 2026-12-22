@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Extremum.Stationary
+import all ThreeSat.Extremum.Stationary
 public import ThreeSat.Extremum.Limit
+import all ThreeSat.Extremum.Limit
 public import ThreeSat.Thin.Polar
+import all ThreeSat.Thin.Polar
 @[expose] public section
 
 

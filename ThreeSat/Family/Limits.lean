@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Family.Uniform
+import all ThreeSat.Family.Uniform
 @[expose] public section
 
 

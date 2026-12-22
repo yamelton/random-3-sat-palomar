@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Curvature.Peak
+import all ThreeSat.Curvature.Peak
 public import ThreeSat.Curvature.Height
+import all ThreeSat.Curvature.Height
 @[expose] public section
 
 

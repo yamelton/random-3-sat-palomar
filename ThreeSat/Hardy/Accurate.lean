@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Hardy.Tensor
+import all ThreeSat.Hardy.Tensor
 public import ThreeSat.Reference.Value
+import all ThreeSat.Reference.Value
 @[expose] public section
 
 

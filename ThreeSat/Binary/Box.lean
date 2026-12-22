@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Family.Diagonal
+import all ThreeSat.Family.Diagonal
 public import ThreeSat.Info.Functional
+import all ThreeSat.Info.Functional
 @[expose] public section
 
 

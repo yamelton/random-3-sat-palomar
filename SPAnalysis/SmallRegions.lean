@@ -1,9 +1,13 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.SmallContraction
+import all SPAnalysis.SmallContraction
 public meta import SPAnalysis.SmallContraction
 public import SPAnalysis.FiveCover
+import all SPAnalysis.FiveCover
 public meta import SPAnalysis.FiveCover
 public import SPAnalysis.SmallTrialComparison
+import all SPAnalysis.SmallTrialComparison
 public meta import SPAnalysis.SmallTrialComparison
 @[expose] public section
 
@@ -15,7 +19,7 @@ private def positiveFirst (k i : ℕ) : Bool :=
   match groupBox k i with | none => false | some b => 0<b.lower[0]!.lo
 
 private theorem positive_first_tests :
-    (List.range 40).all (positiveFirst 3)=true ∧ (List.range 16).all (positiveFirst 4)=true := by native_decide
+    (List.range 40).all (positiveFirst 3)=true ∧ (List.range 16).all (positiveFirst 4)=true := by record_decision
 
 noncomputable section
 theorem small_mean_positive {k : ℕ} (hk : k=3 ∨ k=4) (i : Fin (panelCount k)) {x : Law}

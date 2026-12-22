@@ -1,7 +1,10 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.OrbitInputTrace
+import all SPAnalysis.OrbitInputTrace
 public meta import SPAnalysis.OrbitInputTrace
 public import SPAnalysis.OrbitDomain
+import all SPAnalysis.OrbitDomain
 public meta import SPAnalysis.OrbitDomain
 @[expose] public section
 
@@ -78,7 +81,7 @@ theorem input_mass {k : ℕ} (hk : k=3 ∨ k=4) (i : Fin (panelCount k)) {t : �
   have vOK := (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp tr.boundedInv).1).1
   have denOK := pos_exp_from_sub _ _ vOK
   have first := mx 0 (by decide)
-  have ord : orders[0]! = 1 := by native_decide
+  have ord : orders[0]! = 1 := by record_decision
   rw [ord] at first
   have topI := I.contains_powI (endpoint_upper b[0]! (I.valid_of_contains first)) (k-1)
   have depr := I.contains_expNeg (I.contains_neg (I.contains_mul lh topI)) (by simpa only [D.same_k] using denOK)

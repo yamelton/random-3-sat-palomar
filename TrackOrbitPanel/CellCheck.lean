@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.CellData
+import all TrackOrbitPanel.CellData
 public meta import TrackOrbitPanel.CellData
 @[expose] public section
 

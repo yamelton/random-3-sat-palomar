@@ -1,5 +1,6 @@
 module
 public import TrackPower.Trig
+import all TrackPower.Trig
 @[expose] public section
 
 

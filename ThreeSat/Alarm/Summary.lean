@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Alarm.Marked
+import all ThreeSat.Alarm.Marked
 @[expose] public section
 
 

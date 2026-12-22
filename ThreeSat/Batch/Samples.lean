@@ -1,5 +1,7 @@
 module
+public import CertifiedDecision
 public import ThreeSat.Batch.Matrix
+import all ThreeSat.Batch.Matrix
 public meta import ThreeSat.Batch.Matrix
 @[expose] public section
 
@@ -40,7 +42,7 @@ theorem member {u : Sample} (hu : u ∈ all) : u.1 < G ∧ u.2 ∈ block u.1 := 
   exact hu
 
 theorem unique {i : ℕ} (hi : i < G) : (block i).Nodup := by
-  have he : (List.range G).all (fun i => decide (block i).Nodup) = true := by native_decide
+  have he : (List.range G).all (fun i => decide (block i).Nodup) = true := by record_decision
   simp only [List.all_eq_true,List.mem_range,decide_eq_true_eq] at he
   exact he i hi
 

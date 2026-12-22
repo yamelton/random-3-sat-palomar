@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Law.Sequential
+import all ThreeSat.Law.Sequential
 @[expose] public section
 
 

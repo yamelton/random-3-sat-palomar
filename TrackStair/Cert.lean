@@ -1,5 +1,6 @@
 module
 public import TrackStair.Proof
+import all TrackStair.Proof
 @[expose] public section
 
 namespace TrackStair

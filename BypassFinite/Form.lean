@@ -1,6 +1,8 @@
 module
 public import BypassFinite.Profile
+import all BypassFinite.Profile
 public import ThreeSat.Coordinate.Tighter
+import all ThreeSat.Coordinate.Tighter
 @[expose] public section
 
 

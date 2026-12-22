@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Curvature.Moments
+import all ThreeSat.Curvature.Moments
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import Bypass21.Data
+import all Bypass21.Data
 public import Bypass21.Moment
+import all Bypass21.Moment
 @[expose] public section
 
 

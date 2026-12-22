@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Tree.Mixture
+import all ThreeSat.Tree.Mixture
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Weak.Limit
+import all ThreeSat.Weak.Limit
 @[expose] public section
 
 

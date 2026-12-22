@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Cut.Exterior
+import all ThreeSat.Cut.Exterior
 @[expose] public section
 
 

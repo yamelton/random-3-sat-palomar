@@ -1,5 +1,6 @@
 module
 public import Stationarity.Moments
+import all Stationarity.Moments
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 @[expose] public section

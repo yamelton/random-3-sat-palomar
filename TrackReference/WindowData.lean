@@ -1,5 +1,6 @@
 module
 public import TrackReference.WindowCodec
+import all TrackReference.WindowCodec
 public meta import TrackReference.WindowCodec
 @[expose] public section
 

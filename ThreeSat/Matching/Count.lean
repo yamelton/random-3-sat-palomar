@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Pool
+import all ThreeSat.Matching.Pool
 @[expose] public section
 
 

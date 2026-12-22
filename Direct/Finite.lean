@@ -1,5 +1,6 @@
 module
 public import Direct.RationalComplete
+import all Direct.RationalComplete
 @[expose] public section
 
 

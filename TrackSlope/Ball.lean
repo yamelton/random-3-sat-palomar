@@ -1,6 +1,8 @@
 module
 public import TrackSlope.Encoding
+import all TrackSlope.Encoding
 public import TrackPower.Ball
+import all TrackPower.Ball
 @[expose] public section
 
 

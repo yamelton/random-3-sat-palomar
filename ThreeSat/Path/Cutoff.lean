@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Path.Atom
+import all ThreeSat.Path.Atom
 @[expose] public section
 
 

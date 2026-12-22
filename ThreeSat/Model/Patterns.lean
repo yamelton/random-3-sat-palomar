@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Prior
+import all ThreeSat.Model.Prior
 public import ThreeSat.Matching.Hyper
+import all ThreeSat.Matching.Hyper
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
 public import TrackBatch.SlimDot
+import all TrackBatch.SlimDot
 public import TrackGrams.WinMask
+import all TrackGrams.WinMask
 public import TrackPower.Window
+import all TrackPower.Window
 @[expose] public section
 
 

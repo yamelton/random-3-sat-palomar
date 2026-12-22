@@ -1,7 +1,9 @@
 module
 public import TrackSlope.GammaData
+import all TrackSlope.GammaData
 public meta import TrackSlope.GammaData
 public import TrackSlope.FastExp
+import all TrackSlope.FastExp
 public meta import TrackSlope.FastExp
 @[expose] public section
 

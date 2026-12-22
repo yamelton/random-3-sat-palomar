@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Compound
+import all SPAnalysis.Compound
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 @[expose] public section
 

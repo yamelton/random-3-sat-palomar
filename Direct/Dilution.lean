@@ -1,6 +1,8 @@
 module
 public import Criterion.Variational
+import all Criterion.Variational
 public import Direct.Site
+import all Direct.Site
 @[expose] public section
 
 

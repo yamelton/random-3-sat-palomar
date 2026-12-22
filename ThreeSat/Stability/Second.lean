@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Stability.Averages
+import all ThreeSat.Stability.Averages
 public import ThreeSat.MeanSeries
+import all ThreeSat.MeanSeries
 @[expose] public section
 
 

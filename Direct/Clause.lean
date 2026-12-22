@@ -1,7 +1,10 @@
 module
 public import Criterion.Statement
+import all Criterion.Statement
 public import ThreeSat.Info.Series
+import all ThreeSat.Info.Series
 public import ThreeSat.Upper.Bound
+import all ThreeSat.Upper.Bound
 @[expose] public section
 
 

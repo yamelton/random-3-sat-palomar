@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mesh.Grid
+import all ThreeSat.Mesh.Grid
 @[expose] public section
 
 

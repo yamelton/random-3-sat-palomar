@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Packet.Kernels
+import all ThreeSat.Packet.Kernels
 @[expose] public section
 
 

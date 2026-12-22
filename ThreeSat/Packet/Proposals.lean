@@ -1,5 +1,6 @@
 module
 public import SatPacket
+import all SatPacket
 @[expose] public section
 
 

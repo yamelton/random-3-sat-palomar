@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binary.Transport
+import all ThreeSat.Binary.Transport
 @[expose] public section
 
 

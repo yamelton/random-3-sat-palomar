@@ -1,7 +1,9 @@
 module
 public import TrackGrams.SmallFrame
+import all TrackGrams.SmallFrame
 public meta import TrackGrams.SmallFrame
 public import TrackGrams.PanelRows
+import all TrackGrams.PanelRows
 public meta import TrackGrams.PanelRows
 @[expose] public section
 

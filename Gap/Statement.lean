@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Problem
+import all ThreeSat.Problem
 @[expose] public section
 
 

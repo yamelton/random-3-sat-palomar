@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Matching.Remove
+import all ThreeSat.Matching.Remove
 public import ThreeSat.Matching.Enumeration
+import all ThreeSat.Matching.Enumeration
 @[expose] public section
 
 

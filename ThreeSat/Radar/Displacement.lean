@@ -1,8 +1,12 @@
 module
 public import ThreeSat.Radar.Observation
+import all ThreeSat.Radar.Observation
 public import ThreeSat.Radar.Front
+import all ThreeSat.Radar.Front
 public import ThreeSat.Radar.Rear
+import all ThreeSat.Radar.Rear
 public import ThreeSat.Mellin.Real
+import all ThreeSat.Mellin.Real
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Matching.Public
+import all ThreeSat.Matching.Public
 public import ThreeSat.Law.Display
+import all ThreeSat.Law.Display
 @[expose] public section
 
 

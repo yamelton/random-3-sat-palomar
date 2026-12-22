@@ -1,6 +1,8 @@
 module
 public import Unified.InversionProofConvolution
+import all Unified.InversionProofConvolution
 public import Unified.InversionProofProduct
+import all Unified.InversionProofProduct
 @[expose] public section
 
 /-! Compute all nonsingular mode integrals, uniformly in the degree.

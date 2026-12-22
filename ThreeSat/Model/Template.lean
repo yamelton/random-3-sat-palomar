@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Scale.Public
+import all ThreeSat.Scale.Public
 public import ThreeSat.Matching.Pinned
+import all ThreeSat.Matching.Pinned
 @[expose] public section
 
 

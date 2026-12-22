@@ -1,5 +1,6 @@
 module
 public import BypassPrice.Pointwise
+import all BypassPrice.Pointwise
 @[expose] public section
 
 

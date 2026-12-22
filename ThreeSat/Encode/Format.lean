@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Encode.Allocate
+import all ThreeSat.Encode.Allocate
 public import ThreeSat.Model.Volume
+import all ThreeSat.Model.Volume
 @[expose] public section
 
 

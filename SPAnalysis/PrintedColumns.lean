@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.TrialMarks
+import all SPAnalysis.TrialMarks
 public import SPAnalysis.ColumnLoops
+import all SPAnalysis.ColumnLoops
 @[expose] public section
 
 

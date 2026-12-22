@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Thin.Gram
+import all ThreeSat.Thin.Gram
 @[expose] public section
 
 

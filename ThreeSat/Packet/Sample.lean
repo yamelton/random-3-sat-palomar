@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Packet.Rule
+import all ThreeSat.Packet.Rule
 @[expose] public section
 
 

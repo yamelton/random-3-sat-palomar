@@ -1,7 +1,9 @@
 module
 public import Shards.Bridge
+import all Shards.Bridge
 public meta import Shards.Bridge
 public import Joint.Shift
+import all Joint.Shift
 public meta import Joint.Shift
 @[expose] public section
 

@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.Scatter
+import all TrackOrbitPanel.Scatter
 @[expose] public section
 
 

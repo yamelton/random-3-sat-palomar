@@ -1,5 +1,6 @@
 module
 public import TrackMidpoint.Vector
+import all TrackMidpoint.Vector
 @[expose] public section
 
 

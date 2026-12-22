@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Cavity.Score
+import all ThreeSat.Cavity.Score
 @[expose] public section
 
 

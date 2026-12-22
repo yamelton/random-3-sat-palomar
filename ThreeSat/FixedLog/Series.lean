@@ -1,6 +1,8 @@
 module
 public import SatCalc.Log
+import all SatCalc.Log
 public import ThreeSat.Quadrature.Rule
+import all ThreeSat.Quadrature.Rule
 @[expose] public section
 
 

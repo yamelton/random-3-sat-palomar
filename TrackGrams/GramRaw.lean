@@ -1,5 +1,6 @@
 module
 public import TrackGrams.Table
+import all TrackGrams.Table
 @[expose] public section
 
 

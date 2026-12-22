@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Curvature.Check
+import all ThreeSat.Curvature.Check
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Network.Heads
+import all ThreeSat.Network.Heads
 @[expose] public section
 
 

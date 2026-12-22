@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SiteOrigin
+import all SPAnalysis.SiteOrigin
 public import SPAnalysis.ExpectedMesh
+import all SPAnalysis.ExpectedMesh
 @[expose] public section
 
 

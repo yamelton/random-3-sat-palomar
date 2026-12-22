@@ -1,5 +1,6 @@
 module
 public import SatPrice
+import all SatPrice
 @[expose] public section
 
 

@@ -1,8 +1,12 @@
 module
 public import ThreeSat.ChangeOfMeasure
+import all ThreeSat.ChangeOfMeasure
 public import ThreeSat.Warnings
+import all ThreeSat.Warnings
 public import OAI.Probability.SATComputability.AuxiliaryEnergy
+import all OAI.Probability.SATComputability.AuxiliaryEnergy
 public import OAI.Probability.SATComputability.SignLaw
+import all OAI.Probability.SATComputability.SignLaw
 @[expose] public section
 
 

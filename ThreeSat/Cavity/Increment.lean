@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Law.Pairs
+import all ThreeSat.Law.Pairs
 @[expose] public section
 
 

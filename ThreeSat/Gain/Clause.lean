@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Gain.Finite
+import all ThreeSat.Gain.Finite
 @[expose] public section
 
 

@@ -1,7 +1,9 @@
 module
 public import Bypass21.Positions
+import all Bypass21.Positions
 public meta import Bypass21.Positions
 public import TrackBatch.Coordinates
+import all TrackBatch.Coordinates
 public meta import TrackBatch.Coordinates
 @[expose] public section
 

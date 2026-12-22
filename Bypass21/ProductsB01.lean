@@ -1,7 +1,9 @@
 module
 public import Bypass21.Transpose
+import all Bypass21.Transpose
 public meta import Bypass21.Transpose
 public import TrackBatch.SlicesB01
+import all TrackBatch.SlicesB01
 public meta import TrackBatch.SlicesB01
 @[expose] public section
 

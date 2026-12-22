@@ -1,6 +1,8 @@
 module
 public import TrackMidpoint.FrontFees
+import all TrackMidpoint.FrontFees
 public import TrackMidpoint.RearFees
+import all TrackMidpoint.RearFees
 @[expose] public section
 
 

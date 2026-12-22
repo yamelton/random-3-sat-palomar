@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Batch.Cache
+import all ThreeSat.Batch.Cache
 public import TrackBatch.Weighted
+import all TrackBatch.Weighted
 @[expose] public section
 
 

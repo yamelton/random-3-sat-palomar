@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Matching.Pinned
+import all ThreeSat.Matching.Pinned
 public import ThreeSat.Law.Pinned
+import all ThreeSat.Law.Pinned
 @[expose] public section
 
 

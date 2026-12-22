@@ -1,9 +1,14 @@
 module
 public import SatWindow
+import all SatWindow
 public import SatShade
+import all SatShade
 public import SatFront
+import all SatFront
 public import SatRear
+import all SatRear
 public import ThreeSat.Packet.Proposals
+import all ThreeSat.Packet.Proposals
 @[expose] public section
 
 

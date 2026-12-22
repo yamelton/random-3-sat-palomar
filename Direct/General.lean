@@ -1,8 +1,12 @@
 module
 public import Criterion.General
+import all Criterion.General
 public import Direct.Bridge
+import all Direct.Bridge
 public import Direct.Integrability
+import all Direct.Integrability
 public import ThreeSat.Stability.Normalize
+import all ThreeSat.Stability.Normalize
 @[expose] public section
 
 

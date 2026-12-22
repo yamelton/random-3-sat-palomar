@@ -1,5 +1,6 @@
 module
 public import TrackPanels.Heads
+import all TrackPanels.Heads
 @[expose] public section
 
 

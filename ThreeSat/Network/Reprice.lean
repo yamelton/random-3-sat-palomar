@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Network.Rebuild
+import all ThreeSat.Network.Rebuild
 @[expose] public section
 
 

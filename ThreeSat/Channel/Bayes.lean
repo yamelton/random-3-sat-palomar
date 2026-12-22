@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Channel.Score
+import all ThreeSat.Channel.Score
 @[expose] public section
 
 

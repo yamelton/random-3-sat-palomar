@@ -1,6 +1,8 @@
 module
 public import TrackGrams.RawPolys
+import all TrackGrams.RawPolys
 public import TrackGrams.Slice
+import all TrackGrams.Slice
 @[expose] public section
 
 

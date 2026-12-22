@@ -1,5 +1,6 @@
 module
 public import BypassLow.Fast.Gap
+import all BypassLow.Fast.Gap
 @[expose] public section
 
 

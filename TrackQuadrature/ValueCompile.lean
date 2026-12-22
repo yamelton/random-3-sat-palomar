@@ -1,6 +1,8 @@
 module
 public import TrackQuadrature.ValueTerm
+import all TrackQuadrature.ValueTerm
 public import TrackQuadrature.Circuit
+import all TrackQuadrature.Circuit
 @[expose] public section
 
 

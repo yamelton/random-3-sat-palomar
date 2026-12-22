@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Info.Entropy
+import all ThreeSat.Info.Entropy
 public import ThreeSat.Path.Atom
+import all ThreeSat.Path.Atom
 @[expose] public section
 
 

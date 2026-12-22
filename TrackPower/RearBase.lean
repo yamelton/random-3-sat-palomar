@@ -1,9 +1,12 @@
 module
 public import TrackPower.Phases
+import all TrackPower.Phases
 public meta import TrackPower.Phases
 public import TrackMidpoint.RearFast
+import all TrackMidpoint.RearFast
 public meta import TrackMidpoint.RearFast
 public import TrackMidpoint.RearReady
+import all TrackMidpoint.RearReady
 public meta import TrackMidpoint.RearReady
 @[expose] public section
 

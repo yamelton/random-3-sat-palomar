@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ScoreGain
+import all SPAnalysis.ScoreGain
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 @[expose] public section
 

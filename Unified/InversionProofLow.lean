@@ -1,5 +1,6 @@
 module
 public import Unified.InversionProofLogistic
+import all Unified.InversionProofLogistic
 @[expose] public section
 
 /-! Unfolding the frequency weights at index zero. -/

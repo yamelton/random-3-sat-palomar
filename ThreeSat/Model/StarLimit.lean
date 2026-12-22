@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Star
+import all ThreeSat.Model.Star
 @[expose] public section
 
 open Filter Finset ThreeSat.Discrete Real ThreeSat.Matching ThreeSat.Scale

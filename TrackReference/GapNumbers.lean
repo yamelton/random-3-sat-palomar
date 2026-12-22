@@ -1,5 +1,6 @@
 module
 public import TrackReference.GapFast
+import all TrackReference.GapFast
 public meta import TrackReference.GapFast
 @[expose] public section
 

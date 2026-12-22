@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Scale.Factorial
+import all ThreeSat.Scale.Factorial
 @[expose] public section
 
 

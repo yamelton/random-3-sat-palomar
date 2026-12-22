@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Encode.Multinomial
+import all ThreeSat.Encode.Multinomial
 @[expose] public section
 
 

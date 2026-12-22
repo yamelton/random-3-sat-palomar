@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Transport.Grid
+import all ThreeSat.Transport.Grid
 public import ThreeSat.Family.Diagonal
+import all ThreeSat.Family.Diagonal
 @[expose] public section
 
 

@@ -1,7 +1,9 @@
 module
 public import Shards.Bridge
+import all Shards.Bridge
 public meta import Shards.Bridge
 public import Joint.StencilExact
+import all Joint.StencilExact
 public meta import Joint.StencilExact
 @[expose] public section
 

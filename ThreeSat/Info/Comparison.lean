@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Info.Observation
+import all ThreeSat.Info.Observation
 @[expose] public section
 
 

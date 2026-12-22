@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.LargeContraction
+import all SPAnalysis.LargeContraction
 public import SPAnalysis.LargeSigns
+import all SPAnalysis.LargeSigns
 public import SPAnalysis.CompactCarriers
+import all SPAnalysis.CompactCarriers
 @[expose] public section
 
 

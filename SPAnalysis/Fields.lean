@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Compound
+import all SPAnalysis.Compound
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 @[expose] public section
 

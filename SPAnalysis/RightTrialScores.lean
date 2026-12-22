@@ -1,8 +1,12 @@
 module
 public import SPAnalysis.RetainedTrialScore
+import all SPAnalysis.RetainedTrialScore
 public import SPAnalysis.SiteRightError
+import all SPAnalysis.SiteRightError
 public import SPAnalysis.FiveCover
+import all SPAnalysis.FiveCover
 public import EndpointAudit.PositiveTrialChecks
+import all EndpointAudit.PositiveTrialChecks
 @[expose] public section
 
 

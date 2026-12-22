@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Limits.Signs
+import all ThreeSat.Limits.Signs
 public import ThreeSat.Law.Measure
+import all ThreeSat.Law.Measure
 @[expose] public section
 
 

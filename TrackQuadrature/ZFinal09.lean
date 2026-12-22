@@ -1,9 +1,12 @@
 module
 public import TrackQuadrature.StairBounds
+import all TrackQuadrature.StairBounds
 public meta import TrackQuadrature.StairBounds
 public import TrackReference.W09
+import all TrackReference.W09
 public meta import TrackReference.W09
 public import TrackStair.ZFinal09
+import all TrackStair.ZFinal09
 public meta import TrackStair.ZFinal09
 @[expose] public section
 

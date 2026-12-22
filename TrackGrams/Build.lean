@@ -1,6 +1,8 @@
 module
 public import TrackGrams.GramProof
+import all TrackGrams.GramProof
 public import TrackGrams.GramPrefix
+import all TrackGrams.GramPrefix
 @[expose] public section
 
 

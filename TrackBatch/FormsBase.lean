@@ -1,6 +1,8 @@
 module
 public import TrackPower.Window
+import all TrackPower.Window
 public import TrackBatch.Index
+import all TrackBatch.Index
 @[expose] public section
 
 

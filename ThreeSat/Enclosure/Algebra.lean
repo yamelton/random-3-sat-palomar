@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Enclosure.Scale
+import all ThreeSat.Enclosure.Scale
 @[expose] public section
 
 

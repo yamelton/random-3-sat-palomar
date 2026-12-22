@@ -1,5 +1,6 @@
 module
 public import TrackGrams.SmallFrame
+import all TrackGrams.SmallFrame
 public meta import TrackGrams.SmallFrame
 @[expose] public section
 

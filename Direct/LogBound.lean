@@ -1,5 +1,6 @@
 module
 public import Direct.PairCost
+import all Direct.PairCost
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import Joint.Statement
+import all Joint.Statement
 public import Joint.PublicAudit
+import all Joint.PublicAudit
 @[expose] public section
 
 

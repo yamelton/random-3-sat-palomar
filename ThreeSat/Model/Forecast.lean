@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Observe
+import all ThreeSat.Model.Observe
 @[expose] public section
 
 

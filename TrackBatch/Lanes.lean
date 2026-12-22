@@ -1,5 +1,6 @@
 module
 public import TrackBatch.RadixFold
+import all TrackBatch.RadixFold
 public import Mathlib.Data.Nat.Bitwise
 public import Mathlib.Data.Nat.ModEq
 @[expose] public section

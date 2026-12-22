@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Matching.Remove
+import all ThreeSat.Matching.Remove
 public import ThreeSat.Law.Tensor
+import all ThreeSat.Law.Tensor
 @[expose] public section
 
 

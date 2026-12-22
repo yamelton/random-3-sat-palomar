@@ -1,7 +1,9 @@
 module
 public import Shards.Scalar
+import all Shards.Scalar
 public meta import Shards.Scalar
 public import Joint.Mesh
+import all Joint.Mesh
 public meta import Joint.Mesh
 @[expose] public section
 

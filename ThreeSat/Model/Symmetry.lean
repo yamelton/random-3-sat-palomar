@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Switch
+import all ThreeSat.Model.Switch
 public import ThreeSat.Model.Barycentre
+import all ThreeSat.Model.Barycentre
 @[expose] public section
 
 

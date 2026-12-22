@@ -1,6 +1,8 @@
 module
 public import SurveyLink.Window
+import all SurveyLink.Window
 public import ThreeSat.Windows.Certificate
+import all ThreeSat.Windows.Certificate
 @[expose] public section
 
 

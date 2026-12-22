@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Thin.Action
+import all ThreeSat.Thin.Action
 @[expose] public section
 
 

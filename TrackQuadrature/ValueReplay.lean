@@ -1,6 +1,8 @@
 module
 public import TrackQuadrature.ValueStatic
+import all TrackQuadrature.ValueStatic
 public import TrackQuadrature.ValueFinish
+import all TrackQuadrature.ValueFinish
 @[expose] public section
 
 

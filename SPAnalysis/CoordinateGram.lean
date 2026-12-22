@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ProbeHilbert
+import all SPAnalysis.ProbeHilbert
 @[expose] public section
 
 

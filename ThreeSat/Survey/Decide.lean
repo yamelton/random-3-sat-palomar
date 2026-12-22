@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Tuple
+import all ThreeSat.Survey.Tuple
 @[expose] public section
 
 

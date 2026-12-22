@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Extremum.Mix
+import all ThreeSat.Extremum.Mix
 @[expose] public section
 
 

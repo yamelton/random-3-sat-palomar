@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Graph
+import all ThreeSat.Matching.Graph
 @[expose] public section
 
 

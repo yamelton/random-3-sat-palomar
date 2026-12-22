@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SiteSeries
+import all SPAnalysis.SiteSeries
 public import SPAnalysis.Envelope
+import all SPAnalysis.Envelope
 public import Mathlib.Analysis.Calculus.SmoothSeries
 @[expose] public section
 

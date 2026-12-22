@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Cut.Spread
+import all ThreeSat.Cut.Spread
 public import ThreeSat.Network.Signals
+import all ThreeSat.Network.Signals
 @[expose] public section
 
 

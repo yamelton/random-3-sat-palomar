@@ -1,8 +1,12 @@
 module
 public import TrackOrbitPanel.MatrixData
+import all TrackOrbitPanel.MatrixData
 public import TrackOrbitPanel.CellData
+import all TrackOrbitPanel.CellData
 public import TrackOrbitPanel.GridTable
+import all TrackOrbitPanel.GridTable
 public import TrackOrbitPanel.TrajectoryProof
+import all TrackOrbitPanel.TrajectoryProof
 @[expose] public section
 
 

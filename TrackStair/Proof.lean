@@ -1,6 +1,8 @@
 module
 public import TrackStair.Model
+import all TrackStair.Model
 public import TrackPower.TallyGen
+import all TrackPower.TallyGen
 @[expose] public section
 
 

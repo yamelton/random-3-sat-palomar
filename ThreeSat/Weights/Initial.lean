@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Weights.Gamma
+import all ThreeSat.Weights.Gamma
 public import ThreeSat.Enclosure.Exp
+import all ThreeSat.Enclosure.Exp
 public import SatGrid
+import all SatGrid
 @[expose] public section
 
 

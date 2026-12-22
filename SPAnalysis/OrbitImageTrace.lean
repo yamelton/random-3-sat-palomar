@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.OrbitImageData
+import all SPAnalysis.OrbitImageData
 @[expose] public section
 
 

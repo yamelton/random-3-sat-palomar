@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Thin.Binomial
+import all ThreeSat.Thin.Binomial
 @[expose] public section
 
 

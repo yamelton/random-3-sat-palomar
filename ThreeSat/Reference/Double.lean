@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Reference.Tests
+import all ThreeSat.Reference.Tests
 @[expose] public section
 
 

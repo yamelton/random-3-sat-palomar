@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Phase.Panel
+import all ThreeSat.Phase.Panel
 public import ThreeSat.Weights.Columns
+import all ThreeSat.Weights.Columns
 @[expose] public section
 
 

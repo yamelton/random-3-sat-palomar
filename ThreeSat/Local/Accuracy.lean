@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Local.Identify
+import all ThreeSat.Local.Identify
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import TrackQuadrature.HeaderBuilder
+import all TrackQuadrature.HeaderBuilder
 @[expose] public section
 
 

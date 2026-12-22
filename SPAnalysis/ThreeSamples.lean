@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.ThreeLeftCheck
+import all SPAnalysis.ThreeLeftCheck
 public import SPAnalysis.PrintedMomentRows
+import all SPAnalysis.PrintedMomentRows
 public import SPAnalysis.FiveZero
+import all SPAnalysis.FiveZero
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Explore.Deck
+import all ThreeSat.Explore.Deck
 public import ThreeSat.Matching.Exchange
+import all ThreeSat.Matching.Exchange
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.OddTaylor
+import all SPAnalysis.OddTaylor
 public import SPAnalysis.OperatorBridge
+import all SPAnalysis.OperatorBridge
 @[expose] public section
 
 

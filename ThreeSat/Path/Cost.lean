@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Tree.TreeMean
+import all ThreeSat.Tree.TreeMean
 @[expose] public section
 
 

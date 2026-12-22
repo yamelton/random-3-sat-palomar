@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.Common
+import all SPAnalysis.Common
 public import SPAnalysis.Statement
+import all SPAnalysis.Statement
 @[expose] public section
 
 

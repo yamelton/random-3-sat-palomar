@@ -1,7 +1,10 @@
 module
 public import TrackPower.Path
+import all TrackPower.Path
 public import TrackMidpoint.FrontColumns
+import all TrackMidpoint.FrontColumns
 public import TrackTint.Blocks
+import all TrackTint.Blocks
 @[expose] public section
 
 

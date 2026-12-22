@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Model.OneOpen
+import all ThreeSat.Model.OneOpen
 public import ThreeSat.Model.OpenAverage
+import all ThreeSat.Model.OpenAverage
 public import ThreeSat.Model.Weighted
+import all ThreeSat.Model.Weighted
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Batch.Quadratic
+import all ThreeSat.Batch.Quadratic
 public import ThreeSat.Split.Criterion
+import all ThreeSat.Split.Criterion
 @[expose] public section
 
 

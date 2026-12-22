@@ -1,6 +1,8 @@
 module
 public import TrackOrbitPanel.Moments
+import all TrackOrbitPanel.Moments
 public import TrackGrams.Decay
+import all TrackGrams.Decay
 @[expose] public section
 
 

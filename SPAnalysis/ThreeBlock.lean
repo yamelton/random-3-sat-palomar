@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ThreeModes
+import all SPAnalysis.ThreeModes
 @[expose] public section
 
 

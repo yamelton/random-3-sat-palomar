@@ -1,5 +1,6 @@
 module
 public import TrackGrams.PanelProbe
+import all TrackGrams.PanelProbe
 public meta import TrackGrams.PanelProbe
 @[expose] public section
 

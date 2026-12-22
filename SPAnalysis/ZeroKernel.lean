@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.KernelIntegrals
+import all SPAnalysis.KernelIntegrals
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 @[expose] public section

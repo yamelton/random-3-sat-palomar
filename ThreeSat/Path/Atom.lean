@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Path.Radial
+import all ThreeSat.Path.Radial
 @[expose] public section
 
 

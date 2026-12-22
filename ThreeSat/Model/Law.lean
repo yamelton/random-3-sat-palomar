@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Profiles
+import all ThreeSat.Model.Profiles
 @[expose] public section
 
 

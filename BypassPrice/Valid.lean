@@ -1,5 +1,6 @@
 module
 public import BypassPrice.Cert
+import all BypassPrice.Cert
 @[expose] public section
 
 

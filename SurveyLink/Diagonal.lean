@@ -1,11 +1,16 @@
 module
+public import CertifiedDecision
 public import SurveyLink.Polarized
+import all SurveyLink.Polarized
 public meta import SurveyLink.Polarized
 public import SurveyLink.Mesh
+import all SurveyLink.Mesh
 public meta import SurveyLink.Mesh
 public import ThreeSat.Curvature.Columns
+import all ThreeSat.Curvature.Columns
 public meta import ThreeSat.Curvature.Columns
 public import ThreeSat.Curvature.Wave
+import all ThreeSat.Curvature.Wave
 public meta import ThreeSat.Curvature.Wave
 @[expose] public section
 
@@ -35,7 +40,7 @@ theorem close_moment (i : ℕ) :
 theorem trial_upper (i : Fin 97) :
     rationalMoment trial i.val + 1/10^5 ≤ (Curvature.B i.val:ℚ)/10^9 := by
   revert i
-  native_decide
+  record_decision
 
 theorem prior_enclosure {E : Info.Experiment} (hp : E.prior = process.data.ν) :
     Curvature.Prior E := by

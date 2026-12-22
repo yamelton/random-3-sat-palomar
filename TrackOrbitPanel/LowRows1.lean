@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.LowProof
+import all TrackOrbitPanel.LowProof
 public meta import TrackOrbitPanel.LowProof
 @[expose] public section
 

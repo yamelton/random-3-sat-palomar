@@ -1,5 +1,6 @@
 module
 public import TrackBatch.FormsGenerator
+import all TrackBatch.FormsGenerator
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import SatPole
+import all SatPole
 @[expose] public section
 
 

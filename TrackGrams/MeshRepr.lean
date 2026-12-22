@@ -1,7 +1,10 @@
 module
 public import TrackGrams.MeshCap
+import all TrackGrams.MeshCap
 public import TrackGrams.Coefficient
+import all TrackGrams.Coefficient
 public import TrackGrams.PackedRow
+import all TrackGrams.PackedRow
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Blind.Merge
+import all ThreeSat.Blind.Merge
 public import ThreeSat.Extremum.Stationary
+import all ThreeSat.Extremum.Stationary
 @[expose] public section
 
 

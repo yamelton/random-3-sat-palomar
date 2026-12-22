@@ -1,8 +1,12 @@
 module
 public import SPAnalysis.TrialIntegrals
+import all SPAnalysis.TrialIntegrals
 public import SPAnalysis.CheckedCis
+import all SPAnalysis.CheckedCis
 public import SPAnalysis.PhaseTable
+import all SPAnalysis.PhaseTable
 public import EndpointAudit.MarkGuards
+import all EndpointAudit.MarkGuards
 @[expose] public section
 
 

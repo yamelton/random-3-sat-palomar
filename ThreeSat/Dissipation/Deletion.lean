@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Dissipation.Linear
+import all ThreeSat.Dissipation.Linear
 @[expose] public section
 
 

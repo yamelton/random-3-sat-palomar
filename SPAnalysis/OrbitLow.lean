@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.OrbitDampRows
+import all SPAnalysis.OrbitDampRows
 public import SPAnalysis.OrbitLinearSum
+import all SPAnalysis.OrbitLinearSum
 @[expose] public section
 
 

@@ -1,7 +1,9 @@
 module
 public import TrackReference.States
+import all TrackReference.States
 public meta import TrackReference.States
 public import TrackReference.Columns
+import all TrackReference.Columns
 public meta import TrackReference.Columns
 @[expose] public section
 

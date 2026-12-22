@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Reference.Certified
+import all ThreeSat.Reference.Certified
 public import Mathlib.Data.Int.ModEq
 @[expose] public section
 

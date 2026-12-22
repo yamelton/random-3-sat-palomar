@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.MomentQuadratureNodes
+import all SPAnalysis.MomentQuadratureNodes
 @[expose] public section
 
 

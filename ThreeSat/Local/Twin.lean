@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Local.Support
+import all ThreeSat.Local.Support
 @[expose] public section
 
 

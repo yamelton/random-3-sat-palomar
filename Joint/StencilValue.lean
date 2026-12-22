@@ -1,5 +1,6 @@
 module
 public import Joint.StencilBasis
+import all Joint.StencilBasis
 @[expose] public section
 
 

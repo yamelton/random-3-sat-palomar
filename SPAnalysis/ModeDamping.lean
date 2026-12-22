@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.GramLaws
+import all SPAnalysis.GramLaws
 @[expose] public section
 
 

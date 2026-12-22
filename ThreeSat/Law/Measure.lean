@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Law.Atoms
+import all ThreeSat.Law.Atoms
 public import ThreeSat.Mean
+import all ThreeSat.Mean
 @[expose] public section
 
 

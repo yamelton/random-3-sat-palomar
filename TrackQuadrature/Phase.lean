@@ -1,7 +1,10 @@
 module
 public import TrackQuadrature.Header
+import all TrackQuadrature.Header
 public import SPAnalysis.CheckedCis
+import all SPAnalysis.CheckedCis
 public import SPAnalysis.PhaseTable
+import all SPAnalysis.PhaseTable
 @[expose] public section
 
 

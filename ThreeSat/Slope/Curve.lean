@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Slope.Kernel
+import all ThreeSat.Slope.Kernel
 public import ThreeSat.Slope.Envelope
+import all ThreeSat.Slope.Envelope
 @[expose] public section
 
 open Set Filter Finset Real Metric

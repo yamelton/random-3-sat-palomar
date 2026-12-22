@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Approximation.Fields
+import all ThreeSat.Approximation.Fields
 @[expose] public section
 
 

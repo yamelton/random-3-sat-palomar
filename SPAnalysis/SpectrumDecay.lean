@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.SpatialTransform
+import all SPAnalysis.SpatialTransform
 public import SPAnalysis.FourierUpdates
+import all SPAnalysis.FourierUpdates
 public import SPAnalysis.FrequencyTail
+import all SPAnalysis.FrequencyTail
 @[expose] public section
 
 

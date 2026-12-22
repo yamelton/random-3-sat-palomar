@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Distinct
+import all ThreeSat.Distinct
 @[expose] public section
 
 

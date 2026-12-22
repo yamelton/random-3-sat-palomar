@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.MixedGramIntegral
+import all SPAnalysis.MixedGramIntegral
 public import SPAnalysis.GramHalfline
+import all SPAnalysis.GramHalfline
 @[expose] public section
 
 

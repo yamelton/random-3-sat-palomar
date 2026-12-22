@@ -1,8 +1,12 @@
 module
 public import ThreeSat.Radar.Fields
+import all ThreeSat.Radar.Fields
 public import ThreeSat.Radar.Operator
+import all ThreeSat.Radar.Operator
 public import ThreeSat.Radar.Fuel
+import all ThreeSat.Radar.Fuel
 public import ThreeSat.Euclid.Mean
+import all ThreeSat.Euclid.Mean
 @[expose] public section
 
 

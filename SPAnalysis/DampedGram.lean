@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.FeatureSpace
+import all SPAnalysis.FeatureSpace
 @[expose] public section
 
 

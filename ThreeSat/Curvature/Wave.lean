@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Curvature.Root
+import all ThreeSat.Curvature.Root
 @[expose] public section
 
 

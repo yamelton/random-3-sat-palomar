@@ -1,5 +1,6 @@
 module
 public import KernelReduction
+import all KernelReduction
 public meta import KernelReduction
 @[expose] public section
 

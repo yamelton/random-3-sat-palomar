@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Law.Variation
+import all ThreeSat.Law.Variation
 @[expose] public section
 
 

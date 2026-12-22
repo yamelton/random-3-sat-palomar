@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.GlobalCellSums
+import all SPAnalysis.GlobalCellSums
 @[expose] public section
 
 

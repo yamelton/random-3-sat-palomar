@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Matching.Permutation
+import all ThreeSat.Matching.Permutation
 public import ThreeSat.Law.Slice
+import all ThreeSat.Law.Slice
 @[expose] public section
 
 

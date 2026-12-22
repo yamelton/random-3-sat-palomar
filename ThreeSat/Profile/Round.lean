@@ -1,6 +1,8 @@
 module
 public import SatProfile
+import all SatProfile
 public import ThreeSat.Profile.Equal
+import all ThreeSat.Profile.Equal
 @[expose] public section
 
 

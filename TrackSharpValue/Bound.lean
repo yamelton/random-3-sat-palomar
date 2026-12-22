@@ -1,8 +1,12 @@
 module
 public import TrackSharpValue.Gap
+import all TrackSharpValue.Gap
 public import TrackSharpPos.Bound
+import all TrackSharpPos.Bound
 public import TrackSharpZero.Bound
+import all TrackSharpZero.Bound
 public import TrackSharpSmall.Bound
+import all TrackSharpSmall.Bound
 @[expose] public section
 
 

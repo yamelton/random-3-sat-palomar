@@ -1,7 +1,10 @@
 module
 public import TrackMidpoint.Move21
+import all TrackMidpoint.Move21
 public import TrackBatch.WeightBands
+import all TrackBatch.WeightBands
 public import TrackBatch.TallAssembly
+import all TrackBatch.TallAssembly
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import TrackReference.Diagonal
+import all TrackReference.Diagonal
 @[expose] public section
 
 

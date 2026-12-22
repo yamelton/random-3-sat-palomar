@@ -1,5 +1,6 @@
 module
 public import TrackPower.Encode
+import all TrackPower.Encode
 public meta import TrackPower.Encode
 @[expose] public section
 

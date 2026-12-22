@@ -1,5 +1,6 @@
 module
 public import Direct.Insertion
+import all Direct.Insertion
 @[expose] public section
 
 

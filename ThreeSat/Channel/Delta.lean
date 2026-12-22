@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Channel.Incidence
+import all ThreeSat.Channel.Incidence
 @[expose] public section
 
 

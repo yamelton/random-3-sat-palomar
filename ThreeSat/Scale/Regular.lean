@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Scale.Window
+import all ThreeSat.Scale.Window
 @[expose] public section
 
 

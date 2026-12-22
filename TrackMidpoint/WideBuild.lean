@@ -1,6 +1,8 @@
 module
 public import TrackMidpoint.LowRows
+import all TrackMidpoint.LowRows
 public import TrackMidpoint.Program
+import all TrackMidpoint.Program
 @[expose] public section
 
 

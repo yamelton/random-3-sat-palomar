@@ -1,7 +1,10 @@
 module
+public import CertifiedDecision
 public import SurveyLink.Stationary
+import all SurveyLink.Stationary
 public meta import SurveyLink.Stationary
 public import ThreeSat.Stability.Cap
+import all ThreeSat.Stability.Cap
 public meta import ThreeSat.Stability.Cap
 @[expose] public section
 
@@ -24,7 +27,7 @@ private def inclusion : Bool :=
     let f := panel[i+1]!
     decide (f ∈ fs ∧ f.1 ≤ i+1 ∧ (i+1 ≤ 5 → f.1 = i+1)))
 
-private theorem inclusion_ok : inclusion = true := by native_decide
+private theorem inclusion_ok : inclusion = true := by record_decision
 
 theorem certified_moments {x : Law} (hx : x ∈ carrier) : MomentBounds (moment x) := by
   intro j hj hu

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Survey.Distance
+import all ThreeSat.Survey.Distance
 public import ThreeSat.Survey.Line
+import all ThreeSat.Survey.Line
 @[expose] public section
 
 

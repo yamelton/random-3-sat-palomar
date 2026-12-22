@@ -1,8 +1,12 @@
 module
 public import SPAnalysis.SmallPanelData
+import all SPAnalysis.SmallPanelData
 public import SPAnalysis.Secant
+import all SPAnalysis.Secant
 public import SPAnalysis.ActiveWeights
+import all SPAnalysis.ActiveWeights
 public import SPAnalysis.DensityPanels
+import all SPAnalysis.DensityPanels
 @[expose] public section
 
 

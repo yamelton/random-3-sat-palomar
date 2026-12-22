@@ -1,5 +1,6 @@
 module
 public import TrackGrams.LaneRound
+import all TrackGrams.LaneRound
 @[expose] public section
 
 namespace TrackGrams.Lane

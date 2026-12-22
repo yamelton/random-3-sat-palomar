@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.SignLog
+import all SPAnalysis.SignLog
 @[expose] public section
 
 

@@ -1,7 +1,9 @@
 module
 public import TrackMidpoint.Build
+import all TrackMidpoint.Build
 public meta import TrackMidpoint.Build
 public import SatFront
+import all SatFront
 public meta import SatFront
 @[expose] public section
 

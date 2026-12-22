@@ -1,7 +1,10 @@
 module
 public import TrackTint.Product
+import all TrackTint.Product
 public import SatPhase
+import all SatPhase
 public import ThreeSat.Reference.Table
+import all ThreeSat.Reference.Table
 @[expose] public section
 
 

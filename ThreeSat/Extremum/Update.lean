@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Extremum.Root
+import all ThreeSat.Extremum.Root
 @[expose] public section
 
 

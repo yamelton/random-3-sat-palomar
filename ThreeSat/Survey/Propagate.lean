@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Survey.Renew
+import all ThreeSat.Survey.Renew
 public import ThreeSat.Survey.Estimate
+import all ThreeSat.Survey.Estimate
 @[expose] public section
 
 

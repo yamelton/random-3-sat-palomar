@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Kernels
+import all SPAnalysis.Kernels
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.Real.Pi.Bounds

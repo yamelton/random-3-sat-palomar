@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Binary.Criterion
+import all ThreeSat.Binary.Criterion
 public import ThreeSat.Info.Series
+import all ThreeSat.Info.Series
 @[expose] public section
 
 

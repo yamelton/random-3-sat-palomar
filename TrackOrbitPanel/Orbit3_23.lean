@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.Direct
+import all TrackOrbitPanel.Direct
 public meta import TrackOrbitPanel.Direct
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 public import TrackBatch.WeightRows
+import all TrackBatch.WeightRows
 public import TrackBatch.SliceCheck
+import all TrackBatch.SliceCheck
 @[expose] public section
 
 

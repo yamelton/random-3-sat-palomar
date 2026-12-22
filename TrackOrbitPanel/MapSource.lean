@@ -1,6 +1,8 @@
 module
 public import TrackOrbitPanel.ColumnProof
+import all TrackOrbitPanel.ColumnProof
 public import TrackOrbitPanel.LowData
+import all TrackOrbitPanel.LowData
 @[expose] public section
 
 

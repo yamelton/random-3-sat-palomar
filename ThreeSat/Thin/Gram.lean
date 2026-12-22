@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Thin.Cone
+import all ThreeSat.Thin.Cone
 @[expose] public section
 
 

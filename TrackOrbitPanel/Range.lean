@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.Word
+import all TrackOrbitPanel.Word
 @[expose] public section
 
 

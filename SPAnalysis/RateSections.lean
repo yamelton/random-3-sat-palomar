@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.OperatorBridge
+import all SPAnalysis.OperatorBridge
 public import SPAnalysis.GramBound
+import all SPAnalysis.GramBound
 @[expose] public section
 
 

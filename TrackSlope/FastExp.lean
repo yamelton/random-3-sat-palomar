@@ -1,5 +1,6 @@
 module
 public import TrackSlope.ExpProgram
+import all TrackSlope.ExpProgram
 public meta import TrackSlope.ExpProgram
 @[expose] public section
 

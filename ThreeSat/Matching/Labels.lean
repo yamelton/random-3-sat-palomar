@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Sampling
+import all ThreeSat.Matching.Sampling
 @[expose] public section
 
 

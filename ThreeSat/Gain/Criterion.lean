@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Gain.Limit
+import all ThreeSat.Gain.Limit
 public import ThreeSat.Alarm.Peels
+import all ThreeSat.Alarm.Peels
 @[expose] public section
 
 

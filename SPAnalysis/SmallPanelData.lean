@@ -1,9 +1,13 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.PrintedPanels
+import all SPAnalysis.PrintedPanels
 public meta import SPAnalysis.PrintedPanels
 public import GlobalAudit.GramData
+import all GlobalAudit.GramData
 public meta import GlobalAudit.GramData
 public import SPAnalysis.Intervals
+import all SPAnalysis.Intervals
 public meta import SPAnalysis.Intervals
 @[expose] public section
 
@@ -62,7 +66,7 @@ def panelInputTest (k i : ℕ) : Bool :=
         qEncloses b.right (groupStop k i) ∧ 0<groupStart k i)
   | _,_ => false
 
-theorem three_input_tests : (List.range 40).all (panelInputTest 3)=true := by native_decide
-theorem four_input_tests : (List.range 16).all (panelInputTest 4)=true := by native_decide
+theorem three_input_tests : (List.range 40).all (panelInputTest 3)=true := by record_decision
+theorem four_input_tests : (List.range 16).all (panelInputTest 4)=true := by record_decision
 
 end SPA.Global

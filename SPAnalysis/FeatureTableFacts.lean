@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.GramFeatures
+import all SPAnalysis.GramFeatures
 @[expose] public section
 
 

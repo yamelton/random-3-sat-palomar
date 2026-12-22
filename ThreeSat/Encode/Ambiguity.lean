@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Encode.Recover
+import all ThreeSat.Encode.Recover
 public import ThreeSat.Encode.Complete
+import all ThreeSat.Encode.Complete
 @[expose] public section
 
 

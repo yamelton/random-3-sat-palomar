@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Bands.Axis
+import all ThreeSat.Bands.Axis
 @[expose] public section
 
 

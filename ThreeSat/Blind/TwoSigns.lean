@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Blind.Insert
+import all ThreeSat.Blind.Insert
 @[expose] public section
 
 

@@ -1,9 +1,12 @@
 module
 public import TrackSlope.CatalogData
+import all TrackSlope.CatalogData
 public meta import TrackSlope.CatalogData
 public import TrackSlope.Tables
+import all TrackSlope.Tables
 public meta import TrackSlope.Tables
 public import TrackSlope.FastExp
+import all TrackSlope.FastExp
 public meta import TrackSlope.FastExp
 @[expose] public section
 

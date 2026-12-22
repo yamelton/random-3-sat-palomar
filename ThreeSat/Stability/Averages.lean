@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Stability.Distribution
+import all ThreeSat.Stability.Distribution
 public import ThreeSat.Mean
+import all ThreeSat.Mean
 @[expose] public section
 
 

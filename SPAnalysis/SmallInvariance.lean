@@ -1,8 +1,12 @@
 module
 public import SPAnalysis.FiveMean
+import all SPAnalysis.FiveMean
 public import SPAnalysis.SmallFieldProfile
+import all SPAnalysis.SmallFieldProfile
 public import SPAnalysis.SevenInvariance
+import all SPAnalysis.SevenInvariance
 public import SPAnalysis.CommonInvariance
+import all SPAnalysis.CommonInvariance
 @[expose] public section
 
 

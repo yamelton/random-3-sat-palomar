@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Analytic.Levels
+import all ThreeSat.Analytic.Levels
 @[expose] public section
 
 

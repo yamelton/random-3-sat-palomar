@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Inverse
+import all SPAnalysis.Inverse
 @[expose] public section
 
 

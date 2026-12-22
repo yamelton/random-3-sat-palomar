@@ -1,8 +1,12 @@
 module
 public import Direct.OptComparison
+import all Direct.OptComparison
 public import Direct.Attainment
+import all Direct.Attainment
 public import Direct.Identity
+import all Direct.Identity
 public import ThreeSat.Weak.Cube
+import all ThreeSat.Weak.Cube
 @[expose] public section
 
 

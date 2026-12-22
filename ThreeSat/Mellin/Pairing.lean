@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Mellin.Transform
+import all ThreeSat.Mellin.Transform
 public import ThreeSat.Extremum.Adjoint
+import all ThreeSat.Extremum.Adjoint
 @[expose] public section
 
 

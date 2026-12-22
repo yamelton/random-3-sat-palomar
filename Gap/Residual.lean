@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Split.Criterion
+import all ThreeSat.Split.Criterion
 @[expose] public section
 
 

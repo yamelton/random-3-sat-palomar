@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Thin.Projection
+import all ThreeSat.Thin.Projection
 @[expose] public section
 
 

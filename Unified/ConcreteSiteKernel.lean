@@ -1,5 +1,6 @@
 module
 public import Unified.ConcreteSiteScalar
+import all Unified.ConcreteSiteScalar
 @[expose] public section
 
 

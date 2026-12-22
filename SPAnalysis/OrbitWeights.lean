@@ -1,7 +1,10 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.OrbitBasis
+import all SPAnalysis.OrbitBasis
 public meta import SPAnalysis.OrbitBasis
 public import SPAnalysis.OrbitMeshTail
+import all SPAnalysis.OrbitMeshTail
 public meta import SPAnalysis.OrbitMeshTail
 @[expose] public section
 
@@ -12,7 +15,7 @@ namespace SPA.Global.Reference
 open ThreeBox
 set_option maxRecDepth 8000
 
-theorem order_range : ∀ r : Fin 64,1≤orders[r.val]! ∧ orders[r.val]!≤256 := by native_decide
+theorem order_range : ∀ r : Fin 64,1≤orders[r.val]! ∧ orders[r.val]!≤256 := by record_decision
 
 def actualW (n j r : ℕ) := (orders[r]!:ℝ)*continuousMomentMode (orders[r]!-1) n ((j:ℝ)/8)/(if j=0 then 32 else 16)
 def weightMatrix (j r : ℕ) := actualW (j/65) (j%65) r
@@ -31,7 +34,7 @@ theorem weight_data (n j r : ℕ) (hj : j≤512) (hr : r < 64) :
       have nn : Fourier.node 2 0=1 := by apply Complex.ext <;> norm_num [Fourier.node]
       simp [density,nn,Complex.Gamma_one,Nat.factorial,div_eq_mul_inv]
     have bound := I.contains_neg (I.contains_divPos (I.contains_overNat (MomentQuadrature.harmonic_contains (h-1)) (by decide : 0<16))
-      I.contains_pi (by native_decide : 0<SPA.pi.lo))
+      I.contains_pi (by record_decision : 0<SPA.pi.lo))
     have formula (r : ℕ) : ((r:ℝ)+1)*continuousMomentMode r 0 0/32 =
         -((∑ l ∈ range r,((l:ℝ)+1)⁻¹)/16/Real.pi) := by
       simp only [continuousMomentMode,if_true,(zero_polynomial_at_origin r).1,ker]; field_simp; ring

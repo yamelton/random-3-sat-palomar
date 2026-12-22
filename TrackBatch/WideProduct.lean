@@ -1,6 +1,8 @@
 module
 public import TrackBatch.Lanes
+import all TrackBatch.Lanes
 public import TrackBatch.SliceCheck
+import all TrackBatch.SliceCheck
 @[expose] public section
 
 

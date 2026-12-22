@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.FiniteSiteGrid
+import all SPAnalysis.FiniteSiteGrid
 public import SPAnalysis.SiteGridError
+import all SPAnalysis.SiteGridError
 public import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 

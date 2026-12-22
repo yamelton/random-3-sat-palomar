@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Spectrum.Modes
+import all ThreeSat.Spectrum.Modes
 public import ThreeSat.Spectrum.Zeroth
+import all ThreeSat.Spectrum.Zeroth
 @[expose] public section
 
 

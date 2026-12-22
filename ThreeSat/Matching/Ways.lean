@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Matching.Vertex
+import all ThreeSat.Matching.Vertex
 public import ThreeSat.Matching.Edge
+import all ThreeSat.Matching.Edge
 @[expose] public section
 
 

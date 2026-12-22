@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Channel.Split
+import all ThreeSat.Channel.Split
 @[expose] public section
 
 

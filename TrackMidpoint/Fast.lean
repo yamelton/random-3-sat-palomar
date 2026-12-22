@@ -1,5 +1,6 @@
 module
 public import TrackMidpoint.FastKernel
+import all TrackMidpoint.FastKernel
 @[expose] public section
 
 namespace TrackMidpoint.Fast

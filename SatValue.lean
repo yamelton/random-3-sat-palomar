@@ -1,5 +1,6 @@
 module
 public import SatHigh
+import all SatHigh
 @[expose] public section
 
 

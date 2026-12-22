@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Law.Atoms
+import all ThreeSat.Law.Atoms
 @[expose] public section
 
 

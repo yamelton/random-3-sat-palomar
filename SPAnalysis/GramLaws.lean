@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.DoubleSite
+import all SPAnalysis.DoubleSite
 @[expose] public section
 
 

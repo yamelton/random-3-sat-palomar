@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Slope.Price
+import all ThreeSat.Slope.Price
 @[expose] public section
 
 open Set Filter Finset Real Metric

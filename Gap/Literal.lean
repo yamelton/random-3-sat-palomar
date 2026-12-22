@@ -1,7 +1,10 @@
 module
 public import Gap.Conclusion
+import all Gap.Conclusion
 public import Gap.Statement
+import all Gap.Statement
 public import SurveyLink.Literal
+import all SurveyLink.Literal
 @[expose] public section
 
 

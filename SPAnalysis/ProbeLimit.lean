@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.CoordinateProbes
+import all SPAnalysis.CoordinateProbes
 public import SPAnalysis.Binomial
+import all SPAnalysis.Binomial
 public import SPAnalysis.DoubleSite
+import all SPAnalysis.DoubleSite
 @[expose] public section
 
 

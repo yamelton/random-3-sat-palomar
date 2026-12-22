@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.ExpectedSite
+import all SPAnalysis.ExpectedSite
 public import SPAnalysis.InsertionKernel
+import all SPAnalysis.InsertionKernel
 @[expose] public section
 
 

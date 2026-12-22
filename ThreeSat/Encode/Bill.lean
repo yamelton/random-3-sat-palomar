@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Encode.Ambiguity
+import all ThreeSat.Encode.Ambiguity
 public import ThreeSat.Encode.Formula
+import all ThreeSat.Encode.Formula
 @[expose] public section
 
 

@@ -1,8 +1,12 @@
 module
 public import SPAnalysis.RetainedTrialScore
+import all SPAnalysis.RetainedTrialScore
 public import SPAnalysis.PrintedGridErrors
+import all SPAnalysis.PrintedGridErrors
 public import SPAnalysis.SharpMean
+import all SPAnalysis.SharpMean
 public import EndpointAudit.MomentQuadrature
+import all EndpointAudit.MomentQuadrature
 @[expose] public section
 
 

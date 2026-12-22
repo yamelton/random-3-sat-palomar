@@ -1,6 +1,8 @@
 module
 public import TrackMidpoint.GramCode
+import all TrackMidpoint.GramCode
 public import TrackMidpoint.Mirror
+import all TrackMidpoint.Mirror
 @[expose] public section
 
 

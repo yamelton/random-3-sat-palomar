@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binary.Bridge
+import all ThreeSat.Binary.Bridge
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import TrackBatch.Weighted
+import all TrackBatch.Weighted
 public import TrackBatch.WideNorm
+import all TrackBatch.WideNorm
 public import Mathlib.Algebra.BigOperators.Intervals
 @[expose] public section
 

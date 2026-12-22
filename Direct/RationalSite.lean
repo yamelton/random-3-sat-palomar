@@ -1,5 +1,6 @@
 module
 public import Direct.Grid
+import all Direct.Grid
 @[expose] public section
 
 

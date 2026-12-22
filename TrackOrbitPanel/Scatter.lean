@@ -1,6 +1,8 @@
 module
 public import TrackOrbitPanel.Linear
+import all TrackOrbitPanel.Linear
 public import TrackOrbitPanel.Tail
+import all TrackOrbitPanel.Tail
 @[expose] public section
 
 

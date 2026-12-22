@@ -1,7 +1,10 @@
 module
 public import TrackBatch.Weighted
+import all TrackBatch.Weighted
 public import TrackBatch.SliceGenerator
+import all TrackBatch.SliceGenerator
 public import TrackBatch.WeightGenerator
+import all TrackBatch.WeightGenerator
 @[expose] public section
 
 

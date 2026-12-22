@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.VertexLaw
+import all ThreeSat.Model.VertexLaw
 public import ThreeSat.Model.Mask
+import all ThreeSat.Model.Mask
 @[expose] public section
 
 

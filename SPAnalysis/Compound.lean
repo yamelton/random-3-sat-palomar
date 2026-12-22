@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Moments
+import all SPAnalysis.Moments
 public import Mathlib.Probability.ProbabilityMassFunction.Integrals
 @[expose] public section
 

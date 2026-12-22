@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Path.Operator
+import all ThreeSat.Path.Operator
 @[expose] public section
 
 

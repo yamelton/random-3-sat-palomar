@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Roll.Forward
+import all ThreeSat.Roll.Forward
 public import ThreeSat.Limit.Full
+import all ThreeSat.Limit.Full
 @[expose] public section
 
 open Set Filter Finset Real Metric

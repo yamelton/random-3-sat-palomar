@@ -1,6 +1,8 @@
 module
 public import Direct.Identity
+import all Direct.Identity
 public import Direct.Moment
+import all Direct.Moment
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import BypassFinite.Form
+import all BypassFinite.Form
 public import BypassLow.Next.Low
+import all BypassLow.Next.Low
 @[expose] public section
 
 

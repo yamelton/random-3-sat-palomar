@@ -1,5 +1,7 @@
 module
+public import CertifiedDecision
 public import SurveyLink.Reference
+import all SurveyLink.Reference
 public meta import SurveyLink.Reference
 @[expose] public section
 
@@ -27,7 +29,7 @@ private def heads :=
   (List.range headSize).all fun j => decide
     (qHi (panelBounds 3 33).upper[j]! * ((j:ℚ)+1) ≤ 2)
 
-private theorem checked_heads : heads := by native_decide
+private theorem checked_heads : heads := by record_decision
 
 theorem upper_cap (j : ℕ) : panelUpper 3 33 j * ((j:ℝ)+1) ≤ 2 := by
   by_cases hj : j < headSize

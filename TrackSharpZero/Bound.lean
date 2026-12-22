@@ -1,6 +1,8 @@
 module
 public import TrackMidpoint.Charge21
+import all TrackMidpoint.Charge21
 public import TrackSharpPos.Bound
+import all TrackSharpPos.Bound
 @[expose] public section
 
 

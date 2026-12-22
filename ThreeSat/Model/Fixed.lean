@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Flux
+import all ThreeSat.Model.Flux
 public import ThreeSat.Model.Regime
+import all ThreeSat.Model.Regime
 @[expose] public section
 
 

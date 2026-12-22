@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Batch.Pair
+import all ThreeSat.Batch.Pair
 @[expose] public section
 
 

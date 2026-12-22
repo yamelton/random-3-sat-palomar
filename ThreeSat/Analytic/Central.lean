@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Analytic.Amplitude
+import all ThreeSat.Analytic.Amplitude
 @[expose] public section
 
 

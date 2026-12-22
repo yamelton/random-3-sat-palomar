@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.Trajectory
+import all TrackOrbitPanel.Trajectory
 @[expose] public section
 
 

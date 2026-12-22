@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Encode.Number
+import all ThreeSat.Encode.Number
 @[expose] public section
 
 

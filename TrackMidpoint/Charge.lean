@@ -1,5 +1,6 @@
 module
 public import TrackMidpoint.ChargeBeam
+import all TrackMidpoint.ChargeBeam
 @[expose] public section
 
 

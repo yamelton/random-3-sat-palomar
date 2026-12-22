@@ -1,5 +1,6 @@
 module
 public import TrackQuadrature.Constants
+import all TrackQuadrature.Constants
 @[expose] public section
 
 

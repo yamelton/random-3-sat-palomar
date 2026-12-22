@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Polarized.Chord
+import all ThreeSat.Polarized.Chord
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Packet.Far
+import all ThreeSat.Packet.Far
 @[expose] public section
 
 

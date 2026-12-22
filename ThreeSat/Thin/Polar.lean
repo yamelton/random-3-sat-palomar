@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Thin.Cost
+import all ThreeSat.Thin.Cost
 public import ThreeSat.Thin.Hidden
+import all ThreeSat.Thin.Hidden
 @[expose] public section
 
 

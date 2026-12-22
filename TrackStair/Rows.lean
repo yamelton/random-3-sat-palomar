@@ -1,7 +1,10 @@
 module
 public import TrackStair.Cert
+import all TrackStair.Cert
 public import TrackStair.Proposals
+import all TrackStair.Proposals
 public import TrackSlope.Split
+import all TrackSlope.Split
 @[expose] public section
 
 

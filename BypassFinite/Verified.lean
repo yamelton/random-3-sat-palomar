@@ -1,5 +1,6 @@
 module
 public import BypassFinite.Grid
+import all BypassFinite.Grid
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import Direct.Clause
+import all Direct.Clause
 @[expose] public section
 
 

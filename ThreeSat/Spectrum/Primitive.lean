@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Spectrum.Regular
+import all ThreeSat.Spectrum.Regular
 public import ThreeSat.Spectrum.Rectangle
+import all ThreeSat.Spectrum.Rectangle
 @[expose] public section
 
 

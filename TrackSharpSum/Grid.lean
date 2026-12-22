@@ -1,7 +1,10 @@
 module
 public import TrackSharpSum.Spec
+import all TrackSharpSum.Spec
 public import TrackSharpSum.Cost
+import all TrackSharpSum.Cost
 public import TrackStairGrid.Rectangle
+import all TrackStairGrid.Rectangle
 @[expose] public section
 
 

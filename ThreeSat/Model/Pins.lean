@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Cost
+import all ThreeSat.Model.Cost
 public import ThreeSat.Law.Decorrelate
+import all ThreeSat.Law.Decorrelate
 @[expose] public section
 
 

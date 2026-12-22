@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.ZeroModeSeries
+import all SPAnalysis.ZeroModeSeries
 public import SPAnalysis.FrequencyBaseline
+import all SPAnalysis.FrequencyBaseline
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Tame
+import all ThreeSat.Model.Tame
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.SiteModes
+import all SPAnalysis.SiteModes
 @[expose] public section
 
 

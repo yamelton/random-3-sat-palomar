@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Dependence
+import all ThreeSat.Model.Dependence
 @[expose] public section
 
 

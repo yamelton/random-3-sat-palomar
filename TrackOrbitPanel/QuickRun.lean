@@ -1,7 +1,9 @@
 module
 public import TrackOrbitPanel.Quick
+import all TrackOrbitPanel.Quick
 public meta import TrackOrbitPanel.Quick
 public import TrackOrbitPanel.RunSource
+import all TrackOrbitPanel.RunSource
 public meta import TrackOrbitPanel.RunSource
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 public import SurveyLink
+import all SurveyLink
 public import Gap.Literal
+import all Gap.Literal
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import TrackMidpoint.Project
+import all TrackMidpoint.Project
 public import TrackBatch.RadixFold
+import all TrackBatch.RadixFold
 public import Mathlib.Data.List.Forall2
 @[expose] public section
 

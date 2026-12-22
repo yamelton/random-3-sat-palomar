@@ -1,5 +1,6 @@
 module
 public import TrackPanels.Interpolation
+import all TrackPanels.Interpolation
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import TrackGrams.Triangle
+import all TrackGrams.Triangle
 public import TrackGrams.ScoreWalk
+import all TrackGrams.ScoreWalk
 @[expose] public section
 
 

@@ -1,7 +1,9 @@
 module
 public import TrackGrams.LaneBuild
+import all TrackGrams.LaneBuild
 public meta import TrackGrams.LaneBuild
 public import TrackGrams.LiteralAverages
+import all TrackGrams.LiteralAverages
 public meta import TrackGrams.LiteralAverages
 @[expose] public section
 

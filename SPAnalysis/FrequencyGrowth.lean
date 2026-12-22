@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Binomial
+import all SPAnalysis.Binomial
 public import Mathlib.Analysis.Analytic.Uniqueness
 @[expose] public section
 

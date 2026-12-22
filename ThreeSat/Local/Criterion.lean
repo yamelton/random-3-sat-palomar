@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Local.Rounds
+import all ThreeSat.Local.Rounds
 @[expose] public section
 
 

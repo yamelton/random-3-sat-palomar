@@ -1,9 +1,12 @@
 module
 public import TrackGrams.ThreeSlices
+import all TrackGrams.ThreeSlices
 public meta import TrackGrams.ThreeSlices
 public import TrackGrams.LiteralWeights
+import all TrackGrams.LiteralWeights
 public meta import TrackGrams.LiteralWeights
 public import TrackGrams.Build
+import all TrackGrams.Build
 public meta import TrackGrams.Build
 @[expose] public section
 

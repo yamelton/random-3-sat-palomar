@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Slots
+import all ThreeSat.Model.Slots
 @[expose] public section
 
 

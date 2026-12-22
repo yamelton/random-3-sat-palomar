@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Encode.Fields
+import all ThreeSat.Encode.Fields
 public import ThreeSat.Encode.Bill
+import all ThreeSat.Encode.Bill
 @[expose] public section
 
 

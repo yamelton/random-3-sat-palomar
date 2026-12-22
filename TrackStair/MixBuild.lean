@@ -1,7 +1,10 @@
 module
 public import TrackStair.Proposals
+import all TrackStair.Proposals
 public import TrackStairGrid.Decoded
+import all TrackStairGrid.Decoded
 public import TrackSlope.FastMix
+import all TrackSlope.FastMix
 @[expose] public section
 
 

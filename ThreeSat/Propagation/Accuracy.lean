@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Propagation.Run
+import all ThreeSat.Propagation.Run
 @[expose] public section
 
 

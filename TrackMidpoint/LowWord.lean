@@ -1,5 +1,6 @@
 module
 public import TrackMidpoint.Tiles
+import all TrackMidpoint.Tiles
 @[expose] public section
 
 

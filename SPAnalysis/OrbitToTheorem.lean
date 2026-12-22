@@ -1,9 +1,13 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.OrbitReceipt
+import all SPAnalysis.OrbitReceipt
 public meta import SPAnalysis.OrbitReceipt
 public import SPAnalysis.OrbitInputCoordinates
+import all SPAnalysis.OrbitInputCoordinates
 public meta import SPAnalysis.OrbitInputCoordinates
 public import SPAnalysis.SmallOrbitReduction
+import all SPAnalysis.SmallOrbitReduction
 public meta import SPAnalysis.SmallOrbitReduction
 @[expose] public section
 
@@ -71,7 +75,7 @@ theorem small_orbits_of_image (images : RealOrbitImage) (k : ℕ) (hk : k=3 ∨ 
   let lawN := ordinary k (by omega) t.toNNReal
   let P (n : ℕ) (b : Box) := b.size=64 ∧ MomentBox b (lawN n) ∧ finiteInverse (lawN n) ∧ inverseMoment (lawN n)≤(groupCap k:ℝ)
   have base : P 0 startBox := by
-    have size : startBox.size=64 := by native_decide
+    have size : startBox.size=64 := by record_decision
     have fin := (SurveyPropagation.Common.initial_mem k).2.2.1
     have K : inverseMoment initial=2 := by
       change (∫ r : Message, (1-(r:ℝ))⁻¹ ∂Measure.dirac half) = 2

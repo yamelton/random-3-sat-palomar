@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ScoreGain
+import all SPAnalysis.ScoreGain
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 @[expose] public section

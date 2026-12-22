@@ -1,5 +1,6 @@
 module
 public import Direct.OptInsert
+import all Direct.OptInsert
 @[expose] public section
 
 

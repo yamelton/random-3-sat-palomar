@@ -1,7 +1,9 @@
 module
 public import TrackOrbitPanel.Scalars
+import all TrackOrbitPanel.Scalars
 public meta import TrackOrbitPanel.Scalars
 public import TrackOrbitPanel.Emit
+import all TrackOrbitPanel.Emit
 public meta import TrackOrbitPanel.Emit
 @[expose] public section
 

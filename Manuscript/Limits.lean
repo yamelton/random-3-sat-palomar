@@ -1,6 +1,8 @@
 module
 public import Manuscript.Sampling
+import all Manuscript.Sampling
 public import Manuscript.Energy
+import all Manuscript.Energy
 @[expose] public section
 
 

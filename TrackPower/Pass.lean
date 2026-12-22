@@ -1,6 +1,8 @@
 module
 public import TrackPower.Values
+import all TrackPower.Values
 public import ThreeSat.Packet.Proposals
+import all ThreeSat.Packet.Proposals
 @[expose] public section
 
 

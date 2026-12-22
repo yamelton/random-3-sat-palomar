@@ -1,7 +1,10 @@
 module
 public import TrackStair.Score
+import all TrackStair.Score
 public import TrackStairLow.Sharp
+import all TrackStairLow.Sharp
 public import TrackSharpSum.Rear
+import all TrackSharpSum.Rear
 @[expose] public section
 
 

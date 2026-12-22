@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binary.Reveal
+import all ThreeSat.Binary.Reveal
 @[expose] public section
 
 

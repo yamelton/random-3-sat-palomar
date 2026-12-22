@@ -1,6 +1,8 @@
 module
 public import SatCap
+import all SatCap
 public import SatSignal
+import all SatSignal
 @[expose] public section
 
 

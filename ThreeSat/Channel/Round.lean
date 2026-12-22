@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Channel.Net
+import all ThreeSat.Channel.Net
 @[expose] public section
 
 

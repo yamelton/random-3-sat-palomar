@@ -1,6 +1,8 @@
 module
 public import Gap.Matrix
+import all Gap.Matrix
 public import TrackMidpoint.Move21
+import all TrackMidpoint.Move21
 @[expose] public section
 
 

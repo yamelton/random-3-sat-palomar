@@ -1,5 +1,6 @@
 module
 public import Direct.OptMix
+import all Direct.OptMix
 @[expose] public section
 
 

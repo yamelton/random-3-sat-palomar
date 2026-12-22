@@ -1,5 +1,6 @@
 module
 public import Manuscript.Sampling
+import all Manuscript.Sampling
 @[expose] public section
 
 

@@ -1,11 +1,18 @@
 module
 public import TrackPower.Inlet
+import all TrackPower.Inlet
 public import TrackPower.PairProposal
+import all TrackPower.PairProposal
 public import TrackReference.WindowEnd
+import all TrackReference.WindowEnd
 public import TrackMidpoint.FrontPacked
+import all TrackMidpoint.FrontPacked
 public import TrackMidpoint.RearPacked
+import all TrackMidpoint.RearPacked
 public import TrackSlope.Roofs
+import all TrackSlope.Roofs
 public import TrackBatch.Index
+import all TrackBatch.Index
 @[expose] public section
 
 

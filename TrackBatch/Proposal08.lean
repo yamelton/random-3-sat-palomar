@@ -1,9 +1,12 @@
 module
 public import TrackBatch.FormsProposal
+import all TrackBatch.FormsProposal
 public meta import TrackBatch.FormsProposal
 public import TrackPower.Point08
+import all TrackPower.Point08
 public meta import TrackPower.Point08
 public import TrackGrams.Radii08
+import all TrackGrams.Radii08
 public meta import TrackGrams.Radii08
 @[expose] public section
 

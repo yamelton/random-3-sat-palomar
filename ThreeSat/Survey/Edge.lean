@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Bits
+import all ThreeSat.Survey.Bits
 @[expose] public section
 
 

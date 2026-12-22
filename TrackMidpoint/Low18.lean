@@ -1,9 +1,12 @@
 module
 public import TrackMidpoint.Low18Rows
+import all TrackMidpoint.Low18Rows
 public meta import TrackMidpoint.Low18Rows
 public import TrackMidpoint.LowCompletion
+import all TrackMidpoint.LowCompletion
 public meta import TrackMidpoint.LowCompletion
 public import TrackMidpoint.GramGenerate
+import all TrackMidpoint.GramGenerate
 public meta import TrackMidpoint.GramGenerate
 @[expose] public section
 

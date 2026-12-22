@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Law.Reweight
+import all ThreeSat.Law.Reweight
 public import ThreeSat.Law.Pack
+import all ThreeSat.Law.Pack
 @[expose] public section
 
 

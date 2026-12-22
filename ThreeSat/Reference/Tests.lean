@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Reference.Distribution
+import all ThreeSat.Reference.Distribution
 @[expose] public section
 
 

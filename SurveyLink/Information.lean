@@ -1,6 +1,8 @@
 module
 public import SurveyLink.Sensitivity
+import all SurveyLink.Sensitivity
 public import ThreeSat.Info.Series
+import all ThreeSat.Info.Series
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.TrialLaws
+import all SPAnalysis.TrialLaws
 public import SPAnalysis.OperatorBridge
+import all SPAnalysis.OperatorBridge
 @[expose] public section
 
 

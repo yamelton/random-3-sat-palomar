@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Tree.Terms
+import all ThreeSat.Tree.Terms
 @[expose] public section
 
 

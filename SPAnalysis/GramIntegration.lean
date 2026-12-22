@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.GramDirection
+import all SPAnalysis.GramDirection
 @[expose] public section
 
 

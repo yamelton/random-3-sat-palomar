@@ -1,7 +1,9 @@
 module
 public import Shards.Bridge
+import all Shards.Bridge
 public meta import Shards.Bridge
 public import TrackGrams.T012
+import all TrackGrams.T012
 public meta import TrackGrams.T012
 @[expose] public section
 

@@ -1,7 +1,10 @@
 module
 public import ThreeSat.FixedLog.Accuracy
+import all ThreeSat.FixedLog.Accuracy
 public import ThreeSat.Reference.Pair
+import all ThreeSat.Reference.Pair
 public import ThreeSat.Reference.Tensor
+import all ThreeSat.Reference.Tensor
 @[expose] public section
 
 

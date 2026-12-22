@@ -1,6 +1,8 @@
 module
 public import SurveyLink.Diagonal
+import all SurveyLink.Diagonal
 public import ThreeSat.Batch.Endpoint
+import all ThreeSat.Batch.Endpoint
 @[expose] public section
 
 

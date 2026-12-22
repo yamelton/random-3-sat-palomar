@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Radar.Tensor
+import all ThreeSat.Radar.Tensor
 @[expose] public section
 
 

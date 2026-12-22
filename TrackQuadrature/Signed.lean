@@ -1,5 +1,6 @@
 module
 public import TrackQuadrature.NatBox
+import all TrackQuadrature.NatBox
 @[expose] public section
 
 

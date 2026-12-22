@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.RightTrialScores
+import all SPAnalysis.RightTrialScores
 public import SPAnalysis.PrintedPanels
+import all SPAnalysis.PrintedPanels
 @[expose] public section
 
 

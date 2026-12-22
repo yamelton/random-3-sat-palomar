@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Discount.Move
+import all ThreeSat.Discount.Move
 public import ThreeSat.Discount.Integer
+import all ThreeSat.Discount.Integer
 @[expose] public section
 
 

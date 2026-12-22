@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Law.Pack
+import all ThreeSat.Law.Pack
 public import ThreeSat.Law.Kernels
+import all ThreeSat.Law.Kernels
 @[expose] public section
 
 

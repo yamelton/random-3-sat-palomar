@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Transport.Kernel
+import all ThreeSat.Transport.Kernel
 public import ThreeSat.Degree.Neighbours
+import all ThreeSat.Degree.Neighbours
 public import ThreeSat.Degree.Entropy
+import all ThreeSat.Degree.Entropy
 @[expose] public section
 
 

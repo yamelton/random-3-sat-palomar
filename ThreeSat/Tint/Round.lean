@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Tint.Table
+import all ThreeSat.Tint.Table
 public import SatPole
+import all SatPole
 @[expose] public section
 
 open Set Filter Finset Real Metric

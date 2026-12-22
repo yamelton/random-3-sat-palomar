@@ -1,5 +1,6 @@
 module
 public import TrackPanels.Input
+import all TrackPanels.Input
 @[expose] public section
 
 

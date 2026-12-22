@@ -1,6 +1,8 @@
 module
 public import TrackStairGrid.Decoded
+import all TrackStairGrid.Decoded
 public import TrackStair.Proof
+import all TrackStair.Proof
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Euclid.Matrix
+import all ThreeSat.Euclid.Matrix
 @[expose] public section
 
 

@@ -1,9 +1,12 @@
 module
 public import TrackMidpoint.Ready
+import all TrackMidpoint.Ready
 public meta import TrackMidpoint.Ready
 public import TrackMidpoint.FrontChecks
+import all TrackMidpoint.FrontChecks
 public meta import TrackMidpoint.FrontChecks
 public import ThreeSat.Packet.Proposals
+import all ThreeSat.Packet.Proposals
 public meta import ThreeSat.Packet.Proposals
 @[expose] public section
 

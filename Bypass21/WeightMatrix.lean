@@ -1,7 +1,9 @@
 module
 public import Bypass21.Weight_0000
+import all Bypass21.Weight_0000
 public meta import Bypass21.Weight_0000
 public import Bypass21.Weight_1450
+import all Bypass21.Weight_1450
 public meta import Bypass21.Weight_1450
 @[expose] public section
 

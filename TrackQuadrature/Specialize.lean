@@ -1,6 +1,8 @@
 module
 public import TrackQuadrature.CircuitExtra
+import all TrackQuadrature.CircuitExtra
 public import TrackQuadrature.Fold
+import all TrackQuadrature.Fold
 @[expose] public section
 
 

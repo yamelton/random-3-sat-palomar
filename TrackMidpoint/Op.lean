@@ -1,9 +1,14 @@
 module
 public import TrackMidpoint.Columns
+import all TrackMidpoint.Columns
 public import TrackPower.Dense
+import all TrackPower.Dense
 public import TrackBatch.Index
+import all TrackBatch.Index
 public import TrackBatch.Gram
+import all TrackBatch.Gram
 public import SatOperator
+import all SatOperator
 @[expose] public section
 
 

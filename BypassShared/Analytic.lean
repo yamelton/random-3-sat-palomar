@@ -1,6 +1,8 @@
 module
 public import BypassShared.Grid
+import all BypassShared.Grid
 public import BypassLow.Next.Profile
+import all BypassLow.Next.Profile
 @[expose] public section
 
 

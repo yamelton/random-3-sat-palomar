@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.MeshPoisson
+import all SPAnalysis.MeshPoisson
 public import SPAnalysis.SpectrumDecay
+import all SPAnalysis.SpectrumDecay
 @[expose] public section
 
 

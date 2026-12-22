@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.GramLaws
+import all SPAnalysis.GramLaws
 public import SPAnalysis.GramOrder
+import all SPAnalysis.GramOrder
 public import SPAnalysis.ResponseVariation
+import all SPAnalysis.ResponseVariation
 @[expose] public section
 
 

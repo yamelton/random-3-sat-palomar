@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Survey.Propagate
+import all ThreeSat.Survey.Propagate
 public import ThreeSat.Law.Convex
+import all ThreeSat.Law.Convex
 @[expose] public section
 
 

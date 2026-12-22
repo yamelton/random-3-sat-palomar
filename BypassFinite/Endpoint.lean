@@ -1,10 +1,16 @@
 module
 public import BypassFinite.Verified
+import all BypassFinite.Verified
 public import BypassLow.Next.Verified
+import all BypassLow.Next.Verified
 public import BypassPrice.Bound
+import all BypassPrice.Bound
 public import BypassPrice.Tables
+import all BypassPrice.Tables
 public import BypassShared.Bounds
+import all BypassShared.Bounds
 public import Gap.Low
+import all Gap.Low
 @[expose] public section
 
 

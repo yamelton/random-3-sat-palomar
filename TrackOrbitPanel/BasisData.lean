@@ -1,8 +1,12 @@
 module
 public import TrackOrbitPanel.Weights
+import all TrackOrbitPanel.Weights
 public import TrackOrbitPanel.GaussData
+import all TrackOrbitPanel.GaussData
 public import TrackOrbitPanel.SegmentData
+import all TrackOrbitPanel.SegmentData
 public import TrackGrams.OrbitTable
+import all TrackGrams.OrbitTable
 @[expose] public section
 
 

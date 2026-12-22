@@ -1,7 +1,9 @@
 module
 public import Shards.Bridge
+import all Shards.Bridge
 public meta import Shards.Bridge
 public import TrackPanels.Seeds
+import all TrackPanels.Seeds
 public meta import TrackPanels.Seeds
 @[expose] public section
 

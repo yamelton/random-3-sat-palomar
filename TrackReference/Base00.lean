@@ -1,7 +1,9 @@
 module
 public import TrackReference.FastColumns
+import all TrackReference.FastColumns
 public meta import TrackReference.FastColumns
 public import TrackReference.Basis
+import all TrackReference.Basis
 public meta import TrackReference.Basis
 @[expose] public section
 

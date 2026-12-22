@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binomial.Ray
+import all ThreeSat.Binomial.Ray
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Encode.Plans
+import all ThreeSat.Encode.Plans
 public import ThreeSat.Matching.Sampling
+import all ThreeSat.Matching.Sampling
 @[expose] public section
 
 

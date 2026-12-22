@@ -1,5 +1,6 @@
 module
 public import TrackStairGrid.Grid
+import all TrackStairGrid.Grid
 @[expose] public section
 
 

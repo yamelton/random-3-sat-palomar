@@ -1,7 +1,9 @@
 module
 public import TrackGrams.RawAverage
+import all TrackGrams.RawAverage
 public meta import TrackGrams.RawAverage
 public import TrackGrams.Polynomials
+import all TrackGrams.Polynomials
 public meta import TrackGrams.Polynomials
 @[expose] public section
 

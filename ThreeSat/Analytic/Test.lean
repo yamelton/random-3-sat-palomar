@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Analytic.Divide
+import all ThreeSat.Analytic.Divide
 @[expose] public section
 
 

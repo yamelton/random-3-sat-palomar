@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Alarm.Quiet
+import all ThreeSat.Alarm.Quiet
 public import ThreeSat.Limits.Signs
+import all ThreeSat.Limits.Signs
 public import ThreeSat.Tree.Decay
+import all ThreeSat.Tree.Decay
 @[expose] public section
 
 

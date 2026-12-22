@@ -1,5 +1,6 @@
 module
 public import TrackPanels.Loops
+import all TrackPanels.Loops
 @[expose] public section
 
 

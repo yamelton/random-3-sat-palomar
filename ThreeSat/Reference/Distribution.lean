@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Reference.Geometry
+import all ThreeSat.Reference.Geometry
 public import ThreeSat.Tree.Process
+import all ThreeSat.Tree.Process
 @[expose] public section
 
 

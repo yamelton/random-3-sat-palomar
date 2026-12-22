@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Unordered
+import all ThreeSat.Unordered
 @[expose] public section
 
 open OAI.FixedClauseThreshold Filter Set

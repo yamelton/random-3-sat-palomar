@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Cavity.Stability
+import all ThreeSat.Cavity.Stability
 public import ThreeSat.Law.Array
+import all ThreeSat.Law.Array
 @[expose] public section
 
 

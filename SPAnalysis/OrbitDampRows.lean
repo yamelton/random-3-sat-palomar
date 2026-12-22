@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.OrbitHead
+import all SPAnalysis.OrbitHead
 public import SPAnalysis.OrbitMeshSum
+import all SPAnalysis.OrbitMeshSum
 public import SPAnalysis.OrbitDamping
+import all SPAnalysis.OrbitDamping
 @[expose] public section
 
 

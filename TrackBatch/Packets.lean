@@ -1,5 +1,6 @@
 module
 public import TrackBatch.WideSlots
+import all TrackBatch.WideSlots
 @[expose] public section
 
 

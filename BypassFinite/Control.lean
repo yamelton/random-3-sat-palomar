@@ -1,5 +1,6 @@
 module
 public import BypassFinite.Site
+import all BypassFinite.Site
 @[expose] public section
 
 

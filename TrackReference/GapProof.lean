@@ -1,5 +1,6 @@
 module
 public import TrackReference.GapNumbers
+import all TrackReference.GapNumbers
 @[expose] public section
 
 namespace TrackReference

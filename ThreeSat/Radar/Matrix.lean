@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Radar.Beam
+import all ThreeSat.Radar.Beam
 @[expose] public section
 
 

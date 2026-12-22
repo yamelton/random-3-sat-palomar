@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binary.Experiments
+import all ThreeSat.Binary.Experiments
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Network.Reprice
+import all ThreeSat.Network.Reprice
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import Criterion.Finite
+import all Criterion.Finite
 public import Direct.Variational
+import all Direct.Variational
 @[expose] public section
 
 

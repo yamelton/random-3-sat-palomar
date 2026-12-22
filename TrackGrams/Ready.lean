@@ -1,6 +1,8 @@
 module
 public import TrackGrams.Schur
+import all TrackGrams.Schur
 public import TrackGrams.FamilyProof
+import all TrackGrams.FamilyProof
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import Gap.Base
+import all Gap.Base
 @[expose] public section
 
 

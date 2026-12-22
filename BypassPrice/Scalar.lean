@@ -1,5 +1,6 @@
 module
 public import BypassFinite.Spec
+import all BypassFinite.Spec
 @[expose] public section
 
 

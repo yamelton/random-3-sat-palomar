@@ -1,5 +1,6 @@
 module
 public import Direct.Site
+import all Direct.Site
 @[expose] public section
 
 

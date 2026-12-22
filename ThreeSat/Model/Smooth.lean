@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Test
+import all ThreeSat.Model.Test
 public import ThreeSat.Cavity.Tilt
+import all ThreeSat.Cavity.Tilt
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import TrackGrams.ThreePivot
+import all TrackGrams.ThreePivot
 public import TrackGrams.ReadySmall
+import all TrackGrams.ReadySmall
 @[expose] public section
 
 

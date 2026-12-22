@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Mesh.Apply
+import all ThreeSat.Mesh.Apply
 public import ThreeSat.Spectrum.Frame
+import all ThreeSat.Spectrum.Frame
 @[expose] public section
 
 

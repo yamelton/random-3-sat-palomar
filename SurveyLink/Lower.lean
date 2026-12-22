@@ -1,7 +1,10 @@
 module
 public import SurveyLink.Information
+import all SurveyLink.Information
 public import SurveyLink.Reduction
+import all SurveyLink.Reduction
 public import ThreeSat.Approximation.Criterion
+import all ThreeSat.Approximation.Criterion
 @[expose] public section
 
 

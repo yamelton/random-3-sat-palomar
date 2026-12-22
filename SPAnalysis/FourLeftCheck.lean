@@ -1,7 +1,10 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.SmallPanelData
+import all SPAnalysis.SmallPanelData
 public meta import SPAnalysis.SmallPanelData
 public import EndpointAudit.MomentQuadrature
+import all EndpointAudit.MomentQuadrature
 public meta import EndpointAudit.MomentQuadrature
 @[expose] public section
 
@@ -36,6 +39,6 @@ def fourLeftTest : Bool :=
   rows.all (·.valid) && 0≤(radius rows).lo && s.2 && atMost (fieldCap xs rate) (rat 8 5) &&
     below q one && below (add (add s.1 se) gain) zero
 
-theorem four_left_test : fourLeftTest=true := by native_decide
+theorem four_left_test : fourLeftTest=true := by record_decision
 
 end SPA.MomentQuadrature

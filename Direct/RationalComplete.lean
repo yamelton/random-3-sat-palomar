@@ -1,6 +1,8 @@
 module
 public import Direct.RationalSound
+import all Direct.RationalSound
 public import Direct.RationalRound
+import all Direct.RationalRound
 @[expose] public section
 
 

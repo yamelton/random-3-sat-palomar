@@ -1,6 +1,8 @@
 module
 public import Bypass21.Grid
+import all Bypass21.Grid
 public import BypassHigh.GridBound
+import all BypassHigh.GridBound
 @[expose] public section
 
 

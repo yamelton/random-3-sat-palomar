@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Numeric.Algebra
+import all ThreeSat.Numeric.Algebra
 @[expose] public section
 
 

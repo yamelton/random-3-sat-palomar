@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Tree.Process
+import all ThreeSat.Tree.Process
 @[expose] public section
 
 

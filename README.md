@@ -25,13 +25,14 @@ With elan installed, run these from the repository root.
 
 ```sh
 lake exe cache get
+lake build +PortTests.Replay
 lake build +Challenge
 lake build +Solution
 ```
 
 Challenge intentionally leaves the comparison theorem open. Solution has
 a proof term and prints its axioms. The acceptable axioms are propext,
-Classical.choice and Quot.sound. Intermediate computations use native_decide.
+Classical.choice and Quot.sound. Intermediate computations use the native evaluator via CertifiedDecision.lean.
 The final proof must discharge those dependencies before registration.
 
 ## Changes and attribution

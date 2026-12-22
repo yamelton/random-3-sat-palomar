@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Tint.Round
+import all ThreeSat.Tint.Round
 public import ThreeSat.Tint.Axis
+import all ThreeSat.Tint.Axis
 @[expose] public section
 
 open Set Filter Finset Real Metric

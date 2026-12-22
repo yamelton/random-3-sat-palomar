@@ -1,6 +1,8 @@
 module
 public import SurveyLink.Closing
+import all SurveyLink.Closing
 public import ThreeSat.SetModel
+import all ThreeSat.SetModel
 @[expose] public section
 
 

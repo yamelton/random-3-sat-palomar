@@ -1,5 +1,6 @@
 module
 public import BypassFinite.Data
+import all BypassFinite.Data
 @[expose] public section
 
 

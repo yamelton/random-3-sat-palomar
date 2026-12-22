@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Labels
+import all ThreeSat.Matching.Labels
 @[expose] public section
 
 

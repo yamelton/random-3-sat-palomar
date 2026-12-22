@@ -1,5 +1,6 @@
 module
 public import Unified.QuotientMeasures
+import all Unified.QuotientMeasures
 public import Mathlib.MeasureTheory.Integral.Pi
 @[expose] public section
 

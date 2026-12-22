@@ -1,7 +1,10 @@
 module
 public import EndpointAudit.RoundedBinomial
+import all EndpointAudit.RoundedBinomial
 public import SPAnalysis.Intervals
+import all SPAnalysis.Intervals
 public import SPAnalysis.RecurrenceGrowth
+import all SPAnalysis.RecurrenceGrowth
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Batch
+import all ThreeSat.Matching.Batch
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.HighProof
+import all TrackOrbitPanel.HighProof
 public meta import TrackOrbitPanel.HighProof
 @[expose] public section
 

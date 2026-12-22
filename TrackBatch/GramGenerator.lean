@@ -1,6 +1,8 @@
 module
 public import TrackBatch.Gram
+import all TrackBatch.Gram
 public import TrackBatch.Index
+import all TrackBatch.Index
 @[expose] public section
 
 

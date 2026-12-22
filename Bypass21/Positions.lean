@@ -1,8 +1,12 @@
 module
 public import Bypass21.Design
+import all Bypass21.Design
 public import TrackMidpoint.Discount21
+import all TrackMidpoint.Discount21
 public import Bypass21.Replay
+import all Bypass21.Replay
 public import ThreeSat.Batch.Quadratic
+import all ThreeSat.Batch.Quadratic
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import Unified.InversionProofAtoms
+import all Unified.InversionProofAtoms
 @[expose] public section
 
 

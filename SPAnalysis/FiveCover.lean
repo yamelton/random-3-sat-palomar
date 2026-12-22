@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.FivePanel
+import all SPAnalysis.FivePanel
 public import SPAnalysis.FiveChecked
+import all SPAnalysis.FiveChecked
 public import SPAnalysis.RemainingCases
+import all SPAnalysis.RemainingCases
 @[expose] public section
 
 

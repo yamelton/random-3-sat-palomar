@@ -1,5 +1,6 @@
 module
 public import Joint.Quotient
+import all Joint.Quotient
 @[expose] public section
 
 

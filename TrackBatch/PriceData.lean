@@ -1,5 +1,6 @@
 module
 public import TrackBatch.PriceNumbers
+import all TrackBatch.PriceNumbers
 @[expose] public section
 
 set_option maxHeartbeats 0

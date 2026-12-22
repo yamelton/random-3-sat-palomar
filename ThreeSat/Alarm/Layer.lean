@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Alarm.Site
+import all ThreeSat.Alarm.Site
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SurveyLink.Score
+import all SurveyLink.Score
 public import SPAnalysis.DensityDerivative
+import all SPAnalysis.DensityDerivative
 @[expose] public section
 
 

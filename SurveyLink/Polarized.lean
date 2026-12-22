@@ -1,9 +1,14 @@
 module
 public import SurveyLink.Rho
+import all SurveyLink.Rho
 public import SurveyLink.Spectrum
+import all SurveyLink.Spectrum
 public import SurveyLink.Interior
+import all SurveyLink.Interior
 public import ThreeSat.Profile.Check
+import all ThreeSat.Profile.Check
 public import ThreeSat.Coordinate.Height
+import all ThreeSat.Coordinate.Height
 @[expose] public section
 
 

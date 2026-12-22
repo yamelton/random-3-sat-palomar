@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Spectrum.Laws
+import all ThreeSat.Spectrum.Laws
 @[expose] public section
 
 

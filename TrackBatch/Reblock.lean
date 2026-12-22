@@ -1,5 +1,6 @@
 module
 public import TrackBatch.Lanes
+import all TrackBatch.Lanes
 public import Mathlib.Algebra.BigOperators.Intervals
 @[expose] public section
 

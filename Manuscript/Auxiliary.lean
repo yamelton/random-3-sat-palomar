@@ -1,8 +1,12 @@
 module
 public import Manuscript.Statement
+import all Manuscript.Statement
 public import ThreeSat.Subexponential
+import all ThreeSat.Subexponential
 public import ThreeSat.Sequences
+import all ThreeSat.Sequences
 public import ThreeSat.Signed
+import all ThreeSat.Signed
 @[expose] public section
 
 

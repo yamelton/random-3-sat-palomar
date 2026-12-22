@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Degree.Double
+import all ThreeSat.Degree.Double
 @[expose] public section
 
 

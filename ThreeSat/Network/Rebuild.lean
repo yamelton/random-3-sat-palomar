@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Network.Recode
+import all ThreeSat.Network.Recode
 @[expose] public section
 
 

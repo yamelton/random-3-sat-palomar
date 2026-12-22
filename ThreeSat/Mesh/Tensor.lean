@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Mesh.Envelope
+import all ThreeSat.Mesh.Envelope
 public import ThreeSat.Mellin.Transform
+import all ThreeSat.Mellin.Transform
 @[expose] public section
 
 

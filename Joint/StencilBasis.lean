@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Stencil.Identity
+import all ThreeSat.Stencil.Identity
 public import Mathlib.LinearAlgebra.Lagrange
 @[expose] public section
 

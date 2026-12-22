@@ -1,5 +1,7 @@
 module
+public import CertifiedDecision
 public import ThreeSat.Coordinate.Height
+import all ThreeSat.Coordinate.Height
 public meta import ThreeSat.Coordinate.Height
 @[expose] public section
 
@@ -42,7 +44,7 @@ theorem inv_cap [P.data.Bounds] (hp : E.prior = P.data.ν) : inv E.warning ≤ 1
     exact pow_le_pow_left₀ (show 0 ≤ E.b (j+1) from moment_nonneg _ _)
       (moment_high hp (j+1) (by omega) (by omega)) 2
   have ht : 1 + ∑ j ∈ range 51, (hi (j+1):ℝ)^2 ≤ 1389/1000 := by
-    have hh : 1 + ∑ j ∈ range 51, hi (j+1)^2 ≤ 1389/1000 := by native_decide
+    have hh : 1 + ∑ j ∈ range 51, hi (j+1)^2 ≤ 1389/1000 := by record_decision
     simpa using (Rat.cast_le (K:=ℝ)).mpr hh
   have hw : (hi 52:ℝ) ≤ 83/10000 := by norm_num [hi,panel]
   have he : 1 ≤ ∑ i ∈ range 52, E.b i := by

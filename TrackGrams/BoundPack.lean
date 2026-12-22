@@ -1,5 +1,6 @@
 module
 public import TrackGrams.ModeInput
+import all TrackGrams.ModeInput
 @[expose] public section
 
 

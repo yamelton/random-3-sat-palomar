@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Gain.Flip
+import all ThreeSat.Gain.Flip
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Cut.Continuity
+import all ThreeSat.Cut.Continuity
 @[expose] public section
 
 

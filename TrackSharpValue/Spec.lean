@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Curvature.Wave
+import all ThreeSat.Curvature.Wave
 public import ThreeSat.Tint.Anchor
+import all ThreeSat.Tint.Anchor
 @[expose] public section
 
 

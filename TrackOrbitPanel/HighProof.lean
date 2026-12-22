@@ -1,6 +1,8 @@
 module
 public import TrackOrbitPanel.BasisData
+import all TrackOrbitPanel.BasisData
 public import TrackOrbitPanel.High
+import all TrackOrbitPanel.High
 @[expose] public section
 
 

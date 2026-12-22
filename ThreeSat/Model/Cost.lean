@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Error
+import all ThreeSat.Model.Error
 @[expose] public section
 
 

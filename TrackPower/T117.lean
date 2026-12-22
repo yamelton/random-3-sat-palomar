@@ -1,7 +1,9 @@
 module
 public import TrackPower.Charges
+import all TrackPower.Charges
 public meta import TrackPower.Charges
 public import TrackPower.VerifiedTable
+import all TrackPower.VerifiedTable
 public meta import TrackPower.VerifiedTable
 @[expose] public section
 

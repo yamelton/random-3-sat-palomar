@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Reference.Geometry
+import all ThreeSat.Reference.Geometry
 public import ThreeSat.Extremum.Close
+import all ThreeSat.Extremum.Close
 @[expose] public section
 
 

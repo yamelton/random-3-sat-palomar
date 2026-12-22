@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Matching.Density
+import all ThreeSat.Matching.Density
 public import ThreeSat.Matching.Limits
+import all ThreeSat.Matching.Limits
 public import ThreeSat.Law.Tensor
+import all ThreeSat.Law.Tensor
 @[expose] public section
 
 

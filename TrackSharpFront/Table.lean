@@ -1,7 +1,10 @@
 module
 public import TrackSharpFront.Keys
+import all TrackSharpFront.Keys
 public import TrackSharpSum.Spec
+import all TrackSharpSum.Spec
 public import TrackSharpValue.Spec
+import all TrackSharpValue.Spec
 @[expose] public section
 
 

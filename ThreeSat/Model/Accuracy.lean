@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Insertion
+import all ThreeSat.Model.Insertion
 @[expose] public section
 
 

@@ -1,7 +1,9 @@
 module
 public import TrackGrams.ThreeFrames
+import all TrackGrams.ThreeFrames
 public meta import TrackGrams.ThreeFrames
 public import TrackGrams.GramRows
+import all TrackGrams.GramRows
 public meta import TrackGrams.GramRows
 @[expose] public section
 

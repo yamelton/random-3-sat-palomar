@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.MapSource
+import all TrackOrbitPanel.MapSource
 public meta import TrackOrbitPanel.MapSource
 @[expose] public section
 

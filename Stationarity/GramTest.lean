@@ -1,7 +1,10 @@
 module
 public import Stationarity.Total
+import all Stationarity.Total
 public import Stationarity.Silent
+import all Stationarity.Silent
 public import Stationarity.MomentTail
+import all Stationarity.MomentTail
 @[expose] public section
 
 

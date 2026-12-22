@@ -1,5 +1,7 @@
 module
+public import CertifiedDecision
 public import ThreeSat.Stability.Tables
+import all ThreeSat.Stability.Tables
 public meta import ThreeSat.Stability.Tables
 @[expose] public section
 
@@ -11,8 +13,8 @@ namespace ThreeSat.Stability.Check
 def testI (j : ℕ) := check iCoef j rowsI[j]!
 def testJ (j : ℕ) := check jCoef j rowsJ[j]!
 
-private theorem checkedI : (List.range 50).all testI = true := by native_decide
-private theorem checkedJ : (List.range 8).all testJ = true := by native_decide
+private theorem checkedI : (List.range 50).all testI = true := by record_decision
+private theorem checkedJ : (List.range 8).all testJ = true := by record_decision
 
 theorem okI {j : ℕ} (hj : j < 50) : check iCoef j rowsI[j]! = true :=
   List.all_eq_true.mp checkedI j (List.mem_range.mpr hj)

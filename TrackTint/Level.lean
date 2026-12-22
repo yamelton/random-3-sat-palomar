@@ -1,7 +1,10 @@
 module
 public import TrackTint.Shade
+import all TrackTint.Shade
 public import TrackTint.Tolls
+import all TrackTint.Tolls
 public import SatPole
+import all SatPole
 @[expose] public section
 
 

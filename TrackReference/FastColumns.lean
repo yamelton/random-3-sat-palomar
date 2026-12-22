@@ -1,7 +1,10 @@
 module
 public import TrackReference.Columns
+import all TrackReference.Columns
 public import TrackReference.Levels
+import all TrackReference.Levels
 public import TrackReference.Triangle
+import all TrackReference.Triangle
 @[expose] public section
 
 

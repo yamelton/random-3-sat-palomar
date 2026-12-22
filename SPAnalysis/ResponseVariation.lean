@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ResponseTests
+import all SPAnalysis.ResponseTests
 @[expose] public section
 
 

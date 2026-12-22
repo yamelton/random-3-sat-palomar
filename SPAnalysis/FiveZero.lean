@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.LeftTrialScores
+import all SPAnalysis.LeftTrialScores
 public import EndpointAudit.LeftCommonChecks
+import all EndpointAudit.LeftCommonChecks
 @[expose] public section
 
 

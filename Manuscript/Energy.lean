@@ -1,5 +1,6 @@
 module
 public import Manuscript.Auxiliary
+import all Manuscript.Auxiliary
 @[expose] public section
 
 

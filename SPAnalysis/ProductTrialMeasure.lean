@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.DiscreteProducts
+import all SPAnalysis.DiscreteProducts
 public import SPAnalysis.Metric
+import all SPAnalysis.Metric
 @[expose] public section
 
 

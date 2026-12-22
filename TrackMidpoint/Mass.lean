@@ -1,5 +1,6 @@
 module
 public import TrackMidpoint.Project
+import all TrackMidpoint.Project
 @[expose] public section
 
 

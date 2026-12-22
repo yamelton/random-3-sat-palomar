@@ -1,5 +1,6 @@
 module
 public import SatCondense
+import all SatCondense
 @[expose] public section
 
 

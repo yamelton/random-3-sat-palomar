@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Local.Criterion
+import all ThreeSat.Local.Criterion
 public import ThreeSat.Stability.Distribution
+import all ThreeSat.Stability.Distribution
 @[expose] public section
 
 

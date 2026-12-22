@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Cavity.Partners
+import all ThreeSat.Cavity.Partners
 @[expose] public section
 
 

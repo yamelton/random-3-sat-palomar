@@ -1,7 +1,9 @@
 module
 public import TrackStair.Supplement
+import all TrackStair.Supplement
 public meta import TrackStair.Supplement
 public import TrackPower.Point06
+import all TrackPower.Point06
 public meta import TrackPower.Point06
 @[expose] public section
 

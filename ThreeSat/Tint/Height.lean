@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Tint.Bounds
+import all ThreeSat.Tint.Bounds
 @[expose] public section
 
 

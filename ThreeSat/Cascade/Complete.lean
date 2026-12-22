@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Cascade.Angle
+import all ThreeSat.Cascade.Angle
 public import ThreeSat.Slope.Estimate
+import all ThreeSat.Slope.Estimate
 @[expose] public section
 
 open Set Filter Finset Real Metric

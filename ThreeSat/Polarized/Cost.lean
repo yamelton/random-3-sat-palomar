@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Polarized.Balance
+import all ThreeSat.Polarized.Balance
 public import ThreeSat.Thin.Cost
+import all ThreeSat.Thin.Cost
 @[expose] public section
 
 

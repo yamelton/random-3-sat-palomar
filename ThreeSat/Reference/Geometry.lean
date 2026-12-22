@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Reference.Jump
+import all ThreeSat.Reference.Jump
 public import ThreeSat.Propagation.Accuracy
+import all ThreeSat.Propagation.Accuracy
 @[expose] public section
 
 

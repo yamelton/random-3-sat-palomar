@@ -1,6 +1,8 @@
 module
 public import Stationarity.ClauseEndpoint
+import all Stationarity.ClauseEndpoint
 public import Stationarity.Site
+import all Stationarity.Site
 @[expose] public section
 
 

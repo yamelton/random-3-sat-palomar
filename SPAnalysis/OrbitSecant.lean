@@ -1,7 +1,10 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.SmallInput
+import all SPAnalysis.SmallInput
 public meta import SPAnalysis.SmallInput
 public import SPAnalysis.Products
+import all SPAnalysis.Products
 public meta import SPAnalysis.Products
 @[expose] public section
 
@@ -24,7 +27,7 @@ def segmentTest (h : ℕ) : Bool :=
      p<l ∧ l<h ∧ h<u ∧ s.fromLeft=u-h ∧ s.fromRight=h-l ∧ s.length=u-l ∧
        qEncloses s.curvature (curvatureRatio l h u p)))
 
-theorem segment_tests : ∀ j : Fin 256, segmentTest (j+1)=true := by native_decide
+theorem segment_tests : ∀ j : Fin 256, segmentTest (j+1)=true := by record_decision
 
 noncomputable section
 open SurveyPropagation

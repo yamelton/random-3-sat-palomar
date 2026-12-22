@@ -1,5 +1,6 @@
 module
 public import Direct.Finite
+import all Direct.Finite
 @[expose] public section
 
 

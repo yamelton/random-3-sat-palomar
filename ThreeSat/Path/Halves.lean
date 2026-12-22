@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Path.Growth
+import all ThreeSat.Path.Growth
 @[expose] public section
 
 

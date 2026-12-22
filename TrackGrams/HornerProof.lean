@@ -1,5 +1,6 @@
 module
 public import TrackGrams.FeatureProof
+import all TrackGrams.FeatureProof
 @[expose] public section
 
 

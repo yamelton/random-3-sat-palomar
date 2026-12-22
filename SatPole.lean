@@ -1,5 +1,6 @@
 module
 public import SatTint
+import all SatTint
 @[expose] public section
 
 

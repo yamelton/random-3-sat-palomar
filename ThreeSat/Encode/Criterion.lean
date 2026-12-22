@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Explore.Energy
+import all ThreeSat.Explore.Energy
 public import ThreeSat.Lower
+import all ThreeSat.Lower
 @[expose] public section
 
 

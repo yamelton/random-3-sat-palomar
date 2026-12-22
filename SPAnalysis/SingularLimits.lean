@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ZeroCoefficient
+import all SPAnalysis.ZeroCoefficient
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 @[expose] public section
 

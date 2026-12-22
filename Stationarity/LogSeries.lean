@@ -1,5 +1,6 @@
 module
 public import Stationarity.LogMoment
+import all Stationarity.LogMoment
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 @[expose] public section
 

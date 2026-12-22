@@ -1,6 +1,8 @@
 module
 public import TrackOrbitPanel.Segments
+import all TrackOrbitPanel.Segments
 public import TrackOrbitPanel.Exp
+import all TrackOrbitPanel.Exp
 @[expose] public section
 
 

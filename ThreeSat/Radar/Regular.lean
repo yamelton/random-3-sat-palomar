@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Radar.Sample
+import all ThreeSat.Radar.Sample
 @[expose] public section
 
 

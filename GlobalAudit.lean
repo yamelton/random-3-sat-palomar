@@ -1,6 +1,8 @@
 module
 public import GlobalAudit.Orbit
+import all GlobalAudit.Orbit
 public import GlobalAudit.Spectral
+import all GlobalAudit.Spectral
 @[expose] public section
 
 

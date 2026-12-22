@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.CoefficientMeasure
+import all SPAnalysis.CoefficientMeasure
 public import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
 @[expose] public section
 

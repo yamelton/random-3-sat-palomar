@@ -1,7 +1,10 @@
 module
 public import TrackGrams.RawAverage
+import all TrackGrams.RawAverage
 public import TrackGrams.CellBound
+import all TrackGrams.CellBound
 public import TrackGrams.Flatten
+import all TrackGrams.Flatten
 @[expose] public section
 
 

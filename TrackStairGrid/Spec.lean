@@ -1,5 +1,6 @@
 module
 public import SatOmit
+import all SatOmit
 @[expose] public section
 
 

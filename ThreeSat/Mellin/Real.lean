@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mellin.Tangent
+import all ThreeSat.Mellin.Tangent
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import Bypass21.WeightLayout
+import all Bypass21.WeightLayout
 public meta import Bypass21.WeightLayout
 @[expose] public section
 

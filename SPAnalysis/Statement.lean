@@ -1,7 +1,9 @@
 module
 public import SPAnalysis.Selection
+import all SPAnalysis.Selection
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import EndpointAudit.Inputs
+import all EndpointAudit.Inputs
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import OAI.Probability.RandomSAT.Replacement
+import all OAI.Probability.RandomSAT.Replacement
 @[expose] public section
 
 

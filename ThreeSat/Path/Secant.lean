@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Path.Cost
+import all ThreeSat.Path.Cost
 @[expose] public section
 
 

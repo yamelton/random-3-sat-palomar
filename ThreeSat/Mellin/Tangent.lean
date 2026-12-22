@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Mellin.Turn
+import all ThreeSat.Mellin.Turn
 public import ThreeSat.Mellin.Adjoint
+import all ThreeSat.Mellin.Adjoint
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import TrackQuadrature.ValueBall
+import all TrackQuadrature.ValueBall
 public import TrackReference.WindowData
+import all TrackReference.WindowData
 @[expose] public section
 
 

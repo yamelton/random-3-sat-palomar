@@ -1,7 +1,10 @@
 module
 public import BypassLow.Substitution
+import all BypassLow.Substitution
 public import Shards.Prepare
+import all Shards.Prepare
 public import Joint.Verified
+import all Joint.Verified
 @[expose] public section
 
 
@@ -65,7 +68,7 @@ def remainingIndex (route : Route) : CoreM (List (Nat × Name)) := do
 def nativeLeaf (n : Name) : CoreM (Name × TheoremVal) := do
   let .thmInfo info ← getConstInfo n | throwError "Expected a theorem {n}"
   let v := info.value
-  unless v.isAppOfArity `of_decide_eq_true 3 && v.appArg!.isAppOfArity `Lean.ofReduceBool 3 &&
+  unless v.isAppOfArity `of_decide_eq_true 3 && v.appArg!.isAppOfArity `CertifiedDecision.record 3 &&
       info.levelParams.isEmpty do throwError "Unexpected decision {n}"
   let .const t [] := v.appArg!.getAppArgs[0]! | throwError "Open decision {n}"
   return (t,info)
@@ -119,7 +122,7 @@ private partial def form (names : Array Name) : CoreM Bundle := do
     let n := names[0]!
     let .thmInfo info ← getConstInfo n | throwError "Expected theorem {n}"
     let v := info.value
-    unless v.isAppOfArity `of_decide_eq_true 3 && v.appArg!.isAppOfArity `Lean.ofReduceBool 3 do
+    unless v.isAppOfArity `of_decide_eq_true 3 && v.appArg!.isAppOfArity `CertifiedDecision.record 3 do
       throwError "Unexpected native decision {n}"
     let test := v.appArg!.getAppArgs[0]!
     unless test.isConst do throwError "Expected a constant Bool test at {n}"
@@ -214,7 +217,7 @@ def emit (route : Route) (rules : Substitution.Rules := []) : CoreM Unit := do
   validate (← getEnv) code
   validate (← getEnv) result
   if !rules.isEmpty then
-    let (_,r) := ((CollectAxioms.collect result).run (← getEnv)).run {}
+    let (_,r) := ((ReplayDependencies.collect result).run (← getEnv)).run {}
     for (n,_) in rules do
       if r.visited.contains n then throwError "Original theorem {n} still used"
   IO.println s!"Inherited {report.tests.size} original decisions, discharged {report.tests.size-rest.length}, retained {rest.length}."

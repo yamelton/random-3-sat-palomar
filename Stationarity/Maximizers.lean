@@ -1,5 +1,6 @@
 module
 public import Stationarity.Laws
+import all Stationarity.Laws
 @[expose] public section
 
 

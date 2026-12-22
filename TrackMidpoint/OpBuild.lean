@@ -1,7 +1,10 @@
 module
 public import TrackMidpoint.Op
+import all TrackMidpoint.Op
 public import TrackMidpoint.Transpose
+import all TrackMidpoint.Transpose
 public import TrackBatch.GramGenerator
+import all TrackBatch.GramGenerator
 @[expose] public section
 
 

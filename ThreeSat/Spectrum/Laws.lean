@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Spectrum.Band
+import all ThreeSat.Spectrum.Band
 public import ThreeSat.Spectrum.Center
+import all ThreeSat.Spectrum.Center
 @[expose] public section
 
 

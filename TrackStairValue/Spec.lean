@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Slope.Sample
+import all ThreeSat.Slope.Sample
 @[expose] public section
 
 

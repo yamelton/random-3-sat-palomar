@@ -1,6 +1,8 @@
 module
 public import TrackPower.Parts
+import all TrackPower.Parts
 public import TrackMidpoint.Transpose
+import all TrackMidpoint.Transpose
 @[expose] public section
 
 

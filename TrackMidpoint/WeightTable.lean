@@ -1,5 +1,6 @@
 module
 public import SatGrid
+import all SatGrid
 public import Lean
 @[expose] public section
 

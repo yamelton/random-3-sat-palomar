@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.SixCover
+import all SPAnalysis.SixCover
 @[expose] public section
 
 

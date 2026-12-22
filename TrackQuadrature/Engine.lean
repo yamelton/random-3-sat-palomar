@@ -1,5 +1,6 @@
 module
 public import TrackQuadrature.FoldCompile
+import all TrackQuadrature.FoldCompile
 public meta import TrackQuadrature.FoldCompile
 @[expose] public section
 

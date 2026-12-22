@@ -1,5 +1,6 @@
 module
 public import Bypass21.WeightMatrix
+import all Bypass21.WeightMatrix
 public meta import Bypass21.WeightMatrix
 @[expose] public section
 

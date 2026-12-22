@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Bands.Buffer
+import all ThreeSat.Bands.Buffer
 @[expose] public section
 
 

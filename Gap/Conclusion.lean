@@ -1,8 +1,12 @@
 module
 public import Gap.Low
+import all Gap.Low
 public import Gap.High
+import all Gap.High
 public import SurveyLink.Closing
+import all SurveyLink.Closing
 public import ThreeSat.Info.Endpoints
+import all ThreeSat.Info.Endpoints
 @[expose] public section
 
 

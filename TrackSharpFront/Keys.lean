@@ -1,7 +1,9 @@
 module
 public import TrackMidpoint.FrontChecks
+import all TrackMidpoint.FrontChecks
 public meta import TrackMidpoint.FrontChecks
 public import TrackBatch.Index
+import all TrackBatch.Index
 public meta import TrackBatch.Index
 @[expose] public section
 

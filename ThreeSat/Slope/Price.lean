@@ -1,6 +1,8 @@
 module
 public import SatLift
+import all SatLift
 public import ThreeSat.Slope.Curve
+import all ThreeSat.Slope.Curve
 @[expose] public section
 
 open Set Filter Finset Real Metric

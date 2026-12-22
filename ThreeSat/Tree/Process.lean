@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Tree.Marked
+import all ThreeSat.Tree.Marked
 public import ThreeSat.Stability.Flexible
+import all ThreeSat.Stability.Flexible
 @[expose] public section
 
 

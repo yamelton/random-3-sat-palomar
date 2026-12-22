@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Approximation.Functions
+import all ThreeSat.Approximation.Functions
 @[expose] public section
 
 

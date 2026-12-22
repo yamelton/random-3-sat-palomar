@@ -1,11 +1,16 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.ThreeGridError
+import all SPAnalysis.ThreeGridError
 public meta import SPAnalysis.ThreeGridError
 public import SPAnalysis.PrintedMesh
+import all SPAnalysis.PrintedMesh
 public meta import SPAnalysis.PrintedMesh
 public import SPAnalysis.OrbitExpTable
+import all SPAnalysis.OrbitExpTable
 public meta import SPAnalysis.OrbitExpTable
 public import GlobalAudit.Orbit
+import all GlobalAudit.Orbit
 public meta import GlobalAudit.Orbit
 @[expose] public section
 
@@ -20,7 +25,7 @@ set_option exponentiation.threshold 512
 theorem orbit_alias :
     aliasFactor.Contains (1/(Real.exp (Real.pi*8)-1)) := by
   let e := expNeg (neg (scale SPA.pi 8))
-  have pass : ok e=true ∧ 0<(sub one e).lo := by native_decide
+  have pass : ok e=true ∧ 0<(sub one e).lo := by record_decision
   have val := SPA.I.contains_expNeg (SPA.I.contains_neg (SPA.I.contains_scale SPA.I.contains_pi 8)) pass.1
   have oneI : one.Contains 1 := by simpa [one] using SPA.I.contains_whole 1
   have d := SPA.I.contains_divPos val (SPA.I.contains_sub oneI val) pass.2

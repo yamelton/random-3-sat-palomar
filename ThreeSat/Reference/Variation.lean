@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Reference.Pair
+import all ThreeSat.Reference.Pair
 @[expose] public section
 
 

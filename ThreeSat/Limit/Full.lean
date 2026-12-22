@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Limit.Bend
+import all ThreeSat.Limit.Bend
 @[expose] public section
 
 open Set Filter Finset Real Metric

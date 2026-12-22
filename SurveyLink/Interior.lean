@@ -1,6 +1,8 @@
 module
 public import SurveyLink.Fixed
+import all SurveyLink.Fixed
 public import ThreeSat.Blind.Exclude
+import all ThreeSat.Blind.Exclude
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.OrbitGrid
+import all SPAnalysis.OrbitGrid
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 @[expose] public section

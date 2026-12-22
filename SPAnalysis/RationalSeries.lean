@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ModeGenerating
+import all SPAnalysis.ModeGenerating
 public import Mathlib.Analysis.SpecificLimits.Normed
 @[expose] public section
 

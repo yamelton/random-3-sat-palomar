@@ -1,5 +1,6 @@
 module
 public import TrackPower.Rule
+import all TrackPower.Rule
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import Stationarity.Silent
+import all Stationarity.Silent
 public import Stationarity.Laws
+import all Stationarity.Laws
 @[expose] public section
 
 

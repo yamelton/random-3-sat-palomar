@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Balance
+import all ThreeSat.Survey.Balance
 @[expose] public section
 
 

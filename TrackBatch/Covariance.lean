@@ -1,6 +1,8 @@
 module
 public import TrackBatch.Coordinates
+import all TrackBatch.Coordinates
 public import TrackBatch.Weighted
+import all TrackBatch.Weighted
 @[expose] public section
 
 

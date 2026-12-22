@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Radar.Regular
+import all ThreeSat.Radar.Regular
 @[expose] public section
 
 

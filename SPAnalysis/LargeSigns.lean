@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.LargeSignEstimates
+import all SPAnalysis.LargeSignEstimates
 public import SPAnalysis.LargePointSlope
+import all SPAnalysis.LargePointSlope
 public import SPAnalysis.OrdinaryCommon
+import all SPAnalysis.OrdinaryCommon
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 @[expose] public section
 

@@ -1,5 +1,6 @@
 module
 public import BypassHigh.Grid
+import all BypassHigh.Grid
 @[expose] public section
 
 

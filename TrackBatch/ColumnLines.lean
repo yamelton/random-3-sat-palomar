@@ -1,5 +1,6 @@
 module
 public import TrackBatch.ColumnProof
+import all TrackBatch.ColumnProof
 public import Mathlib.Data.List.Forall2
 @[expose] public section
 

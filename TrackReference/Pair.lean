@@ -1,5 +1,6 @@
 module
 public import TrackReference.Log
+import all TrackReference.Log
 @[expose] public section
 
 

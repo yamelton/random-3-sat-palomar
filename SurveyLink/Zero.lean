@@ -1,7 +1,10 @@
 module
 public import SurveyLink.Score
+import all SurveyLink.Score
 public import ThreeSat.Lower
+import all ThreeSat.Lower
 public import SPAnalysis.ThreeSharper
+import all SPAnalysis.ThreeSharper
 @[expose] public section
 
 

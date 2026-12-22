@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Formula
+import all ThreeSat.Formula
 public import OAI.Probability.DilutedSpin.MarkedPoisson
+import all OAI.Probability.DilutedSpin.MarkedPoisson
 @[expose] public section
 
 

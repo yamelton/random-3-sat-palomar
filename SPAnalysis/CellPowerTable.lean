@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.CheckedCellWeights
+import all SPAnalysis.CheckedCellWeights
 public import SPAnalysis.CheckedDamping
+import all SPAnalysis.CheckedDamping
 @[expose] public section
 
 

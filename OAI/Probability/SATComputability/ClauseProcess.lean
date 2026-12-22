@@ -2,8 +2,11 @@ module
 /- Adapted from OpenAI's openai/math (Apache-2.0). Changes for Lean 4.24 and
    the selection of lemmas used here are documented in OAI/PORT.md. -/
 public import OAI.Probability.SATComputability.ActiveMaskCounts
+import all OAI.Probability.SATComputability.ActiveMaskCounts
 public import OAI.Probability.SATComputability.PoissonGrid
+import all OAI.Probability.SATComputability.PoissonGrid
 public import OAI.Probability.SATComputability.FiniteProductPushforward
+import all OAI.Probability.SATComputability.FiniteProductPushforward
 @[expose] public section
 
 

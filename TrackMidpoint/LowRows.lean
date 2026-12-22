@@ -1,7 +1,10 @@
 module
 public import TrackMidpoint.Vector
+import all TrackMidpoint.Vector
 public import TrackMidpoint.Lanes
+import all TrackMidpoint.Lanes
 public import TrackBatch.Index
+import all TrackBatch.Index
 @[expose] public section
 
 

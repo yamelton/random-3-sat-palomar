@@ -1,9 +1,14 @@
 module
 public import TrackGrams.AverageMode
+import all TrackGrams.AverageMode
 public import TrackGrams.WeightProof
+import all TrackGrams.WeightProof
 public import TrackGrams.CoefficientFormal
+import all TrackGrams.CoefficientFormal
 public import TrackGrams.GramEntries
+import all TrackGrams.GramEntries
 public import TrackGrams.SliceProof
+import all TrackGrams.SliceProof
 @[expose] public section
 
 

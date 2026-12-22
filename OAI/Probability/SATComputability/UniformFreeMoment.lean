@@ -2,8 +2,11 @@ module
 /- Adapted from OpenAI's openai/math (Apache-2.0). Changes for Lean 4.24 and
    the selection of lemmas used here are documented in OAI/PORT.md. -/
 public import OAI.Probability.SATComputability.ActualFreeMoment
+import all OAI.Probability.SATComputability.ActualFreeMoment
 public import OAI.Probability.SATComputability.ExchangeableBlocks
+import all OAI.Probability.SATComputability.ExchangeableBlocks
 public import OAI.Probability.SATComputability.DeletionMean
+import all OAI.Probability.SATComputability.DeletionMean
 @[expose] public section
 
 

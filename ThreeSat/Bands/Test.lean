@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Bands.Costs
+import all ThreeSat.Bands.Costs
 @[expose] public section
 
 

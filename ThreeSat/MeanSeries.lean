@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mean
+import all ThreeSat.Mean
 @[expose] public section
 
 

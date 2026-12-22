@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Prior.Square
+import all ThreeSat.Prior.Square
 public import ThreeSat.Reference.Tensor
+import all ThreeSat.Reference.Tensor
 @[expose] public section
 
 open Set Filter Finset Real Metric

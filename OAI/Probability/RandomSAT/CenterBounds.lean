@@ -2,6 +2,7 @@ module
 /- Adapted from OpenAI's openai/math (Apache-2.0). Changes for Lean 4.24
    are documented in OAI/PORT.md. -/
 public import OAI.Probability.RandomSAT.Concentration
+import all OAI.Probability.RandomSAT.Concentration
 @[expose] public section
 
 

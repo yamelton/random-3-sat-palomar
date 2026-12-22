@@ -1,10 +1,16 @@
 module
 public import TrackGrams.GramRows
+import all TrackGrams.GramRows
 public import TrackGrams.LiteralWeights
+import all TrackGrams.LiteralWeights
 public import TrackGrams.LiteralAverages
+import all TrackGrams.LiteralAverages
 public import TrackGrams.LiteralGram
+import all TrackGrams.LiteralGram
 public import TrackGrams.GramPrefix
+import all TrackGrams.GramPrefix
 public import TrackGrams.Fourier
+import all TrackGrams.Fourier
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import TrackPower.Coarse
+import all TrackPower.Coarse
 @[expose] public section
 
 

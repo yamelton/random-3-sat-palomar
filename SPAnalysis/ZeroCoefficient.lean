@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ResponseVector
+import all SPAnalysis.ResponseVector
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 @[expose] public section
 

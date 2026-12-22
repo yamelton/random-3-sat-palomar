@@ -1,9 +1,13 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.TrialLaws
+import all SPAnalysis.TrialLaws
 public meta import SPAnalysis.TrialLaws
 public import SPAnalysis.CompactCarriers
+import all SPAnalysis.CompactCarriers
 public meta import SPAnalysis.CompactCarriers
 public import PanelChecks
+import all PanelChecks
 public meta import PanelChecks
 @[expose] public section
 
@@ -36,8 +40,8 @@ private def panelPass (r : SPA.Trial) (i : ℕ) (M : ℚ) : Bool :=
 
 /-- These two finite rational tests use the 64 orders in the printed
 three- and four-SAT trials' actual panels. -/
-private theorem three_faces : panelPass SPA.row3 33 (14/3) = true := by native_decide
-private theorem four_faces : panelPass SPA.row4 6 5 = true := by native_decide
+private theorem three_faces : panelPass SPA.row3 33 (14/3) = true := by record_decision
+private theorem four_faces : panelPass SPA.row4 6 5 = true := by record_decision
 
 def inSmallPanel (k i : ℕ) (M : ℝ) (x : Law) : Prop :=
   match panelData k i with

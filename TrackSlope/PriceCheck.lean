@@ -1,7 +1,10 @@
 module
 public import TrackSlope.PricePlans
+import all TrackSlope.PricePlans
 public import TrackPower.Check
+import all TrackPower.Check
 public import TrackPower.Locations
+import all TrackPower.Locations
 @[expose] public section
 
 

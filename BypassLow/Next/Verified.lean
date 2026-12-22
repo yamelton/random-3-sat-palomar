@@ -1,6 +1,8 @@
 module
 public import BypassLow.Next.Combined
+import all BypassLow.Next.Combined
 public import ThreeSat.Reference.Table
+import all ThreeSat.Reference.Table
 @[expose] public section
 
 

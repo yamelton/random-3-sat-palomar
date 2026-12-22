@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.PhysicalModes
+import all SPAnalysis.PhysicalModes
 public import SPAnalysis.ActiveBlock
+import all SPAnalysis.ActiveBlock
 @[expose] public section
 
 

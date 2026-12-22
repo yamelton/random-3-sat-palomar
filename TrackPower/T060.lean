@@ -1,5 +1,6 @@
 module
 public import TrackPower.Blocks
+import all TrackPower.Blocks
 public meta import TrackPower.Blocks
 @[expose] public section
 

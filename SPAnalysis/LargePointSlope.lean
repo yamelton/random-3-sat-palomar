@@ -1,8 +1,12 @@
 module
 public import SPAnalysis.PointTrial
+import all SPAnalysis.PointTrial
 public import SPAnalysis.CommonInvariance
+import all SPAnalysis.CommonInvariance
 public import SPAnalysis.LargeSlope
+import all SPAnalysis.LargeSlope
 public import SPAnalysis.Global
+import all SPAnalysis.Global
 @[expose] public section
 
 

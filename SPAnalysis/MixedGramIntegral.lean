@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ResolvedCells
+import all SPAnalysis.ResolvedCells
 @[expose] public section
 
 

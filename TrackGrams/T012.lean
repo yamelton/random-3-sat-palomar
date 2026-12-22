@@ -1,6 +1,8 @@
 module
 public import TrackGrams.Matrix
+import all TrackGrams.Matrix
 public import TrackGrams.CheckData
+import all TrackGrams.CheckData
 @[expose] public section
 
 

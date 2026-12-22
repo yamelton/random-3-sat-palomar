@@ -1,7 +1,10 @@
 module
 public import TrackPanels.Seeds
+import all TrackPanels.Seeds
 public import TrackPanels.Group
+import all TrackPanels.Group
 public import TrackPanels.Cap
+import all TrackPanels.Cap
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.ResolvedTotal
+import all SPAnalysis.ResolvedTotal
 @[expose] public section
 
 

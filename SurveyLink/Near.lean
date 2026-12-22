@@ -1,6 +1,8 @@
 module
 public import SurveyLink.Sharp
+import all SurveyLink.Sharp
 public import ThreeSat.Reference.Variation
+import all ThreeSat.Reference.Variation
 @[expose] public section
 
 

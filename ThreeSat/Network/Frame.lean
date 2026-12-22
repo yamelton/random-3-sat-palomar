@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Network.Board
+import all ThreeSat.Network.Board
 @[expose] public section
 
 

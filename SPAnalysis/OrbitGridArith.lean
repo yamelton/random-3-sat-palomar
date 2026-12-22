@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.OrbitExp
+import all SPAnalysis.OrbitExp
 public import SPAnalysis.OrbitTaylor
+import all SPAnalysis.OrbitTaylor
 @[expose] public section
 
 

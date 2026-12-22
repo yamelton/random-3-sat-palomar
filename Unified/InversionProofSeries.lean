@@ -1,5 +1,6 @@
 module
 public import Unified.InversionProofReciprocal
+import all Unified.InversionProofReciprocal
 @[expose] public section
 
 

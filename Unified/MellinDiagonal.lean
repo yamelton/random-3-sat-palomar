@@ -1,5 +1,6 @@
 module
 public import Unified.MellinScalar
+import all Unified.MellinScalar
 @[expose] public section
 
 

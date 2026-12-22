@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.SiteTransform
+import all SPAnalysis.SiteTransform
 @[expose] public section
 
 

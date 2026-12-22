@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Upper.Site
+import all ThreeSat.Upper.Site
 public import ThreeSat.Upper.RealEnd
+import all ThreeSat.Upper.RealEnd
 public import OAI.Probability.SATComputability.PoissonKilling
+import all OAI.Probability.SATComputability.PoissonKilling
 @[expose] public section
 
 

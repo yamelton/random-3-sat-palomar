@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Blind.Control
+import all ThreeSat.Blind.Control
 @[expose] public section
 
 

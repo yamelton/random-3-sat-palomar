@@ -1,5 +1,6 @@
 module
 public import OAI.Probability.RandomSAT.Binomial
+import all OAI.Probability.RandomSAT.Binomial
 @[expose] public section
 
 

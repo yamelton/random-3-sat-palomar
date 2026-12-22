@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Channel.Send
+import all ThreeSat.Channel.Send
 public import ThreeSat.Channel.Delta
+import all ThreeSat.Channel.Delta
 public import ThreeSat.Channel.Repair
+import all ThreeSat.Channel.Repair
 @[expose] public section
 
 

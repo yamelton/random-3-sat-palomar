@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Network.Signals
+import all ThreeSat.Network.Signals
 public import ThreeSat.Network.Prior
+import all ThreeSat.Network.Prior
 @[expose] public section
 
 

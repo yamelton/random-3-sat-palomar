@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Upper.Interpolation
+import all ThreeSat.Upper.Interpolation
 public import ThreeSat.PoissonTransfer
+import all ThreeSat.PoissonTransfer
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import TrackMidpoint.Words
+import all TrackMidpoint.Words
 @[expose] public section
 
 

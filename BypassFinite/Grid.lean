@@ -1,5 +1,6 @@
 module
 public import BypassFinite.Height
+import all BypassFinite.Height
 @[expose] public section
 
 

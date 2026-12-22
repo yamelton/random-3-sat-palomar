@@ -1,7 +1,10 @@
 module
 public import SatValue
+import all SatValue
 public import ThreeSat.Limit.Full
+import all ThreeSat.Limit.Full
 public import ThreeSat.Slope.Sample
+import all ThreeSat.Slope.Sample
 @[expose] public section
 
 open Set Filter Finset Real Metric

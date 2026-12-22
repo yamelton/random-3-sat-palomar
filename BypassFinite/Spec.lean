@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Polarized.Cost
+import all ThreeSat.Polarized.Cost
 @[expose] public section
 
 

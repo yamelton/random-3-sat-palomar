@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Stability.Main
+import all ThreeSat.Stability.Main
 public import ThreeSat.Stability.Tail
+import all ThreeSat.Stability.Tail
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import Direct.Union
+import all Direct.Union
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Stability.Coefficients
+import all ThreeSat.Stability.Coefficients
 @[expose] public section
 
 

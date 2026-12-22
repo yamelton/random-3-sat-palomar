@@ -1,5 +1,6 @@
 module
 public import Unified.SpectralPath
+import all Unified.SpectralPath
 @[expose] public section
 
 

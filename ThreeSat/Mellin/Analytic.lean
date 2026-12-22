@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Mellin.Transform
+import all ThreeSat.Mellin.Transform
 public import ThreeSat.Mellin.Remainder
+import all ThreeSat.Mellin.Remainder
 @[expose] public section
 
 

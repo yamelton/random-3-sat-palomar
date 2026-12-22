@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.PhysicalForm
+import all SPAnalysis.PhysicalForm
 public import SPAnalysis.ActiveWeights
+import all SPAnalysis.ActiveWeights
 @[expose] public section
 
 

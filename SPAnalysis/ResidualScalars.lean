@@ -1,9 +1,13 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.CommonResidual
+import all SPAnalysis.CommonResidual
 public meta import SPAnalysis.CommonResidual
 public import SPAnalysis.RetainedTrialScore
+import all SPAnalysis.RetainedTrialScore
 public meta import SPAnalysis.RetainedTrialScore
 public import EndpointAudit.MomentQuadrature
+import all EndpointAudit.MomentQuadrature
 public meta import EndpointAudit.MomentQuadrature
 @[expose] public section
 
@@ -37,7 +41,7 @@ private def factorOK (k : ℕ) : Bool :=
   let q := rationalFactor k
   decide ((x.lo:ℚ)/(unit:ℚ)≤q ∧ q≤(x.hi:ℚ)/(unit:ℚ))
 
-private theorem checked_factors : ([5,6,7,8,9,10].all factorOK)=true := by native_decide
+private theorem checked_factors : ([5,6,7,8,9,10].all factorOK)=true := by record_decision
 
 theorem printed_factor {k : ℕ} (lo : 5≤k) (hi : k≤10) : (qBound k).Contains (residualFactor k) := by
   have mem : k∈[5,6,7,8,9,10] := by interval_cases k <;> decide
@@ -86,7 +90,7 @@ theorem head_contains (k j : ℕ) :
 
 private theorem five_head_tail_check :
     (List.range Global.headSize).all (fun i => Global.boundsFive.upper[i]!.hi*((i+1:Nat):Int) ≤ unit)
-      =true := by native_decide
+      =true := by record_decision
 
 theorem residual_cap_nonneg (k j : ℕ) : 0≤residualCap k j := by
   by_cases eqn : k=5

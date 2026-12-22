@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Multiplicity
+import all ThreeSat.Matching.Multiplicity
 @[expose] public section
 
 

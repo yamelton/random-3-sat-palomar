@@ -1,5 +1,6 @@
 module
 public import SatCalc.Log
+import all SatCalc.Log
 @[expose] public section
 
 

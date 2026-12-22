@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binary.Bayes
+import all ThreeSat.Binary.Bayes
 @[expose] public section
 
 

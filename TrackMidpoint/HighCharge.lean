@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Curvature.Bounds
+import all ThreeSat.Curvature.Bounds
 @[expose] public section
 
 

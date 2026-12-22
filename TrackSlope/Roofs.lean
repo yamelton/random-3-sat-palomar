@@ -1,7 +1,9 @@
 module
 public import TrackSlope.RoofTable
+import all TrackSlope.RoofTable
 public meta import TrackSlope.RoofTable
 public import TrackMidpoint.Inputs
+import all TrackMidpoint.Inputs
 public meta import TrackMidpoint.Inputs
 @[expose] public section
 

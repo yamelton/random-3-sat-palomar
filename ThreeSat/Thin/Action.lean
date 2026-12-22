@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Thin.Norm
+import all ThreeSat.Thin.Norm
 @[expose] public section
 
 

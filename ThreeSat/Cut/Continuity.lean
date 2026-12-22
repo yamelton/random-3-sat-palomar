@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Cut.One
+import all ThreeSat.Cut.One
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Bands.Growth
+import all ThreeSat.Bands.Growth
 public import ThreeSat.Bands.Ratio
+import all ThreeSat.Bands.Ratio
 @[expose] public section
 
 

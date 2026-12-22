@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Extremum.Bias
+import all ThreeSat.Extremum.Bias
 public import ThreeSat.Weak.Coordinates
+import all ThreeSat.Weak.Coordinates
 @[expose] public section
 
 

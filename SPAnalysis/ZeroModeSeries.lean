@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.ModeGenerating
+import all SPAnalysis.ModeGenerating
 public import SPAnalysis.ModeSeries
+import all SPAnalysis.ModeSeries
 public import SPAnalysis.WarningUniqueness
+import all SPAnalysis.WarningUniqueness
 @[expose] public section
 
 

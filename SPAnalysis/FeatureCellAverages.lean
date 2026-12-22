@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.FeatureTableFacts
+import all SPAnalysis.FeatureTableFacts
 public import SPAnalysis.Products
+import all SPAnalysis.Products
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 @[expose] public section
 

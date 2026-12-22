@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.PrintedMesh
+import all SPAnalysis.PrintedMesh
 @[expose] public section
 
 

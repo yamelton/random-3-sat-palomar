@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Edge
+import all ThreeSat.Model.Edge
 public import ThreeSat.Law.Pinned
+import all ThreeSat.Law.Pinned
 @[expose] public section
 
 

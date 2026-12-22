@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Bands.Boundary
+import all ThreeSat.Bands.Boundary
 public import ThreeSat.Bands.Variable
+import all ThreeSat.Bands.Variable
 @[expose] public section
 
 

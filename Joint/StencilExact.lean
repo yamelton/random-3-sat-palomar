@@ -1,5 +1,6 @@
 module
 public import Joint.StencilValue
+import all Joint.StencilValue
 @[expose] public section
 
 

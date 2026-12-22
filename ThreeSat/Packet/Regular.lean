@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Packet.Sample
+import all ThreeSat.Packet.Sample
 @[expose] public section
 
 

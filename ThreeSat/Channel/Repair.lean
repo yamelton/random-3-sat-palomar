@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Channel.Bayes
+import all ThreeSat.Channel.Bayes
 @[expose] public section
 
 

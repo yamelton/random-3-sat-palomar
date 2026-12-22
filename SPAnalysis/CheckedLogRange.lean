@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.CheckedDamping
+import all SPAnalysis.CheckedDamping
 @[expose] public section
 
 

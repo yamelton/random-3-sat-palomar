@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Network.Mass
+import all ThreeSat.Network.Mass
 @[expose] public section
 
 

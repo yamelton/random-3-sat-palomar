@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Upper.Round
+import all ThreeSat.Upper.Round
 @[expose] public section
 
 

@@ -1,9 +1,12 @@
 module
 public import TrackMidpoint.Packed
+import all TrackMidpoint.Packed
 public meta import TrackMidpoint.Packed
 public import TrackTint.Blocks
+import all TrackTint.Blocks
 public meta import TrackTint.Blocks
 public import SatShade
+import all SatShade
 public meta import SatShade
 @[expose] public section
 

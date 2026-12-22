@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Explore.Many
+import all ThreeSat.Explore.Many
 @[expose] public section
 
 

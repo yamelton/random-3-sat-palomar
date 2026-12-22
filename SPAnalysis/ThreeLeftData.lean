@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.SmallPanelData
+import all SPAnalysis.SmallPanelData
 public import EndpointAudit.MomentQuadrature
+import all EndpointAudit.MomentQuadrature
 public import EndpointAudit.RoundedBinomial
+import all EndpointAudit.RoundedBinomial
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Enclosure.Complex
+import all ThreeSat.Enclosure.Complex
 public import Mathlib.Analysis.Complex.Basic
 @[expose] public section
 

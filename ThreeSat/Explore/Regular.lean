@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Explore.Desk
+import all ThreeSat.Explore.Desk
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import TrackPower.Emit
+import all TrackPower.Emit
 public import TrackPower.Dense
+import all TrackPower.Dense
 @[expose] public section
 
 

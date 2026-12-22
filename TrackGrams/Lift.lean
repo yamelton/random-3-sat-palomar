@@ -1,7 +1,10 @@
 module
 public import TrackGrams.DataPrep
+import all TrackGrams.DataPrep
 public import TrackGrams.Table
+import all TrackGrams.Table
 public import TrackGrams.Frame
+import all TrackGrams.Frame
 @[expose] public section
 
 

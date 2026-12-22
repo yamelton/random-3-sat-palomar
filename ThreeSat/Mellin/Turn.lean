@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Mellin.Calibrated
+import all ThreeSat.Mellin.Calibrated
 public import ThreeSat.Mellin.Pairing
+import all ThreeSat.Mellin.Pairing
 public import ThreeSat.Mellin.Site
+import all ThreeSat.Mellin.Site
 @[expose] public section
 
 

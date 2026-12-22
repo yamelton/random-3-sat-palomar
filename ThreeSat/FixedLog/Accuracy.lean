@@ -1,5 +1,6 @@
 module
 public import ThreeSat.FixedLog.Series
+import all ThreeSat.FixedLog.Series
 @[expose] public section
 
 

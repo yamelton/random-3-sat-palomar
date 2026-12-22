@@ -1,7 +1,9 @@
 module
 public import BypassLow.Fast.Reduce
+import all BypassLow.Fast.Reduce
 public meta import BypassLow.Fast.Reduce
 public import BypassLow.Fast.Inputs
+import all BypassLow.Fast.Inputs
 public meta import BypassLow.Fast.Inputs
 @[expose] public section
 

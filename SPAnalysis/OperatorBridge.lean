@@ -1,10 +1,15 @@
 module
 public import SPAnalysis.Checker
+import all SPAnalysis.Checker
 public import GlobalAudit.Spectral
+import all GlobalAudit.Spectral
 public import SPAnalysis.Spectral
+import all SPAnalysis.Spectral
 public import SPAnalysis.Products
+import all SPAnalysis.Products
 public import Init.Data.Range.Lemmas
 public import SPAnalysis.Inverse
+import all SPAnalysis.Inverse
 public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Algebra.BigOperators.Intervals

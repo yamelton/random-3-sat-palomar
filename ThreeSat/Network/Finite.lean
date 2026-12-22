@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Network.Plant
+import all ThreeSat.Network.Plant
 @[expose] public section
 
 

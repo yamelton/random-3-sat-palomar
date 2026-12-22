@@ -1,5 +1,6 @@
 module
 public import Direct.Dilution
+import all Direct.Dilution
 @[expose] public section
 
 

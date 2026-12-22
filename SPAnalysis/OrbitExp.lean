@@ -1,7 +1,10 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.OrbitExpTable
+import all SPAnalysis.OrbitExpTable
 public meta import SPAnalysis.OrbitExpTable
 public import SPAnalysis.OrbitDigits
+import all SPAnalysis.OrbitDigits
 public meta import SPAnalysis.OrbitDigits
 @[expose] public section
 
@@ -88,7 +91,7 @@ theorem gridExp_contains (x : ℤ) : (gridExpPoint x).Contains (Real.exp (min (v
         change 73786976294838206464≤a at tail
         norm_num [gridOne,gridBits]; exact_mod_cast tail
       linarith
-    have test : below (expNeg (whole (-64))) (rat 1 (2^60))=true := by native_decide
+    have test : below (expNeg (whole (-64))) (rat 1 (2^60))=true := by record_decision
     have va : ok (expNeg (whole (-64)))=true := by
       have valid := test
       simp only [below,Bool.and_eq_true] at valid

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Approx
+import all ThreeSat.Survey.Approx
 @[expose] public section
 
 

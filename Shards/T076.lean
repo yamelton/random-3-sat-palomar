@@ -1,7 +1,9 @@
 module
 public import Shards.Bridge
+import all Shards.Bridge
 public meta import Shards.Bridge
 public import TrackMidpoint.FrontChecks
+import all TrackMidpoint.FrontChecks
 public meta import TrackMidpoint.FrontChecks
 @[expose] public section
 

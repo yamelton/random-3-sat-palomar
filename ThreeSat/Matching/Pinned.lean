@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Edit
+import all ThreeSat.Matching.Edit
 @[expose] public section
 
 

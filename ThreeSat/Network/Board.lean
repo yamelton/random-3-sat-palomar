@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Law.Additive
+import all ThreeSat.Law.Additive
 public import ThreeSat.Channel.Expand
+import all ThreeSat.Channel.Expand
 public import ThreeSat.Encode.Criterion
+import all ThreeSat.Encode.Criterion
 @[expose] public section
 
 

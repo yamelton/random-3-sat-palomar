@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Spectrum.Combine
+import all ThreeSat.Spectrum.Combine
 @[expose] public section
 
 

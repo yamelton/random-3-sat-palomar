@@ -1,7 +1,10 @@
 module
 public import TrackReference.WindowBasis
+import all TrackReference.WindowBasis
 public import TrackMidpoint.Inputs
+import all TrackMidpoint.Inputs
 public import TrackMidpoint.Coverage
+import all TrackMidpoint.Coverage
 @[expose] public section
 
 

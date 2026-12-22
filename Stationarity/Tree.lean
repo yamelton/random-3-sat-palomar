@@ -1,6 +1,8 @@
 module
 public import Stationarity.Poisson
+import all Stationarity.Poisson
 public import Stationarity.Variable
+import all Stationarity.Variable
 @[expose] public section
 
 

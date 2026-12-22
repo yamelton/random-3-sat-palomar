@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Linear.Split
+import all ThreeSat.Linear.Split
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 @[expose] public section
 

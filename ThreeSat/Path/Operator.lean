@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Path.Cutoff
+import all ThreeSat.Path.Cutoff
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Channel.Entropy
+import all ThreeSat.Channel.Entropy
 @[expose] public section
 
 

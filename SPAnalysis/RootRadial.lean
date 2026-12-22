@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.RadialKernel
+import all SPAnalysis.RadialKernel
 @[expose] public section
 
 

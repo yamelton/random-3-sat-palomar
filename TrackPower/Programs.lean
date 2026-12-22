@@ -1,9 +1,12 @@
 module
 public import TrackPower.Parts
+import all TrackPower.Parts
 public meta import TrackPower.Parts
 public import TrackMidpoint.RearReady
+import all TrackMidpoint.RearReady
 public meta import TrackMidpoint.RearReady
 public import TrackMidpoint.RearPacked
+import all TrackMidpoint.RearPacked
 public meta import TrackMidpoint.RearPacked
 @[expose] public section
 

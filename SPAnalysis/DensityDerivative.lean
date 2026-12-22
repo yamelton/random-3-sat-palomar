@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.SiteVariation
+import all SPAnalysis.SiteVariation
 @[expose] public section
 
 

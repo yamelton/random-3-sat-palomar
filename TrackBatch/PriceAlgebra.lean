@@ -1,5 +1,6 @@
 module
 public import TrackBatch.PriceData
+import all TrackBatch.PriceData
 @[expose] public section
 
 

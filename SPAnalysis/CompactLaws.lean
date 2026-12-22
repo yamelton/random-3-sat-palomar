@@ -5,6 +5,7 @@ Prokhorov's theorem in mathlib (commit 6712d822e6ef68, Apache 2.0).
 Copyright (c) 2025 Sébastien Gouëzel. All rights reserved.
 -/
 public import SPAnalysis.DensityPanels
+import all SPAnalysis.DensityPanels
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 public import Mathlib.MeasureTheory.Measure.Portmanteau
 public import Mathlib.Topology.ContinuousMap.Compact

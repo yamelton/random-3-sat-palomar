@@ -1,6 +1,8 @@
 module
 public import TrackOrbitPanel.Gamma
+import all TrackOrbitPanel.Gamma
 public import TrackOrbitPanel.Rows
+import all TrackOrbitPanel.Rows
 @[expose] public section
 
 

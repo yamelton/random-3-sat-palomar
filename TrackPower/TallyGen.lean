@@ -1,8 +1,12 @@
 module
 public import TrackPower.MixGen
+import all TrackPower.MixGen
 public import TrackPower.Tally
+import all TrackPower.Tally
 public import TrackPower.Check
+import all TrackPower.Check
 public import TrackMidpoint.FrontColumns
+import all TrackMidpoint.FrontColumns
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Cascade.Pull
+import all ThreeSat.Cascade.Pull
 @[expose] public section
 
 open Set Filter Finset Real Metric

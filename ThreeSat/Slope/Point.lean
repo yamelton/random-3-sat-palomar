@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Slope.Line
+import all ThreeSat.Slope.Line
 @[expose] public section
 
 open Set Filter Finset Real Metric

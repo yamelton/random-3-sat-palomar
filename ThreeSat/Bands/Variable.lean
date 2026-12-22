@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Bands.Growth
+import all ThreeSat.Bands.Growth
 @[expose] public section
 
 

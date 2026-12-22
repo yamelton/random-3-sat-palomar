@@ -1,7 +1,9 @@
 module
 public import TrackSlope.Fragments
+import all TrackSlope.Fragments
 public meta import TrackSlope.Fragments
 public import TrackReference.W14
+import all TrackReference.W14
 public meta import TrackReference.W14
 @[expose] public section
 

@@ -1,7 +1,10 @@
 module
 public import SatPacket
+import all SatPacket
 public import ThreeSat.Packet.Analytic
+import all ThreeSat.Packet.Analytic
 public import ThreeSat.Enclosure.Exp
+import all ThreeSat.Enclosure.Exp
 @[expose] public section
 
 

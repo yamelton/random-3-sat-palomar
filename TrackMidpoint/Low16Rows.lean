@@ -1,9 +1,12 @@
 module
 public import TrackMidpoint.Low16Tiles
+import all TrackMidpoint.Low16Tiles
 public meta import TrackMidpoint.Low16Tiles
 public import TrackMidpoint.LowExecution
+import all TrackMidpoint.LowExecution
 public meta import TrackMidpoint.LowExecution
 public import TrackReference.W16
+import all TrackReference.W16
 public meta import TrackReference.W16
 @[expose] public section
 

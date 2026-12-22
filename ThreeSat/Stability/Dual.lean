@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Stability.Enclose
+import all ThreeSat.Stability.Enclose
 @[expose] public section
 
 

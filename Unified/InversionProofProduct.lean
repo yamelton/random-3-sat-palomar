@@ -1,5 +1,6 @@
 module
 public import Unified.InversionProofSynthesis
+import all Unified.InversionProofSynthesis
 @[expose] public section
 
 

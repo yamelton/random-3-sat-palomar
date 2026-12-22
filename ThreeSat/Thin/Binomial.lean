@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Dissipation.Identity
+import all ThreeSat.Dissipation.Identity
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Split.Criterion
+import all ThreeSat.Split.Criterion
 public import ThreeSat.Binomial.Shift
+import all ThreeSat.Binomial.Shift
 public import ThreeSat.Mesh.Tensor
+import all ThreeSat.Mesh.Tensor
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Moments
+import all SPAnalysis.Moments
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.Calculus.Deriv.Pow

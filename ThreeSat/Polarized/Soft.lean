@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Polarized.Average
+import all ThreeSat.Polarized.Average
 @[expose] public section
 
 

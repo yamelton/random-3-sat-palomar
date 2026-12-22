@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.ThreeLeftData
+import all SPAnalysis.ThreeLeftData
 public import SPAnalysis.RoundedCoefficients
+import all SPAnalysis.RoundedCoefficients
 public import SPAnalysis.FrequencyGrowth
+import all SPAnalysis.FrequencyGrowth
 @[expose] public section
 
 

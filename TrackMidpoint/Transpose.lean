@@ -1,7 +1,10 @@
 module
 public import TrackMidpoint.Columns
+import all TrackMidpoint.Columns
 public import TrackMidpoint.Program
+import all TrackMidpoint.Program
 public import TrackBatch.Index
+import all TrackBatch.Index
 @[expose] public section
 
 

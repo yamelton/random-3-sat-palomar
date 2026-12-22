@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Intervals
+import all SPAnalysis.Intervals
 @[expose] public section
 
 

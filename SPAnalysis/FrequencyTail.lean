@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.FrequencyGrowth
+import all SPAnalysis.FrequencyGrowth
 public import SPAnalysis.KernelIntegrals
+import all SPAnalysis.KernelIntegrals
 @[expose] public section
 
 

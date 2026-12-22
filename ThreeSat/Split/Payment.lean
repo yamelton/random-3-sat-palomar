@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Split.Finite
+import all ThreeSat.Split.Finite
 @[expose] public section
 
 

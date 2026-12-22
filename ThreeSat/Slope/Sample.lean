@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Slope.Estimate
+import all ThreeSat.Slope.Estimate
 public import ThreeSat.Midpoint.Grid
+import all ThreeSat.Midpoint.Grid
 @[expose] public section
 
 open Set Filter Finset Real Metric

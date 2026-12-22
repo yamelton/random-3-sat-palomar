@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mesh.Strip
+import all ThreeSat.Mesh.Strip
 @[expose] public section
 
 

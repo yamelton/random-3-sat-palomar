@@ -1,5 +1,6 @@
 module
 public import Shards.Entries
+import all Shards.Entries
 public meta import Shards.Entries
 @[expose] public section
 

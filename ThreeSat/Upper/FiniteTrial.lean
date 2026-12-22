@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Upper.Poisson
+import all ThreeSat.Upper.Poisson
 public import ThreeSat.Subcritical
+import all ThreeSat.Subcritical
 @[expose] public section
 
 

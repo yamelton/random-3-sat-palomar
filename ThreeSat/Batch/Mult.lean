@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Batch.Slice
+import all ThreeSat.Batch.Slice
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Upper.Transforms
+import all ThreeSat.Upper.Transforms
 public import ThreeSat.Upper.UnaryEnd
+import all ThreeSat.Upper.UnaryEnd
 @[expose] public section
 
 

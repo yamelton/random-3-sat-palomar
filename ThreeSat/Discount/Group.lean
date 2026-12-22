@@ -1,9 +1,13 @@
 module
+public import CertifiedDecision
 public import ThreeSat.Discount.Caps
+import all ThreeSat.Discount.Caps
 public meta import ThreeSat.Discount.Caps
 public import ThreeSat.Bands.Allowance
+import all ThreeSat.Bands.Allowance
 public meta import ThreeSat.Bands.Allowance
 public import ThreeSat.Curvature.Columns
+import all ThreeSat.Curvature.Columns
 public meta import ThreeSat.Curvature.Columns
 @[expose] public section
 
@@ -34,8 +38,8 @@ open ThreeSat.Mesh ThreeSat.Blind
 def points := (List.range G).flatMap block
 def retained : Finset Pick := points.toFinset
 
-theorem clean : points.Nodup := by native_decide
-theorem count : points.length = 7560 := by native_decide
+theorem clean : points.Nodup := by record_decision
+theorem count : points.length = 7560 := by record_decision
 
 theorem block_mode {i : ℕ} (hi : i < G) : mode i ≤ 20 := by
   unfold G at hi

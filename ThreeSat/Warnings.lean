@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Peeling
+import all ThreeSat.Peeling
 public import Mathlib.Tactic.DeriveFintype
 public import Mathlib.Tactic.Choose
 @[expose] public section

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Alarm.Identity
+import all ThreeSat.Alarm.Identity
 @[expose] public section
 
 

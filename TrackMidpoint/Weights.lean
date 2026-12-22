@@ -1,5 +1,6 @@
 module
 public import TrackMidpoint.WeightTable
+import all TrackMidpoint.WeightTable
 public meta import TrackMidpoint.WeightTable
 @[expose] public section
 

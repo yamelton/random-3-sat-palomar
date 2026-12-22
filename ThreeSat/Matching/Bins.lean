@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Count
+import all ThreeSat.Matching.Count
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.FiveGramInput
+import all SPAnalysis.FiveGramInput
 public import SPAnalysis.MixedGramIntegral
+import all SPAnalysis.MixedGramIntegral
 public import GlobalAudit
+import all GlobalAudit
 @[expose] public section
 
 

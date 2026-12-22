@@ -1,5 +1,6 @@
 module
 public import Direct.OptMinimum
+import all Direct.OptMinimum
 @[expose] public section
 
 

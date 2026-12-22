@@ -1,6 +1,8 @@
 module
 public import Direct.OptContinuity
+import all Direct.OptContinuity
 public import Manuscript.First
+import all Manuscript.First
 @[expose] public section
 
 

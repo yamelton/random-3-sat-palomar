@@ -1,5 +1,6 @@
 module
 public import EndpointAudit.Interval
+import all EndpointAudit.Interval
 public section
 
 

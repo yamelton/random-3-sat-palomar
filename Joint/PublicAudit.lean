@@ -1,5 +1,6 @@
 module
 public import Joint.PublicDomain
+import all Joint.PublicDomain
 @[expose] public section
 
 

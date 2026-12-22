@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Encode.Shape
+import all ThreeSat.Encode.Shape
 @[expose] public section
 
 

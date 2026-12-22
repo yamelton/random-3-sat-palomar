@@ -1,5 +1,6 @@
 module
 public import BypassHigh.Polynomial
+import all BypassHigh.Polynomial
 @[expose] public section
 
 

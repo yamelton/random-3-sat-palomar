@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Law.Slice
+import all ThreeSat.Law.Slice
 public import ThreeSat.Law.Pinning
+import all ThreeSat.Law.Pinning
 @[expose] public section
 
 

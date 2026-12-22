@@ -1,5 +1,6 @@
 module
 public import TrackOrbitPanel.QuickNode
+import all TrackOrbitPanel.QuickNode
 @[expose] public section
 
 

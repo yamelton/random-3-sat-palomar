@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.StarMix
+import all ThreeSat.Model.StarMix
 @[expose] public section
 
 

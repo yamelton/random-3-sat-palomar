@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Gain.Site
+import all ThreeSat.Gain.Site
 public import ThreeSat.Weak.Cube
+import all ThreeSat.Weak.Cube
 @[expose] public section
 
 

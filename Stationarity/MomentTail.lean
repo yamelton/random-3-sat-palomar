@@ -1,5 +1,6 @@
 module
 public import Stationarity.MomentsCompact
+import all Stationarity.MomentsCompact
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Tactic.FieldSimp
 @[expose] public section

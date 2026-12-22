@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.CheckedMatrix
+import all SPAnalysis.CheckedMatrix
 @[expose] public section
 
 

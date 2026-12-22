@@ -1,10 +1,16 @@
 module
 public import Manuscript.Limits
+import all Manuscript.Limits
 public import Manuscript.Balance
+import all Manuscript.Balance
 public import Criterion
+import all Criterion
 public import Direct.Upper
+import all Direct.Upper
 public import Direct.Examples
+import all Direct.Examples
 public import Direct.Conditioning
+import all Direct.Conditioning
 @[expose] public section
 
 

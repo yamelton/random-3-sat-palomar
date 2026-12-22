@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.ThreeRawSum
+import all SPAnalysis.ThreeRawSum
 public import SPAnalysis.ThreeGridError
+import all SPAnalysis.ThreeGridError
 public import SPAnalysis.ThreeRadius
+import all SPAnalysis.ThreeRadius
 @[expose] public section
 
 

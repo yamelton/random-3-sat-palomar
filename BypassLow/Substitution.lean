@@ -1,5 +1,6 @@
 module
 public import Isolate
+import all Isolate
 public section
 
 
@@ -44,7 +45,7 @@ private partial def visit (env : Environment) (modules : Array Name) (rules : Ru
   for d in deps do
     visit env modules rules d
     if (← get).tainted.contains d then changed := true
-  if deps.contains `Lean.ofReduceBool then
+  if deps.contains `CertifiedDecision.record then
     unless (if let .thmInfo _ := ci then true else false) && ci.levelParams.isEmpty && !changed do
       throwError "Unexpected native proof {n}"
     modify fun s => {s with tests := s.tests.push n, tainted := s.tainted.insert n}

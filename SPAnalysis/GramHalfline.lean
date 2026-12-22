@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.ModeEnergy
+import all SPAnalysis.ModeEnergy
 public import SPAnalysis.FourierUpdates
+import all SPAnalysis.FourierUpdates
 public import SPAnalysis.Resolvent
+import all SPAnalysis.Resolvent
 @[expose] public section
 
 

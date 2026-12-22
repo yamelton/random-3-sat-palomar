@@ -1,7 +1,10 @@
 module
 public import TrackPower.Window
+import all TrackPower.Window
 public import TrackPower.Coarse
+import all TrackPower.Coarse
 public import TrackPower.VerifiedTable
+import all TrackPower.VerifiedTable
 @[expose] public section
 
 

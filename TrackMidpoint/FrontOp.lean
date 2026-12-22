@@ -1,11 +1,15 @@
 module
 public import TrackMidpoint.OpBuild
+import all TrackMidpoint.OpBuild
 public meta import TrackMidpoint.OpBuild
 public import TrackMidpoint.FrontColumns
+import all TrackMidpoint.FrontColumns
 public meta import TrackMidpoint.FrontColumns
 public import TrackMidpoint.FrontChecks
+import all TrackMidpoint.FrontChecks
 public meta import TrackMidpoint.FrontChecks
 public import ThreeSat.Packet.Proposals
+import all ThreeSat.Packet.Proposals
 public meta import ThreeSat.Packet.Proposals
 @[expose] public section
 

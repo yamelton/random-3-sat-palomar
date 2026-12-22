@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Network.Readable
+import all ThreeSat.Network.Readable
 public import ThreeSat.Network.Mass
+import all ThreeSat.Network.Mass
 @[expose] public section
 
 

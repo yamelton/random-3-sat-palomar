@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.FiveGramTests
+import all SPAnalysis.FiveGramTests
 public import SPAnalysis.CheckedSections
+import all SPAnalysis.CheckedSections
 public import SPAnalysis.RateSections
+import all SPAnalysis.RateSections
 @[expose] public section
 
 

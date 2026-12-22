@@ -1,7 +1,9 @@
 module
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import SPAnalysis.Score
+import all SPAnalysis.Score
 public import SPAnalysis.Common
+import all SPAnalysis.Common
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 @[expose] public section
 

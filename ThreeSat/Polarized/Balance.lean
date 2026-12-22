@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Polarized.Energy
+import all ThreeSat.Polarized.Energy
 @[expose] public section
 
 

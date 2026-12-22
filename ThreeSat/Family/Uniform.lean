@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Local
+import all ThreeSat.Survey.Local
 @[expose] public section
 
 

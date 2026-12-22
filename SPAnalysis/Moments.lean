@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Update
+import all SPAnalysis.Update
 public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.Analysis.SpecificLimits.Normed
 @[expose] public section

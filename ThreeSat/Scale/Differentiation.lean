@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Scale.Profile
+import all ThreeSat.Scale.Profile
 @[expose] public section
 
 

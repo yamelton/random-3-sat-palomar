@@ -1,5 +1,6 @@
 module
 public import TrackPower.Matrix
+import all TrackPower.Matrix
 @[expose] public section
 
 

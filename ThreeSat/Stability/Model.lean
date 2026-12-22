@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Numeric.Square
+import all ThreeSat.Numeric.Square
 @[expose] public section
 
 

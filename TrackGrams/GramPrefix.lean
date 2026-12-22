@@ -1,7 +1,10 @@
 module
 public import TrackGrams.GramEntries
+import all TrackGrams.GramEntries
 public import TrackGrams.RawPolys
+import all TrackGrams.RawPolys
 public import TrackGrams.Triangle
+import all TrackGrams.Triangle
 @[expose] public section
 
 

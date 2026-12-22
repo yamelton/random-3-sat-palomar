@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.GramAcceptance
+import all SPAnalysis.GramAcceptance
 public import SPAnalysis.MixedCell
+import all SPAnalysis.MixedCell
 @[expose] public section
 
 

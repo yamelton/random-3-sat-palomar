@@ -1,8 +1,12 @@
 module
 public import SPAnalysis.OperatorBridge
+import all SPAnalysis.OperatorBridge
 public import SPAnalysis.CommonInverse
+import all SPAnalysis.CommonInverse
 public import SPAnalysis.InverseCaps
+import all SPAnalysis.InverseCaps
 public import SPAnalysis.Global
+import all SPAnalysis.Global
 @[expose] public section
 
 

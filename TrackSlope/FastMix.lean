@@ -1,5 +1,6 @@
 module
 public import TrackPower.MixGen
+import all TrackPower.MixGen
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.OrbitPackedSum
+import all SPAnalysis.OrbitPackedSum
 public import SPAnalysis.OrbitDigits
+import all SPAnalysis.OrbitDigits
 public import TrackPanels.Family
+import all TrackPanels.Family
 @[expose] public section
 
 

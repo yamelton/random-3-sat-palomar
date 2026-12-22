@@ -1,6 +1,8 @@
 module
 public import TrackBatch.ColumnBase
+import all TrackBatch.ColumnBase
 public import ThreeSat.Linear.Split
+import all ThreeSat.Linear.Split
 public import Mathlib.Tactic.NormNum
 @[expose] public section
 

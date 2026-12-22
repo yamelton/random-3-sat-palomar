@@ -1,5 +1,7 @@
 module
+public import CertifiedDecision
 public import SurveyLink.Zero
+import all SurveyLink.Zero
 public meta import SurveyLink.Zero
 @[expose] public section
 
@@ -83,7 +85,7 @@ private def facesPresent : Bool :=
   | some (d, fs) => decide (d = 10^9 ∧ (1, 429054628, 429395728) ∈ fs ∧
                            (2, 266963950, 267660523) ∈ fs)
 
-private theorem faces_ok : facesPresent = true := by native_decide
+private theorem faces_ok : facesPresent = true := by record_decision
 
 theorem first_two {x : Law} (hx : x ∈ carrier) :
     moment x 1 ∈ Icc (429054628/10^9) (429395728/10^9) ∧

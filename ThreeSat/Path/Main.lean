@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Path.Depth
+import all ThreeSat.Path.Depth
 @[expose] public section
 
 

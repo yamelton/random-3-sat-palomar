@@ -1,5 +1,6 @@
 module
 public import EndpointAudit.Interval
+import all EndpointAudit.Interval
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity

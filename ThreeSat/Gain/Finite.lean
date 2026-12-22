@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Gain.Continuity
+import all ThreeSat.Gain.Continuity
 @[expose] public section
 
 

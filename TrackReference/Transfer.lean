@@ -1,7 +1,9 @@
 module
 public import TrackReference.Packet
+import all TrackReference.Packet
 public meta import TrackReference.Packet
 public import ThreeSat.Reference.Table
+import all ThreeSat.Reference.Table
 public meta import ThreeSat.Reference.Table
 @[expose] public section
 

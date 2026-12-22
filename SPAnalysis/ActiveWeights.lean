@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.FiveGramInput
+import all SPAnalysis.FiveGramInput
 @[expose] public section
 
 

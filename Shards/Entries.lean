@@ -1,6 +1,8 @@
 module
 public import Shards.Bridge
+import all Shards.Bridge
 public import Joint.Table
+import all Joint.Table
 @[expose] public section
 
 

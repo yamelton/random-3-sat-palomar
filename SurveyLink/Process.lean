@@ -1,7 +1,10 @@
 module
 public import Criterion.Pair
+import all Criterion.Pair
 public import SurveyLink.Stability
+import all SurveyLink.Stability
 public import ThreeSat.Tree.Decay
+import all ThreeSat.Tree.Decay
 @[expose] public section
 
 

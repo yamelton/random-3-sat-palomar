@@ -1,5 +1,6 @@
 module
 public import BypassFinite.Shared
+import all BypassFinite.Shared
 @[expose] public section
 
 

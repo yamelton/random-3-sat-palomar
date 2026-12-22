@@ -1,8 +1,12 @@
 module
 public import TrackPower.Evaluate
+import all TrackPower.Evaluate
 public import TrackPower.Blend
+import all TrackPower.Blend
 public import TrackMidpoint.Charge
+import all TrackMidpoint.Charge
 public import TrackSlope.Row
+import all TrackSlope.Row
 @[expose] public section
 
 

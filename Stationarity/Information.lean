@@ -1,8 +1,12 @@
 module
 public import Stationarity.Opposite
+import all Stationarity.Opposite
 public import Stationarity.Bootstrap
+import all Stationarity.Bootstrap
 public import Stationarity.LogTail
+import all Stationarity.LogTail
 public import Stationarity.Insertion
+import all Stationarity.Insertion
 @[expose] public section
 
 

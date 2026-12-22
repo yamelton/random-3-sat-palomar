@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.OrbitGrid
+import all SPAnalysis.OrbitGrid
 public import Mathlib.Tactic.NormNum
 @[expose] public section
 

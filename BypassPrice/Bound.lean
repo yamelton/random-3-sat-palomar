@@ -1,5 +1,6 @@
 module
 public import BypassPrice.Blocks
+import all BypassPrice.Blocks
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Explore.Initial
+import all ThreeSat.Explore.Initial
 public import ThreeSat.Explore.Support
+import all ThreeSat.Explore.Support
 @[expose] public section
 
 

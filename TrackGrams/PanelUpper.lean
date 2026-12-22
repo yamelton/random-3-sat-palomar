@@ -1,6 +1,8 @@
 module
 public import TrackGrams.PanelProof
+import all TrackGrams.PanelProof
 public import TrackGrams.PanelRows
+import all TrackGrams.PanelRows
 @[expose] public section
 
 

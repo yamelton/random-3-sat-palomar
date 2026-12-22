@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Profile.Cost
+import all ThreeSat.Profile.Cost
 public import ThreeSat.Polarized.Comparison
+import all ThreeSat.Polarized.Comparison
 @[expose] public section
 
 

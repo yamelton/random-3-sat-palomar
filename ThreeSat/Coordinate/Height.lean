@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Coordinate.Power
+import all ThreeSat.Coordinate.Power
 public import ThreeSat.Coordinate.Mass
+import all ThreeSat.Coordinate.Mass
 @[expose] public section
 
 

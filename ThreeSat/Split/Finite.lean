@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binomial.Project
+import all ThreeSat.Binomial.Project
 @[expose] public section
 
 

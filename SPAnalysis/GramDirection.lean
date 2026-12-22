@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.GramChange
+import all SPAnalysis.GramChange
 public import SPAnalysis.GramBound
+import all SPAnalysis.GramBound
 @[expose] public section
 
 

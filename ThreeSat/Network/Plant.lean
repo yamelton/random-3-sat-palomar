@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Network.Reversal
+import all ThreeSat.Network.Reversal
 public import ThreeSat.Law.Live
+import all ThreeSat.Law.Live
 @[expose] public section
 
 

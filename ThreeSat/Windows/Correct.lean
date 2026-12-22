@@ -1,6 +1,8 @@
 module
 public import SatWindow
+import all SatWindow
 public import ThreeSat.Cascade.Matrix
+import all ThreeSat.Cascade.Matrix
 @[expose] public section
 
 open Set Filter Finset Real Metric

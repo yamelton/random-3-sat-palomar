@@ -1,11 +1,16 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.OrbitSecant
+import all SPAnalysis.OrbitSecant
 public meta import SPAnalysis.OrbitSecant
 public import SPAnalysis.OrbitMeshTail
+import all SPAnalysis.OrbitMeshTail
 public meta import SPAnalysis.OrbitMeshTail
 public import SPAnalysis.CommonInverse
+import all SPAnalysis.CommonInverse
 public meta import SPAnalysis.CommonInverse
 public import GlobalAudit.Orbit
+import all GlobalAudit.Orbit
 public meta import GlobalAudit.Orbit
 @[expose] public section
 
@@ -63,7 +68,7 @@ theorem orbit_tail_budget {k : ℕ} (hk : 2 < k) {x : SurveyPropagation.Law} (in
     sum_le_sum fun j hj => (orbit_interpolation hb ⟨j,mem_range.mp hj⟩).1
   change (∑ j ∈ range 256,(denseCell b j).lower)≤∑ j ∈ range 256,SurveyPropagation.moment x (j+1) at low
   have last : SurveyPropagation.moment x 256≤(b[63]!).upper := by
-    have ord : orders[63]! = (256:ℕ) := by native_decide
+    have ord : orders[63]! = (256:ℕ) := by record_decision
     simpa only [ord] using (hb 63 (by decide)).2
   have head : (∑ j ∈ range (256+1),SurveyPropagation.moment x j)=1+∑ j ∈ range 256,SurveyPropagation.moment x (j+1) := by
     rw [sum_range_succ',show SurveyPropagation.moment x 0=1 by simp [SurveyPropagation.moment],add_comm]

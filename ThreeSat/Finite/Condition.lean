@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Formula
+import all ThreeSat.Formula
 @[expose] public section
 
 

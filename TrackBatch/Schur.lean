@@ -1,6 +1,8 @@
 module
 public import TrackBatch.Covariance
+import all TrackBatch.Covariance
 public import TrackBatch.Gram
+import all TrackBatch.Gram
 @[expose] public section
 
 

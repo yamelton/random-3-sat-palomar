@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Analytic.Central
+import all ThreeSat.Analytic.Central
 public import ThreeSat.Analytic.Sampling
+import all ThreeSat.Analytic.Sampling
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import SurveyLink.Near
+import all SurveyLink.Near
 @[expose] public section
 
 

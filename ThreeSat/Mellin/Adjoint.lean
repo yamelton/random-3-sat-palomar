@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Mellin.Pairing
+import all ThreeSat.Mellin.Pairing
 public import ThreeSat.Blind.Relation
+import all ThreeSat.Blind.Relation
 @[expose] public section
 
 

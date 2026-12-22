@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.EdgeGap
+import all ThreeSat.Model.EdgeGap
 public import ThreeSat.Model.VertexGap
+import all ThreeSat.Model.VertexGap
 @[expose] public section
 
 

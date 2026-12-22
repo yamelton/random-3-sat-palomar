@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Law.BatchJoint
+import all ThreeSat.Law.BatchJoint
 public import ThreeSat.Law.BatchInsert
+import all ThreeSat.Law.BatchInsert
 public import ThreeSat.Channel.Entropy
+import all ThreeSat.Channel.Entropy
 @[expose] public section
 
 

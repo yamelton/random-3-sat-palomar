@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Mellin.Analytic
+import all ThreeSat.Mellin.Analytic
 public import ThreeSat.Mellin.Exponential
+import all ThreeSat.Mellin.Exponential
 @[expose] public section
 
 

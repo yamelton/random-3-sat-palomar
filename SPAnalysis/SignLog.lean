@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.FieldAttenuation
+import all SPAnalysis.FieldAttenuation
 public import SPAnalysis.GramLaws
+import all SPAnalysis.GramLaws
 @[expose] public section
 
 

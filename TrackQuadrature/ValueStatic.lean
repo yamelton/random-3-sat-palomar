@@ -1,6 +1,8 @@
 module
 public import TrackQuadrature.ValueCompile
+import all TrackQuadrature.ValueCompile
 public import TrackQuadrature.LiteralRead
+import all TrackQuadrature.LiteralRead
 @[expose] public section
 
 

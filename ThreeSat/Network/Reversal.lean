@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Network.Frame
+import all ThreeSat.Network.Frame
 @[expose] public section
 
 

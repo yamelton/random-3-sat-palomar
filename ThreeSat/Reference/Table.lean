@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Reference.TransferData
+import all ThreeSat.Reference.TransferData
 public import ThreeSat.Reference.Geometry
+import all ThreeSat.Reference.Geometry
 @[expose] public section
 
 

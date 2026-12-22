@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.OrbitInputMass
+import all SPAnalysis.OrbitInputMass
 @[expose] public section
 
 

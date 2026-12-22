@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Channel.Round
+import all ThreeSat.Channel.Round
 @[expose] public section
 
 

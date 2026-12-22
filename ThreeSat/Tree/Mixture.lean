@@ -1,6 +1,8 @@
 module
 public import OAI.Probability.DilutedSpin.PoissonCompat
+import all OAI.Probability.DilutedSpin.PoissonCompat
 public import ThreeSat.Mean
+import all ThreeSat.Mean
 @[expose] public section
 
 

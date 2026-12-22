@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Extremum.Update
+import all ThreeSat.Extremum.Update
 @[expose] public section
 
 

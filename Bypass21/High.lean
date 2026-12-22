@@ -1,6 +1,8 @@
 module
 public import Gap.High
+import all Gap.High
 public import Bypass21.Positions
+import all Bypass21.Positions
 @[expose] public section
 
 

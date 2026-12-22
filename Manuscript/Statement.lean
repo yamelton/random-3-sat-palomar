@@ -1,7 +1,10 @@
 module
 public import Criterion.General
+import all Criterion.General
 public import Criterion.Variational
+import all Criterion.Variational
 public import Criterion.Finite
+import all Criterion.Finite
 @[expose] public section
 
 

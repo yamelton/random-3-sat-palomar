@@ -1,6 +1,8 @@
 module
 public import Manuscript.Statement
+import all Manuscript.Statement
 public import Direct.Variational
+import all Direct.Variational
 @[expose] public section
 
 

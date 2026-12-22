@@ -1,6 +1,8 @@
 module
 public import TrackSlope.Fragments
+import all TrackSlope.Fragments
 public import TrackSlope.PriceCheck
+import all TrackSlope.PriceCheck
 @[expose] public section
 
 

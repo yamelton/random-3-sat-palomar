@@ -1,5 +1,6 @@
 module
 public import TrackSlope.Index
+import all TrackSlope.Index
 @[expose] public section
 
 

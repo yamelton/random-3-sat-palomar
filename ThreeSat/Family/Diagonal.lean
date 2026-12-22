@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Family.Noise
+import all ThreeSat.Family.Noise
 @[expose] public section
 
 

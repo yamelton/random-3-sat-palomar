@@ -1,6 +1,8 @@
 module
 public import TrackPower.Pow
+import all TrackPower.Pow
 public import SatPacket
+import all SatPacket
 @[expose] public section
 
 

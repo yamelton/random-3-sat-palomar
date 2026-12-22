@@ -1,5 +1,6 @@
 module
 public import TrackMidpoint.ChargeNat
+import all TrackMidpoint.ChargeNat
 @[expose] public section
 
 

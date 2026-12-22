@@ -1,9 +1,14 @@
 module
 public import ThreeSat.Phase.Transfer
+import all ThreeSat.Phase.Transfer
 public import ThreeSat.Enclosure.Exp
+import all ThreeSat.Enclosure.Exp
 public import ThreeSat.FixedLog.Accuracy
+import all ThreeSat.FixedLog.Accuracy
 public import ThreeSat.Reference.Table
+import all ThreeSat.Reference.Table
 public import SatPhase
+import all SatPhase
 @[expose] public section
 
 

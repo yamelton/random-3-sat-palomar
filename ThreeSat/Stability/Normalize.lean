@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Stability.Flexible
+import all ThreeSat.Stability.Flexible
 @[expose] public section
 
 

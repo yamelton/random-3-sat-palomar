@@ -1,6 +1,8 @@
 module
 public import SurveyLink.Polarized
+import all SurveyLink.Polarized
 public import ThreeSat.Info.Variances
+import all ThreeSat.Info.Variances
 @[expose] public section
 
 

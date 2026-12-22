@@ -1,6 +1,8 @@
 module
 public import TrackQuadrature.Columns
+import all TrackQuadrature.Columns
 public import TrackQuadrature.Grid
+import all TrackQuadrature.Grid
 @[expose] public section
 
 

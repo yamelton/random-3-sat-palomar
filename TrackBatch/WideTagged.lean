@@ -1,5 +1,6 @@
 module
 public import TrackBatch.WideGenerator
+import all TrackBatch.WideGenerator
 @[expose] public section
 
 

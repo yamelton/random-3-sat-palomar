@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.ExpectedSite
+import all SPAnalysis.ExpectedSite
 public import SPAnalysis.LowSpectralMoments
+import all SPAnalysis.LowSpectralMoments
 public import SPAnalysis.CoordinateGram
+import all SPAnalysis.CoordinateGram
 @[expose] public section
 
 

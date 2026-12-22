@@ -1,5 +1,6 @@
 module
 public import TrackTint.Product
+import all TrackTint.Product
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.Kernels
+import all SPAnalysis.Kernels
 public import SPAnalysis.Inverse
+import all SPAnalysis.Inverse
 public import Mathlib.Analysis.Complex.TaylorSeries
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 @[expose] public section

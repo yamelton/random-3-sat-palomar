@@ -1,6 +1,8 @@
 module
 public import TrackStability.Arithmetic
+import all TrackStability.Arithmetic
 public import ThreeSat.Numeric.Square
+import all ThreeSat.Numeric.Square
 @[expose] public section
 
 

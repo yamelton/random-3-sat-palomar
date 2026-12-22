@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Patterns
+import all ThreeSat.Model.Patterns
 public import ThreeSat.Law.Pinned
+import all ThreeSat.Law.Pinned
 @[expose] public section
 
 

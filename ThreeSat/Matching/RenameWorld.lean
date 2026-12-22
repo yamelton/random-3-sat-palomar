@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Rename
+import all ThreeSat.Matching.Rename
 @[expose] public section
 
 open Finset ThreeSat.Discrete

@@ -1,5 +1,7 @@
 module
+public import CertifiedDecision
 public import ThreeSat.Prior.Limits
+import all ThreeSat.Prior.Limits
 public meta import ThreeSat.Prior.Limits
 @[expose] public section
 
@@ -26,7 +28,7 @@ open ThreeSat.Stability ThreeSat.Hardy ThreeSat.Reference ThreeSat.Quadrature Th
 open ThreeSat.Blind ThreeSat.Tint
 
 
-theorem first_zero : l 0 = 0 := by native_decide
+theorem first_zero : l 0 = 0 := by record_decision
 theorem right_zero : 0 < right.size := (shape_ok form_right).1
 
 theorem T_pos {i j : ℕ} (hi : i < left.size) (hj : j < right.size) :

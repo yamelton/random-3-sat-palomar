@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SmallInvariance
+import all SPAnalysis.SmallInvariance
 public import SPAnalysis.LargeContraction
+import all SPAnalysis.LargeContraction
 @[expose] public section
 
 

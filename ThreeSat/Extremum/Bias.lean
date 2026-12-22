@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Thin.Action
+import all ThreeSat.Thin.Action
 public import ThreeSat.Weak.Cube
+import all ThreeSat.Weak.Cube
 @[expose] public section
 
 

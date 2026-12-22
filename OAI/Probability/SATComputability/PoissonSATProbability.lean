@@ -2,8 +2,11 @@ module
 /- Adapted from OpenAI's openai/math (Apache-2.0). Changes for Lean 4.24 and
    the selection of lemmas used here are documented in OAI/PORT.md. -/
 public import OAI.Probability.SATComputability.AuxiliaryEnergy
+import all OAI.Probability.SATComputability.AuxiliaryEnergy
 public import OAI.Probability.SATComputability.PoissonCountBounds
+import all OAI.Probability.SATComputability.PoissonCountBounds
 public import OAI.Probability.RandomSAT.Main
+import all OAI.Probability.RandomSAT.Main
 @[expose] public section
 
 

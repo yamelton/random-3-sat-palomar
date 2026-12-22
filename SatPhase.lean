@@ -1,6 +1,8 @@
 module
 public import SatGrid
+import all SatGrid
 public import SatCalc.Log
+import all SatCalc.Log
 @[expose] public section
 
 

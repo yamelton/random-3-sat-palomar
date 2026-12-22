@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.OrbitProjectedTransform
+import all SPAnalysis.OrbitProjectedTransform
 public import SPAnalysis.OrbitMatricesSound
+import all SPAnalysis.OrbitMatricesSound
 @[expose] public section
 
 

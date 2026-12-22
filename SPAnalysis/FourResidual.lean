@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.SmallContraction
+import all SPAnalysis.SmallContraction
 public import SPAnalysis.FourLeftCheck
+import all SPAnalysis.FourLeftCheck
 public import SPAnalysis.CheckedResidual
+import all SPAnalysis.CheckedResidual
 @[expose] public section
 
 

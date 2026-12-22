@@ -1,5 +1,6 @@
 module
 public import Direct.Augmented
+import all Direct.Augmented
 @[expose] public section
 
 

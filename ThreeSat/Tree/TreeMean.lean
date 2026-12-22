@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Tree.Weight
+import all ThreeSat.Tree.Weight
 @[expose] public section
 
 

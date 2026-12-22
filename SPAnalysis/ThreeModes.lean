@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.ModeEnergy
+import all SPAnalysis.ModeEnergy
 public import SPAnalysis.LowSpectralMoments
+import all SPAnalysis.LowSpectralMoments
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Encode.Plans
+import all ThreeSat.Encode.Plans
 public import ThreeSat.Formula
+import all ThreeSat.Formula
 @[expose] public section
 
 

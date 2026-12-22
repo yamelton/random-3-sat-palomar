@@ -1,5 +1,6 @@
 module
 public import TrackGrams.AverageProbe
+import all TrackGrams.AverageProbe
 public meta import TrackGrams.AverageProbe
 @[expose] public section
 

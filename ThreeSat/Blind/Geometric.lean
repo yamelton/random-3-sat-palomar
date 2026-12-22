@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Blind.Relation
+import all ThreeSat.Blind.Relation
 public import ThreeSat.Blind.Product
+import all ThreeSat.Blind.Product
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
 public import TrackGrams.RawSeed
+import all TrackGrams.RawSeed
 public import TrackGrams.GramPrefix
+import all TrackGrams.GramPrefix
 public import TrackOrbitPanel.Scalars
+import all TrackOrbitPanel.Scalars
 @[expose] public section
 
 

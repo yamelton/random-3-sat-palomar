@@ -1,6 +1,8 @@
 module
 public import OAI.Probability.SATComputability.PoissonKilling
+import all OAI.Probability.SATComputability.PoissonKilling
 public import OAI.Probability.SATComputability.SignLaw
+import all OAI.Probability.SATComputability.SignLaw
 @[expose] public section
 
 

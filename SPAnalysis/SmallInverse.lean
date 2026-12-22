@@ -1,5 +1,7 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.SmallRegions
+import all SPAnalysis.SmallRegions
 public meta import SPAnalysis.SmallRegions
 public import Mathlib.Analysis.Complex.Exponential
 @[expose] public section
@@ -14,7 +16,7 @@ def inverseTest (k i : ℕ) : Bool :=
   | some b =>
     let r := groupStop k i*k/2
     decide (r*(warningHead k b+qHi b.tail)≤34/25 ∧ (k=3 → r*(qHi b.upper[0]!)^(k-1)≤6/5))
-theorem inverse_tests : (List.range 40).all (inverseTest 3)=true ∧ (List.range 16).all (inverseTest 4)=true := by native_decide
+theorem inverse_tests : (List.range 40).all (inverseTest 3)=true ∧ (List.range 16).all (inverseTest 4)=true := by record_decision
 
 noncomputable section
 open Set SurveyPropagation SurveyPropagation.TrialLaw

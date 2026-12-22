@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Fixed
+import all ThreeSat.Model.Fixed
 public import ThreeSat.Cavity.Tilt
+import all ThreeSat.Cavity.Tilt
 @[expose] public section
 
 

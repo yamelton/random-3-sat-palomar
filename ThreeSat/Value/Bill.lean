@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Value.Height
+import all ThreeSat.Value.Height
 @[expose] public section
 
 open Set Filter Finset Real Metric

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Radar.Matrix
+import all ThreeSat.Radar.Matrix
 public import ThreeSat.Radar.Target
+import all ThreeSat.Radar.Target
 @[expose] public section
 
 

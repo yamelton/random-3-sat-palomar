@@ -1,11 +1,15 @@
 module
 public import TrackPower.Plans
+import all TrackPower.Plans
 public meta import TrackPower.Plans
 public import TrackPower.Locations
+import all TrackPower.Locations
 public meta import TrackPower.Locations
 public import TrackPower.Check
+import all TrackPower.Check
 public meta import TrackPower.Check
 public import TrackPower.Point09
+import all TrackPower.Point09
 public meta import TrackPower.Point09
 @[expose] public section
 

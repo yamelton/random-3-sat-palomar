@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.SignalKernel
+import all SPAnalysis.SignalKernel
 public import Mathlib.MeasureTheory.Function.L2Space
 @[expose] public section
 

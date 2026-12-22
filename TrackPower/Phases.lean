@@ -1,5 +1,6 @@
 module
 public import TrackPower.Emit
+import all TrackPower.Emit
 public meta import TrackPower.Emit
 @[expose] public section
 

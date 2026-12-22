@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Lower
+import all ThreeSat.Lower
 public import ThreeSat.Finite.Condition
+import all ThreeSat.Finite.Condition
 @[expose] public section
 
 

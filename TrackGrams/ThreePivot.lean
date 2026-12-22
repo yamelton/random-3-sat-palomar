@@ -1,7 +1,9 @@
 module
 public import TrackGrams.ThreeEntries
+import all TrackGrams.ThreeEntries
 public meta import TrackGrams.ThreeEntries
 public import TrackGrams.Ready
+import all TrackGrams.Ready
 public meta import TrackGrams.Ready
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Law.Tensor
+import all ThreeSat.Law.Tensor
 public import ThreeSat.Law.Decorrelate
+import all ThreeSat.Law.Decorrelate
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import TrackGrams.Table
+import all TrackGrams.Table
 public import GlobalAudit.GramData
+import all GlobalAudit.GramData
 @[expose] public section
 
 

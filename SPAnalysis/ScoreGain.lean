@@ -1,8 +1,12 @@
 module
 public import SPAnalysis.DensityDerivative
+import all SPAnalysis.DensityDerivative
 public import SPAnalysis.Metric
+import all SPAnalysis.Metric
 public import SPAnalysis.Selection
+import all SPAnalysis.Selection
 public import SPAnalysis.Common
+import all SPAnalysis.Common
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Analysis.Normed.Group.Tannery
 @[expose] public section

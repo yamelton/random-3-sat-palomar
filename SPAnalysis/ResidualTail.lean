@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.CommonResidual
+import all SPAnalysis.CommonResidual
 @[expose] public section
 
 

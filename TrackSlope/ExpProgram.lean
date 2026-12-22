@@ -1,6 +1,8 @@
 module
 public import TrackSlope.Raw
+import all TrackSlope.Raw
 public import TrackSlope.Ball
+import all TrackSlope.Ball
 @[expose] public section
 
 

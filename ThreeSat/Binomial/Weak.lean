@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mellin.Real
+import all ThreeSat.Mellin.Real
 @[expose] public section
 
 

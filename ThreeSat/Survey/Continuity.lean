@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Far
+import all ThreeSat.Survey.Far
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Local.Gate
+import all ThreeSat.Local.Gate
 @[expose] public section
 
 

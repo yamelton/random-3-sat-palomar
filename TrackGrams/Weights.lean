@@ -1,6 +1,8 @@
 module
 public import TrackGrams.Decay
+import all TrackGrams.Decay
 public import TrackGrams.Coefficient
+import all TrackGrams.Coefficient
 @[expose] public section
 
 

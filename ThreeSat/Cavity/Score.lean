@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Cavity.Compare
+import all ThreeSat.Cavity.Compare
 @[expose] public section
 
 

@@ -1,9 +1,12 @@
 module
 public import TrackStairBound.Basis
+import all TrackStairBound.Basis
 public meta import TrackStairBound.Basis
 public import TrackStair.Model
+import all TrackStair.Model
 public meta import TrackStair.Model
 public import TrackPower.Point17
+import all TrackPower.Point17
 public meta import TrackPower.Point17
 @[expose] public section
 

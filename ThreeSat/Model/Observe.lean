@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Expose
+import all ThreeSat.Model.Expose
 @[expose] public section
 
 

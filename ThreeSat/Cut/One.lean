@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Cut.Joint
+import all ThreeSat.Cut.Joint
 public import ThreeSat.Network.Loss
+import all ThreeSat.Network.Loss
 @[expose] public section
 
 

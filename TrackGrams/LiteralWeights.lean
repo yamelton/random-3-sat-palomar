@@ -1,5 +1,6 @@
 module
 public import TrackGrams.WeightProbe
+import all TrackGrams.WeightProbe
 public meta import TrackGrams.WeightProbe
 @[expose] public section
 

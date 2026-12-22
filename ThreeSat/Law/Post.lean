@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Law.Pack
+import all ThreeSat.Law.Pack
 public import ThreeSat.Law.Pinned
+import all ThreeSat.Law.Pinned
 @[expose] public section
 
 

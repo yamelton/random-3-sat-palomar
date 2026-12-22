@@ -1,6 +1,8 @@
 module
 public import TrackBatch.WideGenBase
+import all TrackBatch.WideGenBase
 public import TrackBatch.SliceGenerator
+import all TrackBatch.SliceGenerator
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.FiveCover
+import all SPAnalysis.FiveCover
 @[expose] public section
 
 

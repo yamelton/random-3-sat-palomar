@@ -1,7 +1,9 @@
 module
 public import TrackGrams.LiteralGramA
+import all TrackGrams.LiteralGramA
 public meta import TrackGrams.LiteralGramA
 public import TrackGrams.LiteralGramB
+import all TrackGrams.LiteralGramB
 public meta import TrackGrams.LiteralGramB
 @[expose] public section
 

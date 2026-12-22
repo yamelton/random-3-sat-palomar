@@ -1,7 +1,10 @@
 module
 public import TrackTint.LevelEnds
+import all TrackTint.LevelEnds
 public import TrackTint.Matrix
+import all TrackTint.Matrix
 public import TrackTint.Tolls
+import all TrackTint.Tolls
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import TrackGrams.LanePack
+import all TrackGrams.LanePack
 @[expose] public section
 
 namespace TrackGrams.Lane

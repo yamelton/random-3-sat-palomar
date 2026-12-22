@@ -1,5 +1,6 @@
 module
 public import Direct.OptCone
+import all Direct.OptCone
 @[expose] public section
 
 

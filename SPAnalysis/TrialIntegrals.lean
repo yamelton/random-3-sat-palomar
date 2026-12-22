@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.ProductTrialMeasure
+import all SPAnalysis.ProductTrialMeasure
 public import SPAnalysis.CheckedLogRange
+import all SPAnalysis.CheckedLogRange
 @[expose] public section
 
 

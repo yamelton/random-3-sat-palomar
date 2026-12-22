@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Score
+import all SPAnalysis.Score
 @[expose] public section
 
 

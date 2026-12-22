@@ -1,5 +1,6 @@
 module
 public import Direct.Fields
+import all Direct.Fields
 @[expose] public section
 
 

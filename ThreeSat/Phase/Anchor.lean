@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Phase.Budget
+import all ThreeSat.Phase.Budget
 @[expose] public section
 
 

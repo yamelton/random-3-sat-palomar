@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Curvature.Wave
+import all ThreeSat.Curvature.Wave
 public import ThreeSat.Hardy.Open
+import all ThreeSat.Hardy.Open
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Limits.Envelope
+import all ThreeSat.Limits.Envelope
 @[expose] public section
 
 

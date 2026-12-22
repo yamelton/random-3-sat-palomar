@@ -1,8 +1,12 @@
 module
 public import TrackStairLow.Forms
+import all TrackStairLow.Forms
 public import TrackMidpoint.Low05
+import all TrackMidpoint.Low05
 public import TrackBatch.Replay05
+import all TrackBatch.Replay05
 public import TrackGrams.HighPoint05
+import all TrackGrams.HighPoint05
 @[expose] public section
 
 

@@ -1,11 +1,15 @@
 module
 public import TrackGrams.WinUpperBuild
+import all TrackGrams.WinUpperBuild
 public meta import TrackGrams.WinUpperBuild
 public import TrackGrams.Radii19
+import all TrackGrams.Radii19
 public meta import TrackGrams.Radii19
 public import TrackMidpoint.RearChecks
+import all TrackMidpoint.RearChecks
 public meta import TrackMidpoint.RearChecks
 public import TrackSlope.P19
+import all TrackSlope.P19
 public meta import TrackSlope.P19
 @[expose] public section
 

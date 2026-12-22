@@ -1,6 +1,8 @@
 module
 public import TrackGrams.Bounds
+import all TrackGrams.Bounds
 public import SPAnalysis.Products
+import all SPAnalysis.Products
 @[expose] public section
 
 

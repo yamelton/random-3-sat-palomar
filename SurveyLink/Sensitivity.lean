@@ -1,6 +1,8 @@
 module
 public import SurveyLink.Process
+import all SurveyLink.Process
 public import ThreeSat.Path.Main
+import all ThreeSat.Path.Main
 @[expose] public section
 
 

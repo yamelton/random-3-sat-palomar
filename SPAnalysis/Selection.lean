@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Continuity
+import all SPAnalysis.Continuity
 public import Mathlib.Topology.Order.Compact
 @[expose] public section
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Approximation.Pass
+import all ThreeSat.Approximation.Pass
 @[expose] public section
 
 

@@ -1,7 +1,9 @@
 module
 public import TrackBatch.FormsRoundProgram
+import all TrackBatch.FormsRoundProgram
 public meta import TrackBatch.FormsRoundProgram
 public import TrackBatch.Proposal06
+import all TrackBatch.Proposal06
 public meta import TrackBatch.Proposal06
 @[expose] public section
 

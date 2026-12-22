@@ -1,5 +1,6 @@
 module
 public import SatProfile
+import all SatProfile
 @[expose] public section
 
 

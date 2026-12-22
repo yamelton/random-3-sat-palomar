@@ -1,5 +1,6 @@
 module
 public import TrackQuadrature.Stair
+import all TrackQuadrature.Stair
 @[expose] public section
 
 

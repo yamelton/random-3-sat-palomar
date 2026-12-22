@@ -1,5 +1,7 @@
 module
+public import CertifiedDecision
 public import SurveyLink.Stationary
+import all SurveyLink.Stationary
 public meta import SurveyLink.Stationary
 @[expose] public section
 
@@ -89,7 +91,7 @@ def trial : SPA.Trial where
 
 private theorem valid : Valid trial := by
   unfold Valid
-  native_decide
+  record_decision
 
 noncomputable def ξ : Law := law trial valid
 
@@ -99,7 +101,7 @@ private def checked : Bool :=
   | some (d, fs) => fs.all (fun f => decide (faceLow f d ≤ rationalMoment trial f.1 ∧
         rationalMoment trial f.1 ≤ faceHigh f d)) && decide (rationalInverse trial ≤ 14/3)
 
-private theorem checked_ok : checked = true := by native_decide
+private theorem checked_ok : checked = true := by record_decision
 
 theorem trial_mem : ξ ∈ carrier := by
   have ok := checked_ok

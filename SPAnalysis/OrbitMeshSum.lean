@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.OrbitMatricesSound
+import all SPAnalysis.OrbitMatricesSound
 @[expose] public section
 
 

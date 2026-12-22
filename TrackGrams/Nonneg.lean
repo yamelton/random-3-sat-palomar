@@ -1,5 +1,6 @@
 module
 public import TrackGrams.DotProof
+import all TrackGrams.DotProof
 @[expose] public section
 
 

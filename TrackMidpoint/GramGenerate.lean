@@ -1,7 +1,10 @@
 module
 public import TrackMidpoint.GramThin
+import all TrackMidpoint.GramThin
 public import TrackMidpoint.WideBuild
+import all TrackMidpoint.WideBuild
 public import TrackBatch.GramGenerator
+import all TrackBatch.GramGenerator
 @[expose] public section
 
 

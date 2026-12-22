@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.CoordinateGram
+import all SPAnalysis.CoordinateGram
 @[expose] public section
 
 

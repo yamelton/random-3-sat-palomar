@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Path.Secant
+import all ThreeSat.Path.Secant
 @[expose] public section
 
 

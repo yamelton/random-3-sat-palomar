@@ -1,5 +1,6 @@
 module
 public import Unified.QuotientLocal
+import all Unified.QuotientLocal
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 public import Mathlib.Topology.ContinuousMap.Weierstrass

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Info.Endpoints
+import all ThreeSat.Info.Endpoints
 @[expose] public section
 
 

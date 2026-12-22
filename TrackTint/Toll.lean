@@ -1,7 +1,10 @@
 module
 public import TrackTint.Blocks
+import all TrackTint.Blocks
 public import TrackPower.Ball
+import all TrackPower.Ball
 public import SatPhase
+import all SatPhase
 @[expose] public section
 
 

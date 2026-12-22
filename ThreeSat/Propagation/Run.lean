@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Propagation.Step
+import all ThreeSat.Propagation.Step
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.CheckedGramEntry
+import all SPAnalysis.CheckedGramEntry
 public import SPAnalysis.GramCellDensity
+import all SPAnalysis.GramCellDensity
 public import SPAnalysis.CheckedExpNeg
+import all SPAnalysis.CheckedExpNeg
 @[expose] public section
 
 

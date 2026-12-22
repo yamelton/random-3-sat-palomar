@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Signed
+import all ThreeSat.Signed
 public import Direct.Lower
+import all Direct.Lower
 public import Direct.Finite
+import all Direct.Finite
 @[expose] public section
 
 

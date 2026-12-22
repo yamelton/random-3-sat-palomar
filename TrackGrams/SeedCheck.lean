@@ -1,6 +1,8 @@
 module
 public import TrackGrams.SeedCore
+import all TrackGrams.SeedCore
 public import TrackGrams.CellBound
+import all TrackGrams.CellBound
 @[expose] public section
 
 

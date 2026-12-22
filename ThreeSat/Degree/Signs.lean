@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Degree.Frame
+import all ThreeSat.Degree.Frame
 @[expose] public section
 
 

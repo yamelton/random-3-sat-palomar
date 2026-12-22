@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.GramOrder
+import all SPAnalysis.GramOrder
 public import SPAnalysis.CoordinateProbes
+import all SPAnalysis.CoordinateProbes
 @[expose] public section
 
 

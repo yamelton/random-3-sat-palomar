@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Split.Multiplier
+import all ThreeSat.Split.Multiplier
 @[expose] public section
 
 

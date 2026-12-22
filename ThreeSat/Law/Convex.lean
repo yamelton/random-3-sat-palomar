@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Law.Drift
+import all ThreeSat.Law.Drift
 @[expose] public section
 
 

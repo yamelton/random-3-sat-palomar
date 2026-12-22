@@ -1,5 +1,6 @@
 module
 public import TrackStair.ZC14S0000
+import all TrackStair.ZC14S0000
 public meta import TrackStair.ZC14S0000
 @[expose] public section
 

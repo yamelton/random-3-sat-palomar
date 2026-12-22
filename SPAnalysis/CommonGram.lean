@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.ThreeBlock
+import all SPAnalysis.ThreeBlock
 public import SPAnalysis.CommonWeights
+import all SPAnalysis.CommonWeights
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Continuity
+import all SPAnalysis.Continuity
 @[expose] public section
 
 

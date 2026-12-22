@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Planted
+import all ThreeSat.Matching.Planted
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SmallSigns
+import all SPAnalysis.SmallSigns
 public import SPAnalysis.SmallInverse
+import all SPAnalysis.SmallInverse
 @[expose] public section
 
 

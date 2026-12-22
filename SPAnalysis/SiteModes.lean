@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.FieldModes
+import all SPAnalysis.FieldModes
 public import SPAnalysis.ZeroKernel
+import all SPAnalysis.ZeroKernel
 public import SPAnalysis.ResponseTests
+import all SPAnalysis.ResponseTests
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
 public import SatSignal
+import all SatSignal
 public import ThreeSat.Packet.Domain
+import all ThreeSat.Packet.Domain
 public import ThreeSat.Linear.Split
+import all ThreeSat.Linear.Split
 @[expose] public section
 
 

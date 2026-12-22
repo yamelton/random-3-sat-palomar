@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Path.Radical
+import all ThreeSat.Path.Radical
 @[expose] public section
 
 

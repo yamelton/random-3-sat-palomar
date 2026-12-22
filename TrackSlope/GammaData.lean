@@ -1,7 +1,9 @@
 module
 public import TrackSlope.Raw
+import all TrackSlope.Raw
 public meta import TrackSlope.Raw
 public import TrackSlope.Tables
+import all TrackSlope.Tables
 public meta import TrackSlope.Tables
 @[expose] public section
 

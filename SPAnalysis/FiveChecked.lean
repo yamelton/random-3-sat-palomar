@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.FiveGramTests
+import all SPAnalysis.FiveGramTests
 public import GlobalChecks
+import all GlobalChecks
 @[expose] public section
 
 

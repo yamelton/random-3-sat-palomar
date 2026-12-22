@@ -1,7 +1,10 @@
 module
 public import SatOmit
+import all SatOmit
 public import ThreeSat.Radar.Displacement
+import all ThreeSat.Radar.Displacement
 public import ThreeSat.Midpoint.Verify
+import all ThreeSat.Midpoint.Verify
 @[expose] public section
 
 

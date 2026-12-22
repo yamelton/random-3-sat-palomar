@@ -1,7 +1,9 @@
 module
 public import Shards.Bridge
+import all Shards.Bridge
 public meta import Shards.Bridge
 public import TrackReference.GapProof
+import all TrackReference.GapProof
 public meta import TrackReference.GapProof
 @[expose] public section
 

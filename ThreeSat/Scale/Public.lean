@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Scale.Sample
+import all ThreeSat.Scale.Sample
 public import ThreeSat.Cavity.Compare
+import all ThreeSat.Cavity.Compare
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Radar.Far
+import all ThreeSat.Radar.Far
 public import ThreeSat.Packet.Price
+import all ThreeSat.Packet.Price
 public import ThreeSat.Weights.Columns
+import all ThreeSat.Weights.Columns
 @[expose] public section
 
 

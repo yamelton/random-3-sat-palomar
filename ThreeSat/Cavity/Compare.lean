@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Cavity.Likelihood
+import all ThreeSat.Cavity.Likelihood
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import OAI.Probability.RandomSAT.Clauses
+import all OAI.Probability.RandomSAT.Clauses
 @[expose] public section
 
 

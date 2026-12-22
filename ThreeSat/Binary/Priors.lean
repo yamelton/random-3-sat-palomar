@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binary.Ideal
+import all ThreeSat.Binary.Ideal
 @[expose] public section
 
 

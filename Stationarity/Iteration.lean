@@ -1,7 +1,9 @@
 module
 public import Mathlib.Tactic.LinearCombination
 public import Stationarity.GramTest
+import all Stationarity.GramTest
 public import Stationarity.Tilt
+import all Stationarity.Tilt
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.Data.Nat.Choose.Cast
 @[expose] public section

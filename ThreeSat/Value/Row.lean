@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Value.Term
+import all ThreeSat.Value.Term
 @[expose] public section
 
 open Set Filter Finset Real Metric

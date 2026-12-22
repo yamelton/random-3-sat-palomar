@@ -1,5 +1,6 @@
 module
 public import Bypass21.Columns
+import all Bypass21.Columns
 @[expose] public section
 
 

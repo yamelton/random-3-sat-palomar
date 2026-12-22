@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Edge
+import all ThreeSat.Survey.Edge
 @[expose] public section
 
 

@@ -1,8 +1,12 @@
 module
 public import BypassLow.Next.Height
+import all BypassLow.Next.Height
 public import BypassLow.Next.Chord
+import all BypassLow.Next.Chord
 public import BypassLow.Next.Form
+import all BypassLow.Next.Form
 public import Gap.Base
+import all Gap.Base
 @[expose] public section
 
 

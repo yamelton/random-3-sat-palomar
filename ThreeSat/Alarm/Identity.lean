@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binary.Criterion
+import all ThreeSat.Binary.Criterion
 @[expose] public section
 
 

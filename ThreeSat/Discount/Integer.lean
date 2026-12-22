@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Discount.Group
+import all ThreeSat.Discount.Group
 @[expose] public section
 
 

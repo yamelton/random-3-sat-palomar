@@ -1,5 +1,6 @@
 module
 public import TrackBatch.TallAssembly
+import all TrackBatch.TallAssembly
 @[expose] public section
 
 

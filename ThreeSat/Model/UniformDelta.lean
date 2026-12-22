@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Delta
+import all ThreeSat.Model.Delta
 @[expose] public section
 
 

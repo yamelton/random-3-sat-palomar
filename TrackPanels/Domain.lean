@@ -1,6 +1,8 @@
 module
 public import TrackPanels.Family
+import all TrackPanels.Family
 public import SPAnalysis.OrbitDomain
+import all SPAnalysis.OrbitDomain
 @[expose] public section
 
 

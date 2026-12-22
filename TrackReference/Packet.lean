@@ -1,6 +1,7 @@
 module
 public import Lean
 public import TrackReference.Codec
+import all TrackReference.Codec
 public meta import TrackReference.Codec
 @[expose] public section
 

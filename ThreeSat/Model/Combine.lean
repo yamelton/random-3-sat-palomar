@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Balance
+import all ThreeSat.Model.Balance
 @[expose] public section
 
 

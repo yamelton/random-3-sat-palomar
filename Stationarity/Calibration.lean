@@ -1,5 +1,6 @@
 module
 public import Stationarity.MomentTail
+import all Stationarity.MomentTail
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 @[expose] public section

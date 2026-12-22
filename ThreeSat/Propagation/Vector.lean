@@ -1,6 +1,8 @@
 module
 public import SatCalc.Field
+import all SatCalc.Field
 public import ThreeSat.Quadrature.Dyadic
+import all ThreeSat.Quadrature.Dyadic
 @[expose] public section
 
 

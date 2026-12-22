@@ -1,6 +1,8 @@
 module
 public import TrackGrams.LaneSweep
+import all TrackGrams.LaneSweep
 public import TrackGrams.Triangle
+import all TrackGrams.Triangle
 @[expose] public section
 
 namespace TrackGrams.Lane

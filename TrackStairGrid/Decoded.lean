@@ -1,5 +1,6 @@
 module
 public import TrackStair.Model
+import all TrackStair.Model
 @[expose] public section
 
 

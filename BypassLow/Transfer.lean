@@ -1,5 +1,6 @@
 module
 public import Manuscript
+import all Manuscript
 @[expose] public section
 
 

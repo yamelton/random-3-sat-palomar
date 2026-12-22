@@ -1,6 +1,8 @@
 module
 public import GlobalAudit.Orbit
+import all GlobalAudit.Orbit
 public import EndpointAudit.MomentQuadrature
+import all EndpointAudit.MomentQuadrature
 @[expose] public section
 
 

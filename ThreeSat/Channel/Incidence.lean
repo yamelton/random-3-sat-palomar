@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Channel.Sensor
+import all ThreeSat.Channel.Sensor
 public import ThreeSat.Explore.Heads
+import all ThreeSat.Explore.Heads
 @[expose] public section
 
 

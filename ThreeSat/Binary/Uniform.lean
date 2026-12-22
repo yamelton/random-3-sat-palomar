@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Binary.Priors
+import all ThreeSat.Binary.Priors
 @[expose] public section
 
 

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.ResolvedCells
+import all SPAnalysis.ResolvedCells
 public import SPAnalysis.SmallInvariance
+import all SPAnalysis.SmallInvariance
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
 public import TrackSlope.Lookup
+import all TrackSlope.Lookup
 public import TrackSlope.Factors
+import all TrackSlope.Factors
 public import TrackSlope.Catalog
+import all TrackSlope.Catalog
 @[expose] public section
 
 

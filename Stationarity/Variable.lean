@@ -1,5 +1,6 @@
 module
 public import Stationarity.Weighted
+import all Stationarity.Weighted
 @[expose] public section
 
 

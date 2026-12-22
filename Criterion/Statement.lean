@@ -1,5 +1,6 @@
 module
 public import Gap.Statement
+import all Gap.Statement
 @[expose] public section
 
 

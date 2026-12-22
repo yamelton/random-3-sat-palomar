@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Info.Sign
+import all ThreeSat.Info.Sign
 @[expose] public section
 
 

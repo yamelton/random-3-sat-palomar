@@ -1,7 +1,10 @@
 module
 public import SatTint
+import all SatTint
 public import ThreeSat.Phase.Anchor
+import all ThreeSat.Phase.Anchor
 public import ThreeSat.Radar.Beam
+import all ThreeSat.Radar.Beam
 @[expose] public section
 
 open Set Filter Finset Real Metric

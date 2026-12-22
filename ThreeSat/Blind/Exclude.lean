@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Blind.Norm
+import all ThreeSat.Blind.Norm
 public import ThreeSat.Extremum.Maximum
+import all ThreeSat.Extremum.Maximum
 @[expose] public section
 
 

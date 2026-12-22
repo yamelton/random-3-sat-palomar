@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Info.Variances
+import all ThreeSat.Info.Variances
 @[expose] public section
 
 

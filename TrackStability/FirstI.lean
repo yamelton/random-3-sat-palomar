@@ -1,5 +1,6 @@
 module
 public import TrackStability.Compiler
+import all TrackStability.Compiler
 public meta import TrackStability.Compiler
 @[expose] public section
 

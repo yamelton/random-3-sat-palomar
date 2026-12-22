@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.RootRadial
+import all SPAnalysis.RootRadial
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 @[expose] public section
 

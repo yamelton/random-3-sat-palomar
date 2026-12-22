@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Scheme
+import all ThreeSat.Survey.Scheme
 @[expose] public section
 
 

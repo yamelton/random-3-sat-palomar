@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Explore.Site
+import all ThreeSat.Explore.Site
 public import ThreeSat.Explore.Pass
+import all ThreeSat.Explore.Pass
 @[expose] public section
 
 

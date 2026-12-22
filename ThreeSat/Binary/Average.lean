@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Binary.Price
+import all ThreeSat.Binary.Price
 public import ThreeSat.Binary.Group
+import all ThreeSat.Binary.Group
 @[expose] public section
 
 

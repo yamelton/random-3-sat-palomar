@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Upper.Bound
+import all ThreeSat.Upper.Bound
 public import SPAnalysis.ScoreGain
+import all SPAnalysis.ScoreGain
 @[expose] public section
 
 

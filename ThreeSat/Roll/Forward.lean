@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Roll.Dot
+import all ThreeSat.Roll.Dot
 @[expose] public section
 
 open Set Filter Finset Real Metric

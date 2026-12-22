@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Stencil.Bounds
+import all ThreeSat.Stencil.Bounds
 @[expose] public section
 
 

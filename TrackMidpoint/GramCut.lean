@@ -1,5 +1,6 @@
 module
 public import TrackMidpoint.GramPrefix
+import all TrackMidpoint.GramPrefix
 @[expose] public section
 
 

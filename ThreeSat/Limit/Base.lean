@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Limit.Facts
+import all ThreeSat.Limit.Facts
 @[expose] public section
 
 open Set Filter Finset Real Metric

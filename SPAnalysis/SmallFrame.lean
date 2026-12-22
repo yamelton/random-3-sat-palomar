@@ -1,8 +1,12 @@
 module
 public import SPAnalysis.SmallInput
+import all SPAnalysis.SmallInput
 public import SPAnalysis.SmallGramTests
+import all SPAnalysis.SmallGramTests
 public import SPAnalysis.CheckedSections
+import all SPAnalysis.CheckedSections
 public import SPAnalysis.RateSections
+import all SPAnalysis.RateSections
 @[expose] public section
 
 

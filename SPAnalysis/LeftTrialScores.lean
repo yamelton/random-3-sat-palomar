@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.PrintedMomentRows
+import all SPAnalysis.PrintedMomentRows
 public import SPAnalysis.CheckedResidual
+import all SPAnalysis.CheckedResidual
 public import SPAnalysis.RightTrialScores
+import all SPAnalysis.RightTrialScores
 public import Mathlib.Data.Nat.Choose.Cast
 @[expose] public section
 

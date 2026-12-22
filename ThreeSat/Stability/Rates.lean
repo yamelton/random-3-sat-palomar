@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Stability.Cap
+import all ThreeSat.Stability.Cap
 public import ThreeSat.Stability.Dual
+import all ThreeSat.Stability.Dual
 @[expose] public section
 
 

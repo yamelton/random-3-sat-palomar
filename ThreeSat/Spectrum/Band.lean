@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Spectrum.Modes
+import all ThreeSat.Spectrum.Modes
 @[expose] public section
 
 

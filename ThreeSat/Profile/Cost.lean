@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Profile.Round
+import all ThreeSat.Profile.Round
 public import ThreeSat.Profile.Functions
+import all ThreeSat.Profile.Functions
 public import ThreeSat.Profile.Numbers
+import all ThreeSat.Profile.Numbers
 @[expose] public section
 
 

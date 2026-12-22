@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Law.Basic
+import all ThreeSat.Law.Basic
 @[expose] public section
 
 

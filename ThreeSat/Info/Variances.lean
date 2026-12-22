@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Info.Series
+import all ThreeSat.Info.Series
 @[expose] public section
 
 

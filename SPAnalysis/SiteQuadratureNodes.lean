@@ -1,8 +1,12 @@
 module
 public import EndpointAudit.SiteQuadrature
+import all EndpointAudit.SiteQuadrature
 public import SPAnalysis.EndpointWeights
+import all SPAnalysis.EndpointWeights
 public import SPAnalysis.PrintedDamping
+import all SPAnalysis.PrintedDamping
 public import SPAnalysis.FiniteSiteGrid
+import all SPAnalysis.FiniteSiteGrid
 @[expose] public section
 
 

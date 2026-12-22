@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Cascade.Guard
+import all ThreeSat.Cascade.Guard
 public import ThreeSat.Slope.Totals
+import all ThreeSat.Slope.Totals
 @[expose] public section
 
 open Set Filter Finset Real Metric

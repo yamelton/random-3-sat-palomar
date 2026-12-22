@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Blind.Joint
+import all ThreeSat.Blind.Joint
 @[expose] public section
 
 

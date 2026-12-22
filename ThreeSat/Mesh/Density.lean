@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mesh.Gamma
+import all ThreeSat.Mesh.Gamma
 @[expose] public section
 
 

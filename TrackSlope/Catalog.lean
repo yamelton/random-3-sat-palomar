@@ -1,8 +1,12 @@
 module
 public import TrackSlope.Lookup
+import all TrackSlope.Lookup
 public import TrackSlope.Ball
+import all TrackSlope.Ball
 public import TrackTint.Matrix
+import all TrackTint.Matrix
 public import TrackTint.Level
+import all TrackTint.Level
 @[expose] public section
 
 

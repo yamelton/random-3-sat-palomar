@@ -1,9 +1,14 @@
 module
 public import Criterion
+import all Criterion
 public import Criterion.Upper
+import all Criterion.Upper
 public import SurveyLink.Threshold
+import all SurveyLink.Threshold
 public import SurveyLink.Literal
+import all SurveyLink.Literal
 public import SurveyLink.Convention
+import all SurveyLink.Convention
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import Unified.QuotientProduct
+import all Unified.QuotientProduct
 @[expose] public section
 
 

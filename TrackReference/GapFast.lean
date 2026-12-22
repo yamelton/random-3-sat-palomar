@@ -1,6 +1,8 @@
 module
 public import TrackReference.Scatter
+import all TrackReference.Scatter
 public import TrackReference.Proposals
+import all TrackReference.Proposals
 @[expose] public section
 
 

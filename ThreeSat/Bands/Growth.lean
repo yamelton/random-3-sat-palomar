@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Bands.Cubic
+import all ThreeSat.Bands.Cubic
 @[expose] public section
 
 

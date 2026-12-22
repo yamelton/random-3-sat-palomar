@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.ModeData
+import all SPAnalysis.ModeData
 public import SPAnalysis.PivotBoxes
+import all SPAnalysis.PivotBoxes
 @[expose] public section
 
 

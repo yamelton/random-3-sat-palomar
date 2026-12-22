@@ -1,5 +1,6 @@
 module
 public import Unified.SpectralOrigin
+import all Unified.SpectralOrigin
 @[expose] public section
 
 

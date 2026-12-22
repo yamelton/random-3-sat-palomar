@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Family.Limits
+import all ThreeSat.Family.Limits
 @[expose] public section
 
 

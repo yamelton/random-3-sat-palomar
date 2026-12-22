@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Transport
+import all ThreeSat.Model.Transport
 @[expose] public section
 
 open Filter Finset ThreeSat.Discrete Real ThreeSat.Matching ThreeSat.Scale

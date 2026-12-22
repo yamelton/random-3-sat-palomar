@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Quadrature.Analytic
+import all ThreeSat.Quadrature.Analytic
 @[expose] public section
 
 

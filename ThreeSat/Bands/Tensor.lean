@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Bands.Test
+import all ThreeSat.Bands.Test
 @[expose] public section
 
 

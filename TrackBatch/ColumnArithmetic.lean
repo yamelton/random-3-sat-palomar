@@ -1,5 +1,6 @@
 module
 public import TrackBatch.ColumnProof
+import all TrackBatch.ColumnProof
 @[expose] public section
 
 

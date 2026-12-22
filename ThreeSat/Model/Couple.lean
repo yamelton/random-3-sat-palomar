@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.Undo
+import all ThreeSat.Model.Undo
 public import ThreeSat.Model.Forecast
+import all ThreeSat.Model.Forecast
 @[expose] public section
 
 

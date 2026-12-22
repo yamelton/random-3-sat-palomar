@@ -1,9 +1,13 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.OrbitSecant
+import all SPAnalysis.OrbitSecant
 public meta import SPAnalysis.OrbitSecant
 public import SPAnalysis.SmallRegions
+import all SPAnalysis.SmallRegions
 public meta import SPAnalysis.SmallRegions
 public import SPAnalysis.OrbitGrid
+import all SPAnalysis.OrbitGrid
 public meta import SPAnalysis.OrbitGrid
 @[expose] public section
 
@@ -31,7 +35,7 @@ def domainTest (k i : ℕ) : Bool :=
   | _,_ => false
 
 theorem domain_tests : (List.range 40).all (domainTest 3)=true ∧
-    (List.range 16).all (domainTest 4)=true := by native_decide
+    (List.range 16).all (domainTest 4)=true := by record_decision
 
 noncomputable section
 open Set

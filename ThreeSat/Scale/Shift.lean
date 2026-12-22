@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Scale.Balance
+import all ThreeSat.Scale.Balance
 @[expose] public section
 
 

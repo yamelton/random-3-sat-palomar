@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Model.Accuracy
+import all ThreeSat.Model.Accuracy
 @[expose] public section
 
 open Filter Finset ThreeSat.Discrete Real ThreeSat.Matching ThreeSat.Scale

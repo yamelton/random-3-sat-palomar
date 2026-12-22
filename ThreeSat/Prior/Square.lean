@@ -1,6 +1,8 @@
 module
 public import SatPrior
+import all SatPrior
 public import ThreeSat.Tint.Height
+import all ThreeSat.Tint.Height
 @[expose] public section
 
 open Set Filter Finset Real Metric

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Extremum.FirstOrder
+import all ThreeSat.Extremum.FirstOrder
 @[expose] public section
 
 

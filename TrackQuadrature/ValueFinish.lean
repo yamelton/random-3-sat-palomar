@@ -1,5 +1,6 @@
 module
 public import TrackQuadrature.ValueSum
+import all TrackQuadrature.ValueSum
 @[expose] public section
 
 

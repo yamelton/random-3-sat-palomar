@@ -1,5 +1,6 @@
 module
 public import TrackPower.PointData
+import all TrackPower.PointData
 @[expose] public section
 
 

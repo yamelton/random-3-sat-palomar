@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Dissipation.Factor
+import all ThreeSat.Dissipation.Factor
 @[expose] public section
 
 

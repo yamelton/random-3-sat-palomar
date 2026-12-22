@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Analytic.Test
+import all ThreeSat.Analytic.Test
 public import ThreeSat.Mesh.Tensor
+import all ThreeSat.Mesh.Tensor
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
+public import CertifiedDecision
 public import SPAnalysis.OrbitGrid
+import all SPAnalysis.OrbitGrid
 public meta import SPAnalysis.OrbitGrid
 public import SPAnalysis.CheckedExpNeg
+import all SPAnalysis.CheckedExpNeg
 public meta import SPAnalysis.CheckedExpNeg
 @[expose] public section
 
@@ -18,7 +21,7 @@ def entryOK (t j : ℕ) : Bool :=
   let b := entryRef t j
   ok b && decide (0≤f.lo ∧ (toFine f).lo≤b.lo ∧ b.hi≤(toFine f).hi)
 
-theorem expTable_test : ∀ t : Fin 5, ∀ j : Fin 256, entryOK t j=true := by native_decide
+theorem expTable_test : ∀ t : Fin 5, ∀ j : Fin 256, entryOK t j=true := by record_decision
 
 theorem fine_iff {g : Grid} {x : ℝ} : (toFine g).Contains x ↔ g.Contains x := by
   have rel : (2:ℝ)^(bits-gridBits)*(gridOne:ℝ)=(unit:ℝ) := by

@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SiteCopyBounds
+import all SPAnalysis.SiteCopyBounds
 public import SPAnalysis.MomentPoisson
+import all SPAnalysis.MomentPoisson
 public import Mathlib.Analysis.Complex.Asymptotics
 @[expose] public section
 

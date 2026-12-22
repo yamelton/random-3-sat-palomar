@@ -1,5 +1,7 @@
 module
+public import CertifiedDecision
 public import ThreeSat.Midpoint.Sets
+import all ThreeSat.Midpoint.Sets
 public meta import ThreeSat.Midpoint.Sets
 @[expose] public section
 
@@ -55,7 +57,7 @@ theorem cap_cast (j : ℕ) : (capQ j:ℝ) = rowCap j * Mesh.mass (Mesh.mode j) :
 
 
 theorem capQ_bound : (∑ j ∈ range 48, capQ j) + 340*(1-∑ j ∈ range 48, massQ j)
-    ≤ (83535026125:ℚ)/10^9 := by native_decide
+    ≤ (83535026125:ℚ)/10^9 := by record_decision
 
 set_option maxHeartbeats 600000 in
 theorem cap_upper_of {n : ℕ} (ht : (∑ j ∈ range n, capQ j) + 340*(1-∑ j ∈ range n, massQ j)

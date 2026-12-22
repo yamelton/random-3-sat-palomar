@@ -1,5 +1,6 @@
 module
 public import TrackSlope.MaxQ
+import all TrackSlope.MaxQ
 @[expose] public section
 
 

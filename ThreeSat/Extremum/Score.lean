@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Extremum.Variation
+import all ThreeSat.Extremum.Variation
 @[expose] public section
 
 

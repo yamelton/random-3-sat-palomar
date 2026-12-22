@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Local.Accuracy
+import all ThreeSat.Local.Accuracy
 public import ThreeSat.Network.Criterion
+import all ThreeSat.Network.Criterion
 @[expose] public section
 
 

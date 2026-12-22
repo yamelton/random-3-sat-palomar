@@ -1,6 +1,8 @@
 module
 public import SatPos
+import all SatPos
 public import ThreeSat.Linear.Split
+import all ThreeSat.Linear.Split
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.NormNum

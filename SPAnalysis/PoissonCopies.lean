@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.RadialCopies
+import all SPAnalysis.RadialCopies
 @[expose] public section
 
 

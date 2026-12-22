@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Slices
+import all ThreeSat.Matching.Slices
 @[expose] public section
 
 

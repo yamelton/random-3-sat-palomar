@@ -1,6 +1,8 @@
 module
 public import SatSlope
+import all SatSlope
 public import SatRoll
+import all SatRoll
 @[expose] public section
 
 

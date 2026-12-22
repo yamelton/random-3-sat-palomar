@@ -1,6 +1,8 @@
 module
 public import TrackGrams.BoundPack
+import all TrackGrams.BoundPack
 public import TrackGrams.ModeOutput
+import all TrackGrams.ModeOutput
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mellin.Remainder
+import all ThreeSat.Mellin.Remainder
 @[expose] public section
 
 

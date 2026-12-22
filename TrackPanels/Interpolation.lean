@@ -1,6 +1,8 @@
 module
 public import TrackPanels.Hull
+import all TrackPanels.Hull
 public import TrackPanels.Rounding
+import all TrackPanels.Rounding
 @[expose] public section
 
 

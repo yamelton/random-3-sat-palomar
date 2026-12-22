@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Extremum.Compact
+import all ThreeSat.Extremum.Compact
 public import ThreeSat.Extremum.Score
+import all ThreeSat.Extremum.Score
 @[expose] public section
 
 

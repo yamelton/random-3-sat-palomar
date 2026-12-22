@@ -1,5 +1,6 @@
 module
 public import Unified.SpectralTable
+import all Unified.SpectralTable
 @[expose] public section
 
 

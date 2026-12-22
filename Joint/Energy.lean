@@ -1,5 +1,6 @@
 module
 public import Manuscript.Statement
+import all Manuscript.Statement
 @[expose] public section
 
 

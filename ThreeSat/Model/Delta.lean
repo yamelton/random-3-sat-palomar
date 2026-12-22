@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Model.PairCharge
+import all ThreeSat.Model.PairCharge
 public import ThreeSat.Model.StarCharge
+import all ThreeSat.Model.StarCharge
 public import ThreeSat.Model.Reversal
+import all ThreeSat.Model.Reversal
 @[expose] public section
 
 

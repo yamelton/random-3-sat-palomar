@@ -1,5 +1,6 @@
 module
 public import TrackQuadrature.LogNat
+import all TrackQuadrature.LogNat
 @[expose] public section
 
 

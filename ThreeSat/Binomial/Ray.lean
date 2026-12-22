@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Binomial.Bridge
+import all ThreeSat.Binomial.Bridge
 public import ThreeSat.Binomial.Tail
+import all ThreeSat.Binomial.Tail
 @[expose] public section
 
 

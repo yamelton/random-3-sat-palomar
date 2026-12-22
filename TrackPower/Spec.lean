@@ -1,7 +1,10 @@
 module
 public import TrackPower.Block
+import all TrackPower.Block
 public import TrackMidpoint.Program
+import all TrackMidpoint.Program
 public import TrackSlope.AccProgram
+import all TrackSlope.AccProgram
 @[expose] public section
 
 

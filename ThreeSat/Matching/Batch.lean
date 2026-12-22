@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Matching.Bins
+import all ThreeSat.Matching.Bins
 @[expose] public section
 
 

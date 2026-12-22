@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Alarm.Summary
+import all ThreeSat.Alarm.Summary
 @[expose] public section
 
 

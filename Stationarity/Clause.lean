@@ -1,7 +1,9 @@
 module
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Stationarity.Endpoints
+import all Stationarity.Endpoints
 public import Stationarity.LogSeries
+import all Stationarity.LogSeries
 @[expose] public section
 
 

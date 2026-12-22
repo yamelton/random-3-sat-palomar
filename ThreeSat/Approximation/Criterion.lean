@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Approximation.Paths
+import all ThreeSat.Approximation.Paths
 public import ThreeSat.Gain.Criterion
+import all ThreeSat.Gain.Criterion
 @[expose] public section
 
 

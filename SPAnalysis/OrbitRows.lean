@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SmallGramTests
+import all SPAnalysis.SmallGramTests
 public import SPAnalysis.DensityPanels
+import all SPAnalysis.DensityPanels
 @[expose] public section
 
 

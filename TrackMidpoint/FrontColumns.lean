@@ -1,9 +1,12 @@
 module
 public import TrackMidpoint.Transpose
+import all TrackMidpoint.Transpose
 public meta import TrackMidpoint.Transpose
 public import TrackMidpoint.Prefix
+import all TrackMidpoint.Prefix
 public meta import TrackMidpoint.Prefix
 public import TrackMidpoint.FrontPacked
+import all TrackMidpoint.FrontPacked
 public meta import TrackMidpoint.FrontPacked
 @[expose] public section
 

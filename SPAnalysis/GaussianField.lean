@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.FieldAttenuation
+import all SPAnalysis.FieldAttenuation
 public import Mathlib.Probability.Distributions.Gaussian.Real
 @[expose] public section
 

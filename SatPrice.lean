@@ -1,5 +1,6 @@
 module
 public import SatPhase
+import all SatPhase
 @[expose] public section
 
 

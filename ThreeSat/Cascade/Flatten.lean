@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Cascade.Row
+import all ThreeSat.Cascade.Row
 @[expose] public section
 
 open Set Filter Finset Real Metric

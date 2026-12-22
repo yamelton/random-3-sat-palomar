@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.SingularLimits
+import all SPAnalysis.SingularLimits
 public import SPAnalysis.FrequencyTail
+import all SPAnalysis.FrequencyTail
 @[expose] public section
 
 

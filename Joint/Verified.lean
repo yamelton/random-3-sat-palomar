@@ -1,6 +1,8 @@
 module
 public import Joint.Coordinates
+import all Joint.Coordinates
 public import KernelReduction
+import all KernelReduction
 @[expose] public section
 
 

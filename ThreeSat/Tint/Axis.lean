@@ -1,6 +1,8 @@
 module
 public import SatPole
+import all SatPole
 public import ThreeSat.Tint.Anchor
+import all ThreeSat.Tint.Anchor
 @[expose] public section
 
 open Set Filter Finset Real Metric

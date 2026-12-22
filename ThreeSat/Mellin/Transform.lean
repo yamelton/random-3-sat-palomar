@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mellin.Exchange
+import all ThreeSat.Mellin.Exchange
 @[expose] public section
 
 

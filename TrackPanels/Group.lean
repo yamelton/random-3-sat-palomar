@@ -1,5 +1,6 @@
 module
 public import TrackPanels.Tail
+import all TrackPanels.Tail
 @[expose] public section
 
 

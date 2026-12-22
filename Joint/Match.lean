@@ -1,6 +1,8 @@
 module
 public import Joint.EnergyLimits
+import all Joint.EnergyLimits
 public import Joint.Poisson
+import all Joint.Poisson
 @[expose] public section
 
 

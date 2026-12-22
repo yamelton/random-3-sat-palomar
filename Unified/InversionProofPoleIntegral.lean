@@ -1,5 +1,6 @@
 module
 public import Unified.InversionProofPole
+import all Unified.InversionProofPole
 @[expose] public section
 
 /-! Average the primitives. The first is a shifted logistic, and the

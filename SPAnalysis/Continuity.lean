@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.Fields
+import all SPAnalysis.Fields
 public import SPAnalysis.Metric
+import all SPAnalysis.Metric
 public import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
 public import Mathlib.Analysis.Normed.Group.FunctionSeries
 @[expose] public section

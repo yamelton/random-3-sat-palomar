@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Info.Functional
+import all ThreeSat.Info.Functional
 @[expose] public section
 
 

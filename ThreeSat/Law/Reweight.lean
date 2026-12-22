@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Law.Slice
+import all ThreeSat.Law.Slice
 @[expose] public section
 
 

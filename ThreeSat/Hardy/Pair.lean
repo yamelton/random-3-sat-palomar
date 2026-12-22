@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Hardy.Open
+import all ThreeSat.Hardy.Open
 @[expose] public section
 
 

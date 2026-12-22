@@ -1,5 +1,7 @@
 module
+public import CertifiedDecision
 public import EndpointAudit.MarkGuards
+import all EndpointAudit.MarkGuards
 public meta import EndpointAudit.MarkGuards
 @[expose] public section
 
@@ -63,6 +65,6 @@ def certifiesPositive (r : Trial) (t : I) : Bool :=
   result.2 && below (rat 1 (10^18)) result.1 &&
     atMost (fieldCap (products (atoms r) (r.k-1)) (overNat (scale t r.k) 2)) (rat 8 5)
 
-theorem constants_valid : ok ln2=true ∧ ok (recipPos pi)=true ∧ 0<pi.lo := by native_decide
+theorem constants_valid : ok ln2=true ∧ ok (recipPos pi)=true ∧ 0<pi.lo := by record_decision
 
 end SPA.SiteQuadrature

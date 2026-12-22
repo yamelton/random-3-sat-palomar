@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Mesh.Product
+import all ThreeSat.Mesh.Product
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import SPAnalysis.Metric
+import all SPAnalysis.Metric
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 @[expose] public section
 

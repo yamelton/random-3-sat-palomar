@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.CheckedGramEntry
+import all SPAnalysis.CheckedGramEntry
 public import SPAnalysis.SingularLimits
+import all SPAnalysis.SingularLimits
 @[expose] public section
 
 

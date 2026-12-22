@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Matching.Split
+import all ThreeSat.Matching.Split
 public import ThreeSat.Law.Fibres
+import all ThreeSat.Law.Fibres
 @[expose] public section
 
 

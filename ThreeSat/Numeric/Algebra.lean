@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Numeric.Affine
+import all ThreeSat.Numeric.Affine
 @[expose] public section
 
 

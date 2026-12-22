@@ -1,7 +1,10 @@
 module
 public import SatSchur
+import all SatSchur
 public import ThreeSat.Discount.Charge
+import all ThreeSat.Discount.Charge
 public import ThreeSat.Linear.Check
+import all ThreeSat.Linear.Check
 @[expose] public section
 
 

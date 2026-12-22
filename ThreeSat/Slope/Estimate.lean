@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Slope.Totals
+import all ThreeSat.Slope.Totals
 public import ThreeSat.Roll.Defect
+import all ThreeSat.Roll.Defect
 @[expose] public section
 
 open Set Filter Finset Real Metric

@@ -1,6 +1,8 @@
 module
 public import TrackSharpSum.Spec
+import all TrackSharpSum.Spec
 public import TrackSharpSum.Numbers
+import all TrackSharpSum.Numbers
 @[expose] public section
 
 

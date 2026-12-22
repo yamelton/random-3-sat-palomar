@@ -1,7 +1,10 @@
 module
 public import TrackSlope.Quick
+import all TrackSlope.Quick
 public import TrackSlope.Roofs
+import all TrackSlope.Roofs
 public import TrackPower.Dense
+import all TrackPower.Dense
 @[expose] public section
 
 

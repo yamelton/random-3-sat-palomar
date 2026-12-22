@@ -1,6 +1,7 @@
 module
 
 public import ThreeSat.Scale.Mix
+import all ThreeSat.Scale.Mix
 @[expose] public section
 
 

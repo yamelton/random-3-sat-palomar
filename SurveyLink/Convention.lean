@@ -1,6 +1,8 @@
 module
 public import Criterion.Logarithms
+import all Criterion.Logarithms
 public import Criterion.Variational
+import all Criterion.Variational
 @[expose] public section
 
 

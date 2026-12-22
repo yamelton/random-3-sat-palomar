@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Mellin.Field
+import all ThreeSat.Mellin.Field
 public import ThreeSat.Blind.Diagonal
+import all ThreeSat.Blind.Diagonal
 @[expose] public section
 
 

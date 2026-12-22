@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Stability.Verified
+import all ThreeSat.Stability.Verified
 public import ThreeSat.Blind.Regular
+import all ThreeSat.Blind.Regular
 public import ThreeSat.Thin.Hidden
+import all ThreeSat.Thin.Hidden
 @[expose] public section
 
 

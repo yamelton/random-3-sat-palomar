@@ -1,6 +1,8 @@
 module
 public import ThreeSat.Model.StarCharge
+import all ThreeSat.Model.StarCharge
 public import ThreeSat.Model.Further
+import all ThreeSat.Model.Further
 @[expose] public section
 
 

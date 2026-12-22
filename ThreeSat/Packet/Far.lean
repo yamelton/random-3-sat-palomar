@@ -1,7 +1,10 @@
 module
+public import CertifiedDecision
 public import ThreeSat.Packet.Regular
+import all ThreeSat.Packet.Regular
 public meta import ThreeSat.Packet.Regular
 public import ThreeSat.Packet.Verify
+import all ThreeSat.Packet.Verify
 public meta import ThreeSat.Packet.Verify
 @[expose] public section
 
@@ -22,7 +25,7 @@ def snug (N : Nodes) :=
     let m := read N i
     decide (m.coeff*m.degree ≤ 10^9*prec ∧ m.coeff*m.angle ≤ 2*prec^2)
 
-theorem snug_left : snug left = true := by native_decide
+theorem snug_left : snug left = true := by record_decision
 
 variable {N : Nodes} {x : ℝ} {i : ℕ}
 

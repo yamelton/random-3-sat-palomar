@@ -1,7 +1,9 @@
 module
 public import BypassLow.Fast.Paper
+import all BypassLow.Fast.Paper
 public meta import BypassLow.Fast.Paper
 public import BypassLow.Fast.Rules
+import all BypassLow.Fast.Rules
 public meta import BypassLow.Fast.Rules
 @[expose] public section
 

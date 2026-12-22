@@ -1,7 +1,10 @@
 module
 public import ThreeSat.Reference.ScoreData
+import all ThreeSat.Reference.ScoreData
 public import ThreeSat.FixedLog.Average
+import all ThreeSat.FixedLog.Average
 public import ThreeSat.Reference.Certified
+import all ThreeSat.Reference.Certified
 @[expose] public section
 
 

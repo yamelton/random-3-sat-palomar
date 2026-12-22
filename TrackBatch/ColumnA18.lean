@@ -1,5 +1,6 @@
 module
 public import TrackBatch.ColumnGenerator
+import all TrackBatch.ColumnGenerator
 public meta import TrackBatch.ColumnGenerator
 @[expose] public section
 

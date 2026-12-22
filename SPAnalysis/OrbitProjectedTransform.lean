@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.OrbitBasis
+import all SPAnalysis.OrbitBasis
 public import SPAnalysis.OrbitInputCoordinates
+import all SPAnalysis.OrbitInputCoordinates
 @[expose] public section
 
 

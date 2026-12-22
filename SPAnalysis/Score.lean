@@ -1,6 +1,8 @@
 module
 public import SPAnalysis.Inverse
+import all SPAnalysis.Inverse
 public import SPAnalysis.Limits
+import all SPAnalysis.Limits
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 @[expose] public section
 

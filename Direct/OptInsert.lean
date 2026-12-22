@@ -1,6 +1,8 @@
 module
 public import Direct.OptCubic
+import all Direct.OptCubic
 public import Direct.Insertion
+import all Direct.Insertion
 @[expose] public section
 
 

@@ -1,7 +1,9 @@
 module
 public import TrackMidpoint.Project
+import all TrackMidpoint.Project
 public meta import TrackMidpoint.Project
 public import TrackMidpoint.Front
+import all TrackMidpoint.Front
 public meta import TrackMidpoint.Front
 @[expose] public section
 

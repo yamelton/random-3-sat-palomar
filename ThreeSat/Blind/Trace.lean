@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Blind.Average
+import all ThreeSat.Blind.Average
 @[expose] public section
 
 

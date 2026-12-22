@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Survey.Continuity
+import all ThreeSat.Survey.Continuity
 @[expose] public section
 
 

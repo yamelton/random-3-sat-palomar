@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Degree.Truncate
+import all ThreeSat.Degree.Truncate
 @[expose] public section
 
 

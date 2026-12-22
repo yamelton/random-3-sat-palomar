@@ -1,7 +1,10 @@
 module
 public import SPAnalysis.GramMoments
+import all SPAnalysis.GramMoments
 public import SPAnalysis.Intervals
+import all SPAnalysis.Intervals
 public import GlobalAudit.GramData
+import all GlobalAudit.GramData
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Explore.Totals
+import all ThreeSat.Explore.Totals
 @[expose] public section
 
 

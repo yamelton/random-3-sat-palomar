@@ -1,5 +1,6 @@
 module
 public import TrackTint.Generate
+import all TrackTint.Generate
 @[expose] public section
 
 

@@ -1,7 +1,10 @@
 module
 public import TrackSlope.Catalog
+import all TrackSlope.Catalog
 public import TrackSlope.FastExp
+import all TrackSlope.FastExp
 public import SatHigh
+import all SatHigh
 @[expose] public section
 
 

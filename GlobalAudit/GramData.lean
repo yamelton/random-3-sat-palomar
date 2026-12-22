@@ -1,6 +1,8 @@
 module
 public import GlobalAudit.Panels
+import all GlobalAudit.Panels
 public import GlobalAudit.Scalars
+import all GlobalAudit.Scalars
 @[expose] public section
 
 

@@ -1,5 +1,6 @@
 module
 public import ThreeSat.Extremum.Limit
+import all ThreeSat.Extremum.Limit
 @[expose] public section
 
 

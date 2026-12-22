@@ -52,7 +52,7 @@ theorem Regular.bound (H : Regular P G k h i d M L r) (c : ℝ) :
   obtain ⟨j,v,rfl⟩ := split_step hz
   have hv : v ≤ inc j v := le_self_add
   have hj : 0 < inc j v j := by simp
-  have h₀ := ih v (by dsimp only; rw [length_inc]; omega) (hu.restrict hv)
+  have h₀ := ih v (by rw [length_inc]; omega) (hu.restrict hv)
   have he := trimmed_shift hu.Lpos (hu.stable v hv) (hu.localBound v hv j hj)
     (hu.globalBound v hv j hj) c
   simp only [err_succ,mul_add,Law.E_add,length_inc,Nat.cast_succ,add_mul,one_mul]

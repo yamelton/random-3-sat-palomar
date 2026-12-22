@@ -13,7 +13,7 @@ open scoped BigOperators Topology Real
 
 namespace SurveyPropagation.Fourier
 
-private def major (s : ℝ) (j : ℕ) := 1+s^2/((j:ℝ)+1)^2
+def major (s : ℝ) (j : ℕ) := 1+s^2/((j:ℝ)+1)^2
 
 private theorem euler_major (s : ℝ) (hs : 0<s) :
     Tendsto (fun m : ℕ => (Real.pi*s)*∏ j ∈ Finset.range m, major s j)
@@ -28,7 +28,7 @@ private theorem euler_major (s : ℝ) (hs : 0<s) :
     Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im,mul_zero,zero_mul,mul_one,zero_add,add_zero] at h
   exact h
 
-theorem recurrence_majorant (s : ℝ) (hs : 1≤s) (a m : ℕ) :
+theorem recurrence_majorant (s : ℝ) (hs : 1 ≤ s) (a m : ℕ) :
     ∏ j ∈ Finset.range m, Real.sqrt (major s (a+j)) ≤ Real.exp (Real.pi*s/2) := by
   have sp := zero_lt_one.trans_le hs
   have pos (j) : 1 ≤ major s j := le_add_of_nonneg_right (div_nonneg (sq_nonneg _) (sq_nonneg _))

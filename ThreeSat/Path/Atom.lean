@@ -24,7 +24,7 @@ theorem compound {Ω Γ : Type*} [MeasurableSpace Ω] [MeasurableSpace Γ]
   rw [show (r:ℝ)*((∫ z, f z ∂μ)-1) = -(r:ℝ)+r*(∫ z, f z ∂μ) by ring,exp_add]
   rw [exp_eq_exp_ℝ]
   apply ((NormedSpace.expSeries_div_hasSum_exp ((r:ℝ)*(∫ z, f z ∂μ))).mul_left
-    (NormedSpace.exp ℝ (-(r:ℝ)))).congr_fun
+    (NormedSpace.exp (-(r:ℝ)))).congr_fun
   intro n
   simp_rw [hf]
   rw [copies,integral_fintype_prod_eq_prod (fun _ : Fin n => f)]

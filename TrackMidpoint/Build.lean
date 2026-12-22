@@ -9,9 +9,13 @@ public import Lean
 are checked by conversion against the original string literals. -/
 namespace TrackMidpoint
 
-theorem certify (n : Nat) (s : String) (rows : List Row)
-    (h₁ : ascii s.data = true) (h₂ : words s = rows.flatMap Row.contents)
-    (h₃ : rows.all (Row.valid n) = true) : Encoded n s rows := ⟨h₁,h₂,h₃⟩
+theorem certify (n : Nat) (cs : List Char) (rows : List Row)
+    (h₁ : ascii cs = true) (h₂ : wordsAux cs 7 0 = rows.flatMap Row.contents)
+    (h₃ : rows.all (Row.valid n) = true) : Encoded n (String.ofList cs) rows := by
+  unfold Encoded words
+  change ascii (String.ofList cs).toList = true ∧ _
+  rw [String.toList_ofList]
+  exact ⟨h₁,h₂,h₃⟩
 
 namespace Build
 open Lean
@@ -89,8 +93,11 @@ def block (rear : Bool) (i : Nat) (s : String) : CoreM Unit := do
   let r := mkConst (oneBlock rear i)
   declare (oneBlock rear i) rowsTy (rawRows (count rear) s)
   let text := mkStrLit s
-  let lhs := mkApp (mkConst `TrackMidpoint.words) text
-  let h := mkApp6 (mkConst `TrackMidpoint.certify) n text r reflTrue
+  let mut cs := lnil (mkConst `Char)
+  for c in s.toList.reverse do
+    cs := lcons (mkConst `Char) (mkApp (mkConst `Char.ofNat) (mkRawNatLit c.toNat)) cs
+  let lhs := mkApp3 (mkConst `TrackMidpoint.wordsAux) cs (mkRawNatLit 7) (mkRawNatLit 0)
+  let h := mkApp6 (mkConst `TrackMidpoint.certify) n cs r reflTrue
     (refl (ltype (mkConst `Nat)) lhs) reflTrue
   prove (certificate rear i) (mkApp3 (mkConst `TrackMidpoint.Encoded) n text r) h
   IO.println s!"{oneBlock rear i} checked in {(← IO.monoMsNow)-t}ms, {(← IO.getNumHeartbeats)-hb} heartbeats"

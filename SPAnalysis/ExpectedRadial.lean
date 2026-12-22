@@ -33,8 +33,8 @@ private theorem basis_deriv (r n : ℕ) (w : ℕ → ℂ) (t : Finset ℕ) :
       ∑ i ∈ t, w i * iteratedDeriv n (basis r i) 0 := by
   induction t using Finset.induction_on with
   | empty =>
-    have eqn := iteratedDeriv_const_mul
-      (show ContDiffAt ℂ n (fun _ : ℂ => (1:ℂ)) 0 from contDiffAt_const) (0:ℂ)
+    have eqn := iteratedDeriv_const_mul (0:ℂ)
+      (show ContDiffAt ℂ n (fun _ : ℂ => (1:ℂ)) 0 from contDiffAt_const)
     simpa using eqn
   | insert i t hi ih =>
     simp only [Finset.sum_insert hi]
@@ -44,7 +44,7 @@ private theorem basis_deriv (r n : ℕ) (w : ℕ → ℂ) (t : Finset ℕ) :
       ContDiffAt.sum (fun j _ => contDiffAt_const.mul (basis_smooth r j n))
     rw [show (fun z => w i * basis r i z + ∑ j ∈ t, w j * basis r j z) =
       (fun z => w i * basis r i z) + (fun z => ∑ j ∈ t, w j*basis r j z) by rfl,
-      iteratedDeriv_add single rest, ih, iteratedDeriv_const_mul (basis_smooth r i n)]
+      iteratedDeriv_add single rest, ih, iteratedDeriv_const_mul (w i) (basis_smooth r i n)]
 
 /-- Each coefficient depends continuously on the field share. -/
 theorem radialCoeff_continuous (r n : ℕ) : Continuous (fun s => radialCoeff s r n) := by

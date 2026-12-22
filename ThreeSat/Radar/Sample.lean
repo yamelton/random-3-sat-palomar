@@ -52,7 +52,7 @@ theorem attempt_ok (hx : Holds Y x) (hb : |x| ≤ 60)
   simp only [attempt,bill,Bool.and_eq_true,decide_eq_true_eq] at ht
   let f (i : ℕ) := charge (vec L.size (project a L (-Y).evalExp))
     (get (prepare L.size A) i) (mass a Y (beam A i))
-  have hs : total A.size f * 10^22 ≤ (D * cutoff a)^2 := ht.2
+  have hs : total A.size f * 10^22 ≤ (D * cutoff a)^2 := of_decide_eq_true ht.2
   have he : (total A.size f:ℝ) * 10^22 ≤ ((D:ℝ) * (cutoff a:ℝ))^2 := by exact_mod_cast hs
   have hi : ∑ i ∈ range A.size, ‖diff a L (beam A i) x‖^2 * (D:ℝ)^2 ≤ (total A.size f:ℝ) := by
     rw [total_eq,Int.cast_sum]

@@ -33,7 +33,7 @@ theorem trial_zero_of_nonpos (hc : 0 < c) (ha : Admissible ν)
     have h := (site_of_clause ha.2 (c*a^2)).2
     rw [rate_eq (by positivity)] at h
     exact sub_pos.mpr (h.trans_lt (mul_lt_mul_of_pos_right hb ha.cost_pos))
-  have h₁ : f 1 ≤ 0 := by simpa only [f,one_pow,mul_one] using hn
+  have h₁ : f 1 ≤ 0 := by simpa only [f,one_pow,mul_one] using! hn
   have H : ContinuousOn f (Icc a 1) := by
     have hm : MapsTo (fun t => c*t^2) (Icc a 1) (Icc 0 c) := by
       intro t ht

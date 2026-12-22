@@ -59,9 +59,9 @@ theorem general {E : Experiment} (h : E.Calibrated) {f : Msg → ℝ} (hf : Meas
   have hi' := (mean_pull measurable_fst (show E.law.map Prod.fst = E.prior from rfl)
     (Mean.of_int hi)).integrable
   have he := test_zero (μ := E.law) powers (X_meas.sub x_meas)
-    (fun p => by linarith only [(Xr p).1,(xr p).2])
+    (fun p => by simp only [Pi.sub_apply]; linarith only [(Xr p).1,(xr p).2])
     (closed_m.comp measurable_fst) (Experiment.orthogonal h) (hf.comp reopen_m)
-  simpa only [Function.comp_apply,reopen_closed] using he (by
+  simpa only [Function.comp_apply,reopen_closed] using! he (by
     simp only [Function.comp_apply,reopen_closed]; exact hi')
 
 abbrev Duo := Point × Point

@@ -36,7 +36,6 @@ theorem scan_sound (xs : List Item) (mask : Nat) (h : scan xs mask = true) :
       rw [Nat.testBit_or,marked,Bool.or_true] at hh
       contradiction
     · have hh := congrArg (fun m => Nat.testBit m (slot x.key)) h.1
-      dsimp only at hh
       rw [Nat.testBit_and,marked,Bool.and_true,Nat.zero_testBit] at hh
       exact hh
     · intro p hp

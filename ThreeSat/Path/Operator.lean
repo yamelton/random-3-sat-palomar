@@ -88,7 +88,7 @@ theorem op_radial {δ : ℝ} (hδ : 0 < δ) (hw : weakAvg P δ ≤ 3/40) :
     Bound P radial (fun s => q*radial s + 70*(3+δ⁻¹)*cost P s) := by
   intro s
   have hv : Mean P.data.ν (fun v => (v:ℝ)) P.meanX := by
-    simpa only [pow_one] using P.data.means_v 1
+    simpa only [pow_one] using! P.data.means_v 1
   have hb : Mean P.data.law (small δ) (weakAvg P δ) :=
     Mean.of_int (bounded' (small_meas _) (small_range _))
   refine ⟨_,_,((hv.prod hb).scale (2*radial s)).add

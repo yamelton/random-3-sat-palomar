@@ -36,7 +36,8 @@ theorem power_conj {z : ℂ} (hz : z ∈ sphere (0:ℂ) |(1:ℝ)|) (i : ℕ) :
 theorem orthogonal {i j : ℕ} (h : i < j) (a : ℝ) :
     circleAverage (fun z => conj z^j*((a:ℂ)*z^i)) 0 1 = 0 := by
   have he : circleAverage (fun z => (a:ℂ)*z^(j-i)) 0 1 = 0 := by
-    refine (circleAverage_of_differentiable_on fun _ _ => by fun_prop).trans ?_
+    refine DiffContOnCl.circleAverage ?_ |>.trans ?_
+    · constructor <;> fun_prop
     simp [Nat.sub_ne_zero_of_lt h]
   have hi := ContinuousOn.circleIntegrable (c:=(0:ℂ)) zero_le_one
     (f:=fun z => (a:ℂ)*z^(j-i)) (by fun_prop)
@@ -84,7 +85,7 @@ theorem energy_step (hf : OnCircle f) (a : ℝ) (i : ℕ) :
   have h₃ := ContinuousOn.circleIntegrable zero_le_one
     (f:=fun z => (2*a) • (Complex.reCLM ∘ g) z) (by
       have := Complex.continuous_re.comp_continuousOn hc
-      simpa only [Function.comp_def,Complex.reCLM_apply] using this.const_smul (2*a))
+      simpa only [Function.comp_def,Complex.reCLM_apply] using! this.const_smul (2*a))
   have he : circleAverage (fun z => ‖residual f a i z‖^2) 0 1 =
       circleAverage ((e + fun _ => a^2) - fun z => (2*a) • (Complex.reCLM ∘ g) z) 0 1 := by
     apply circleAverage_congr_sphere

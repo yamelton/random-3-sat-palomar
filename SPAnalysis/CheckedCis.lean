@@ -30,7 +30,7 @@ theorem cis_of_bound {a : I} {x : ℝ} (hx : a.Contains x) (bound : (absI a).hi�
     s.2.1.Contains (cosineTerm x (i-1)) ∧ s.2.2.1.Contains (∑ j ∈ Finset.range i,sineTerm x j) ∧
     s.2.2.2.Contains (sineTerm x (i-1))
   have oo : one.Contains 1 := by simpa [one] using I.contains_whole 1
-  have init : P 1 ⟨one,one,a,a⟩ := by simpa [P,cosineTerm,sineTerm] using And.intro oo hx
+  have init : P 1 ⟨one,one,a,a⟩ := by simpa [P,Trig.cosineTerm,Trig.sineTerm] using! And.intro oo hx
   have step (i : ℕ) (s : CS) (p : P i s) : P (i+1) (cisStep (neg (mul a a)) i s) := by
     obtain ⟨hi,c,cv,t,tv⟩ := p
     obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hi.ne'

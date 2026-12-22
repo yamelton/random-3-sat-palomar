@@ -40,7 +40,7 @@ theorem terminal_count (hc : hist x.vars univ = u) :
 theorem port_count (hc : hist x.vars univ = u) :
     (bank (x.deg D)).card = D.capacity u := by
   rw [← total_hist Prod.fst,hist_bank,Page.deg,Plan.capacity]
-  simpa only [hc,smul_eq_mul] using hist_sum x.vars univ D.width
+  simpa only [hc,smul_eq_mul] using! hist_sum x.vars univ D.width
 
 theorem order_sum (hc : hist x.vars univ = u) :
     log (fact (x.deg D)) = D.orderCost u := by

@@ -53,7 +53,7 @@ clause cost of k independent SP messages, and is summable. -/
 theorem clause_series (k : ℕ) (hk : 0 < k) (x : Law) (hi : finiteInverse x) :
     HasSum (slopeTerm k x) (∫ r, logCost r ∂(productLaw k hk x : Measure Message)) := by
   have h := hasSum_logCost _ (finiteInverse_productLaw k hk x hi)
-  simpa only [slopeTerm, productLaw_moment] using h
+  simpa only [slopeTerm, productLaw_moment] using! h
 
 def insert (a : Factor) (p : Message) : Factor :=
   ⟨(a:ℝ)*(1-(p:ℝ)), mul_pos a.2.1 (sub_pos.mpr p.2.2),

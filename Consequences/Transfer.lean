@@ -66,8 +66,9 @@ theorem set_eq (n m : ℕ) (u : ℝ) :
   apply uniformMean_congr
   intro e
   have h : fullSolutions s = restrictSolutions Finset.univ (Ordering.equiv n m (s,e)).val := by
-    simpa only [forget_enum] using forget_eq (enum (s,e))
+    simpa only [forget_enum] using! forget_eq (enum (s,e))
   simp only [plenty, rich, h]
+  split <;> first | exact (if_pos (by assumption)).symm | exact (if_neg (by assumption)).symm | rfl
 
 theorem conditional_eq (hn : 3 ≤ n) (m : ℕ) (u : ℝ) :
     manySetProbability n m u =

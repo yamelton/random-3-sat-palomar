@@ -51,7 +51,7 @@ private theorem closed_limit_no_atom {seq : ℕ → Law} (M : ℝ)
     apply Filter.Eventually.of_forall
     intro n
     change (compactifyLaw (seq n) : Measure ClosedMessage) U ≤ _
-    rw [compactifyLaw, ProbabilityMeasure.map_apply' _ _ hu.measurableSet]
+    rw [compactifyLaw, ProbabilityMeasure.map_apply' _ measurable_include.aemeasurable hu.measurableSet]
     have tail := inverse_tail_probability (seq n) (cap n).1 M (cap n).2 ha
     refine (measure_mono (show includeMessage ⁻¹' U ⊆ {r : Message | 1-a ≤ (r:ℝ)} from
       fun r (h : 1-a < (r:ℝ)) => h.le)).trans ?_
@@ -91,7 +91,7 @@ private theorem tendsto_law_of_compactify {seq : ℕ → Law} {x : Law}
   have e := ProbabilityMeasure.le_liminf_measure_open_of_tendsto lim op
   change ((compactifyLaw x : ProbabilityMeasure ClosedMessage) : Measure ClosedMessage) V ≤
     atTop.liminf (fun n => ((compactifyLaw (seq n) : ProbabilityMeasure ClosedMessage) : Measure ClosedMessage) V) at e
-  simp only [compactifyLaw,ProbabilityMeasure.map_apply' _ _ op.measurableSet] at e
+  simp only [compactifyLaw,ProbabilityMeasure.map_apply' _ measurable_include.aemeasurable op.measurableSet] at e
   let B : Set Message := Subtype.val ⁻¹' U
   change x B ≤ atTop.liminf (fun n => (seq n) B)
   have eqL : ENNReal.ofNNReal (atTop.liminf (fun n => (seq n) B)) =

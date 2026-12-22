@@ -89,8 +89,7 @@ theorem weighted_density_pos_integrable (n h : ℕ) (hn : 0 < n) :
       apply ((exp_weight h Real.pi_pos).const_mul 4).mono' cm.aestronglyMeasurable
       filter_upwards [ae_restrict_mem (μ := volume) (s := Ioi (0:ℝ)) measurableSet_Ioi] with t ht
       have tc : 0 ≤ t^h := pow_nonneg ht.le _
-      simp only [id_eq]
-      rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg tc (density_nonneg 1 t))]
+      erw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg tc (density_nonneg 1 t))]
       have v := mul_le_mul_of_nonneg_left (g_one_bound t) tc
       convert v using 1 <;> ring
     by_cases n2 : n=2
@@ -101,8 +100,7 @@ theorem weighted_density_pos_integrable (n h : ℕ) (hn : 0 < n) :
           (Ioi_subset_Ioi (by norm_num : (0:ℝ) ≤ 1))).const_mul 4).mono' cm.aestronglyMeasurable
         filter_upwards [ae_restrict_mem (μ := volume) (s := Ioi (1:ℝ)) measurableSet_Ioi] with t ht
         have tc : 0 ≤ t^h := pow_nonneg (by linarith [show (1:ℝ)<t from ht]) _
-        simp only [id_eq]
-        rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg tc (density_nonneg 2 t))]
+        erw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg tc (density_nonneg 2 t))]
         convert mul_le_mul_of_nonneg_left (g_two_bound ht.le) tc using 1 <;> ring
       apply (near.union far).mono_set
       intro t ht
@@ -197,7 +195,7 @@ theorem positive_density_reconstruction (m : ℕ) (y : ℝ) :
     have eqn := funext (fourier_spatial m)
     rw [eqn]
     exact ((hi.comp_mul_left' (show 2*Real.pi ≠ 0 by positivity)).ofReal).const_mul _
-  have inv := (spatial_integrable m).fourier_inversion ft ((spatial_continuous m).continuousAt (x := y))
+  have inv := (spatial_integrable m).fourierInv_fourier_eq ft ((spatial_continuous m).continuousAt (x := y))
   let F (t : ℝ) := Complex.exp (((t*y:ℝ):ℂ)*I)*(density n t:ℂ)
   have fi : Integrable F := by
     apply hi.norm.mono' (by dsimp [F]; fun_prop (disch := exact (density_continuous _ (Nat.succ_pos m)).aestronglyMeasurable))

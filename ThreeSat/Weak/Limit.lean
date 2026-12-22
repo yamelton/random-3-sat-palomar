@@ -13,9 +13,9 @@ noncomputable section
 namespace ThreeSat.Weak
 
 variable {Ω Γ : Type} [MeasurableSpace Ω] [TopologicalSpace Ω] [MetrizableSpace Ω]
-  [SecondCountableTopology Ω] [BorelSpace Ω]
+  [BorelSpace Ω]
   [MeasurableSpace Γ] [TopologicalSpace Γ] [MetrizableSpace Γ]
-  [SecondCountableTopology Γ] [BorelSpace Γ]
+  [BorelSpace Γ]
   {P : ℕ → Law Ω} {Q : ℕ → Law Γ}
   {μ : Measure Ω} {ν : Measure Γ} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
@@ -32,7 +32,7 @@ theorem measure_map (P : Law Ω) {f : Ω → Γ} (hf : Measurable f) :
     Law.integral_E,Law.integral_E]
   rfl
 
-theorem measure_prod (P : Law Ω) (Q : Law Γ) : (P.prod Q).measure = P.measure.prod Q.measure := by
+theorem measure_prod [SecondCountableTopology Ω] [SecondCountableTopology Γ] (P : Law Ω) (Q : Law Γ) : (P.prod Q).measure = P.measure.prod Q.measure := by
   apply ext_of_forall_integral_eq_of_IsFiniteMeasure
   intro g
   rw [integral_prod _ (g.integrable _),Law.integral_E,Law.integral_E,Law.E_prod]
@@ -64,7 +64,7 @@ namespace Limit
 variable (h : Limit P μ)
 include h
 
-theorem prod (k : Limit Q ν) : Limit (fun n => (P n).prod (Q n)) (μ.prod ν) := by
+theorem prod [SecondCountableTopology Ω] [SecondCountableTopology Γ] (k : Limit Q ν) : Limit (fun n => (P n).prod (Q n)) (μ.prod ν) := by
   have he := ProbabilityMeasure.continuous_prod.continuousAt.tendsto.comp
     (Tendsto.prodMk_nhds h k)
   refine he.congr' (Eventually.of_forall fun n => ?_)

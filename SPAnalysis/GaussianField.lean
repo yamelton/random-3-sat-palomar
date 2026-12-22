@@ -79,7 +79,7 @@ theorem gaussian_spread_lower (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x : Law) (h
       Integrable (fun t => density 2 t*F t) := by
     apply den.mono' (((density_continuous 2 (by decide)).measurable.mul mf).aestronglyMeasurable)
     exact ae_of_all _ fun t => by
-      rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (density_nonneg _ _) (bd t).1)]
+      erw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (density_nonneg _ _) (bd t).1)]
       exact mul_le_of_le_one_right (density_nonneg _ _) (bd t).2
   have ig := integr mg (fun t => ⟨(Real.exp_pos _).le,Real.exp_le_one_iff.mpr (by nlinarith only [mul_nonneg s.coe_nonneg (sq_nonneg t)])⟩)
   have id := integr md (fun t => ⟨(damping_frequency _ _ _ _).1.le,damping_le_one _ _ _ _⟩)

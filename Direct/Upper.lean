@@ -33,7 +33,6 @@ theorem subcritical {r : ℝ} (hr : 0 ≤ r) {ν : Survey}
   intro j _
   refine le_trans (le_of_eq ?_) (div_le_div_of_nonneg_right
     (site_step hr ν a (j+1)) (show (0:ℝ) ≤ j+1 by positivity))
-  dsimp only
   ring
 
 theorem upper {r : ℝ} (hr : 0 ≤ r) {ν : Survey}
@@ -54,6 +53,7 @@ theorem upper {r : ℝ} (hr : 0 ≤ r) {ν : Survey}
   have hp := mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_right he hδ)
     (cost_pos ν hz.2.1 hm)
   simp [poissonPMFReal,a] at hv
+  change 2*r*cost ν + 2*(Real.exp (-δ)*δ)*cost ν ≤ 2*(r+2*δ/3)*cost ν at hv
   linarith only [hp,hv]
 
 end Random3SAT.Direct

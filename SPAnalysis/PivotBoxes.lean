@@ -12,6 +12,7 @@ namespace SPA.Global
 private theorem box_entry {n : ℕ} (f : Fin n → Fin n → I) (i j : Fin n) :
     entry (Vector.ofFn fun a => Vector.ofFn (f a)) i j = f i j := by
   simp [entry,Vector.get]
+  congr 1 <;> apply Fin.ext <;> rfl
 
 private theorem next_encloses {n : ℕ} {a : SquareBox (n+1)}
     {A : Fin (n+1) → Fin (n+1) → ℝ}

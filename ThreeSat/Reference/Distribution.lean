@@ -66,7 +66,6 @@ theorem power_sum {A : Plan} (hr : A.rate = intensity)
     bounded hf.meas (fun x => hf.bound (Ioc_subset_Icc_self x.2))
   refine ((mix_series freq μ sign_meas hf.meas hi).mul_left ((A.scale:ℝ)*exp intensity)).congr_fun ?_
   intro n
-  dsimp only
   rw [realized_powers hm ok hf,Plan.power,hr,poissonPMFReal]
   rw [show (freq:ℝ) = intensity from rfl]
   rw [exp_neg]

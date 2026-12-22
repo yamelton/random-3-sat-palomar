@@ -77,6 +77,6 @@ theorem site_series (rate : ℝ≥0) (w : Law) (hi : finiteInverse w) :
   simp only [x,complementLaw,ProbabilityMeasure.toMeasure_map,Measure.map_prod_map _ _ measurable_signComplement measurable_signComplement,
     integral_map full.aemeasurable hm.aestronglyMeasurable,← sq] at h
   change HasSum _ (∫ ab : Factor × Factor, logCost (scaled (signComplement ab.1) (signComplement ab.2)) ∂(signLaw rate w : Measure Factor).prod (signLaw rate w)) at h
-  simpa only [eqn] using h
+  simpa only [eqn] using! h
 
 end SurveyPropagation

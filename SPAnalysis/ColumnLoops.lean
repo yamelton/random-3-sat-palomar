@@ -17,7 +17,7 @@ theorem bounded_range {A : Type} (N : ℕ) (P : ℕ → A → Prop) (step : ℕ 
   rw [Std.Legacy.Range.forIn_eq_forIn_range']
   simpa [Std.Legacy.Range.size] using h (by omega)
 
-private def columnPass (N : ℕ) (start : Array I) (term : ℕ → I) : Array I :=
+def columnPass (N : ℕ) (start : Array I) (term : ℕ → I) : Array I :=
   forIn (m:=Id) [:N] start fun j a => .yield (a.modify j (add · (term j)))
 
 private theorem column_at (N : ℕ) (a : Array I) (size : a.size=N) (term : ℕ → I) :

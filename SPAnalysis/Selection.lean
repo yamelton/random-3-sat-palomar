@@ -118,7 +118,7 @@ theorem selected_continuous_on_panel (k : ℕ) (hk : 2 < k) (S : Set ℝ) (K : S
   have cR : Continuous R := cc
   let A := {p : S × K | R p = p.2.val} ∩ {p | p.2.val ∈ F}
   have closed : IsClosed A := (isClosed_eq cR c₂).inter (hF.preimage c₂)
-  have eqn : S.restrict η ⁻¹' F = Prod.fst '' A := by
+  have eqn : S.domRestrict η ⁻¹' F = Prod.fst '' A := by
     ext t
     constructor
     · intro ht

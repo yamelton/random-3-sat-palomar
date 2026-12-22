@@ -1,6 +1,7 @@
 module
 public import Std
 @[expose] public section
+set_option backward.do.legacy true
 
 
 namespace SPA

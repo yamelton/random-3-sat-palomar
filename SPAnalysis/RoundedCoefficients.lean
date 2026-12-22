@@ -13,7 +13,7 @@ open scoped BigOperators
 
 namespace SurveyPropagation.Fourier
 
-private def raw (p : ℤ × ℤ) : ℂ := ⟨p.1,p.2⟩
+def raw (p : ℤ × ℤ) : ℂ := ⟨p.1,p.2⟩
 
 private def factor (n j h : ℕ) : ℂ :=
   ((h:ℂ)-node n ((j:ℝ)/16))/(((h:ℝ)+1:ℝ):ℂ)

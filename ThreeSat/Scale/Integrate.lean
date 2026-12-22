@@ -72,6 +72,6 @@ theorem bad_bound {N : ℕ} {v : ι → ℝ} {H : ℝ} (hH : 0 ≤ H)
       linarith only [(abs_le.mp (hb x)).2,(abs_le.mp (hb (dec i x))).1]
     exact (mul_le_mul_of_nonneg_left hu (Nat.cast_nonneg _)).trans
       (mul_le_mul_of_nonneg_right (by exact_mod_cast profile_cap hx i) (by positivity))
-  simpa only [sum_const,card_univ,nsmul_eq_mul] using sum_le_sum hi
+  simpa only [sum_const,card_univ,nsmul_eq_mul] using! sum_le_sum hi
 
 end ThreeSat.Scale

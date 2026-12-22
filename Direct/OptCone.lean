@@ -94,7 +94,7 @@ theorem of_mean {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   apply integral_nonneg
   intro p
   have h := hf (x*y p) ⟨mul_nonneg hx.1 (hy p).1, mul_le_one₀ hx.2 (hy p).1 (hy p).2⟩ k
-  simpa only [mul_pow,mul_assoc,mul_comm (y p ^ _)] using h
+  simpa only [mul_pow,mul_assoc,mul_comm (y p ^ _)] using! h
 
 end Preserves
 end Random3SAT.Optimal

@@ -54,7 +54,7 @@ private theorem sign_power (rate : ℝ≥0) (w : Law) (j : ℕ) :
 @[fun_prop] private theorem measurable_insert : Measurable (fun z : Factor × Message => insert z.1 z.2) := by unfold insert; fun_prop
 
 def addedComplement (rate : ℝ≥0) (w : Law) : Law :=
-  ((signLaw rate w).prod w).map (measurable_signComplement.comp measurable_insert).aemeasurable
+  ((signLaw rate w).prod w).map (signComplement ∘ fun z => insert z.1 z.2)
 
 private theorem base_polynomial (rate : ℝ≥0) (w : Law) (n : ℕ) :
     moment (complementLaw rate w) n = ∑ j ∈ Finset.range (n+1), weight n j*Real.exp ((rate:ℝ)*(warningPower w j-1)) := by
@@ -124,7 +124,7 @@ theorem poisson_site_derivative (w : Law) (hi : finiteInverse w) (t : ℝ) (ht :
   let C := Real.exp (B*|inverseMoment w-1|)
   have hj (j : ℕ) (v : ℝ) (hv : v ∈ Ioo 0 B) : HasDerivAt (f j) (f' j v) v := by
     have h := ((complement_moment_derivative w (j+1) v hv.1).pow 2).div_const (d j)
-    simpa only [f,f',b,c,Nat.cast_ofNat,Nat.reduceSub,pow_one] using h
+    simpa only [f,f',b,c,Nat.cast_ofNat,Nat.reduceSub,pow_one] using! h
   have hs : Summable (fun j => 2*C*(1/d j^2)) := by
     apply Summable.mul_left
     exact (summable_nat_add_iff 1).mpr (Real.summable_one_div_nat_pow.mpr (by norm_num : 1 < 2))
@@ -158,7 +158,7 @@ theorem poisson_site_derivative (w : Law) (hi : finiteInverse w) (t : ℝ) (ht :
   have h := hasDerivAt_tsum_of_isPreconnected hs isOpen_Ioo isPreconnected_Ioo hj maj atT (value t).summable atT
   have mix := mixed_log_series (complementLaw t.toNNReal w) (addedComplement t.toNNReal w) (complement_inverse t.toNNReal w hi).1
   have total : HasSum (fun j => f' j t) (2*(addedSite t.toNNReal w-poissonSite t.toNNReal w)) := by
-    convert (mix.sub (value t)).mul_left 2 using 1
+    convert! (mix.sub (value t)).mul_left 2 using 1
     funext j
     change 2*b t j*(c t j-b t j)/d j = 2*(b t j*c t j/d j-(b t j)^2/d j)
     ring

@@ -15,7 +15,7 @@ namespace SurveyPropagation
 def panelCount (k : ℕ) : ℕ :=
   if k = 3 then 40 else if k = 4 then 16 else 1
 
-private def cell (a h : ℝ) (i : ℕ) : Set ℝ := Icc (a+i*h) (a+(i+1)*h)
+def cell (a h : ℝ) (i : ℕ) : Set ℝ := Icc (a+i*h) (a+(i+1)*h)
 
 def panelRegion (k : ℕ) (i : Fin (panelCount k)) : Set ℝ :=
   if k = 3 then domain k ∩ cell (21/5) (1/500) i

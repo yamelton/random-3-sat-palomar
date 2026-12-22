@@ -18,6 +18,7 @@ public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 @[expose] public section
+set_option backward.do.legacy true
 
 
 noncomputable section
@@ -53,10 +54,10 @@ private theorem cos_secant (a y l r s : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1)
   have Fder (u : ℝ) : HasDerivAt F (F' u) u := by
     have cosd := (((hasDerivAt_id u).mul_const y).cos).const_mul a
     have quadd := (hasDerivAt_pow 2 u).const_mul (y^2/2)
-    convert cosd.add quadd using 1; simp [F']; ring
+    convert! cosd.add quadd using 1; simp [F']; ring
   have Fder' (u : ℝ) : HasDerivAt F' (y^2*(1-a*Real.cos (u*y))) u := by
     have sind := (((((hasDerivAt_id u).mul_const y).sin).neg).mul_const y).const_mul a
-    convert sind.add ((hasDerivAt_id u).const_mul (y^2)) using 1; simp; ring
+    convert! sind.add ((hasDerivAt_id u).const_mul (y^2)) using 1; simp; ring
   have hc : ConvexOn ℝ univ F := by
     apply convexOn_of_hasDerivWithinAt2_nonneg (convex_univ)
       (hf := fun u _ => (Fder u).continuousAt.continuousWithinAt)
@@ -272,7 +273,7 @@ theorem damping_rate_convex (w : Law) (n : ℕ) (t : ℝ) (a b : ℝ≥0) (u v :
   unfold damping
   push_cast
   dsimp [c] at hh
-  convert hh using 1 <;> ring_nf
+  convert! hh using 1 <;> ring_nf
 
 /-- The rate-interpolation loss for the two endpoint tests at k=5. -/
 theorem rate_interpolation_loss {a b s : ℝ} (ha : 0 < a) (hb : 0 < b) :
@@ -408,7 +409,7 @@ private theorem powList_correct (ks : List ℕ) (n : ℕ) (x y : I) (a b : ℝ)
   | nil =>
     have z : n=0 := by simpa using hn
     subst n
-    simpa [yOf] using hy
+    simpa [yOf] using! hy
   | cons k ks ih =>
     rw [List.forIn_cons]
     have half : n/2 < 2^ks.length := (Nat.div_lt_iff_lt_mul (by decide)).mpr <| by
@@ -416,14 +417,14 @@ private theorem powList_correct (ks : List ℕ) (n : ℕ) (x y : I) (a b : ℝ)
     by_cases odd : n%2=1
     · simp only [powStep,odd,if_true]
       have q := ih (n/2) (mul x x) (mul y x) (a*a) (b*a) (contains_mul hx hx) (contains_mul hy hx) half
-      convert q using 1
+      convert! q using 1
       rw [←sq,←pow_mul]
       have h : n = 2*(n/2)+1 := by omega
       calc b*a^n = b*(a^(2*(n/2))*a) := by conv_lhs => rw [h,pow_succ]
            _ = _ := by ring
     · simp only [powStep,odd,if_false]
       have q := ih (n/2) (mul x x) y (a*a) b (contains_mul hx hx) hy half
-      convert q using 1
+      convert! q using 1
       rw [←sq,←pow_mul]
       have h : 2*(n/2)=n := by omega
       rw [h]
@@ -463,7 +464,7 @@ theorem contains_absI {x : ℝ} {a : I} (ha : a.Contains x) : (absI a).Contains 
     change -((↑(max (-a.lo) a.hi):ℝ)/unit) ≤ x ∧ x ≤ ((↑(max (-a.lo) a.hi):ℝ)/unit)
     have h₁ : -(a.lo:ℝ) ≤ ((max (-a.lo) a.hi:ℤ):ℝ) := by exact_mod_cast le_max_left (-a.lo) a.hi
     have h₂ : (a.hi:ℝ) ≤ ((max (-a.lo) a.hi:ℤ):ℝ) := by exact_mod_cast le_max_right (-a.lo) a.hi
-    exact ⟨(by simpa [neg_div] using neg_le_neg (div_le_div_of_nonneg_right h₁ unit_pos.le) : _ ≤ a.lower).trans ha.1,
+    exact ⟨(by simpa [neg_div] using! neg_le_neg (div_le_div_of_nonneg_right h₁ unit_pos.le) : _ ≤ a.lower).trans ha.1,
       ha.2.trans (div_le_div_of_nonneg_right h₂ unit_pos.le)⟩
 
 end SPA.I
@@ -485,12 +486,12 @@ private theorem coeff64_step (n j h : ℕ) (a : PairI) (v : ℂ) (hv : a.Contain
     (show 0 < 64*(h+1) by omega)
   have hd : ((h:ℂ)+1) = (((h:ℝ)+1):ℝ) := by push_cast; rfl
   constructor
-  · convert hr using 1
+  · convert! hr using 1
     rw [hd,Complex.div_ofReal_re]
     simp [node,Complex.mul_re,m]
     field_simp
     ring
-  · convert hi using 1
+  · convert! hi using 1
     rw [hd,Complex.div_ofReal_im]
     simp [node,Complex.mul_im,m]
     field_simp
@@ -545,7 +546,7 @@ private theorem coeff_loop (n j h L : ℕ) (s : CState) (hs : EnclosesC n j h s)
   | succ L ih =>
     obtain ⟨eq,good⟩ := extendC_correct hs
     obtain ⟨t,run,good'⟩ := ih (h+1) _ good
-    refine ⟨t,?_,by convert good' using 1; omega⟩
+    refine ⟨t,?_,by convert! good' using 1; omega⟩
     rw [List.range'_succ,List.forIn_cons,eq]
     exact run
 
@@ -583,7 +584,7 @@ theorem coefficientNode_correct {n j : ℕ} {c : CoeffNode} (hc : coefficientNod
     have hr := I.contains_powI (I.contains_absI hc'.1) 2
     have hi := I.contains_powI (I.contains_absI hc'.2) 2
     have hm := I.contains_sqrtI (I.contains_add hr hi) hv
-    simpa only [sq_abs,←Complex.norm_eq_sqrt_sq_add_sq] using hm.2
+    simpa only [sq_abs,←Complex.norm_eq_sqrt_sq_add_sq] using! hm.2
   · simp [last,hv] at hc
 end SPA.Global
 namespace SPA.Global
@@ -656,7 +657,7 @@ theorem nodeUpper_sound (caps : SpectralInput) (c : CoeffNode)
     _ = (z:ℝ)/(unit:ℝ)^2 := by push_cast [z]; rw [add_div,Finset.sum_div]
     _ ≤ (ceilDiv z unit:ℝ)/(unit:ℝ) := by
       have hz := I.real_le_ceilDiv z unit hZ
-      convert div_le_div_of_nonneg_right hz hp.le using 1
+      convert! div_le_div_of_nonneg_right hz hp.le using 1
       ring
     _ = _ := by rw [I.upper,raw_node_eq]
 
@@ -778,7 +779,7 @@ private theorem advanceSi_correct (k h : ℕ) (b : MomentBounds) (s : SiState)
   refine ⟨?_,?_,?_,?_⟩
   · change (add s.1 _).Contains _
     rw [Finset.sum_range_succ,←add_assoc]
-    convert x using 1
+    convert! x using 1
     unfold sqTerm; push_cast; ring
   · change (add s.2.1 _).Contains _
     simpa [harm,Finset.sum_range_succ] using t
@@ -808,7 +809,7 @@ private theorem siLoop (k h L : ℕ) (b : MomentBounds) (s r : SiState)
       obtain ⟨lb,ub,hl,lp,pu⟩ := hd h (by omega) (by omega)
       have hh := advanceSi_correct k h b s l u p hs lb ub hl lp pu
       have result := ih (h+1) _ hh (fun i left right => hd i (by omega) (by omega)) run
-      convert result using 1; omega
+      convert! result using 1; omega
     · simp [siStep,good] at run
 
 end SPA.Global
@@ -832,7 +833,7 @@ private theorem sq_integral_le (k : ℕ) (hk : 0 < k-1) (x : SurveyPropagation.L
     have hpow := pow_le_pow_left₀ (show 0 ≤ SurveyPropagation.moment x (i+2) from integral_nonneg (fun r => pow_nonneg r.2.1 _)) (head (i+1) index) (k-1)
     have c : 0 ≤ logSquareCoeff i := by unfold logSquareCoeff; positivity
     have t := mul_le_mul_of_nonneg_left hpow c
-    convert t using 1
+    convert! t using 1
     unfold sqTerm logSquareCoeff harm; push_cast; ring
   have full := add_le_add (Finset.sum_le_sum terms) tail'
   rw [idH, Finset.sum_range_succ']
@@ -893,7 +894,7 @@ theorem spectralInput_correct {k : ℕ} (hk : 0 < k-1) (b : MomentBounds)
       have v := I.valid_of_contains q
       simp only [upperPt,v,if_true,I.lower]
       apply le_trans ?_ q.2
-      convert div_le_div_of_nonneg_right e (show (0:ℝ) ≤ 8*64^2 by norm_num) using 1; norm_num [mesh]
+      convert! div_le_div_of_nonneg_right e (show (0:ℝ) ≤ 8*64^2 by norm_num) using 1; norm_num [mesh]
   · simp [initial] at success
 
 end SPA.Global

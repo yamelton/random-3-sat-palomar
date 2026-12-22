@@ -95,7 +95,7 @@ theorem near_mean {g : ℕ → Vec ι → ℝ} {c : ℝ}
     rw [abs_mul,abs_of_nonneg hm,mul_comm c]
     exact mul_le_mul_of_nonneg_left (h _ hx hg) hm
   · simp only [mul_assoc]
-    simpa only [mul_zero] using W.rare.zero_rate.const_mul c
+    simpa only [mul_zero] using! W.rare.zero_rate.const_mul c
 
 def close (k : ℕ → Vec ι → ℝ) (c : ℝ) :=
   Near W.region (amp ∘ Prod.fst) (fun z => k z.1 z.2 / W.N z.1) c ∧

@@ -12,19 +12,24 @@ open SPA SPA.Global SPA.Global.Reference SPA.Global.PackedMap SPA.ThreeBox
 set_option maxHeartbeats 600000
 set_option maxRecDepth 8192
 
+private theorem sweepList {α : Type} (l : List ℕ) (start : α) (next : ℕ → α → α) :
+    forIn (m:=Id) l start (fun i a => .yield (next i a)) =
+      l.foldl (fun u i => next i u) start :=
+  List.forIn_pure_yield_eq_foldl (m := Id) (l := l) next start
+
 /- A range fold without early termination. -/
 def sweep {α : Type} (n : ℕ) (start : α) (next : ℕ → α → α) : α :=
   forIn (m:=Id) [:n] start (fun i a => .yield (next i a))
 
 theorem sweep_eq {α : Type} (n : ℕ) (start : α) (next : ℕ → α → α) :
     sweep n start next = (List.range' 0 n).foldl (fun u i => next i u) start := by
-  simp only [sweep, Std.Legacy.Range.forIn_eq_forIn_range', List.forIn_yield_eq_foldl]
+  simp only [sweep, Std.Legacy.Range.forIn_eq_forIn_range', sweepList]
   simp [Std.Legacy.Range.size]
 
 theorem sweep_from {α : Type} (b n : ℕ) (start : α) (next : ℕ → α → α) :
     (forIn (m:=Id) [b:n+b] start (fun i a => .yield (next i a))) =
     sweep n start (fun i => next (i+b)) := by
-  rw [sweep_eq, Std.Legacy.Range.forIn_eq_forIn_range', List.forIn_yield_eq_foldl]
+  rw [sweep_eq, Std.Legacy.Range.forIn_eq_forIn_range', sweepList]
   have step (i : ℕ) : (List.range' (i+b) n).foldl (fun u j => next j u) start =
       (List.range' i n).foldl (fun u j => next (j+b) u) start := by
     induction n generalizing start i with
@@ -60,7 +65,7 @@ theorem continuing {α : Type} (P : ℕ → α → Prop) (n : ℕ) (start : α)
   have aux (i k : ℕ) (a : α) (h : i+k=n) (p : P i a) :
       P n (forIn (m:=Id) (List.range' i k) a next) := by
     induction k generalizing i a with
-    | zero => simpa [List.range'_zero,List.forIn_nil] using (show P n a by rw [← h]; exact p)
+    | zero => simpa [List.range'_zero,List.forIn_nil] using! (show P n a by rw [← h]; exact p)
     | succ k ih =>
       obtain ⟨b,hb,pb⟩ := step i (by omega) a p
       rw [List.range'_succ,List.forIn_cons,hb]

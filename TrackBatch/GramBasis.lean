@@ -109,7 +109,7 @@ private theorem step_matches {n : Nat} {h L : Grid} {s e : Int} (law : Laws n h 
   let partialRow := fun j => (Array.range j).foldl (operation h A i) #[]
   have matchAt (j : Nat) (hj : j ≤ i) : Matches (L i) j (partialRow j) := by
     induction j with
-    | zero => exact empty _
+    | zero => simpa [partialRow,show Array.range 0 = #[] from Array.eq_empty_of_size_eq_zero (by simp), Array.foldl_empty] using empty (L i)
     | succ j ih =>
       have hv := ih (by omega)
       have hw := ha.2 j hj
@@ -120,7 +120,6 @@ private theorem step_matches {n : Nat} {h L : Grid} {s e : Int} (law : Laws n h 
         rfl
       rw [he,operation]
       apply push hv
-      dsimp only
       rw [hp, hw.2 j (Nat.lt_succ_self _)]
       exact law.side i hi j hj
   have hv := matchAt i le_rfl
@@ -137,8 +136,7 @@ private theorem build_matches {n : Nat} {h L : Grid} {s e : Int} (law : Laws n h
     (m : Nat) (hm : m ≤ n) : Previous L m (build h s m) := by
   induction m with
   | zero =>
-    change Previous L 0 #[]
-    simp [Previous]
+    simp [build,Previous,show Array.range 0 = #[] from Array.eq_empty_of_size_eq_zero (by simp), Array.foldl_empty]
   | succ m ih =>
     let A := build h s m
     have ha := ih (by omega)

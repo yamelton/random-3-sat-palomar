@@ -41,12 +41,12 @@ theorem nextCoeff_correct (n j h : ℕ) (a : PairI) (v : ℂ) (hv : a.Contains v
     (show 0 < 8*(h+1) by omega)
   have hd : ((h:ℂ)+1) = (((h:ℝ)+1):ℝ) := by push_cast; rfl
   constructor
-  · convert hr using 1
+  · convert! hr using 1
     rw [hd,Complex.div_ofReal_re]
     simp [node,Complex.mul_re,m]
     field_simp
     ring
-  · convert hi using 1
+  · convert! hi using 1
     rw [hd,Complex.div_ofReal_im]
     simp [node,Complex.mul_im,m]
     field_simp

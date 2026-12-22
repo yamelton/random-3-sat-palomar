@@ -16,7 +16,7 @@ theorem density_mass (m : ℕ) : (∫ t : ℝ, density (m+1) t) = 4*(2:ℝ)⁻¹
 theorem moment_density_integrable (n h : ℕ) (hn : 0 < n) : Integrable (fun t : ℝ => t^h*density n t) := by
   apply (weighted_density_integrable n h hn).mono' (((continuous_id.pow h).mul (density_continuous n hn)).aestronglyMeasurable)
   exact ae_of_all _ fun t => by
-    simp only [id_eq,Real.norm_eq_abs,abs_mul,abs_pow,abs_of_nonneg (density_nonneg n t),le_refl]
+    simp only [Pi.mul_apply,Pi.pow_apply,id_eq,Real.norm_eq_abs,abs_mul,abs_pow,abs_of_nonneg (density_nonneg n t),le_refl]
 
 def massMoment (n j : ℕ) : ℝ := ∫ t : ℝ, t^j*density n t
 

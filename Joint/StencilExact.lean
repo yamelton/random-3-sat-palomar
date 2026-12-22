@@ -35,7 +35,6 @@ theorem exact_at (k j : Fin size) :
     ∑ i ∈ range size, entry i j.val * point i ^ k.val =
       if k.val = j.val then common else 0 := by
   have he := congrArg (fun p : ℤ[X] => p.coeff j.val) (interpolate k)
-  dsimp only at he
   simp only [finset_sum_coeff,coeff_C_mul_X_pow,eq_comm (a:=j.val)] at he
   refine Eq.trans (sum_congr rfl fun i hi => ?_) he
   rw [coeff_C_mul,coefficient (mem_range.mp hi),mul_comm]

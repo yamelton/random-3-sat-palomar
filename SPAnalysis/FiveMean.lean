@@ -49,7 +49,7 @@ theorem damping_three_warning (ρ : ℝ≥0) (w : Law) :
   have first : (∫ r, Y r^1 ∂μ) ≤ 1-moment w 1/2-moment w 2/8 := by
     have i : Integrable (fun r => 1-R r/2) μ := (integrable_const (1:ℝ)).sub (i₁.div_const 2)
     have j : Integrable (fun r => R r^2/8) μ := i₂.div_const 8
-    have le := integral_mono (iy 1) (i.sub j) (fun r => by simpa only [pow_one] using (sqrt_bounds r).1)
+    have le := integral_mono (iy 1) (i.sub j) (fun r => by simpa only [pow_one] using! (sqrt_bounds r).1)
     change _ ≤ ∫ r, 1-R r/2-R r^2/8 ∂μ at le
     rw [integral_sub i j,integral_sub (integrable_const (1:ℝ)) (i₁.div_const 2),
       integral_div,integral_div,av,av₂,integral_const,probReal_univ,one_smul] at le

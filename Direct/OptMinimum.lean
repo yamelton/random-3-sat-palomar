@@ -34,7 +34,8 @@ theorem path_limit (ν ξ : Survey) : Tendsto (path ν ξ) (𝓝[>] 0) (𝓝 ν)
   apply ht.congr'
   filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0:ℝ)<1)] with t h
   have h' := Ioo_subset_Icc_self h
-  simp only [path, dif_pos h',mix,L]
+  simp only [path, mix, L]
+  erw [dif_pos h']
   change _ = ∫ x, f x ∂(ENNReal.ofReal (1-t) • (ν : Measure Message) +
     ENNReal.ofReal t • (ξ : Measure Message))
   rw [integral_add_measure ((f.integrable (ν : Measure Message)).smul_measure ENNReal.ofReal_ne_top)

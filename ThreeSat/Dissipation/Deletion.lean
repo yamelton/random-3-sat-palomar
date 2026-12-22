@@ -50,7 +50,7 @@ theorem deletion (l : ℕ) :
   apply le_antisymm
   · exact poisson_delete E.law r atLeastOne_meas (cool_meas l) (socket_meas l)
       (cool_ok l) (socket_ok l) he (fun n u => (decompose _ _ _).le)
-  have hn := poisson_delete E.law r atLeastOne_meas (cool_meas l).neg (socket_meas l).neg
+  have hn := poisson_delete E.law r atLeastOne_meas (f := fun p => -cool l p) (g := fun z => -socket l z) (cool_meas l).neg (socket_meas l).neg
     (by intro p; rw [abs_neg]; exact cool_ok l p) (by intro z; rw [abs_neg]; exact socket_ok l z)
     (by simp only [he,neg_zero,implies_true]) (by
       intro n u; rw [sum_neg_distrib,decompose])

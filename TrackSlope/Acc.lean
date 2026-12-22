@@ -86,10 +86,10 @@ theorem single {c : Cell} (h : c.Correct (f i)) : Valid f i 1 (singleton c) := b
     rfl
   · rw [Radix.packed_one,aa]
     rfl
-  · simpa only [sum_range_one,Nat.add_zero] using h.v
-  · simpa only [sum_range_one,Nat.add_zero] using h.a2
-  · simpa only [sum_range_one,Nat.add_zero] using h.b2
-  · simpa only [sum_range_one,Nat.add_zero] using h.e2
+  · simpa only [sum_range_one,Nat.add_zero] using! h.v
+  · simpa only [sum_range_one,Nat.add_zero] using! h.a2
+  · simpa only [sum_range_one,Nat.add_zero] using! h.b2
+  · simpa only [sum_range_one,Nat.add_zero] using! h.e2
 
 theorem join (h : Valid f i n x) (k : Valid f (i+n) m y) :
     Valid f i (n+m) (Acc.join n m x y) := by

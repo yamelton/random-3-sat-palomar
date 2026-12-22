@@ -56,7 +56,7 @@ theorem eval_mean (h : Finite μ) (hd : DifferentiableOn ℂ F (closedBall 0 1))
         (coefficient_bound hd hb _)) (pow_nonneg p.2.1 _)
   · simp_rw [(he _).tsum_eq]
     exact h.const_mul _
-  · exact ae_of_all _ fun p => by dsimp only; rw [← hf p]; exact expand hd p
+  · exact ae_of_all _ fun p => by rw [← hf p]; exact expand hd p
   intro n
   rw [integral_const_mul]; rfl
 

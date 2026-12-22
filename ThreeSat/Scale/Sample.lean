@@ -141,7 +141,7 @@ theorem sample_mi {S : ℕ → Sample ι J Ω O I}
     rw [hp]
     exact fun _ hx => profile_cap hx
   apply mix_diff (hc.mono fun _ hz => hz.1) (hc.mono fun _ hz => hz.2)
-  simpa only [Sample.old,hd,Law.map_map,Function.comp_def,shift] using hb.tv d
+  simpa only [Sample.old,hd,Law.map_map,Function.comp_def,shift] using! hb.tv d
 
 end Window
 end ThreeSat.Scale

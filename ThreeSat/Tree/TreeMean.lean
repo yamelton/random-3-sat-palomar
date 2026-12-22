@@ -98,7 +98,7 @@ def G := ∫ x, weighted x ∂L.law
 
 theorem X_mean : Mean L.law value P.meanX := by
   have h := mean_pull childX_meas L.survey (P.data.means_v 1)
-  simpa only [pow_one] using h
+  simpa only [pow_one] using! h
 
 theorem D_mean : Mean L.law prob L.D := Mean.of_int (bounded' prob_meas prob_range)
 theorem G_mean : Mean L.law weighted L.G := Mean.of_int (bounded' weighted_meas weighted_range)
@@ -112,7 +112,7 @@ theorem intensity : (∫ x, marks.intensity x ∂L.pairLaw) = 2*P.meanX*L.D + L.
   have h := ((L.X_mean.prod L.D_mean).add (L.X_mean.prod L.D_mean).swap).add
     (L.D_mean.prod L.D_mean)
   simpa only [show P.meanX*L.D + P.meanX*L.D + L.D*L.D = 2*P.meanX*L.D + L.D^2 by ring]
-    using h.eq
+    using! h.eq
 
 end Branch
 end ThreeSat.Tree

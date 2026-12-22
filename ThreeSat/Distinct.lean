@@ -118,7 +118,7 @@ theorem distinct_transfer {c L : ℝ} (hc : 0 ≤ c)
       exact Distinct.inter_lower _ _
     · exact Eventually.of_forall fun n => uniformProbability_mono
         (q := fun f : Fin ⌊c * n⌋₊ → ProperClause n 3 => Satisfiable f) (fun _ a => a.1)
-  simpa only [div_one, distinctSATProbability] using hi.div hd one_ne_zero
+  simpa only [div_one, distinctSATProbability] using! hi.div hd one_ne_zero
 
 def DistinctThreshold (r : ℝ) : Prop :=
   (∀ c : ℝ, 0 ≤ c → c < r →

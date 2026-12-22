@@ -58,7 +58,7 @@ theorem seed_char (x : ℝ) : charFun seed x = signal x := by
   have hm : Measurable freqDensity := (ft_continuous signal_int).norm.measurable.ennreal_ofReal
   rw [integral_withDensity_eq_integral_toReal_smul hm
     (Eventually.of_forall fun _ => ENNReal.ofReal_lt_top),
-    ← signal_int.fourier_inversion density_int (signal_cont.continuousAt (x:=x)),
+    ← signal_int.fourierInv_fourier_eq density_int (signal_cont.continuousAt (x:=x)),
     Real.fourierInv_eq_fourier_neg,
     Real.fourier_real_eq_integral_exp_smul]
   congr with t

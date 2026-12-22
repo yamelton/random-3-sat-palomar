@@ -38,7 +38,7 @@ theorem line_deriv (U V : Array2) (i j : ℕ) :
     simp [Info.flip,row,mul_sub,sum_sub_distrib]]
   apply flip_deriv
   intro m n
-  convert (((hasDerivAt_id' t).const_sub 1).mul_const (U m n)).add
+  convert! (((hasDerivAt_id' t).const_sub 1).mul_const (U m n)).add
     ((hasDerivAt_id' t).mul_const (V m n)) using 1
   ring
 

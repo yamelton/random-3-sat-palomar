@@ -2,6 +2,7 @@ module
 public import GlobalAudit.PivotLoop
 import all GlobalAudit.PivotLoop
 @[expose] public section
+set_option backward.do.legacy true
 
 
 namespace SPA.Global

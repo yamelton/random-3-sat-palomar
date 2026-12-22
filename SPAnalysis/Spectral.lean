@@ -30,9 +30,9 @@ theorem gram_cell {d : ℕ} {l r c : ℝ} (hlr : l < r) (hc : 0 ≤ c)
     apply intervalIntegral.integral_nonneg hlr.le
     intro t _
     nlinarith [sq_nonneg (f t-μ)]
-  rw [intervalIntegral.integral_add (f := fun t => (f t)^2-(2*μ)*f t) (g := fun _ => μ^2)
+  erw [intervalIntegral.integral_add (f := fun t => (f t)^2-(2*μ)*f t) (g := fun _ => μ^2)
     (integrable' _ ((hf.pow 2).sub (continuous_const.mul hf))) (integrable' _ continuous_const),
-    intervalIntegral.integral_sub (integrable' _ (hf.pow 2)) (integrable' _ (continuous_const.mul hf)),
+    intervalIntegral.integral_sub (f := fun t => (f t)^2) (g := fun t => (2*μ)*f t) (integrable' _ (hf.pow 2)) (integrable' _ (continuous_const.mul hf)),
     intervalIntegral.integral_const_mul,intervalIntegral.integral_const, smul_eq_mul,← hμ] at hnon
   have hh : (r-l)*μ^2 ≤ ∫ t in l..r, (f t)^2 := by linarith only [hnon]
   have cmp : (∫ t in l..r, c*(f t)^2) ≤ ∫ t in l..r, weight t*(f t)^2 := by
@@ -42,7 +42,7 @@ theorem gram_cell {d : ℕ} {l r c : ℝ} (hlr : l < r) (hc : 0 ≤ c)
   rw [intervalIntegral.integral_const_mul] at cmp
   have val : (∑ i, v i*((∫ t in l..r, polys i t)/(r-l))) = μ := by
     unfold μ f
-    rw [intervalIntegral.integral_finset_sum (fun i _ => integrable' _ (continuous_const.mul (hp i)))]
+    rw [intervalIntegral.integral_finsetSum (f := fun i t => v i * polys i t) (fun i _ => integrable' _ (continuous_const.mul (hp i)))]
     simp_rw [intervalIntegral.integral_const_mul]
     rw [Finset.sum_div]
     exact Finset.sum_congr rfl fun i _ => by ring
@@ -66,7 +66,7 @@ theorem damping_le_one (rate : ℝ≥0) (w : Law) (n : ℕ) (t : ℝ) : damping 
   apply sub_nonpos.mpr
   have h := integral_mono ((mark_int w n t).re) (integrable_const 1) (fun p => (Complex.re_le_norm _).trans (norm_mode_le_one (z := node n t)
     (show 0 ≤ (n:ℝ)/2 by positivity) (complement p)))
-  simpa only [integral_re (mark_int w n t),integral_const,probReal_univ,one_smul] using h
+  simpa only [integral_re (mark_int w n t),integral_const,probReal_univ,one_smul] using! h
 
 theorem damping_frequency (rate : ℝ≥0) (w : Law) (n : ℕ) (t : ℝ) :
     0 < damping rate w n t ∧ damping rate w n t ≤ damping rate w n 0 := by

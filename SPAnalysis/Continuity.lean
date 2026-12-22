@@ -86,7 +86,7 @@ theorem signLaw_joint_continuous : Continuous (fun z : ℝ≥0 × Law => signLaw
       (ae_of_all _ f.norm_coe_le_norm)
   have cont := ((continuousOn_tsum (fun n => (cg n).continuousOn) hs bound) z hz).continuousAt (hS.mem_nhds hz)
   change Tendsto E (𝓝 z) (𝓝 (E z))
-  simpa only [funext identity] using cont
+  simpa only [funext identity] using! cont
 
 theorem signLaw_continuous (rate : ℝ≥0) : Continuous (signLaw rate) := by
   have c : Continuous (fun x : Law => (rate,x)) := continuous_const.prodMk continuous_id

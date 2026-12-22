@@ -37,7 +37,6 @@ theorem one_sided (μ : Measure Msg) [IsProbabilityMeasure μ] (hab : a ≤ b)
     refine hasSum_le ?_ ((mix_series a μ sign_meas hf (hi a)).mul_left _)
       (mix_series b μ sign_meas hf (hi b))
     intro n
-    dsimp only
     rw [← mul_assoc,poissonPMFReal,poissonPMFReal,← mul_div_assoc,← mul_assoc,← exp_add,
       show (a:ℝ)-b+-(a:ℝ)=-(b:ℝ) by ring]
     exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right

@@ -4,6 +4,7 @@ import all GlobalAudit.Panels
 public import GlobalAudit.Scalars
 import all GlobalAudit.Scalars
 @[expose] public section
+set_option backward.do.legacy true
 
 
 namespace SPA.Global

@@ -13,7 +13,7 @@ namespace SurveyPropagation.Fourier
 
 /-- A finite combination of real insertion values. Its first nonzero moment
 is at order r+1. The higher moments vanish in the limit as t tends to zero. -/
-private def filterPoly (r : ℕ) : ℝ[X] :=
+def filterPoly (r : ℕ) : ℝ[X] :=
   ∏ j ∈ Finset.range r, (1-C ((2:ℝ)^(j+1))*X)
 
 private theorem deg (r : ℕ) : (filterPoly r).natDegree ≤ r := by
@@ -24,7 +24,7 @@ private theorem deg (r : ℕ) : (filterPoly r).natDegree ≤ r := by
         (Polynomial.natDegree_sub_le _ _).trans (max_le (by simp) (by simp))
     _ = _ := by simp
 
-private def nodePower (h : ℕ) := (1/2:ℝ)^h
+def nodePower (h : ℕ) := (1/2:ℝ)^h
 def leading (r : ℕ) : ℝ := (filterPoly r).eval (nodePower (r+1))
 
 private theorem eval_formula (r h : ℕ) :

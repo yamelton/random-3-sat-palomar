@@ -82,7 +82,7 @@ theorem first_three_mean (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x : Law) :
       (ae_of_all _ fun ab => by rw [Real.norm_eq_abs,abs_of_nonneg (root ab.1 ab.2).2.1]; exact (root ab.1 ab.2).2.2.le)
   have iswap : Integrable (fun ab : Factor × Factor => q ab.swap) μ := iq.swap
   have cmp := integral_mono (((integrable_const (μ := μ) (1:ℝ)).sub ((iv 1).div_const 2)).sub (((iv 2).add (iv 3)).div_const 4))
-    (iq.add iswap) (fun ab => by simpa only [Pi.sub_apply,Pi.add_apply,V,pow_one,q] using spread_mean_point ab.1 ab.2)
+    (iq.add iswap) (fun ab => by simpa only [Pi.sub_apply,Pi.add_apply,V,pow_one,q] using! spread_mean_point ab.1 ab.2)
   change (∫ ab, 1-V 1 ab/2-(V 2 ab+V 3 ab)/4 ∂μ) ≤ (∫ ab, q ab+q ab.swap ∂μ) at cmp
   have aone : Integrable (fun ab => 1-V 1 ab/2) μ := (integrable_const (1:ℝ)).sub ((iv 1).div_const 2)
   have atwo : Integrable (fun ab => (V 2 ab+V 3 ab)/4) μ := ((iv 2).add (iv 3)).div_const 4

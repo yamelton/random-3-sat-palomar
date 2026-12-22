@@ -86,7 +86,7 @@ theorem C_column (hp : p ∈ Icc (0:ℝ) 1) (i : ℕ) :
     HasSum (fun n => weight n * C p n i) (p*weight i) := by
   simp_rw [balance]
   rcases hp.1.eq_or_lt with he|he
-  · subst p; simp; exact hasSum_zero
+  · subst p; simp
   convert (B_column ⟨he,hp.2⟩ i).mul_left (p^2*weight i) using 1
   field_simp
 

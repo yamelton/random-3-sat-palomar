@@ -39,7 +39,7 @@ private theorem iid_dirac (n : ℕ) (r : Message) :
 theorem product_initial (n : ℕ) (hn : 0 < n) :
     (productLaw n hn initial : Measure Message) = Measure.dirac (halfProduct n hn) := by
   change Measure.map (leafProduct hn) (iid n (diracProba half) : Measure _) = _
-  rw [iid_dirac,Measure.map_dirac (measurable_leafProduct hn)]
+  rw [iid_dirac,Measure.map_dirac' (measurable_leafProduct hn)]
   congr 1
   apply Subtype.ext
   simp [leafProduct,half,halfProduct,Common.p]
@@ -54,7 +54,7 @@ theorem sign_dirac (rate : ℝ≥0) (w : Message) :
   have cond (n : ℕ) : (conditionalSign (diracProba w) n : Measure Factor) =
       Measure.dirac (factor w n) := by
     change Measure.map (@signProduct n) (iid n (diracProba w) : Measure (Fin n → Message)) = _
-    rw [iid_dirac,Measure.map_dirac (measurable_signProduct n)]
+    rw [iid_dirac,Measure.map_dirac' (measurable_signProduct n)]
     congr 1
     apply Subtype.ext
     simp [signProduct,factor]
@@ -333,7 +333,7 @@ private theorem falling_hasSum (rate : ℝ≥0) (a : ℝ) (j : ℕ) :
     apply (hasSum_nat_add_iff' 1).mp
     have z : poissonPMFReal rate 0*(a^0*falling (j+1) 0)=0 := by simp [falling]
     simp only [Finset.sum_range_one,Nat.cast_zero,z,sub_zero]
-    convert ih.mul_left ((rate:ℝ)*a) using 1
+    convert! ih.mul_left ((rate:ℝ)*a) using 1
     · funext n; exact step n
     · rw [pow_succ]; ring
 
@@ -469,7 +469,7 @@ private theorem from_derivative {f g : ℝ → ℝ} (df : ∀ x, HasDerivAt f (g
 
 private theorem dtanh (x : ℝ) : HasDerivAt Real.tanh (1-Real.tanh x^2) x := by
   have d := (Real.hasDerivAt_sinh x).div (Real.hasDerivAt_cosh x) (Real.cosh_pos x).ne'
-  convert d using 1
+  convert! d using 1
   · funext t; exact Real.tanh_eq_sinh_div_cosh t
   · rw [Real.tanh_eq_sinh_div_cosh]
     field_simp
@@ -491,7 +491,7 @@ private theorem tanh_bounds {x : ℝ} (hx : 0 ≤ x) :
     simpa using h
   have tder (z : ℝ) : HasDerivAt (fun v : ℝ => Real.tanh v-v+v^3/3)
       (z^2-Real.tanh z^2) z := by
-    convert ((dtanh z).sub (hasDerivAt_id z)).add (((hasDerivAt_id z).pow 3).div_const (3:ℝ)) using 1 <;> norm_num <;> ring
+    convert! ((dtanh z).sub (hasDerivAt_id z)).add (((hasDerivAt_id z).pow 3).div_const (3:ℝ)) using 1 <;> norm_num <;> ring
   have h := from_derivative tder (fun z hz => sub_nonneg.mpr (pow_le_pow_left₀ (pos z hz) (top z hz) 2)) hx
   simp only [Real.tanh_zero,sub_zero,zero_pow (by decide : 3 ≠ 0),zero_div,zero_add] at h
   exact ⟨pos _ hx,top _ hx,by linarith⟩
@@ -508,7 +508,7 @@ private theorem tanh_quintic {x : ℝ} (hx : 0 ≤ x) :
     Real.tanh x ≤ x-x^3/3+2*x^5/15 := by
   let f := fun z : ℝ => z-z^3/3+2*z^5/15-Real.tanh z
   have df (z : ℝ) : HasDerivAt f (Real.tanh z^2-z^2+2*z^4/3) z := by
-    convert ((((hasDerivAt_id z).sub (((hasDerivAt_id z).pow 3).div_const (3:ℝ))).add
+    convert! ((((hasDerivAt_id z).sub (((hasDerivAt_id z).pow 3).div_const (3:ℝ))).add
       ((((hasDerivAt_id z).pow 5).const_mul (2:ℝ)).div_const (15:ℝ))).sub (dtanh z)) using 1 <;> norm_num <;> ring
   have h := from_derivative df (fun z hz => by linarith [tanh_sq_lower hz]) hx
   simpa [f] using h
@@ -522,14 +522,14 @@ theorem log_cosh_bounds (x : ℝ) :
       Real.log (Real.cosh t)-t^2/2+t^4/12 ≤ t^6/45 := by
     let f := fun z : ℝ => Real.log (Real.cosh z)-z^2/2+z^4/12
     have df (z : ℝ) : HasDerivAt f (Real.tanh z-z+z^3/3) z := by
-      convert (((dlogcosh z).sub (((hasDerivAt_id z).pow 2).div_const (2:ℝ))).add
+      convert! (((dlogcosh z).sub (((hasDerivAt_id z).pow 2).div_const (2:ℝ))).add
         (((hasDerivAt_id z).pow 4).div_const (12:ℝ))) using 1 <;> norm_num <;> ring
     have f0 : f 0 = 0 := by norm_num [f]
     have lo := from_derivative df (fun z hz => by linarith [(tanh_bounds hz).2.2]) ht
     rw [f0] at lo
     have dtop (z : ℝ) : HasDerivAt (fun u : ℝ => u^6/45-f u)
         (z-z^3/3+2*z^5/15-Real.tanh z) z := by
-      convert ((((hasDerivAt_id z).pow 6).div_const (45:ℝ)).sub (df z)) using 1 <;> norm_num <;> ring
+      convert! ((((hasDerivAt_id z).pow 6).div_const (45:ℝ)).sub (df z)) using 1 <;> norm_num <;> ring
     have hi := from_derivative dtop (fun z hz => sub_nonneg.mpr (tanh_quintic hz)) ht
     norm_num [f0] at hi
     exact ⟨lo,hi⟩
@@ -540,7 +540,7 @@ theorem log_cosh_bounds (x : ℝ) :
 
 private theorem dsech (x : ℝ) : HasDerivAt (fun z => (Real.cosh z)⁻¹)
     (-(Real.cosh x)⁻¹*Real.tanh x) x := by
-  convert (Real.hasDerivAt_cosh x).inv (Real.cosh_pos x).ne' using 1
+  convert! (Real.hasDerivAt_cosh x).inv (Real.cosh_pos x).ne' using 1
   rw [Real.tanh_eq_sinh_div_cosh]
   field_simp
 
@@ -551,7 +551,7 @@ theorem sech_bounds (x : ℝ) :
   let f := fun z : ℝ => (Real.cosh z)⁻¹-1+z^2/2
   let derivF := fun z : ℝ => z-(Real.cosh z)⁻¹*Real.tanh z
   have df (z : ℝ) : HasDerivAt f (derivF z) z := by
-    convert ((dsech z).sub_const 1).add (((hasDerivAt_id z).pow 2).div_const (2:ℝ)) using 1 <;>
+    convert! ((dsech z).sub_const 1).add (((hasDerivAt_id z).pow 2).div_const (2:ℝ)) using 1 <;>
       dsimp [f, derivF] <;> ring
   have f0 : f 0 = 0 := by norm_num [f]
   have sinv (z : ℝ) : (Real.cosh z)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (Real.one_le_cosh z)
@@ -564,7 +564,7 @@ theorem sech_bounds (x : ℝ) :
     linarith [mul_le_mul_of_nonneg_right (sinv v) tpos]
   have top (z : ℝ) (hz : 0 ≤ z) : f z ≤ 2*z^4 := by
     have dt (v : ℝ) : HasDerivAt (fun y => 2*y^4-f y) (8*v^3-derivF v) v := by
-      convert ((((hasDerivAt_id v).pow 4).const_mul (2:ℝ)).sub (df v)) using 1 <;> norm_num <;> ring
+      convert! ((((hasDerivAt_id v).pow 4).const_mul (2:ℝ)).sub (df v)) using 1 <;> norm_num <;> ring
     have h := from_derivative dt (fun v hv => by
       obtain ⟨tpos,tup,tdn⟩ := tanh_bounds hv
       have bound := low v hv
@@ -635,11 +635,11 @@ theorem log_remainder {w : ℝ} (hw : 0 ≤ w) (hu : w < 1) (j : ℕ) :
     rw [show n+j+1=(j+1)+n by omega,pow_add,Nat.cast_add]
     have low := div_le_div_of_nonneg_left (mul_nonneg (pow_nonneg hw (j+1)) (pow_nonneg hw n))
       (by positivity : 0<(j:ℝ)+1) (show (j:ℝ)+1 ≤ n+j+1 by linarith [Nat.cast_nonneg (α:=ℝ) n])
-    convert low using 1 <;> ring
+    convert! low using 1 <;> ring
   have geo := (hasSum_geometric_of_lt_one hw hu).mul_left (w^(j+1)/((j:ℝ)+1))
   refine ⟨tail.nonneg (fun n => by positivity),?_⟩
   have le := hasSum_le term tail geo
-  convert le using 1
+  convert! le using 1
   simp [div_eq_mul_inv,mul_comm,mul_left_comm,mul_assoc]
 
 /-- Error estimate for the nonlinear part of the point-mass site score.
@@ -679,7 +679,7 @@ theorem point_correction_error (x y : ℝ) (hy : 0 ≤ y) (yu : y ≤ 1) :
   constructor <;> nlinarith only [tail,tail',h.1,upper,lower,sqgap,sqtop,mul_nonneg hy (pow_nonneg (sq_nonneg x) 2),pow_nonneg hy 3,
       mul_nonneg (sq_nonneg y) (sq_nonneg x)]
 
-private def expectation (rate : ℝ≥0) (f : ℕ × ℕ → ℝ) : ℝ :=
+def expectation (rate : ℝ≥0) (f : ℕ × ℕ → ℝ) : ℝ :=
   ∫ d, f d ∂(poissonMeasure rate).prod (poissonMeasure rate)
 
 /-- Explicit site contribution of log cosh with a sixth-moment allowance. -/
@@ -701,13 +701,13 @@ theorem log_cosh_expectation_bounds (rate : ℝ≥0) (h : ℝ) :
     have e := expected_imbalance_power rate h 0 4
     simp only [neg_zero,zero_mul,Real.exp_zero,one_mul,weightedMoment_4 rate (show (0:ℝ) ≤ 1 by norm_num),
       mul_one,sub_self,mul_zero,Real.exp_zero,one_mul] at e
-    convert e using 1
+    convert! e using 1
     dsimp [b,v]; ring
   have e6 : (∫ d, (x d)^6 ∂μ) = b*h^4+15*b^2*h^2+15*b^3 := by
     have e := expected_imbalance_power rate h 0 6
     simp only [neg_zero,zero_mul,Real.exp_zero,one_mul,weightedMoment_6 rate (show (0:ℝ) ≤ 1 by norm_num),
       mul_one,sub_self,mul_zero,Real.exp_zero,one_mul] at e
-    convert e using 1
+    convert! e using 1
     dsimp [b,v]; ring
   have hi : Integrable f μ := by
     have hb := (imbalance_integrable rate h 1).norm

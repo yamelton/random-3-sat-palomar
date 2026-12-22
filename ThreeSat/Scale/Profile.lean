@@ -71,7 +71,7 @@ theorem part_grow (i j : ι) (h : Vec ι → ℝ) (x : Vec ι) :
 def coin (p : ℝ) : Law Bool :=
   if hp : p ∈ Set.Icc (0:ℝ) 1 then
     Law.weighted univ (fun b => if b then p else 1-p)
-      (by intro b; dsimp; split; exact hp.1; exact sub_nonneg.mpr hp.2)
+      (by intro b; split; exact hp.1; exact sub_nonneg.mpr hp.2)
       (by simp)
   else Law.pure false
 

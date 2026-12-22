@@ -133,7 +133,7 @@ theorem momentGap_sum_pos {k : ℕ} (hk : 2 ≤ k) {y x : Law}
 def jointFactor (a c : Factor) : Factor :=
   ⟨a.1*c.1,mul_pos a.2.1 c.2.1,mul_le_one₀ a.2.2 c.2.1.le c.2.2⟩
 
-private def crossMass (x y : Factor × Factor) : ℝ :=
+def crossMass (x y : Factor × Factor) : ℝ :=
   (root x.1 x.2 : ℝ)*(root y.2 y.1 : ℝ) + (root x.2 x.1 : ℝ)*(root y.1 y.2 : ℝ)
 
 theorem split_normalizer (a b c d : Factor) :
@@ -146,10 +146,10 @@ theorem split_normalizer (a b c d : Factor) :
   simp [normalizer,jointFactor]
   ring
 
-private theorem cross_nonneg (x y : Factor × Factor) : 0 ≤ crossMass x y :=
+theorem cross_nonneg (x y : Factor × Factor) : 0 ≤ crossMass x y :=
   add_nonneg (mul_nonneg (root _ _).2.1 (root _ _).2.1) (mul_nonneg (root _ _).2.1 (root _ _).2.1)
 
-private theorem cross_complement (x y : Factor × Factor) :
+theorem cross_complement (x y : Factor × Factor) :
     1 - crossMass x y = normalizer (jointFactor x.1 y.1) (jointFactor x.2 y.2) /
       (normalizer x.1 x.2 * normalizer y.1 y.2) := by
   rw [eq_div_iff (mul_pos (normalizer_pos _ _) (normalizer_pos _ _)).ne', mul_comm,
@@ -267,7 +267,6 @@ theorem split_moment (μ ν : ProbabilityMeasure Factor) (n : ℕ) :
     (integrable_rootMonomial ν (n-i) i)).const_mul (n.choose i:ℝ))]
   apply Finset.sum_congr rfl
   intro i _
-  dsimp only [f]
   rw [integral_const_mul,integral_prod_mul]
   change _ * (rootMixedMoment μ i _ * rootMixedMoment ν (n-i) i) = _
   rw [symmetric_root_moment ν (n-i) i]
@@ -285,7 +284,7 @@ def joinedSite (μ ν : ProbabilityMeasure Factor) : ℝ :=
     siteCost (jointFactor z.1.1 z.2.1) (jointFactor z.1.2 z.2.2)
     ∂((μ : Measure Factor).prod μ).prod ((ν : Measure Factor).prod ν)
 
-private def halfCost (μ : ProbabilityMeasure Factor) : ℝ :=
+def halfCost (μ : ProbabilityMeasure Factor) : ℝ :=
   ∫ z : Factor × Factor, siteCost z.1 z.2 ∂(μ : Measure Factor).prod μ
 
 private theorem integrable_halfCost (μ : ProbabilityMeasure Factor) (hi : Integrable (fun a : Factor => (a:ℝ)⁻¹) (μ : Measure _)) :
@@ -790,13 +789,13 @@ theorem mixedWarnings_integral (u v : Law) (s : Icc (0:ℝ) 1) (g : Message → 
     (∫ a, g a ∂(mixedWarnings u v s : Measure Message)) =
       (1-(s:ℝ))*(∫ a,g a ∂(u : Measure Message))+(s:ℝ)*(∫ a,g a ∂(v : Measure Message)) := by
   unfold mixedWarnings
-  rw [ProbabilityMeasure.coe_mk,integral_add_measure (hu.smul_measure (by simp)) (hv.smul_measure (by simp)),
+  rw [ProbabilityMeasure.coe_mk,integral_add_measure (hu.smul_measure (by exact ENNReal.coe_ne_top)) (hv.smul_measure (by exact ENNReal.coe_ne_top)),
     integral_smul_measure,integral_smul_measure]
   rfl
 
 theorem mixedWarnings_finite (u v : Law) (s : Icc (0:ℝ) 1)
     (hu : finiteInverse u) (hv : finiteInverse v) : finiteInverse (mixedWarnings u v s) :=
-  (hu.smul_measure (by simp)).add_measure (hv.smul_measure (by simp))
+  (hu.smul_measure (by exact ENNReal.coe_ne_top)).add_measure (hv.smul_measure (by exact ENNReal.coe_ne_top))
 
 theorem mixedWarnings_power (u v : Law) (s : Icc (0:ℝ) 1) (j : ℕ) :
     warningPower (mixedWarnings u v s) j =
@@ -809,10 +808,14 @@ theorem mixedWarnings_power (u v : Law) (s : Icc (0:ℝ) 1) (j : ℕ) :
 theorem mixedWarnings_zero (u v : Law) : mixedWarnings u v ⟨0,by constructor <;> norm_num⟩ = u := by
   apply ProbabilityMeasure.toMeasure_injective
   simp [mixedWarnings]
+  change ((1:ℝ≥0):ℝ≥0∞) • (u : Measure Message) + ((0:ℝ≥0):ℝ≥0∞) • (v : Measure Message) = _
+  simp
 
 theorem mixedWarnings_one (u v : Law) : mixedWarnings u v ⟨1,by constructor <;> norm_num⟩ = v := by
   apply ProbabilityMeasure.toMeasure_injective
   simp [mixedWarnings]
+  change ((0:ℝ≥0):ℝ≥0∞) • (u : Measure Message) + ((1:ℝ≥0):ℝ≥0∞) • (v : Measure Message) = _
+  simp
 
 theorem mixture_midpoint (r : ℝ≥0) (u v : Law) (hu : finiteInverse u) (hv : finiteInverse v)
     (s t : Icc (0:ℝ) 1) :
@@ -871,7 +874,7 @@ theorem polyMoment_deriv (r : ℝ≥0) (u v : Law) (n : ℕ) (s : Icc (0:ℝ) 1)
     have d : HasDerivAt (H j) ((r:ℝ)*(B j-A j)) (s:ℝ) := by
       have h := (((((hasDerivAt_const (s:ℝ) (1:ℝ)).sub (hasDerivAt_id (s:ℝ))).mul_const (A j)).add
         ((hasDerivAt_id (s:ℝ)).mul_const (B j))).sub_const 1).const_mul (r:ℝ)
-      convert h using 1
+      convert! h using 1
       ring
     exact d.exp.const_mul _
   have full := HasDerivAt.fun_sum (u := Finset.range (n+1)) (fun j _ => term j)
@@ -905,7 +908,7 @@ theorem polyMoment_slope_bound (r : ℝ≥0) (u v : Law) (n : ℕ) (s : Icc (0:�
     constructor <;> linarith only [moment_nonneg (markComplement r (mixedWarnings u v z) v) n,
       moment_nonneg (markComplement r (mixedWarnings u v z) u) n,
       unit_moment (markComplement r (mixedWarnings u v z) v) n,unit_moment (markComplement r (mixedWarnings u v z) u) n]
-  simpa only [sub_zero] using
+  simpa only [sub_zero, Real.norm_eq_abs, f] using
     norm_image_sub_le_of_norm_deriv_le_segment' (fun t ht => (limit t ht).hasDerivWithinAt) bound s s.2
 
 
@@ -983,7 +986,7 @@ theorem warning_site_tangent (r : ℝ≥0) (u v : Law) (hu : finiteInverse u) (h
       exact div_le_div_of_nonneg_right (div_le_div_of_nonneg_right (by nlinarith only [sq_nonneg (B j p-b j)]) (hd j).le) (epos n).le
     have le := ss.tsum_le_tsum cmp value.summable
     rw [value.tsum_eq] at le
-    exact le.trans ((div_le_iff₀ (epos n)).mpr (by simpa only [mul_comm] using dyadic_chord r u v hu hv n))
+    exact le.trans ((div_le_iff₀ (epos n)).mpr (by simpa only [mul_comm] using! dyadic_chord r u v hu hv n))
   have threshold := le_of_tendsto limit (Filter.Eventually.of_forall bound_site)
   have M := ((mixed_log_series (complementLaw r u) (markComplement r u v) ci).sub
     (mixed_log_series (complementLaw r u) (markComplement r u u) ci)).mul_left (2*(r:ℝ))

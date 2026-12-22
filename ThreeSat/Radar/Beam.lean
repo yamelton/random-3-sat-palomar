@@ -50,7 +50,9 @@ theorem size_bound (h : ready n A = true) : A.size ≤ 12000 := by
 theorem fits_ok (h : fits n p = true) :
     p.key.1 ≤ 40 ∧ |1+2*p.key.2| ≤ 364 ∧ eta p ∈ Ioc (0:ℝ) 5 ∧
     (stats p.re n).1 ≤ 16*S ∧ (stats p.im n).1 ≤ 16*S := by
-  simp only [fits,decide_eq_true_eq,mag,← abs_eq_max_neg] at h
+  unfold fits at h
+  have h := of_decide_eq_true h
+  simp only [mag,← abs_eq_max_neg] at h
   obtain ⟨hj,hk,hv,hu,hr,hi⟩ := h
   exact ⟨hj,hk,⟨div_pos (by exact_mod_cast hv) W_pos,
     (div_le_iff₀ W_pos).mpr (by exact_mod_cast hu)⟩,hr,hi⟩

@@ -63,7 +63,7 @@ private theorem int1 (y : ℝ) : Integrable (kernel1 y) :=
 private theorem nz_ae : ∀ᵐ t : ℝ, t ≠ 0 := by simp [ae_iff]
 
 private theorem deriv0 (y : ℝ) : HasDerivAt (fun z => ∫ t, kernel0 z t) (∫ t, kernel1 y t) y := by
-  apply (hasDerivAt_integral_of_dominated_loc_of_deriv_le (ε := 1) (by norm_num)
+  apply (hasDerivAt_integral_of_dominated_loc_of_deriv_le (Metric.ball_mem_nhds y (by norm_num : (0:ℝ) < 1))
     (Eventually.of_forall (fun z => (ker0_meas z).aestronglyMeasurable)) (int0 y) (ker1_meas y).aestronglyMeasurable ?_
     (w_integ.mul_const (|y|+1)) ?_).2
   · apply ae_of_all; intro t z hz
@@ -73,12 +73,12 @@ private theorem deriv0 (y : ℝ) : HasDerivAt (fun z => ∫ t, kernel0 z t) (∫
   · filter_upwards [nz_ae] with t ht
     intro z _
     have df := (((((hasDerivAt_id z).const_mul t).cos.sub_const 1).div_const (t^2)).const_mul (2*density 2 t))
-    convert df using 1
+    convert! df using 1
     dsimp [kernel1]
     field_simp [ht]
 
 private theorem deriv1 (y : ℝ) : HasDerivAt (fun z => ∫ t, kernel1 z t) (∫ t, kernel2 y t) y := by
-  apply (hasDerivAt_integral_of_dominated_loc_of_deriv_le (ε := 1) (by norm_num)
+  apply (hasDerivAt_integral_of_dominated_loc_of_deriv_le (Metric.ball_mem_nhds y (by norm_num : (0:ℝ) < 1))
     (Eventually.of_forall (fun z => (ker1_meas z).aestronglyMeasurable)) (int1 y) (ker2_meas y).aestronglyMeasurable ?_
     w_integ ?_).2
   · apply ae_of_all; intro t z _
@@ -88,7 +88,7 @@ private theorem deriv1 (y : ℝ) : HasDerivAt (fun z => ∫ t, kernel1 z t) (∫
   · filter_upwards [nz_ae] with t ht
     intro z _
     have df := (((((hasDerivAt_id z).const_mul t).sin.neg).div_const t).const_mul (2*density 2 t))
-    convert df using 1
+    convert! df using 1
     dsimp [kernel2]
     field_simp [ht]
 
@@ -137,7 +137,7 @@ theorem zero_density_reconstruction (y : ℝ) :
       ((Real.cosh (u/2))⁻¹^2/2) u := by
     have id2 := (hasDerivAt_id u).div_const 2
     have a := (id2.sinh).div (id2.cosh) (Real.cosh_pos _).ne'
-    convert a using 1
+    convert! a using 1
     · funext z; exact Real.tanh_eq_sinh_div_cosh _
     · simp only [id_eq]
       field_simp
@@ -145,7 +145,7 @@ theorem zero_density_reconstruction (y : ℝ) :
   have lder (u : ℝ) : HasDerivAt (fun z : ℝ => Real.log (Real.cosh (z/2)))
       (Real.tanh (u/2)/2) u := by
     have a := (((hasDerivAt_id u).div_const 2).cosh).log (Real.cosh_pos _).ne'
-    convert a using 1
+    convert! a using 1
     rw [Real.tanh_eq_sinh_div_cosh]; dsimp; ring
   have first (u : ℝ) : (∫ t, kernel1 u t)+2*Real.tanh (u/2)=0 := by
     have d (z : ℝ) := (deriv1 z).add ((tder z).const_mul 2)

@@ -7,7 +7,7 @@ import all SPAnalysis.Common
 noncomputable section
 namespace SurveyPropagation.Response
 
-private def coefficient (k : ℕ) : ℝ :=
+def coefficient (k : ℕ) : ℝ :=
   4*Common.p k*(1/2:ℝ)^(k-2)+12*(13/50:ℝ)^(k-2)+4*(13/100:ℝ)^(k-6)
 def largeCost (k : ℕ) : ℝ := (k:ℝ)^2*(2:ℝ)^k/2*coefficient k
 

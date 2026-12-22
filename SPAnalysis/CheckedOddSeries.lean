@@ -18,7 +18,7 @@ theorem nat_range_invariant {S : Type} (P : ℕ → S → Prop) (step : ℕ → 
     (next : ∀ i s, P i s → P (i+1) (step i s)) (b n : ℕ) (init : S) (start : P b init) :
     P (b+n) (forIn (m:=Id) (List.range' b n 1) init (fun i s => .yield (step i s))) := by
   induction n generalizing b init with
-  | zero => simpa using start
+  | zero => simpa using! start
   | succ n ih =>
     rw [List.range'_succ,List.forIn_cons]
     exact (show b+(n+1)=(b+1)+n by omega) ▸ ih (b+1) (step b init) (next b init start)
@@ -28,7 +28,7 @@ theorem contains_widen {w : I} {s t : ℝ} (h : w.Contains s) (n : ℕ)
   have ⟨a,b⟩ := abs_le.mp err
   have ⟨c,d⟩ := h
   simp only [widenUnits,valid_of_contains h,if_true,Contains,lower,upper,Int.cast_sub,Int.cast_add,Int.cast_natCast]
-  change (w.lo:ℝ)/(unit:ℝ)≤s at c
+  change (w.lo:ℝ)/(unit:ℝ) ≤ s at c
   change s≤(w.hi:ℝ)/(unit:ℝ) at d
   constructor
   · rw [sub_div]; linarith

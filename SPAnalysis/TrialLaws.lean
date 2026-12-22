@@ -16,11 +16,11 @@ def Valid (r : SPA.Trial) : Prop :=
   0 < r.xden ∧ 0 < r.wden ∧ (r.atoms.map Prod.snd).sum = r.wden ∧
     ∀ a ∈ r.atoms, a.1 < r.xden
 
-private def site (s d : ℕ) : Message :=
+def site (s d : ℕ) : Message :=
   if h : s < d then ⟨s/d,by positivity,(div_lt_one (by exact_mod_cast (show 0 < d by omega))).mpr
     (by exact_mod_cast h)⟩ else ⟨0,by norm_num⟩
 
-private def rawMeasure (sd : ℕ) : List (ℕ × ℕ) → Measure Message
+def rawMeasure (sd : ℕ) : List (ℕ × ℕ) → Measure Message
   | [] => 0
   | (s,w) :: rest => (w : ℝ≥0∞) • Measure.dirac (site s sd) + rawMeasure sd rest
 

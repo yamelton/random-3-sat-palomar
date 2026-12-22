@@ -25,7 +25,8 @@ def approx : Grid :=
 
 theorem rounded_le (i : Fin (k+1)) :
     (approx ν k d).weight i ≤ (grid (ν : Measure Message) k).law.weight i := by
-  rw [Grid.weight,div_le_iff₀ (by dsimp [approx]; positivity)]
+  unfold Grid.weight
+  rw [div_le_iff₀ (by dsimp [approx]; positivity)]
   exact Nat.floor_le (mul_nonneg ((grid (ν : Measure Message) k).law.nonneg i) (by positivity))
 
 theorem approx_valid : (approx ν k d).valid := by

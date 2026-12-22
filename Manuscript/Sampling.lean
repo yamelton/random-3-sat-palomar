@@ -84,7 +84,7 @@ theorem transfer_sets (hc : Density m c)
     · exact Eventually.of_forall fun n => uniformProbability_mono
         (q := fun f : Fin (m n) → ProperClause n 3 => Satisfiable f) (fun _ a => a.1)
   have ht : Tendsto (fun n => distinctSATProbability n (m n)) atTop (𝓝 L) := by
-    simpa only [div_one,distinctSATProbability] using hi.div hd one_ne_zero
+    simpa only [div_one,distinctSATProbability] using! hi.div hd one_ne_zero
   apply ht.congr'
   filter_upwards [eventually_ge_atTop 3] with n hn
   rw [set_probability_eq,set_eq_distinct hn]

@@ -101,7 +101,7 @@ theorem optimize (hd : 0 < d) (hr : 0 < r) (hw : Regular w)
     exact div_le_div_of_nonneg_right (ht n).1 (den_pos n).le
   have hsm' := regular_best_series hd hr hw
   rw [attained hd hr hw S]
-  refine ⟨add_le_add_left (hsm'.tsum_le_tsum he hsm) S, ?_, ?_⟩
+  refine ⟨add_le_add_right (hsm'.tsum_le_tsum he hsm) S, ?_, ?_⟩
   · intro h
     funext n
     apply Classical.byContradiction

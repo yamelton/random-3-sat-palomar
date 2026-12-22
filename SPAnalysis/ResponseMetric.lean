@@ -45,7 +45,7 @@ theorem weight_summable : Summable weight := by
   gcongr
 
 private theorem unit (x : Law) (h : ℕ) : moment x h ≤ 1 := by
-  simpa only [moment,integral_const,measureReal_univ_eq_one,one_smul] using
+  simpa only [moment,integral_const,probReal_univ,one_smul] using
     integral_mono (integrable_monomial x h) (integrable_const (μ := (x : Measure Message)) (1:ℝ))
       (fun p => pow_le_one₀ p.2.1 p.2.2.le)
 

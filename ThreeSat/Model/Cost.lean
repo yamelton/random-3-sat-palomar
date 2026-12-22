@@ -103,7 +103,7 @@ theorem ChargeBound.cheap (H : T.ChargeBound I D) (hp : T.SmallPins I) : T.Cheap
     exact Eventually.of_forall fun n => by rw [Real.norm_eq_abs]; exact (hi n i).le
   · intro δ hδ
     filter_upwards [hd.eventually (gt_mem_nhds hδ)] with n hn
-    exact (hc n).trans (add_le_add_left hn.le _)
+    exact (hc n).trans (add_le_add_right hn.le _)
 
 
 end Template

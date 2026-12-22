@@ -62,7 +62,7 @@ theorem lower (hf : Tested D f a e) (hp : ∀ i, 0 ≤ sample D f i) (S : Finset
   rw [sum_product]
   have hw (j : ℕ) (X : Finset ℤ) := (h j).partial_le (fun i => hp (j,i)) X
   apply (sum_le_sum (s:=I) fun j _ => hw j J).trans
-  apply le_trans _ (add_le_add_left hu a)
+  apply le_trans _ (add_le_add_right hu a)
   exact sum_le_hasSum I (fun j _ => by simpa using hw j ∅) (hs.add he)
 
 theorem upper (hf : Tested D f a e) (hg : Tested D g b v)

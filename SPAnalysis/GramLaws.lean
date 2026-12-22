@@ -71,7 +71,7 @@ theorem gram_average (ρ : ℝ≥0) (w : Law) (p y : Message) :
   have cmp (n : ℕ) : (∫ z, ‖∫ t : ℝ, F n z t‖ ∂μ) ≤ ∫ t, ground p y n t := by
     have pt (z : Pair) : ‖∫ t : ℝ, F n z t‖ ≤ ∫ t, ground p y n t :=
       norm_integral_le_of_norm_le (ground_integrable p y n) (ae_of_all _ (bound n z))
-    simpa only [integral_const,measureReal_univ_eq_one,one_smul] using
+    simpa only [integral_const,probReal_univ,one_smul] using
       integral_mono (inn n).norm (integrable_const (μ := μ) _) pt
   have sumG : Summable (fun n => ∫ t, ground p y n t) := (at_origin_series p y).summable
   have sn := Summable.of_nonneg_of_le (fun n => integral_nonneg fun z => norm_nonneg (∫ t : ℝ, F n z t)) cmp sumG

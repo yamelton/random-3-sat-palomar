@@ -66,7 +66,7 @@ private theorem response_series (ρ : ℝ≥0) (w : Law) (p : Message) :
   have sn : Summable (fun j => ∫ z, ‖F j z‖ ∂μ) := by
     apply Summable.of_nonneg_of_le (fun _ => integral_nonneg fun _ => norm_nonneg _) _ (sg.mul_left 2)
     intro j
-    simpa only [integral_const,measureReal_univ_eq_one,one_smul] using
+    simpa only [integral_const,probReal_univ,one_smul] using
       integral_mono (fi j).norm (integrable_const (μ := μ) _) (cap j)
   have hs := (hasSum_integral_of_summable_integral_norm fi sn).mul_left 2
   have val (z : Pair) : (∑' j, F j z)=siteChange p z := (single_series p z).tsum_eq

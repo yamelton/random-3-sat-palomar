@@ -73,7 +73,7 @@ theorem unbiased (a : T.L.A) :
   have hx := S.B.tv_map ((W.weights b).prod (T.L.rows h.range a)) Prod.fst
   rw [Law.prod_fst,hb] at hx
   have hp := ((S.P.bias S.g).tv_triangle (W.weights b) (W.cut b)).trans
-    (add_le_add_right hx _)
+    (add_le_add_left hx _)
   have hs : T.sample W b = (W.cut b).joint (T.hidden (T.pins b)) := rfl
   change ‖(T.sample W b).tv S.law‖ ≤ _
   rw [Real.norm_eq_abs,abs_of_nonneg (Law.tv_range _ _).1,Law.tv_comm,
@@ -88,7 +88,7 @@ theorem removed (a : T.L.A) :
   refine squeeze_zero_norm' ?_ he
   filter_upwards [h.vertex_correct T.pins a] with b hb
   rw [Real.norm_eq_abs,abs_of_nonneg (Law.tv_range _ _).1,← hb.transport]
-  exact (Law.tv_triangle _ _ _).trans (add_le_add_right
+  exact (Law.tv_triangle _ _ _).trans (add_le_add_left
     (Law.tv_map _ _ (T.removeAt a)) _)
 
 theorem reading_error (a : T.L.A) :

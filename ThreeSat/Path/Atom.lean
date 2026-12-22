@@ -1,4 +1,5 @@
 module
+public import OAI.Probability.DilutedSpin.PoissonCompat
 public import ThreeSat.Path.Radial
 import all ThreeSat.Path.Radial
 @[expose] public section

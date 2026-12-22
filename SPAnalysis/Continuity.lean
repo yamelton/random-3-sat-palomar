@@ -1,4 +1,5 @@
 module
+public import OAI.Probability.DilutedSpin.PoissonCompat
 public import SPAnalysis.Fields
 import all SPAnalysis.Fields
 public import SPAnalysis.Metric
@@ -80,7 +81,7 @@ theorem signLaw_joint_continuous : Continuous (fun z : ℝ≥0 × Law => signLaw
       exact pow_le_pow_left₀ v.1.coe_nonneg (le_of_lt hv) _
     apply mul_le_mul pm _ (norm_nonneg _) (div_nonneg (pow_nonneg (v.1.coe_nonneg.trans (le_of_lt hv)) _) (by positivity))
     apply (norm_integral_le_integral_norm _).trans
-    simpa only [integral_const,measureReal_univ_eq_one,one_smul] using integral_mono_of_nonneg
+    simpa only [integral_const,probReal_univ,one_smul] using integral_mono_of_nonneg
       (ae_of_all _ (fun a : Factor => norm_nonneg (f a))) (integrable_const (μ := (conditionalSign v.2 n : Measure Factor)) ‖f‖)
       (ae_of_all _ f.norm_coe_le_norm)
   have cont := ((continuousOn_tsum (fun n => (cg n).continuousOn) hs bound) z hz).continuousAt (hS.mem_nhds hz)

@@ -1,7 +1,7 @@
 module
 public import Stationarity.Row
 import all Stationarity.Row
-public import Mathlib.Probability.Distributions.Poisson
+public import Mathlib.Probability.Distributions.Poisson.Basic
 @[expose] public section
 
 

@@ -68,20 +68,20 @@ theorem lift_response_bound (ρ : ℝ≥0) (u v : Law) (r : ℕ) (a b Z : ℝ) (
       exact ae_of_all _ fun z => by rw [Real.norm_eq_abs,abs_of_nonneg z.1.2.1.le]; exact z.1.2.2
     have val : (∫ z : Pair, (z.1:ℝ) ∂μ)=Real.exp (-(ρ:ℝ)*moment w 1) := by
       change (∫ z : Pair, (z.1:ℝ) ∂(signLaw ρ w : Measure Factor).prod (signLaw ρ w : Measure Factor))=_
-      rw [integral_fun_fst (fun z : Factor => (z:ℝ)),measureReal_univ_eq_one,one_smul,sign_mean]
+      rw [integral_fun_fst (fun z : Factor => (z:ℝ)),probReal_univ,one_smul,sign_mean]
     rw [gap_integral,←Real.norm_eq_abs]
     have bd := norm_integral_le_of_norm_le (f := fun z : Pair => (∫ p, rhs r z p ∂(v : Measure Message))-(∫ p, rhs r z p ∂(u : Measure Message)))
       ((int.const_mul a).add (integrable_const (μ := μ) b)) (ae_of_all _ fun z => by simpa only [Real.norm_eq_abs] using fixedField z)
     refine bd.trans_eq ?_
     change (∫ z, a*(z.1:ℝ)+b ∂μ)=_
-    rw [integral_add (int.const_mul a) (integrable_const _),integral_const_mul,integral_const,measureReal_univ_eq_one,one_smul,val]
+    rw [integral_add (int.const_mul a) (integrable_const _),integral_const_mul,integral_const,probReal_univ,one_smul,val]
   rw [variation,←Real.norm_eq_abs]
   have bound := norm_setIntegral_le_of_norm_le_const (μ := (volume : Measure ℝ)) (s := Ioc (0:ℝ) 1)
     (f := fun s => (ρ:ℝ)*insertionChange ρ (mixedWarnings u v (clip s)) u v (rootTest r))
     (C := (ρ:ℝ)*(a*Z+b)) measure_Ioc_lt_top (fun s _ => by
       rw [Real.norm_eq_abs,abs_mul,abs_of_nonneg (NNReal.coe_nonneg ρ)]
       apply mul_le_mul_of_nonneg_left _ (NNReal.coe_nonneg ρ)
-      exact (gain _).trans (add_le_add_right (mul_le_mul_of_nonneg_left (hz (clip s)) a0) _))
+      exact (gain _).trans (add_le_add_left (mul_le_mul_of_nonneg_left (hz (clip s)) a0) _))
   simpa using bound
 
 theorem insertion_estimate (ρ : ℝ≥0) (u v w : Law) (hu : finiteInverse u) (hv : finiteInverse v)
@@ -95,14 +95,14 @@ theorem insertion_estimate (ρ : ℝ≥0) (u v w : Law) (hu : finiteInverse u) (
     exact ae_of_all _ fun z => by rw [Real.norm_eq_abs,abs_of_nonneg z.1.2.1.le]; exact z.1.2.2
   have val : (∫ z : Pair, (z.1:ℝ) ∂μ)=Real.exp (-(ρ:ℝ)*moment w 1) := by
     change (∫ z : Pair, (z.1:ℝ) ∂(signLaw ρ w : Measure Factor).prod (signLaw ρ w : Measure Factor))=_
-    rw [integral_fun_fst (fun z : Factor => (z:ℝ)),measureReal_univ_eq_one,one_smul,sign_mean]
+    rw [integral_fun_fst (fun z : Factor => (z:ℝ)),probReal_univ,one_smul,sign_mean]
   rw [gap_integral,←Real.norm_eq_abs]
   have hb := ((int.const_mul (r:ℝ)).mul_const d).add (integrable_const (μ := μ) (2*tailGap u v))
   have bd := norm_integral_le_of_norm_le (f := fun z : Pair => (∫ p, rhs r z p ∂(v : Measure Message))-(∫ p, rhs r z p ∂(u : Measure Message))) hb (ae_of_all _ fun z => by simpa only [Real.norm_eq_abs] using fixed_field u v hu hv z r)
   refine bd.trans_eq ?_
   change (∫ z, (r:ℝ)*(z.1:ℝ)*d+2*tailGap u v ∂μ)=_
   rw [integral_add ((int.const_mul (r:ℝ)).mul_const d) (integrable_const _),integral_mul_const,
-    integral_const_mul,integral_const,measureReal_univ_eq_one,one_smul,val]
+    integral_const_mul,integral_const,probReal_univ,one_smul,val]
 
 /-- Uniform bounds on the mean factor along a mixture give true output
 moment bounds. The endpoints are the original, unmixed warning laws. -/

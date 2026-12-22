@@ -45,7 +45,7 @@ theorem averaged_integrand (ρ : ℝ≥0) (w : Law) (n : ℕ) (t : ℝ) :
   unfold modeIntegrand siteSpectrum
   rw [integral_const_mul,integral_sub (f := character n t)
     (g := fun _ : Pair => if n=0 then (1:ℝ) else 0) i (integrable_const _),
-    integral_const,measureReal_univ_eq_one,one_smul,pair_character]
+    integral_const,probReal_univ,one_smul,pair_character]
 
 theorem site_spectrum_integrable (ρ : ℝ≥0) (w : Law) (hw : finiteInverse w) (n : ℕ) :
     Integrable (siteSpectrum ρ w n) := by
@@ -89,7 +89,7 @@ theorem mean_affine (ρ : ℝ≥0) (w : Law) (hw : finiteInverse w) :
   change (∫ z : Pair, ((-Real.log (z.1:ℝ)+ -Real.log (z.2:ℝ))/2)-Real.log 2 ∂ν.prod ν)=_
   rw [integral_sub (sm.div_const 2) (integrable_const _),integral_div,integral_add ia ib,
     integral_fun_fst (fun z : Factor => -Real.log (z:ℝ)),integral_fun_snd (fun z : Factor => -Real.log (z:ℝ)),
-    integral_const,measureReal_univ_eq_one,measureReal_univ_eq_one,one_smul,one_smul]
+    integral_const,probReal_univ,probReal_univ,one_smul,one_smul]
   simp only [sign_log_mean ρ w hw]
   ring
 
@@ -119,7 +119,7 @@ theorem expected_site_series (ρ : ℝ≥0) (w : Law) (hw : finiteInverse w) :
     apply Summable.of_nonneg_of_le (fun _ => integral_nonneg fun _ => norm_nonneg _) _
       ((summable_nat_add_iff 1).mpr (hasSum_geometric_of_lt_one (by norm_num : (0:ℝ)≤1/2) (by norm_num)).summable)
     intro j
-    simpa only [integral_const,measureReal_univ_eq_one,one_smul] using
+    simpa only [integral_const,probReal_univ,one_smul] using
       integral_mono (site_int ρ w hw (j+1)).norm (integrable_const (μ := μ) _) (mode_small j)
   have sum := hasSum_integral_of_summable_integral_norm (site_int ρ w hw) sm
   have val (z : Pair) : (∑' n, siteMode n z)=siteCost z.1 z.2-affineCost z := (site_modes z).tsum_eq

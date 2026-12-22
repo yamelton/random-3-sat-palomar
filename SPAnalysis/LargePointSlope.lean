@@ -54,7 +54,7 @@ private theorem point_cost {p : ℝ} (hp : 0 ≤ p) (pu : p ≤ 1/2048) (d : Law
   have lo := integral_mono iz fin (fun r => (bounds r).1)
   have hi := integral_mono fin (iz.add (integrable_const (4*p^2))) (fun r => (bounds r).2)
   change (∫ r, f r ∂(d : Measure Message)) ≤ ∫ r, z r+4*p^2 ∂(d : Measure Message) at hi
-  rw [integral_add iz (integrable_const _),integral_const,measureReal_univ_eq_one,one_smul,avg] at hi
+  rw [integral_add iz (integrable_const _),integral_const,probReal_univ,one_smul,avg] at hi
   rw [avg] at lo
   exact ⟨lo,hi⟩
 
@@ -98,7 +98,7 @@ theorem point_density_derivative {k : ℕ} (hk : 11 ≤ k) {t : ℝ} (ht : t ∈
   have mlo := mul_le_mul_of_nonneg_left x.1 (show 0 ≤ 2*p k by positivity)
   have mhi := mul_le_mul_of_nonneg_left mu (show 0 ≤ 2*p k by positivity)
   have lo := mul_le_mul_of_nonneg_left (mlo.trans g.1) k0
-  have hi := mul_le_mul_of_nonneg_left (g.2.trans (add_le_add_right mhi _)) k0
+  have hi := mul_le_mul_of_nonneg_left (g.2.trans (add_le_add_left mhi _)) k0
   have cl := mul_le_mul_of_nonneg_left c.1 (sub_nonneg.mpr kz)
   have cu := mul_le_mul_of_nonneg_left c.2 (sub_nonneg.mpr kz)
   have kp := mul_le_mul_of_nonneg_right (kp_le hk) p0

@@ -73,7 +73,7 @@ theorem transport_limit [Fintype ι] [Fintype J] {W : Window ι}
   filter_upwards with n
   rw [Real.norm_eq_abs,abs_of_nonneg (Law.tv_range _ _).1]
   refine (transport_tv _ _ _ _).trans ((Law.tv_triangle _ ((W.weights n).prod Q) _).trans
-    (add_le_add_left ?_ _))
+    (add_le_add_right ?_ _))
   exact le_trans (Law.tv_prod _ _ _ _) (by rw [Law.tv_self,add_zero])
 
 theorem tv_observed {P Q : ℕ → Law Ω} (h : Tendsto (fun b => (P b).tv (Q b)) atTop (𝓝 0))

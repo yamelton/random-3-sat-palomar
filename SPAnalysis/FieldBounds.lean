@@ -111,7 +111,7 @@ theorem sum_root_powers_upper (n : ℕ) (a b : Factor) :
     -- Clearing the positive denominators leaves (a-b)^4 ≥ 0.
     nlinarith only [sq_nonneg (((a:ℝ)-b)^2)]
   exact (sum_root_powers_spread n a b).trans
-    (add_le_add_left (mul_le_mul_of_nonneg_left spread (sub_nonneg.mpr cmax)) _)
+    (add_le_add_right (mul_le_mul_of_nonneg_left spread (sub_nonneg.mpr cmax)) _)
 
 private def rootPower (h : ℕ) (ab : Factor × Factor) : ℝ := (root ab.1 ab.2 : ℝ)^h
 
@@ -159,7 +159,7 @@ theorem update_moment_spread (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x : Law) (n 
   have ip' : Integrable (fun ab : Factor × Factor => rootPower (n+1) ab.swap) μ := ip.swap
   rw [integral_div,integral_add (f := rootPower (n+1)) ip ip',
     integral_add (f := fun _ => c) (g := fun ab => (1/2-c)*f ab) (integrable_const c) (ir.const_mul _),
-    integral_const_mul,integral_const,measureReal_univ_eq_one,one_smul] at cmp
+    integral_const_mul,integral_const,probReal_univ,one_smul] at cmp
   dsimp only [μ] at cmp
   rw [integral_prod_swap,integral_root_power k hk α x (n+1)] at cmp
   change moment (update k hk α x) (n+1) ≤ c+(1/2-c)*(∫ ab, f ab ∂(ν : Measure Factor).prod ν)
@@ -189,7 +189,7 @@ theorem update_mean_lower (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x : Law) :
   have prod := integral_prod_mul (μ := (ν : Measure Factor)) (ν := (ν : Measure Factor)) A A
   have first := integral_fun_fst (μ := (ν : Measure Factor)) (ν := (ν : Measure Factor)) A
   have second := integral_fun_snd (μ := (ν : Measure Factor)) (ν := (ν : Measure Factor)) A
-  simp only [measureReal_univ_eq_one,one_smul] at first second
+  simp only [probReal_univ,one_smul] at first second
   change (∫ ab, 1-(A₀ ab+A₁ ab)/4-A₀ ab*A₁ ab/2 ∂μ) ≤
     ∫ ab, rootPower 1 ab + rootPower 1 ab.swap ∂μ at cmp
   have i₀ : Integrable A₀ μ := ia.comp_fst _
@@ -201,7 +201,7 @@ theorem update_mean_lower (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x : Law) :
       integral_sub (f := fun _ => (1:ℝ)) (g := fun ab => (A₀ ab+A₁ ab)/4)
         (integrable_const 1) ((i₀.add i₁).div_const 4),
       integral_div,integral_div,integral_add i₀ i₁,integral_add (f := rootPower 1) ip i₃,
-      integral_const,measureReal_univ_eq_one,one_smul] at cmp
+      integral_const,probReal_univ,one_smul] at cmp
   dsimp only [A₀,A₁,μ] at cmp
   rw [prod,first,second,integral_prod_swap,mean,integral_root_power k hk α x 1] at cmp
   dsimp only
@@ -249,7 +249,7 @@ theorem update_power_upper (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x : Law) (fin 
       (integrable_const c) (i₃.const_mul _),integral_const_mul,integral_div,
     integral_sub (f := fun ab => f ab+f ab.swap) (g := fun _ => (2:ℝ)) (ir.add i₂) (integrable_const 2),
     integral_add ir i₂] at cmp
-  simp only [integral_const,measureReal_univ_eq_one,one_smul] at cmp
+  simp only [integral_const,probReal_univ,one_smul] at cmp
   dsimp only [μ] at cmp
   rw [integral_prod_swap,integral_prod_swap,integral_root_power k hk α x (n+1)] at cmp
   change _ ≤ c+(1/2-c)*((Real.exp _ - 1)/2)

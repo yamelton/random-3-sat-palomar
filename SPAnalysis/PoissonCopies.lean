@@ -33,7 +33,7 @@ theorem central_moment_copy (k : ℕ) (hk : 2<k) (α : ℝ≥0) (x : Law) (perio
       integral_prod_swap (μ:=ν) (ν:=ν) p
     rw [integral_div,integral_sub (f:=fun ab => p ab+p ab.swap) (g:=fun _=>(1:ℝ))
       (pi'.add pr) (integrable_const _),integral_add pi' pr,swap,
-      integral_const,measureReal_univ_eq_one,one_smul]
+      integral_const,probReal_univ,one_smul]
     ring
   change |moment (update k hk α x) r - 1/2 - ∫ ab, fieldMomentCopy period r N 0 ab ∂μ| ≤ _
   rw [center,sub_sub_sub_cancel_right]

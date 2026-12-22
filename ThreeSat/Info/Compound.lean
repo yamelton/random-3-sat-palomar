@@ -1,4 +1,5 @@
 module
+public import OAI.Probability.DilutedSpin.PoissonCompat
 public import ThreeSat.Info.Product
 import all ThreeSat.Info.Product
 @[expose] public section

@@ -23,7 +23,7 @@ theorem damping_linearization {b z p c q h o u P R K E M U V : ℝ}
   have ident : Real.exp z-(p+p*q*h+u*P)=t+a+d+s := by
     dsimp only [t,a,d,s]; rw [actual,base]; ring
   have tr := exp_linear_error topB topZ radius
-  have oneR : |1+(z-b)|≤1+R := (abs_add_le 1 (z-b)).trans (by simpa using add_le_add_left radius 1)
+  have oneR : |1+(z-b)|≤1+R := (abs_add_le 1 (z-b)).trans (by simpa using add_le_add_right radius 1)
   have am : |a|≤ E*(1+R) := by
     rw [show |a|=|Real.exp b-p| * |1+(z-b)| by simp only [a,abs_mul]]
     exact mul_le_mul pt oneR (abs_nonneg _) ((abs_nonneg _).trans pt)

@@ -8,11 +8,6 @@ import all OAI.Probability.DilutedSpin.FiniteLaw
 @[expose] public section
 
 
-namespace MeasureTheory
-@[simp] theorem probReal_univ {α : Type*} [MeasurableSpace α] {μ : Measure α}
-    [IsProbabilityMeasure μ] : μ.real Set.univ = 1 := by simp [measureReal_def]
-end MeasureTheory
-
 namespace OAI
 
 section

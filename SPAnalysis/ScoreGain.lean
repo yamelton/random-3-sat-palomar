@@ -83,7 +83,7 @@ def momentGap (k : ℕ) (y x : Law) (j : ℕ) : ℝ :=
   powerGap k (moment y (j+1)) (moment x (j+1)) / (j+1:ℕ)
 
 private theorem moment_le_unit (x : Law) (h : ℕ) : moment x h ≤ 1 := by
-  simpa only [integral_const,measureReal_univ_eq_one,one_smul,moment] using
+  simpa only [integral_const,probReal_univ,one_smul,moment] using
     integral_mono (integrable_monomial x h) (integrable_const (μ := (x : Measure Message)) (1:ℝ))
       (fun r => pow_le_one₀ r.2.1 r.2.2.le)
 
@@ -200,7 +200,7 @@ private theorem cross_inverse_le (x y : Factor × Factor) :
 
 /-- Kernel on two independent pairs of sign fields in the midpoint proof. -/
 def crossLaw (μ ν : ProbabilityMeasure (Factor × Factor)) : Law :=
-  (μ.prod ν).map measurable_crossWarning.aemeasurable
+  (μ.prod ν).map (fun x => crossWarning x.1 x.2)
 
 theorem cross_inverse_finite (μ ν : ProbabilityMeasure (Factor × Factor))
     (hm : Integrable (fun x : Factor × Factor => (x.1:ℝ)⁻¹) (μ : Measure _))
@@ -330,7 +330,7 @@ private theorem split_joined (μ ν : ProbabilityMeasure Factor)
   have hμ := integral_fun_fst (μ := M) (ν := N) (fun z : Factor × Factor => siteCost z.1 z.2)
   have hν := integral_fun_snd (μ := M) (ν := N) (fun z : Factor × Factor => siteCost z.1 z.2)
   rw [hμ,hν]
-  simp only [measureReal_univ_eq_one,one_smul]
+  simp only [probReal_univ,one_smul]
   unfold crossLaw
   rw [ProbabilityMeasure.toMeasure_map,integral_map measurable_crossWarning.aemeasurable hl.aestronglyMeasurable]
   rfl
@@ -373,7 +373,7 @@ private theorem factor_moment_integrable (μ : ProbabilityMeasure Factor) (n : �
   apply (integrable_const (μ := (μ : Measure Factor)) (1:ℝ)).mono' (by fun_prop)
   exact ae_of_all _ fun a => by rw [Real.norm_eq_abs,abs_of_nonneg (pow_nonneg a.2.1.le _)]; exact pow_le_one₀ a.2.1.le a.2.2
 
-theorem factor_complement_polynomial (w : ProbabilityMeasure Factor) (n : ℕ) : moment (w.map measurable_signComplement.aemeasurable) n =
+theorem factor_complement_polynomial (w : ProbabilityMeasure Factor) (n : ℕ) : moment (w.map signComplement) n =
     ∑ j ∈ Finset.range (n+1), (((-1:ℝ)^j)*(n.choose j:ℝ))*(∫ a : Factor,(a:ℝ)^j ∂(w : Measure Factor)) := by
   unfold moment
   rw [ProbabilityMeasure.toMeasure_map,integral_map measurable_signComplement.aemeasurable (by fun_prop : AEStronglyMeasurable (fun x : Message => (x:ℝ)^n) _)]
@@ -392,12 +392,12 @@ theorem factor_complement_polynomial (w : ProbabilityMeasure Factor) (n : ℕ) :
 theorem factorLaw_ext {μ ν : ProbabilityMeasure Factor}
     (h : ∀ n : ℕ, (∫ a : Factor, (a:ℝ)^n ∂(μ : Measure Factor)) =
       ∫ a : Factor, (a:ℝ)^n ∂(ν : Measure Factor)) : μ = ν := by
-  let F := fun w : ProbabilityMeasure Factor => w.map measurable_signComplement.aemeasurable
+  let F := fun w : ProbabilityMeasure Factor => w.map signComplement
   have p := factor_complement_polynomial
   have e : F μ = F ν := law_eq_of_moments fun n => by simp only [F,p,h]
   let back (r : Message) : Factor := ⟨1-(r:ℝ),sub_pos.mpr r.2.2,sub_le_self _ r.2.1⟩
   have bm : Measurable back := by unfold back; fun_prop
-  have undo (w : ProbabilityMeasure Factor) : (F w).map bm.aemeasurable = w := by
+  have undo (w : ProbabilityMeasure Factor) : (F w).map back = w := by
     apply ProbabilityMeasure.toMeasure_injective
     simp only [F,ProbabilityMeasure.toMeasure_map,Measure.map_map bm measurable_signComplement]
     have iden : back ∘ signComplement = id := by
@@ -409,7 +409,7 @@ theorem factorLaw_ext {μ ν : ProbabilityMeasure Factor}
     Measurable (fun ab : Factor × Factor => jointFactor ab.1 ab.2) := by unfold jointFactor; fun_prop
 
 def jointSignLaw (μ ν : ProbabilityMeasure Factor) : ProbabilityMeasure Factor :=
-  (μ.prod ν).map measurable_jointFactor.aemeasurable
+  (μ.prod ν).map (fun x => jointFactor x.1 x.2)
 
 theorem factor_power (rate : ℝ≥0) (w : Law) (j : ℕ) :
     (∫ a : Factor, (a:ℝ)^j ∂(signLaw rate w : Measure Factor)) =
@@ -543,7 +543,7 @@ private theorem expectation_free (μ : ProbabilityMeasure Factor) :
   let M : Measure (Factor × Factor) := (μ : Measure Factor).prod μ
   have h₁ : Integrable (fun a => 1-rootMonomial 1 0 a) M := (integrable_const 1).sub (integrable_rootMonomial μ 1 0)
   rw [integral_sub h₁ (integrable_rootMonomial μ 0 1),
-    integral_sub (integrable_const _) (integrable_rootMonomial μ 1 0),integral_const,measureReal_univ_eq_one,one_smul]
+    integral_sub (integrable_const _) (integrable_rootMonomial μ 1 0),integral_const,probReal_univ,one_smul]
   change 1-rootMixedMoment μ 1 0-rootMixedMoment μ 0 1=_
   rw [symmetric_root_moment μ 0 1]; ring
 
@@ -573,7 +573,7 @@ theorem joint_root_mean_grows (μ ν : ProbabilityMeasure Factor)
     exact mul_pos (by simpa only [pow_one] using factor_integral_pos μ 1) (factor_integral_pos μ 2)
   have gp : 0 < ∫ a, g a ∂N := by
     rw [show (∫ a, g a ∂N) = _ from integral_prod_mul (fun a : Factor => 1-(a:ℝ)) (fun a : Factor => (a:ℝ))]
-    rw [integral_sub (integrable_const _) (pure ν),integral_const,measureReal_univ_eq_one,one_smul]
+    rw [integral_sub (integrable_const _) (pure ν),integral_const,probReal_univ,one_smul]
     exact mul_pos (sub_pos.mpr hn) (by simpa only [pow_one] using factor_integral_pos ν 1)
   have fieldMap : Measurable fieldPair :=
     (measurable_jointFactor.comp (measurable_fst.fst.prodMk measurable_snd.fst)).prodMk
@@ -591,7 +591,7 @@ theorem joint_root_mean_grows (μ ν : ProbabilityMeasure Factor)
   have upper := integral_mono (fi.mul_prod gi) (((free_integrable μ).comp_fst N).sub jointInt) (fun z => halfLoss z.1 z.2)
   change (∫ z : (Factor × Factor) × (Factor × Factor), f z.1*g z.2 ∂M.prod N) ≤
       ∫ z, freeMass z.1 - freeMass (fieldPair z) ∂M.prod N at upper
-  rw [integral_prod_mul f g, integral_sub ((free_integrable μ).comp_fst N) jointInt,integral_fun_fst,measureReal_univ_eq_one,one_smul,
+  rw [integral_prod_mul f g, integral_sub ((free_integrable μ).comp_fst N) jointInt,integral_fun_fst,probReal_univ,one_smul,
     joint_integral μ ν freeMass measurable_free,expectation_free,expectation_free] at upper
   linarith only [upper,mul_pos fp gp]
 
@@ -658,7 +658,7 @@ private theorem strict_of_midpoint {f : ℝ → ℝ} {S : Set ℝ} (cS : Convex 
     have hl := (isMaxOn_iff.mp hm) (u-e) left
     have hr := (isMaxOn_iff.mp hm) (u+e) right
     have ordered : lerp (u-e) < lerp (u+e) := by
-      apply add_lt_add_left
+      apply add_lt_add_right
       exact mul_lt_mul_of_pos_right (by linarith) (sub_pos.mpr hxy)
     have h := mid _ (mem _ left) _ (mem _ right) ordered
     rw [show (lerp (u-e)+lerp (u+e))/2=lerp u by unfold lerp; ring] at h
@@ -828,7 +828,7 @@ theorem mixture_midpoint (r : ℝ≥0) (u v : Law) (hu : finiteInverse u) (hv : 
     Measurable (fun z : Factor × Message => insert z.1 z.2) := by unfold insert; fun_prop
 
 def markComplement (r : ℝ≥0) (w v : Law) : Law :=
-  (((signLaw r w).prod v).map measurable_markInsert.aemeasurable).map measurable_signComplement.aemeasurable
+  (((signLaw r w).prod v).map (fun x => insert x.1 x.2)).map signComplement
 
 theorem markComplement_power (r : ℝ≥0) (w v : Law) (n : ℕ) :
     moment (markComplement r w v) n =
@@ -1069,7 +1069,7 @@ theorem arbitrary_mark_site_gain (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x z : La
     have h := integral_fun_fst (μ := μ.prod μ) (ν := P) (fun ab : Factor × Factor => siteCost ab.2 ab.1)
     have h' := integral_prod_swap (μ := μ) (ν := μ) (fun ab : Factor × Factor => siteCost ab.1 ab.2)
     calc _ = ∫ ab : Factor × Factor, siteCost ab.2 ab.1 ∂μ.prod μ := by
-           simpa only [measureReal_univ_eq_one,one_smul] using h
+           simpa only [probReal_univ,one_smul] using h
          _ = _ := h'
   have mapped : (update k hk α x : Measure Message) = Measure.map rootSwap (μ.prod μ) := by
     change Measure.map (fun ab : Factor × Factor => root ab.1 ab.2) (μ.prod μ) = _

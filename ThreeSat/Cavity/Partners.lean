@@ -50,7 +50,7 @@ theorem product_score (h : Partners M U K L ψ B δ) (hB : 1 ≤ B)
       τ + modulus B τ * (δ + 2*B*U.E (fun i => (M.map (L i)).tv (D i))) := by
   have hr (i : I) (_ : 0 < U.atom i) : (D i).E ψ ∈ Set.Icc (0:ℝ) B :=
     ⟨(D i).E_nonneg fun s => (h.range s).1,(D i).E_le fun s _ => (h.range s).2⟩
-  refine (h.cap.error hB ht hu hr).trans (add_le_add_left
+  refine (h.cap.error hB ht hu hr).trans (add_le_add_right
     (mul_le_mul_of_nonneg_left ?_ (mod_nn hB ht hu)) _)
   have he := U.E_mono_pos (h.product_density (zero_le_one.trans hB) D)
   simpa only [Law.E_add,Law.E_scale,Law.E_const] using he

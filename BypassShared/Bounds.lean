@@ -65,7 +65,7 @@ theorem shared_bound : SharedClaim := by
     ((av.prod av).scale (sharedPair j).2)
   refine ((balanced_mean P j).mono lim (fun p => balanced_point p j hj)).trans ?_
   rw [sharedLimit,← pow_two]
-  exact add_le_add_left (mul_le_mul_of_nonneg_left sq (Nat.cast_nonneg _)) _
+  exact add_le_add_right (mul_le_mul_of_nonneg_left sq (Nat.cast_nonneg _)) _
 
 #print axioms shared_bound
 

@@ -1,4 +1,5 @@
 module
+public import OAI.Probability.DilutedSpin.PoissonCompat
 public import ThreeSat.Hardy.Observation
 import all ThreeSat.Hardy.Observation
 @[expose] public section

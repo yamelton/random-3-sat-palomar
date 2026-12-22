@@ -84,7 +84,7 @@ theorem added_site_gain (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x : Law) (hi : fi
     have h := integral_fun_fst (μ := μ.prod μ) (ν := P) (fun ab : Factor × Factor => siteCost ab.2 ab.1)
     have h' := integral_prod_swap (μ := μ) (ν := μ) (fun ab : Factor × Factor => siteCost ab.1 ab.2)
     calc _ = ∫ ab : Factor × Factor, siteCost ab.2 ab.1 ∂μ.prod μ := by
-           simpa only [measureReal_univ_eq_one,one_smul] using h
+           simpa only [probReal_univ,one_smul] using h
          _ = _ := h'
   have mapped : (update k hk α x : Measure Message) = Measure.map rootSwap (μ.prod μ) := by
     change Measure.map (fun ab : Factor × Factor => root ab.1 ab.2) (μ.prod μ) = _

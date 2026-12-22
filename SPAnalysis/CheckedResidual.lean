@@ -50,7 +50,7 @@ theorem checked_residual (r : Trial) (hr : r∈trials) (hk : 5≤r.k)
   · have dist := distance_head_tail z x m R mp rp (residualCap r.k) (residual_cap_nonneg r.k)
       (fun j _ => residual_cap_tail r.k j) v (le_max_left ..) (le_max_right ..)
     apply dist.trans
-    apply add_le_add_right
+    apply add_le_add_left
     apply Finset.sum_le_sum; intro j _
     have a := pow_le_pow_left₀ (residual_cap_nonneg r.k j) (head_dominates r.k j) m
     have b := mul_le_mul_of_nonneg_right a (sq_nonneg (diff j))

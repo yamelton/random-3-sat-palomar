@@ -44,7 +44,7 @@ theorem point_ok (ht : t ∈ Icc (0:ℝ) 1) (z : Joint) : t*z.1.val ∈ Ico (0:�
 theorem base_ok (ht : t ∈ Icc (0:ℝ) 1) (z : Joint) : base z t ∈ Icc (0:ℝ) 1 :=
   ⟨add_nonneg (sub_nonneg.mpr z.2.2.2.2)
     (mul_nonneg z.2.2.2.1.le (point_ok ht z).1),
-    (add_le_add_left (mul_le_of_le_one_right z.2.2.2.1.le (point_ok ht z).2.le)
+    (add_le_add_right (mul_le_of_le_one_right z.2.2.2.1.le (point_ok ht z).2.le)
       (1-z.2.2.val)).trans_eq (sub_add_cancel _ _)⟩
 
 theorem pref_nn (ht : t ∈ Icc (0:ℝ) 1) (z : Joint) : 0 ≤ pref z t :=

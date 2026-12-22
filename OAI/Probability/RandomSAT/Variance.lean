@@ -253,7 +253,7 @@ theorem pivotal_local_bound {n k m M : ℕ} (hkn : k ≤ n) (hm : m + 1 ≤ M)
       ∑ j ∈ Finset.range (m + 1), (1 - killingChance k S)^j := by
     rw [lifetimeMean_eq_sum hkn, Finset.sum_range_succ']
     simp only [pow_zero]
-    simpa only [add_comm] using add_le_add_left
+    simpa only [add_comm] using add_le_add_right
       (Finset.sum_le_sum (fun j (_ : j ∈ Finset.range m) =>
         survival_le_geometric (d := j + 1) hkn S)) 1
   have hgeom := killing_geometric_sum hq0 hq1 (m + 1)

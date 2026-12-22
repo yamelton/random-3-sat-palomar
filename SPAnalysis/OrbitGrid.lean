@@ -19,7 +19,7 @@ theorem floor_bound (x : ℤ) (n : ℕ) : ((floorShift x n:ℤ):ℝ)≤(x:ℝ)/(
     I.ediv_real_le x ((2:ℤ)^n) (by positivity)
 
 theorem ceil_bound (x : ℤ) (n : ℕ) : (x:ℝ)/(2:ℝ)^n≤((ceilShift x n:ℤ):ℝ) := by
-  simpa only [ceilShift,Int.cast_neg,neg_div,neg_neg] using neg_le_neg (floor_bound (-x) n)
+  simpa only [ceilShift,Int.cast_neg,neg_div,neg_neg] using! neg_le_neg (floor_bound (-x) n)
 
 theorem grid_pos : 0<(gridOne:ℝ) := by exact_mod_cast (show (0:ℤ)<gridOne by decide)
 private theorem relation : (2:ℝ)^(bits-gridBits)*(gridOne:ℝ)=(unit:ℝ) := by
@@ -37,7 +37,7 @@ theorem fine_contains {g : Grid} {x : ℝ} (h : g.Contains x) : (toFine g).Conta
   have eqn (u : ℤ) : (((u <<< (bits-gridBits)):ℤ):ℝ)/(unit:ℝ)=(u:ℝ)/(gridOne:ℝ) := by
     rw [Int.shiftLeft_eq,Int.cast_mul,Int.cast_pow,Int.cast_ofNat,←relation]
     field_simp
-  simpa only [I.Contains,I.lower,I.upper,toFine,eqn] using h
+  simpa only [I.Contains,I.lower,I.upper,toFine,eqn] using! h
 
 /-- Integer midpoint and radius bound every real value in either endpoint ordering
 allowed by a nonempty grid interval. -/

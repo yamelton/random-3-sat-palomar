@@ -80,7 +80,7 @@ theorem vector {α : Type*} {s : Finset α} {g : α → ℝ → ℝ}
     ∑ j ∈ s, (g j x)^2 ≤ 72*δ^2 + s.card*(98*ε^2) := by
   apply (sum_le_sum (fun j hj => (h j hj).square hx)).trans
   rw [sum_add_distrib,← mul_sum,sum_comm,sum_const,nsmul_eq_mul]
-  apply add_le_add_right
+  apply add_le_add_left
   simp only [← mul_sum]
   have hw := (sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (hf i hi)
     (abs_nonneg (row x i))).trans_eq (sum_mul _ _ _).symm

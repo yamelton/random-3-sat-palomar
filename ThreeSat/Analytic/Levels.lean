@@ -82,7 +82,7 @@ theorem avg_le (h : Safe E r) (hz : z ∈ strip width) : ‖m.avg E z‖ ≤ 142
 theorem val_norm (h : Safe E r) (hz : z ∈ strip width) : ‖m.value E r z‖ ≤ 32 := by
   rw [value,norm_mul,norm_mul,Complex.norm_ofNat,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg r.coe_nonneg]
   have hw : ‖m.avg E z-1‖ ≤ 142/100+1 :=
-    (norm_sub_le _ _).trans (by rw [norm_one]; exact add_le_add_right (m.avg_le h hz) _)
+    (norm_sub_le _ _).trans (by rw [norm_one]; exact add_le_add_left (m.avg_le h hz) _)
   exact (mul_le_mul h.rate hw (norm_nonneg _) (by norm_num)).trans (by norm_num)
 
 theorem exp_bound (h : Safe E r) (hz : z ∈ strip width) :

@@ -108,7 +108,11 @@ def atSide (b : Bool) (k : Key) := if b then k.1 else k.2
 
 inductive State
   | A | B | C
-  deriving Fintype, DecidableEq
+  deriving DecidableEq
+
+instance : Fintype State where
+  elems := {.A, .B, .C}
+  complete c := by cases c <;> simp
 
 instance : Inhabited State := ⟨.C⟩
 

@@ -49,7 +49,7 @@ theorem deficit_expectation (i : Point) :
   have hr : Integrable (fun z => (character z i).re) (A.law : Measure Square) :=
     (A.char_int i).re
   unfold deficit transform
-  rw [integral_sub (integrable_const _) hr,integral_const,measureReal_univ_eq_one,one_smul]
+  rw [integral_sub (integrable_const _) hr,integral_const,probReal_univ,one_smul]
 
 theorem transform_int :
     Integrable (fun i => 1 - A.transform i) spectralMeasure := by

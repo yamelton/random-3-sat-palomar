@@ -58,7 +58,7 @@ theorem complex {α : Type*} {s : Finset α} {g : α → ℝ → ℂ}
     rw [← e]; exact hf b k hk
   apply (sum_le_sum hw).trans
   rw [sum_add_distrib,← mul_sum,sum_comm,sum_const,nsmul_eq_mul]
-  apply add_le_add_right
+  apply add_le_add_left
   simp only [← mul_sum]
   have ha := (sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (hg i hi)
     (abs_nonneg (row x i))).trans_eq (sum_mul _ _ _).symm

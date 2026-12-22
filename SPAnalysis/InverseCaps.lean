@@ -63,7 +63,7 @@ theorem sharp_inverse_moment (x : Law) (fin : finiteInverse x) (n : ℕ) (hn : 0
   have diff := hi.sub (integrable_const (1:ℝ))
   have cmp := integral_mono (integrable_monomial x (n+1)) (diff.const_mul C) bound
   change _ ≤ ∫ r, C*(f r-1) ∂(x : Measure Message) at cmp
-  rw [integral_const_mul,integral_sub hi (integrable_const 1),integral_const,measureReal_univ_eq_one,one_smul] at cmp
+  rw [integral_const_mul,integral_sub hi (integrable_const 1),integral_const,probReal_univ,one_smul] at cmp
   change moment x (n+1) ≤ C*(inverseMoment x-1) at cmp
   dsimp only [C] at cmp
   exact cmp.trans_eq (by ring)

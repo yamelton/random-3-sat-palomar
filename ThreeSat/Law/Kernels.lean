@@ -78,7 +78,7 @@ theorem tv_couple (f g : Ω → Γ) :
 
 theorem tv_prod (A B : Law Γ) :
     (P.prod A).tv (Q.prod B) ≤ P.tv Q + A.tv B := by
-  simpa only [E_const] using P.tv_both Q (fun _ => A) (fun _ => B)
+  simpa only [E_const] using! P.tv_both Q (fun _ => A) (fun _ => B)
 
 theorem tv_sequence {ι : Type*} (A B : ι → Law Γ) (xs : List ι) :
     (sequence A xs).tv (sequence B xs) ≤ (xs.map (fun i => (A i).tv (B i))).sum := by
@@ -88,6 +88,6 @@ theorem tv_sequence {ι : Type*} (A B : ι → Law Γ) (xs : List ι) :
     rw [List.map_cons,List.sum_cons]
     have h := ((A i).prod (sequence A xs)).tv_map ((B i).prod (sequence B xs))
       (fun z => z.1::z.2)
-    exact h.trans (((A i).tv_prod (B i) _ _).trans (add_le_add_left ih _))
+    exact h.trans (((A i).tv_prod (B i) _ _).trans (add_le_add_right ih _))
 
 end ThreeSat.Discrete.Law

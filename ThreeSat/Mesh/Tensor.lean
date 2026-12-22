@@ -101,7 +101,7 @@ theorem tensor_upper (h : Canonical A) (hd : 0 < d) (hu : d ≤ 9/20) (hD : 0 < 
     (hc.mean.integrable.const_mul L)) (integrable_const _),
     integral_add (integrable_finset_sum S (fun i _ => hii i)) (hc.mean.integrable.const_mul L),
     integral_finset_sum S (fun i _ => hii i),integral_const_mul,
-    show (∫ y, Y y ∂Q) = b from hc.mean.eq,integral_const,measureReal_univ_eq_one,one_smul] at h₁
+    show (∫ y, Y y ∂Q) = b from hc.mean.eq,integral_const,probReal_univ,one_smul] at h₁
   have h₂ (i : Pick) :
       ∫ y, f i y ∂Q ≤ (∑ k ∈ T, (s A D i*t A D k)*F (rowS D i,rowT D k)) +
         capS D w i*R + s A D i*r := by

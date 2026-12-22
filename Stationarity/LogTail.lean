@@ -116,7 +116,7 @@ theorem report_log_integrable {C : ℝ} (hC : 0 < C)
   have hm : Monotone g := by
     intro n m hnm p
     exact ENNReal.ofReal_le_ofReal (min_le_min
-      (add_le_add_right (Nat.cast_le.mpr hnm : (n:ℝ) ≤ (m:ℝ)) _) le_rfl)
+      (add_le_add_left (Nat.cast_le.mpr hnm : (n:ℝ) ≤ (m:ℝ)) _) le_rfl)
   have hsup (p : Square) : ENNReal.ofReal (logCost p.2) ≤ ⨆ n, g n p := by
     obtain ⟨n,hn⟩ := exists_nat_gt (logCost p.2)
     refine le_iSup_of_le n (ENNReal.ofReal_le_ofReal ?_)

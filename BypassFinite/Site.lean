@@ -47,7 +47,7 @@ theorem soft_cap (hr : 2*(r:ℝ) ≤ β) (ht : t ∈ Icc (0:ℝ) 1)
   have hd : 2*(r:ℝ)*height E ≤ β*knot t :=
     (mul_le_mul_of_nonneg_left hh (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) r.coe_nonneg)).trans
       (mul_le_mul_of_nonneg_right hr hk)
-  have he := exp_le_exp.mpr ((level_up E r s u).trans (add_le_add_left hd _))
+  have he := exp_le_exp.mpr ((level_up E r s u).trans (add_le_add_right hd _))
   rw [add_comm,exp_add] at he
   refine (mul_le_mul_of_nonneg_left he (by norm_num : (0:ℝ) ≤ 3/10)).trans ?_
   rw [← mul_assoc]

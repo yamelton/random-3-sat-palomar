@@ -38,7 +38,7 @@ theorem field_cosh_mean (ρ : ℝ≥0) (w : Law) (hw : finiteInverse w) :
   have q (p : Message) : (p:ℝ)^2/(1-(p:ℝ)) = (1-(p:ℝ))⁻¹-1-(p:ℝ) := by field_simp [(sub_pos.mpr p.2.2).ne']; ring
   simp_rw [q]
   rw [integral_sub (f := fun p : Message => (1-(p:ℝ))⁻¹-1) (g := fun p : Message => (p:ℝ)) (hw.sub (integrable_const (1:ℝ))) ip,integral_sub (f := fun p : Message => (1-(p:ℝ))⁻¹) (g := fun _ : Message => (1:ℝ)) hw (integrable_const (1:ℝ)),integral_const,
-    measureReal_univ_eq_one,one_smul]
+    probReal_univ,one_smul]
   simp [moment,inverseMoment]; ring
 
 theorem exp_abs_half_le (x : ℝ) : Real.exp (|x|/2) ≤ 2*Real.cosh x := by

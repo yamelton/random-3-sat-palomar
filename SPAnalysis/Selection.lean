@@ -17,7 +17,7 @@ def squaredDistance (w : ℕ → ℝ) (x y : Law) : ℝ :=
 theorem squaredDistance_continuous (w : ℕ → ℝ) (hw : ∀ j, 0 ≤ w j) (hs : Summable w) :
     Continuous (fun xy : Law × Law => squaredDistance w xy.1 xy.2) := by
   have cap (x : Law) (h : ℕ) : moment x h ≤ 1 := by
-    simpa only [integral_const,measureReal_univ_eq_one,one_smul,moment] using
+    simpa only [integral_const,probReal_univ,one_smul,moment] using
       integral_mono (integrable_monomial x h) (integrable_const (μ := (x : Measure Message)) (1:ℝ))
         (fun r => pow_le_one₀ r.2.1 r.2.2.le)
   apply continuous_tsum (fun j => continuous_const.mul

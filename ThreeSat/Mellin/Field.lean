@@ -1,4 +1,5 @@
 module
+public import OAI.Probability.DilutedSpin.PoissonCompat
 public import ThreeSat.Mellin.Powers
 import all ThreeSat.Mellin.Powers
 @[expose] public section

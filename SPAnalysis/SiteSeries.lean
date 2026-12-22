@@ -24,7 +24,7 @@ allowing different input laws and an inverse-moment cap on the first. -/
 theorem mixed_log_series (x y : Law) (hi : finiteInverse x) :
     HasSum (fun j : ℕ => moment x (j+1)*moment y (j+1)/(j+1:ℕ))
       (∫ ab : Message × Message, logCost (scaled ab.1 ab.2) ∂(x : Measure Message).prod y) := by
-  let law : Law := (x.prod y).map measurable_scaled.aemeasurable
+  let law : Law := (x.prod y).map (fun x => scaled x.1 x.2)
   have hmeas : Measurable (fun r : Message => (1-(r:ℝ))⁻¹) := by fun_prop
   have hcap : finiteInverse law := by
     change Integrable (fun r : Message => (1-(r:ℝ))⁻¹) (Measure.map (fun ab : Message × Message => scaled ab.1 ab.2) ((x : Measure Message).prod (y : Measure Message)))
@@ -48,7 +48,7 @@ theorem mixed_log_series (x y : Law) (hi : finiteInverse x) :
   simpa only [law,ProbabilityMeasure.toMeasure_map,ProbabilityMeasure.toMeasure_prod,integral_map measurable_scaled.aemeasurable hm.aestronglyMeasurable] using h
 
 def complementLaw (rate : ℝ≥0) (w : Law) : Law :=
-  (signLaw rate w).map measurable_signComplement.aemeasurable
+  (signLaw rate w).map signComplement
 
 theorem complement_inverse (rate : ℝ≥0) (w : Law) (hi : finiteInverse w) :
     finiteInverse (complementLaw rate w) ∧ inverseMoment (complementLaw rate w) = Real.exp ((rate:ℝ)*(inverseMoment w-1)) := by

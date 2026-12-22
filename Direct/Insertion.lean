@@ -1,4 +1,5 @@
 module
+public import OAI.Probability.DilutedSpin.PoissonCompat
 public import Direct.Fields
 import all Direct.Fields
 @[expose] public section

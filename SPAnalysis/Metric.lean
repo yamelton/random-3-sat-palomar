@@ -1,7 +1,7 @@
 module
 public import SPAnalysis.Score
 import all SPAnalysis.Score
-public import Mathlib.MeasureTheory.Measure.CharacteristicFunction
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 @[expose] public section
 
 
@@ -74,7 +74,7 @@ when the positive weights are summable. -/
 theorem moment_distance_zero {x y : Law} (w : ℕ → ℝ) (hpos : ∀ j, 0 < w j) (hs : Summable w) :
     (∑' j, w j*(moment x (j+1)-moment y (j+1))^2) = 0 ↔ x=y := by
   have cap (v : Law) (h : ℕ) : moment v h ≤ 1 := by
-    simpa only [integral_const,measureReal_univ_eq_one,one_smul,moment] using
+    simpa only [integral_const,probReal_univ,one_smul,moment] using
       integral_mono (integrable_monomial v h) (integrable_const (μ := (v : Measure Message)) (1:ℝ))
         (fun r => pow_le_one₀ r.2.1 r.2.2.le)
   have pos (j : ℕ) : 0 ≤ w j*(moment x (j+1)-moment y (j+1))^2 := mul_nonneg (hpos _).le (sq_nonneg _)

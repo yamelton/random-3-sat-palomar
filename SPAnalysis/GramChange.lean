@@ -31,7 +31,7 @@ private theorem change_as_rows (ρ : ℝ≥0) (w u v : Law) (r : ℕ) :
     have val (p : Message) : Response.rhs r z p=rootDelta r p z+2*Response.rootTest r z := by
       unfold Response.rhs rootDelta delta; ring
     simp_rw [val]
-    rw [integral_add (fixed a z) (integrable_const _),integral_const,measureReal_univ_eq_one,one_smul]
+    rw [integral_add (fixed a z) (integrable_const _),integral_const,probReal_univ,one_smul]
   have inte (a : Law) : Integrable (Function.uncurry (fun (z : Pair) (p : Message) => rootDelta r p z)) (μ.prod (a : Measure Message)) :=
     joint_int _ r
   have row (a : Law) : (∫ z, ∫ p, rootDelta r p z ∂(a : Measure Message) ∂μ)=

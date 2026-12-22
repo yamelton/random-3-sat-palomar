@@ -27,7 +27,7 @@ theorem flipUnit_meas : Measurable flipUnit := by unfold flipUnit; fun_prop
 theorem flipPair_meas : Measurable flipPair :=
   (flipUnit_meas.comp measurable_fst).prodMk (flipUnit_meas.comp measurable_snd)
 
-def flipLaw (Q : Law) : Law := Q.map flipPair_meas.aemeasurable
+def flipLaw (Q : Law) : Law := Q.map flipPair
 
 theorem flipLaw_prior {Q R : Law}
     (h : (Q : Measure Square).map Prod.fst = (R : Measure Square).map Prod.fst) :

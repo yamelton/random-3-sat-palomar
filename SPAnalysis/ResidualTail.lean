@@ -69,7 +69,7 @@ theorem distance_head_tail (x y : Law) (m R : ℕ) (mp : 0<m) (rp : 0<R) (u : �
   change (∑ j ∈ Finset.range N, f j)≤(∑ j ∈ Finset.range R, f j)+_
   have t0 : 0≤A*(1/((R+N:ℕ):ℝ))^m := by dsimp [A]; positivity
   apply up.trans
-  apply add_le_add_left
+  apply add_le_add_right
   apply rest.trans
   rw [mul_sub]
   calc

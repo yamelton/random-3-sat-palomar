@@ -50,7 +50,7 @@ theorem log_odds (s : Couple) : logCost s ≤ odds s := by
   exact he
 
 theorem distance_le (P : ThreeSat.Tree.Process) {δ : ℝ} (hδ : 0 < δ) (s : Couple) : distance s ≤ control P δ s :=
-  le_trans (add_le_add_right ((log_odds s).trans (le_add_of_nonneg_left (cn P s))) _)
+  le_trans (add_le_add_left ((log_odds s).trans (le_add_of_nonneg_left (cn P s))) _)
     (control_dominates P hδ s)
 
 theorem product_le (P : ThreeSat.Tree.Process) {δ : ℝ} (hδ : 0 < δ) (v : Msg) (s : Couple) :

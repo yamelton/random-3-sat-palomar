@@ -33,7 +33,7 @@ private theorem lower_moment (x : Law) (h : ℕ) :
     (ix.sub (integrable_const (1/2:ℝ))).const_mul c
   rw [integral_add (integrable_const ((1/2:ℝ)^h)) li,
     integral_const_mul,integral_sub ix (integrable_const (1/2:ℝ))] at cmp
-  simpa only [integral_const,measureReal_univ_eq_one,one_smul,c,moment,pow_one] using cmp
+  simpa only [integral_const,probReal_univ,one_smul,c,moment,pow_one] using cmp
 
 private theorem linear_coefficient (h : ℕ) : (h+1:ℕ)*(1/2:ℝ)^h ≤ 1 := by
   induction h with

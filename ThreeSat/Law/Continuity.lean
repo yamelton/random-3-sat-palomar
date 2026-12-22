@@ -77,7 +77,7 @@ theorem condH_continuity (ht : 0 < τ) (hu : τ ≤ 1) (f : Ω → Γ) (g : Ω �
       intro u hu
       obtain ⟨v,hv,rfl⟩ := mem_image.mp hu
       exact mem_image.mpr ⟨v,P.fiber_support f y hv,rfl⟩
-    exact (score_bound _ ((Q.fiber f y).map g) ht).trans (add_le_add_left
+    exact (score_bound _ ((Q.fiber f y).map g) ht).trans (add_le_add_right
       (mul_le_mul_of_nonneg_right (by exact_mod_cast card_le_card h) ht.le) _)
   have hq : Q.E a ≤ Q.condH f g := by
     have hw := Q.cond_E f (fun y x => c y (g x))

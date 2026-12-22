@@ -95,7 +95,7 @@ theorem insertion_spectrum (ρ : ℝ≥0) (w : Law) (p : Message) :
     rw [←integral_neg]
     have pt (z : Pair) : ‖∫ t : ℝ, F n z t‖ ≤ ∫ t, -singleGround p n t :=
       norm_integral_le_of_norm_le (singleGround_int p n).neg (ae_of_all _ (bound n z))
-    simpa only [integral_const,measureReal_univ_eq_one,one_smul] using
+    simpa only [integral_const,probReal_univ,one_smul] using
       integral_mono (inn n).norm (integrable_const (μ := μ) _) pt
   have sn := Summable.of_nonneg_of_le (fun n => integral_nonneg fun z => norm_nonneg (∫ t : ℝ, F n z t)) cmp (single_origin p).summable.neg
   have hs := hasSum_integral_of_summable_integral_norm inn sn
@@ -118,7 +118,7 @@ theorem insertion_spectrum (ρ : ℝ≥0) (w : Law) (p : Message) :
     rw [form,Real.norm_of_nonneg (add_nonneg (logCost_nonneg _) (logCost_nonneg _))]
     linarith only [le (root z.1 z.2),le (root z.2 z.1)]
   rw [integral_add (f := siteChange p) (g := fun _ : Pair => Real.log (1-(p:ℝ))) sci (integrable_const _),
-    integral_const,measureReal_univ_eq_one,one_smul] at hs
+    integral_const,probReal_univ,one_smul] at hs
   have inter (n : ℕ) : (∫ z, ∫ t : ℝ, F n z t ∂volume ∂μ)=∫ t, singleGround p n t*damping ρ w n t := by
     rw [integral_integral_swap (ji n)]
     congr 1; funext t

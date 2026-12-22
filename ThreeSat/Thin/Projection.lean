@@ -67,7 +67,7 @@ theorem integrate_bound (h : E.Calibrated) (hp : E.prior = P.data.μ.map lack)
   refine (hd.mono hi fun p => mul_le_mul_of_nonneg_left
     ((response_le N L u v p).trans (form_le hc L a b p)) r.2).trans ?_
   rw [mul_assoc (r:ℝ),mul_add (size L _),← mul_assoc (size L _) (size L _)]
-  exact mul_le_mul_of_nonneg_left (add_le_add_right
+  exact mul_le_mul_of_nonneg_left (add_le_add_left
     (Real.sum_mul_le_sqrt_mul_sqrt (range L) a (action P L b)) _) r.2
 
 def curve (r : ℝ≥0) (E : Experiment) (N L : ℕ) (u : Array2) (t : ℝ) :=

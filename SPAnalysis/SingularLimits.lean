@@ -89,7 +89,7 @@ private theorem damping_regular (ρ : ℝ≥0) (w : Law) (t : ℝ) :
   have sub := integral_sub mi.re (integrable_const (μ := (w : Measure Message)) (1:ℝ))
   change (∫ p, (mark (node 0 t) p).re-1 ∂(w : Measure Message))=_ at sub
   simp_rw [v] at sub
-  rw [integral_const_mul,integral_const,measureReal_univ_eq_one,one_smul,integral_re mi] at sub
+  rw [integral_const_mul,integral_const,probReal_univ,one_smul,integral_re mi] at sub
   unfold damping; congr 1; linear_combination -(2*(ρ:ℝ))*sub
 
 theorem zero_site_node (ρ : ℝ≥0) (w : Law) (hw : finiteInverse w) :

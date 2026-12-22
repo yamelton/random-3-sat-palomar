@@ -36,7 +36,7 @@ theorem score_continuous_on_cap (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (M : ℝ) 
   let F (j : ℕ) (x : Law) := (moment (ν x) (j+1))^2/d j
   have comp : Continuous signComplement := by unfold signComplement; fun_prop
   have sw := (signLaw_continuous rate).comp (productLaw_continuous (k-1) (by omega : 0 < k-1))
-  have mapped := Continuous.comp (f := fun x : Law => signLaw rate (w x)) (g := fun y : ProbabilityMeasure Factor => y.map measurable_signComplement.aemeasurable)
+  have mapped := Continuous.comp (f := fun x : Law => signLaw rate (w x)) (g := fun y : ProbabilityMeasure Factor => y.map signComplement)
     (ProbabilityMeasure.continuous_map comp) sw
   have cv : Continuous ν := mapped
   have cF (j : ℕ) : Continuous (F j) := (((moment_continuous (j+1)).comp cv).pow 2).div_const _

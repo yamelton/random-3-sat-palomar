@@ -73,7 +73,7 @@ theorem orbit_moment_error (k : ℕ) (hk : 2<k) (α : ℝ≥0) (x : SurveyPropag
   dsimp only [V] at both
   apply err.trans
   rw [add_assoc,one_div_mul_eq_div]
-  apply add_le_add_left
+  apply add_le_add_right
   apply le_trans _ rhs
   convert both using 1 <;> ring
 

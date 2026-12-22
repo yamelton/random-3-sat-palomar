@@ -74,7 +74,7 @@ theorem finite_comparison [NeZero n] (T : Trial A) {a : ℝ} (ha : 0 ≤ a)
   apply (unary_end T ha H d).trans
   apply (interpolation ha T FiniteLaw.uniform d _ (pure_valid _)).trans
   rw [real_end]
-  exact add_le_add_right (mul_le_mul_of_nonneg_left (real_end_bound (n := n) d m v hb) ha) _
+  exact add_le_add_left (mul_le_mul_of_nonneg_left (real_end_bound (n := n) d m v hb) ha) _
 
 /-- Finite inequality with explicit count error. No limit in n, H or a
 has been taken. -/

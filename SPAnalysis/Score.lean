@@ -104,7 +104,7 @@ theorem expected_insertion (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x : Law) (p : 
     apply Summable.of_nonneg_of_le (fun _ => integral_nonneg (fun _ => norm_nonneg _))
       (f := fun n => (p:ℝ)^(n+1))
     · intro n
-      simpa only [integral_const, measureReal_univ_eq_one, one_smul] using
+      simpa only [integral_const, probReal_univ, one_smul] using
         integral_mono (hInt n).norm (integrable_const ((p:ℝ)^(n+1))) (fun r => by simpa [Real.norm_eq_abs,abs_of_nonneg (fn n r)] using hb n r)
     · exact (summable_nat_add_iff 1).mpr (hasSum_geometric_of_lt_one p.2.1 p.2.2).summable
   have h := hasSum_integral_of_summable_integral_norm hInt hn

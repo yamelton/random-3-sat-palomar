@@ -79,12 +79,12 @@ theorem AccurateLimit.update (h : D.AccurateLimit) (hw : T.Runs W ε) (f : Y →
   have he := (T.seen W b).E_mono_pos fun g hy => hb.target f ψ g hy
   rw [Law.E_add,Law.E_add,Law.E_const,Law.E_scale,Law.E_const] at he
   rw [joint,Law.E_joint,← Law.E_scale]
-  apply le_trans _ (add_le_add_left he _)
+  apply le_trans _ (add_le_add_right he _)
   rw [← Law.E_add]
   apply Law.E_mono
   intro g
   apply le_trans (abs_sub_le _ _ _)
-  apply add_le_add_right
+  apply add_le_add_left
   rw [← Law.E_sub,← Law.E_scale]
   exact (Law.E_abs _ _).trans (Law.E_mono _ fun _ => ψ.diff _ _)
 

@@ -38,7 +38,7 @@ def modulatedGrid (f : ℝ → ℝ) (D z t : ℝ) : ℂ := phase ((t/D)*z)*(f (t
 theorem grid_transform (f : ℝ → ℝ) (fi : Integrable f) (even : ∀ t, f (-t)=f t)
     {D : ℝ} (d : 0<D) (z w : ℝ) :
     𝓕 (modulatedGrid f D z) w = (D:ℂ)*Complex.ofReal (∫ t : ℝ, Real.cos (t*(z-2*Real.pi*D*w))*f t) := by
-  rw [Real.fourierIntegral_eq']
+  rw [Real.fourier_eq']
   let h (t : ℝ) := phase (t*(z-2*Real.pi*D*w))*(f t:ℂ)
   have eqn (t : ℝ) : Complex.exp ((↑(-2*Real.pi*inner ℝ t w):ℂ)*Complex.I) • modulatedGrid f D z t =
       h (t*D⁻¹) := by

@@ -38,7 +38,7 @@ theorem inv_cap [P.data.Bounds] (hp : E.prior = P.data.ν) : inv E.warning ≤ 1
       (moment_high hp 52 (by decide) (by decide))) (moment_nonneg _ _)
   have hc : ∑ i ∈ range 52, E.b i^2 ≤ 1 + ∑ j ∈ range 51, (hi (j+1):ℝ)^2 := by
     rw [show 52=51+1 by rfl,sum_range_succ',b_zero,one_pow,add_comm]
-    apply add_le_add_left
+    apply add_le_add_right
     refine sum_le_sum fun j hj => ?_
     have := mem_range.mp hj
     exact pow_le_pow_left₀ (show 0 ≤ E.b (j+1) from moment_nonneg _ _)

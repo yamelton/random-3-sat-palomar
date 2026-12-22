@@ -76,7 +76,7 @@ theorem profile_initial {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) {j : ℕ} (hj : j �
     (P.data.caps (j+1) (by omega) (by omega)).2
   have h₀ : (∫ p, BypassNext.test j p ∂P.data.law) ≤ BypassNext.Profile.top j :=
     (BypassNext.Profile.sample_estimate hg ha j).trans
-      (add_le_add_right (BypassNext.Profile.price_estimate hg hv hj) _)
+      (add_le_add_left (BypassNext.Profile.price_estimate hg hv hj) _)
   refine le_trans ?_ (profile_arithmetic ht hj)
   exact mul_le_mul_of_nonneg_left
     (add_le_add h₀ (mul_le_mul_of_nonneg_left (hs P j hj) (delta_nonneg ht.1)))

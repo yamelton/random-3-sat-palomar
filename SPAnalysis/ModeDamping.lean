@@ -44,7 +44,7 @@ theorem mode_one_upper (ρ : ℝ≥0) (w : Law) (t : ℝ) :
   rw [pair_character] at h
   change _ ≤ ∫ ab, ((ab.1:ℝ)+(ab.2:ℝ))/2 ∂ν.prod ν at h
   rw [integral_div,integral_add (hi.comp_fst ν) (hi.comp_snd ν),integral_fun_fst,integral_fun_snd,
-    measureReal_univ_eq_one,one_smul] at h
+    probReal_univ,one_smul] at h
   simp only [sign_mean] at h
   linarith only [h]
 

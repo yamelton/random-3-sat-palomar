@@ -97,7 +97,7 @@ theorem one_le : 1 ≤ D.bound :=
 
 theorem weight_le (y : Y) : D.weight y + 1 ≤ D.bound := by
   rw [bound,add_comm]
-  exact add_le_add_left (single_le_sum (f := D.weight)
+  exact add_le_add_right (single_le_sum (f := D.weight)
     (fun _ _ => (D.weight_pos _).le) (mem_univ y)) _
 
 theorem check_range (w : Y × (J → T.P.I)) : D.check w ∈ Set.Icc (0:ℝ) D.bound :=

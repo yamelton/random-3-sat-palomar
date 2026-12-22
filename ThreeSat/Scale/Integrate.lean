@@ -60,7 +60,7 @@ theorem integrate {v : ι → ℝ} (hv : valid v) {a : ℝ} (ha : a ∈ Set.Ioo 
   have H' := (generator_le H c hc hb hz).trans hk
   have ht' := ha.1.trans ht.1
   rw [he,mul_div_assoc]
-  exact add_le_add_left (mul_le_mul_of_nonneg_left
+  exact add_le_add_right (mul_le_mul_of_nonneg_left
     ((div_le_iff₀ ht').mpr (H'.trans_eq (mul_comm _ _))) (sub_nonneg.mpr ha.2.le)) _
 
 theorem bad_bound {N : ℕ} {v : ι → ℝ} {H : ℝ} (hH : 0 ≤ H)

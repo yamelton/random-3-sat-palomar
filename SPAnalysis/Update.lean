@@ -1,5 +1,5 @@
 module
-public import Mathlib.Probability.Distributions.Poisson
+public import Mathlib.Probability.Distributions.Poisson.Basic
 public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
 public import Mathlib.MeasureTheory.Measure.DiracProba
 public import Mathlib.MeasureTheory.Measure.GiryMonad
@@ -101,7 +101,7 @@ def fields (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x : Law) : ProbabilityMeasure 
   ν.prod ν
 
 def update (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x : Law) : Law :=
-  (fields k hk α x).map measurable_root.aemeasurable
+  (fields k hk α x).map (fun x => root x.1 x.2)
 
 def ordinary (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (n : ℕ) : Law := (update k hk α)^[n] initial
 

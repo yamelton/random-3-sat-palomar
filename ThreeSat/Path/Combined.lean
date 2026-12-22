@@ -73,7 +73,7 @@ theorem speed_half (P : Process) : 1 ≤ 2*speed P := by
 
 theorem control_dominates (P : Process) {δ : ℝ} (hδ : 0 < δ) (s : Couple) :
     cost P s + odds s + radial s ≤ control P δ s :=
-  add_le_add_right (add_le_add_right (le_mul_of_one_le_left (cn P s) (scale_ge P hδ)) _) _
+  add_le_add_left (add_le_add_left (le_mul_of_one_le_left (cn P s) (scale_ge P hδ)) _) _
 
 theorem control_nonneg (P : Process) {δ : ℝ} (hδ : 0 < δ) (s : Couple) :
     0 ≤ control P δ s :=

@@ -194,7 +194,7 @@ theorem center_first_moment {n k : ℕ} (hkn : k ≤ n) (hn : 0 < n) :
     push_cast
     exact mul_div_cancel_right₀ _ (by exact_mod_cast Nat.ne_of_gt hn)
   rw [he] at h
-  exact h.trans (add_le_add_left (mul_le_mul_of_nonneg_left (first_moment_linear hkn)
+  exact h.trans (add_le_add_right (mul_le_mul_of_nonneg_left (first_moment_linear hkn)
     (Nat.cast_nonneg (capMultiplier k) : (0 : ℝ) ≤ capMultiplier k)) _)
 
 theorem uniformProbability_equiv {α β : Type*} [Fintype α] [Fintype β]

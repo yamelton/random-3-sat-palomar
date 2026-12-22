@@ -37,7 +37,7 @@ theorem gRatio_bound {n j : ℕ} (hn : n < 17) (hj : j ≤ 64) :
   apply within_rat (by positivity) (by positivity)
   rw [mul_right_comm _ unit]
   apply Int.mul_le_mul_of_nonneg_right _ unitP.le
-  exact (add_le_add_left (mul_le_mul (by omega : (j:ℤ) ≤ 64)
+  exact (add_le_add_right (mul_le_mul (by omega : (j:ℤ) ≤ 64)
     (by omega : (j:ℤ) ≤ 64) (by omega) (by decide)) _).trans (gCap_data ⟨n,hn⟩).1
 
 theorem Data.g_ok (D : Data) {j : ℕ} (hj : j ≤ 512) (n : ℕ) : ok (g n j)=true := by

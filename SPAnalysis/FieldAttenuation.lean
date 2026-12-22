@@ -45,7 +45,7 @@ theorem damping_gaussian_lower (ρ : ℝ≥0) (w : Law) (hw : finiteInverse w) (
                  linarith only [Real.one_sub_sq_div_two_le_cos (x := t*logCost p)])
   change (∫ p : Message, 1-C*(logCost p)^2 ∂(w : Measure Message)) ≤ _ at lo
   rw [integral_sub (integrable_const (1:ℝ)) li,integral_const_mul,integral_const,
-    measureReal_univ_eq_one,one_smul,integral_re mi] at lo
+    probReal_univ,one_smul,integral_re mi] at lo
   apply Real.exp_le_exp.mpr
   have h := mul_le_mul_of_nonneg_left lo ρ.coe_nonneg
   dsimp [C] at h
@@ -88,7 +88,7 @@ theorem expected_fieldSpread (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x : Law) :
       ∫ ab, (1-fieldSpread ab.1 ab.2)/2 ∂μ :=
     eqn.trans (integral_congr_ae (ae_of_all _ (fun ab => by simpa only [Nat.cast_one] using f ab)))
   rw [integral_div,integral_sub (integrable_const (1:ℝ)) (integrable_fieldSpread (fields k hk α x)),
-    integral_const,measureReal_univ_eq_one,one_smul] at v
+    integral_const,probReal_univ,one_smul] at v
   dsimp only
   linarith only [v]
 

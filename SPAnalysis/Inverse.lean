@@ -96,7 +96,7 @@ theorem inverse_update (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x : Law) (hi : fin
     change _ + (∫ a : Factor, (a:ℝ) ∂(signLaw rate w : Measure Factor)) *
       (∫ b : Factor, (b:ℝ)⁻¹-1 ∂(signLaw rate w : Measure Factor)) = _
     rw [sign_mean, integral_sub hb.1 (integrable_const 1), hb.2, integral_const]
-    simp only [measureReal_univ_eq_one, one_smul]
+    simp only [probReal_univ, one_smul]
     rw [(warning_tail (k-1) (by omega) x hi).tsum_eq]
     change 1+Real.exp (-(rate:ℝ)*moment w 1)*(Real.exp ((rate:ℝ)*(inverseMoment w-1))-1) =
       1+Real.exp ((rate:ℝ)*(inverseMoment w-1-moment w 1)) -

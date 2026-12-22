@@ -18,7 +18,7 @@ theorem exp_linear_error {b z K R : ℝ} (eb : Real.exp b≤K) (ez : Real.exp z�
     convert (((hasDerivAt_pow 2 x).const_mul (K/2)).sub (Real.hasDerivAt_exp x)) using 1
     simp; ring
   have der2 (x : ℝ) : HasDerivAt (fun y => K*y-Real.exp y) (K-Real.exp x) x := by
-    simpa using (((hasDerivAt_id x).const_mul K).sub (Real.hasDerivAt_exp x))
+    simpa using! (((hasDerivAt_id x).const_mul K).sub (Real.hasDerivAt_exp x))
   let C := Iic (max b z)
   have conv : ConvexOn ℝ C G := by
     apply convexOn_of_hasDerivWithinAt2_nonneg (convex_Iic (max b z)) (hf := fun x _ => (der x).continuousAt.continuousWithinAt)

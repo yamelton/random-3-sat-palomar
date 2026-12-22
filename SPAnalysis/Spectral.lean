@@ -66,7 +66,7 @@ theorem damping_le_one (rate : ℝ≥0) (w : Law) (n : ℕ) (t : ℝ) : damping 
   apply sub_nonpos.mpr
   have h := integral_mono ((mark_int w n t).re) (integrable_const 1) (fun p => (Complex.re_le_norm _).trans (norm_mode_le_one (z := node n t)
     (show 0 ≤ (n:ℝ)/2 by positivity) (complement p)))
-  simpa only [integral_re (mark_int w n t),integral_const,measureReal_univ_eq_one,one_smul] using h
+  simpa only [integral_re (mark_int w n t),integral_const,probReal_univ,one_smul] using h
 
 theorem damping_frequency (rate : ℝ≥0) (w : Law) (n : ℕ) (t : ℝ) :
     0 < damping rate w n t ∧ damping rate w n t ≤ damping rate w n 0 := by

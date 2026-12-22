@@ -52,19 +52,19 @@ theorem damping_three_warning (ρ : ℝ≥0) (w : Law) :
     have le := integral_mono (iy 1) (i.sub j) (fun r => by simpa only [pow_one] using (sqrt_bounds r).1)
     change _ ≤ ∫ r, 1-R r/2-R r^2/8 ∂μ at le
     rw [integral_sub i j,integral_sub (integrable_const (1:ℝ)) (i₁.div_const 2),
-      integral_div,integral_div,av,av₂,integral_const,measureReal_univ_eq_one,one_smul] at le
+      integral_div,integral_div,av,av₂,integral_const,probReal_univ,one_smul] at le
     exact le
   have second : (∫ r, Y r^2 ∂μ)=1-moment w 1 := by
     have yy (r : Message) : Y r^2 = 1-R r := Real.sq_sqrt (sub_pos.mpr r.2.2).le
     simp_rw [yy]
-    rw [integral_sub (integrable_const (1:ℝ)) i₁,av,integral_const,measureReal_univ_eq_one,one_smul]
+    rw [integral_sub (integrable_const (1:ℝ)) i₁,av,integral_const,probReal_univ,one_smul]
   have third : (∫ r, Y r^3 ∂μ) ≤ 1-3*moment w 1/2+moment w 2/2 := by
     have i : Integrable (fun r => 1-3*R r/2) μ := (integrable_const (1:ℝ)).sub ((i₁.const_mul 3).div_const 2)
     have j : Integrable (fun r => R r^2/2) μ := i₂.div_const 2
     have le := integral_mono (iy 3) (i.add j) (fun r => (sqrt_bounds r).2)
     change _ ≤ ∫ r, 1-3*R r/2+R r^2/2 ∂μ at le
     rw [integral_add i j,integral_sub (integrable_const (1:ℝ)) ((i₁.const_mul 3).div_const 2),
-      integral_div,integral_div,integral_const_mul,av,av₂,integral_const,measureReal_univ_eq_one,one_smul] at le
+      integral_div,integral_div,integral_const_mul,av,av₂,integral_const,probReal_univ,one_smul] at le
     exact le
   dsimp only
   simp only [damping_at_zero]
@@ -79,7 +79,7 @@ private theorem square_lower (x : Law) : moment x 1-1/4 ≤ moment x 2 := by
   have e := integral_mono (i.sub (integrable_const (1/4:ℝ))) (integrable_monomial x 2)
     (fun r => by change (r:ℝ)-1/4 ≤ (r:ℝ)^2; nlinarith only [sq_nonneg ((r:ℝ)-1/2)])
   change (∫ r : Message, (r:ℝ)-1/4 ∂(x : Measure Message)) ≤ _ at e
-  rw [integral_sub i (integrable_const (1/4:ℝ)),integral_const,measureReal_univ_eq_one,one_smul] at e
+  rw [integral_sub i (integrable_const (1/4:ℝ)),integral_const,probReal_univ,one_smul] at e
   simpa only [moment,pow_one] using e
 
 /-- The fourth moment of the mean lower bound and the fourth power of

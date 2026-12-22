@@ -56,7 +56,7 @@ theorem edit_right (f : B → I) (k : I) (u : Finset A) (h : Matching.Valid s t 
     obtain ⟨hp,hk⟩ := mem_cell.mp hp
     obtain ⟨ht,hh⟩ := mem_sdiff.mp hp
     exact mem_cell.mpr ⟨mem_sdiff.mpr ⟨ht,fun h => hh (mem_union_left _ h)⟩,hk⟩
-  refine le_trans ?_ (add_le_add_left hn _)
+  refine le_trans ?_ (add_le_add_right hn _)
   apply le_trans _ (card_union_le _ _)
   apply card_le_card
   intro p hp

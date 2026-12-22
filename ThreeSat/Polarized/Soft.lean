@@ -84,7 +84,7 @@ theorem soft_cap {E : Experiment} {r : ℝ≥0} (hr : 2*(r:ℝ) ≤ β)
     have hu := Real.add_one_le_exp (-(9/100))
     rw [exp_neg,← one_div,le_div_iff₀ (exp_pos _)] at hu
     linarith
-  refine (exp_le_exp.mpr ((level_up _ _ _ _).trans (add_le_add_left hd _))).trans ?_
+  refine (exp_le_exp.mpr ((level_up _ _ _ _).trans (add_le_add_right hd _))).trans ?_
   rw [add_comm,exp_add]
   exact mul_le_mul_of_nonneg_right he (exp_pos _).le
 

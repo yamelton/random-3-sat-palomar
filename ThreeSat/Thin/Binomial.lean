@@ -73,7 +73,7 @@ theorem B_column (hp : p ∈ Ioc (0:ℝ) 1) (i : ℕ) :
 theorem balance (p : ℝ) (n i : ℕ) :
     weight n * C p n i = p^2 * weight i * B p n i := by
   have he (m k : ℕ) : ((m:ℝ)+1) * (m.choose k:ℝ) =
-      ((m+1).choose (k+1):ℝ) * ((k:ℝ)+1) := by exact_mod_cast Nat.succ_mul_choose_eq m k
+      ((m+1).choose (k+1):ℝ) * ((k:ℝ)+1) := by exact_mod_cast Nat.add_one_mul_choose_eq m k
   rw [C,B,B,Nat.add_sub_add_right,pow_add,weight,weight]
   have hw := he (n+1) (i+1)
   push_cast at hw

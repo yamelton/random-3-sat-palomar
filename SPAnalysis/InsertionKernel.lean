@@ -77,7 +77,7 @@ def rowValue (ρ : ℝ≥0) (w : Law) (r : ℕ) (p : Message) : ℝ :=
   ∫ z, rootDelta r p z ∂(Response.pairLaw ρ w : Measure Pair)
 
 theorem row_bound (ρ : ℝ≥0) (w : Law) (r : ℕ) (p : Message) : |rowValue ρ w r p| ≤ 2 := by
-  simpa only [rowValue,Real.norm_eq_abs,measureReal_univ_eq_one,mul_one] using
+  simpa only [rowValue,Real.norm_eq_abs,probReal_univ,mul_one] using
     norm_integral_le_of_norm_le_const (μ := (Response.pairLaw ρ w : Measure Pair))
       (f := rootDelta r p) (C := 2) (ae_of_all _ (rootDelta_bound r p))
 
@@ -100,7 +100,7 @@ theorem kernel_series (ρ : ℝ≥0) (w : Law) (p y : Message) :
   have sn : Summable (fun j => ∫ z, ‖F j z‖ ∂μ) := by
     apply Summable.of_nonneg_of_le (fun _ => integral_nonneg fun _ => norm_nonneg _) _ (series.mul_left 4)
     intro j
-    simpa only [integral_const,measureReal_univ_eq_one,one_smul] using
+    simpa only [integral_const,probReal_univ,one_smul] using
       integral_mono (fi j).norm (integrable_const (μ := μ) _) (norm j)
   have hs := hasSum_integral_of_summable_integral_norm fi sn
   have vals (z : Pair) : (∑' j, F j z)=delta p (delta y (fun z => siteCost z.1 z.2)) z := (double_series p y z).tsum_eq

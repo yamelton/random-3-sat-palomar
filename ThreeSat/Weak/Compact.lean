@@ -66,7 +66,7 @@ theorem compact [FirstCountableTopology (ProbabilityMeasure Ω)] (P : ℕ → La
       ∀ f : Ω → ℝ, Continuous f →
         Tendsto (fun n => (P (m n)).E f) atTop (𝓝 (∫ x, f x ∂(μ : Measure Ω))) := by
   obtain ⟨μ,hμ⟩ := limit_probability P (Ultrafilter.of atTop)
-  obtain ⟨m,hm,hl⟩ := TopologicalSpace.FirstCountableTopology.tendsto_subseq
+  obtain ⟨m,hm,hl⟩ := MapClusterPt.tendsto_subseq
     (hμ.mapClusterPt.mono (Ultrafilter.of_le _))
   refine ⟨μ,m,hm,fun f hf => ?_⟩
   have hh := ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mp hl

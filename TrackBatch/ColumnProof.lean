@@ -54,7 +54,7 @@ theorem err_pair {x y : Box} {u v : Nat}
   have he₃ := mul_le_mul_of_nonneg_right hx.2.2.2.1
     (add_nonneg (Int.ofNat_zero_le yLimit) (Int.ofNat_zero_le eyLimit))
   change (mag x.mid*y.err + x.err*(mag y.mid+y.err))/D + 2 ≤ unitErr
-  exact le_trans (add_le_add_right
+  exact le_trans (add_le_add_left
     (Int.ediv_le_ediv (show 0 < D by decide +kernel) (add_le_add he₁ (he₂.trans he₃))) _) (by decide +kernel)
 
 theorem fit_extent {n : Nat} (hn : n ≤ 360) : (n:Int)*unitErr*S ≤ D := by

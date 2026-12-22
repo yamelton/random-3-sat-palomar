@@ -47,7 +47,7 @@ theorem Ordinary.movement (h : T.Ordinary W b) (hz : 0 < (T.sample W b).atom z)
   intro p hq
   have hn := old_avoids (a := a) (u := u) (h.ok _ hz) hp hq
   rw [Law.tv_comm]
-  exact (Law.tv_triangle _ _ _).trans (add_le_add_right (h.remote hz ht p hn) _)
+  exact (Law.tv_triangle _ _ _).trans (add_le_add_left (h.remote hz ht p hn) _)
 
 namespace Runs
 variable (h : T.Runs W ε)

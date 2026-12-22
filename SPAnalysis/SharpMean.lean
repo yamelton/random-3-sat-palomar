@@ -88,7 +88,7 @@ theorem first_three_mean (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x : Law) :
   have atwo : Integrable (fun ab => (V 2 ab+V 3 ab)/4) μ := ((iv 2).add (iv 3)).div_const 4
   rw [integral_sub aone atwo,integral_sub (integrable_const (1:ℝ)) ((iv 1).div_const 2),
     integral_div,integral_div,integral_add (iv 2) (iv 3),integral_add iq iswap,
-    integral_const,measureReal_univ_eq_one,one_smul] at cmp
+    integral_const,probReal_univ,one_smul] at cmp
   have ham (n : ℕ) : (∫ ab, V n ab ∂μ) = damping (countRate k α) (productLaw (k-1) (by omega) x) n 0 :=
     amplitude_transform k hk α x n
   rw [ham,ham,ham] at cmp

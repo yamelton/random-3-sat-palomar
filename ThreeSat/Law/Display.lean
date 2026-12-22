@@ -26,7 +26,7 @@ theorem display_entropy : (display R P G X).H = R.H + R.E fun xs => P.entropy (o
 
 theorem display_more : R.H + P.entropy G ≤ (display R P G X).H := by
   rw [display_entropy]
-  apply add_le_add_left
+  apply add_le_add_right
   apply R.E_ge
   intro xs _
   unfold observe
@@ -48,7 +48,7 @@ theorem display_le [Fintype K] :
   have he := R.E_mono (cost_read P G X)
   rw [Law.E_add,Law.E_const,Law.E_mul] at he
   rw [display_entropy,add_assoc]
-  exact add_le_add_left he _
+  exact add_le_add_right he _
 
 theorem pin_mean (S : Law ι) (T : ℕ) [NeZero T] :
     (pins S T).E (fun xs => (xs.length:ℝ)) ≤ T := by

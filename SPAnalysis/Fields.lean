@@ -1,4 +1,5 @@
 module
+public import OAI.Probability.DilutedSpin.PoissonCompat
 public import SPAnalysis.Compound
 import all SPAnalysis.Compound
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
@@ -34,7 +35,7 @@ theorem signLaw_sum (rate : ℝ≥0) (w : Law) :
   rw [Measure.bind_apply hs Measurable.of_discrete.aemeasurable, lintegral_countable', Measure.sum_apply _ hs]
   apply tsum_congr
   intro n
-  have hm := (poissonPMF rate).toMeasure_apply_singleton n (measurableSet_singleton n)
+  have hm := poissonMeasure_singleton rate n
   change (conditionalSign w n : Measure Factor) s * (poissonMeasure rate) {n} = _
   rw [show (poissonMeasure rate) {n} = ENNReal.ofReal (poissonPMFReal rate n) from hm]
   simp [Measure.smul_apply, mul_comm]

@@ -56,7 +56,7 @@ theorem eps_step {k : ℕ} (hk : 1 ≤ k) : epsilon (k+1) ≤ epsilon k := by
 theorem cap_step {k h : ℕ} (hk : 1 ≤ k) (hh : 1 ≤ h) : b (k+1) h ≤ b k h := by
   have h' : (1/2:ℝ)^h ≤ 1/2 := by
     simpa only [pow_one] using pow_le_pow_of_le_one (by norm_num : (0:ℝ)≤1/2) (by norm_num) hh
-  exact add_le_add_left (mul_le_mul_of_nonneg_right (eps_step hk) (sub_nonneg.mpr h')) _
+  exact add_le_add_right (mul_le_mul_of_nonneg_right (eps_step hk) (sub_nonneg.mpr h')) _
 
 theorem cap_third {k h : ℕ} (hk : 6 ≤ k) (hh : 2 ≤ h) : b k h ≤ 1/3 := by
   have heps : epsilon k ≤ epsilon 6 := by

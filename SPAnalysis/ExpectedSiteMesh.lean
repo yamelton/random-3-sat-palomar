@@ -75,7 +75,7 @@ theorem site_sample_expectation (ρ : ℝ≥0) (w : Law) (hw : finiteInverse w) 
   have major (t : ℝ) : (∫ a, C N t (S a) ∂μ)=C N t m := by
     unfold C m
     rw [integral_div,integral_add (f:=fun a => S a*density 2 t) (g:=fun _ => ∑ j ∈ Finset.range N,density (j+1) t)
-      (si.mul_const _) (integrable_const _),integral_mul_const,integral_const,measureReal_univ_eq_one,one_smul]
+      (si.mul_const _) (integrable_const _),integral_mul_const,integral_const,probReal_univ,one_smul]
   have u (j : ℤ) : (∫ a, ‖F j a‖ ∂μ) ≤ C N ((j:ℝ)/D) m := by
     rw [←major]
     exact integral_mono (fi j).norm (((si.mul_const _).add (integrable_const _)).div_const _) (c_bound N ((j:ℝ)/D))

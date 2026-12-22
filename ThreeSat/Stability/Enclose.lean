@@ -12,13 +12,13 @@ open ThreeSat.Numeric Plane Set
 variable {s t : ℝ} {x y U V : Plane} {X Y A D : ℝ}
 
 theorem one_ok (s t : ℝ) : Tracks s t one 1 := by
-  simpa only [Int.cast_one] using tracks_const s t 1
+  simpa only [Int.cast_one] using! tracks_const s t 1
 
 theorem g_ok (s t : ℝ) : Tracks s t g₀ γ := by
-  simpa only [γ, Int.cast_ofNat] using tracks_rat s t 7 25 (by decide)
+  simpa only [γ, Int.cast_ofNat] using! tracks_rat s t 7 25 (by decide)
 
 theorem a_ok (s t : ℝ) : Tracks s t a₀ a := by
-  simpa only [a, Int.cast_ofNat] using tracks_rat s t 2 5 (by decide)
+  simpa only [a, Int.cast_ofNat] using! tracks_rat s t 2 5 (by decide)
 
 theorem dual_ok (r : Row) (hs : |s| ≤ 1) (ht : |t| ≤ 1)
     (hu : Tracks s t U A) (hv : Tracks s t V D) (hx : Tracks s t x X) :

@@ -57,7 +57,7 @@ theorem major {E : Experiment} (h : E.Calibrated) (hp : Prior E)
   have hx : 0 ≤ E.b (j.val+2+l) := (E.b_mean _).nonneg fun p => pow_nonneg (xr p).1 _
   apply (c_mono E (Nat.add_le_add_right (show j.val ≤ i by omega) 2) (le_refl l)).trans
   apply le_of_pow_le_pow_left₀ (n:=2) (by decide) (by unfold up; positivity)
-  refine he.trans ((add_le_add_right (pow_le_pow_left₀ hx
+  refine he.trans ((add_le_add_left (pow_le_pow_left₀ hx
     (hp (j.val+2+l) (by omega)) 2) _).trans ?_)
   have hw := Nat.cast_le (α:=ℝ) |>.mpr hj
   dsimp only at hw

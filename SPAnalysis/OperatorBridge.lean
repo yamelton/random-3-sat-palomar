@@ -120,7 +120,7 @@ theorem transform_frequency_cell (n : ℕ) (w : Law) (hi : finiteInverse w)
   unfold μ at res
   rw [integral_add (f := fun p => (1-s)*val l p+s*val r p) (g := fun p => (r-l)^2/8*(logCost p)^2) (i₁.add i₂) i₃, integral_add i₁ i₂] at res
   simp only [integral_const_mul, fmean] at res
-  refine res.trans (add_le_add_right ?_ _)
+  refine res.trans (add_le_add_left ?_ _)
   let M := max (transform n l w) (transform n r w)
   have L := mul_le_mul_of_nonneg_left (le_max_left (transform n l w) (transform n r w)) (sub_nonneg.mpr s1)
   have R := mul_le_mul_of_nonneg_left (le_max_right (transform n l w) (transform n r w)) s0

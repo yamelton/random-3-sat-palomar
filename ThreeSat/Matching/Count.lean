@@ -74,7 +74,6 @@ theorem size_count :
 theorem size_pos :
     0 < size s t m ↔ m ≤ s.card ∧ m ≤ t.card := by
   have he := congrArg (fun x : ℕ => 0 < x) (size_count s t m)
-  dsimp only at he
   rw [Nat.mul_pos_iff_of_pos_right (Nat.factorial_pos m), Nat.pos_iff_ne_zero (n := _ * _),
     mul_ne_zero_iff,← Nat.pos_iff_ne_zero,← Nat.pos_iff_ne_zero,
     Nat.descFactorial_pos,Nat.descFactorial_pos] at he

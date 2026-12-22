@@ -87,7 +87,7 @@ theorem field_mass_eq (k : ℕ) (hk : 2<k) (x : SurveyPropagation.Law) (hf : fin
   rw [integral_sub fs im,integral_sub (f := fun p : Message => (1-(p:ℝ))⁻¹) (g := fun _ => 1) f (integrable_const 1)]
   have first := productLaw_moment (k-1) (by omega) x 1
   change SurveyPropagation.moment w 1=_ at first
-  simp only [integral_const,measureReal_univ_eq_one,one_smul]
+  simp only [integral_const,probReal_univ,one_smul]
   have mean : (∫ p : Message, (p:ℝ) ∂(w:Measure Message))=SurveyPropagation.moment w 1 := by simp [SurveyPropagation.moment]
   rw [mean,first]; exact Common.inverse_warning_tail k hk x hf
 

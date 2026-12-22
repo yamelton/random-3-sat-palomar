@@ -32,7 +32,7 @@ include hc
 
 theorem initial [P.data.Bounds] {j : ℕ} (hj : j ≤ 6) :
     β*moment P.data.ν (j+1)*(∫ p, Polarized.test j p ∂P.data.law) ≤ if j = 6 then 3 else hvec j := by
-  have he := (sample_estimate hc j).trans (add_le_add_right (price_estimate hj) _)
+  have he := (sample_estimate hc j).trans (add_le_add_left (price_estimate hj) _)
   have ht := (test_mean P j).nonneg (fun p => (test_mem j p).1)
   have hh := (P.data.caps (j+1) (by omega) (by omega)).2
   exact le_trans (mul_le_mul (mul_le_mul_of_nonneg_left hh β_pos.le) he ht

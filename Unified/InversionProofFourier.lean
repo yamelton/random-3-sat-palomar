@@ -1,6 +1,6 @@
 module
 public import Mathlib.Analysis.Fourier.Inversion
-public import Mathlib.MeasureTheory.Measure.CharacteristicFunction
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 @[expose] public section
 

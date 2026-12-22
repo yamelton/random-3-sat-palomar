@@ -57,7 +57,7 @@ theorem clip_budget (P U : Law Ω) (ht : 0 < τ) :
   have hi := sum_le_sum he
   rw [sum_add_distrib,← sum_mul,U.total,one_mul] at hi
   rw [Law.E_eq]
-  refine hi.trans (add_le_add_right ?_ _)
+  refine hi.trans (add_le_add_left ?_ _)
   rw [← P.total_on (s := P.support ∪ U.support) subset_union_left]
   exact sum_le_sum_of_subset_of_nonneg subset_union_right (fun x _ _ => P.atom_nn x)
 

@@ -53,7 +53,7 @@ theorem atom_split (s : Front) {v : ℝ} (hv : v ∈ Icc (0:ℝ) 1) :
   apply (norm_add_le _ _).trans
   rw [norm_mul,norm_mul,Complex.norm_real,Real.norm_eq_abs,Complex.norm_of_nonneg hp.le,
     show ‖u‖=1 from Complex.norm_exp_ofReal_mul_I _,mul_one]
-  apply add_le_add_left
+  apply add_le_add_right
   apply (mul_le_mul_of_nonneg_left (Analytic.phase _) hp.le).trans
   rw [abs_mul,← mul_assoc,mul_comm _ |s.val.im|]
   exact mul_le_mul_of_nonneg_left (log_bound hv) (abs_nonneg _)
@@ -66,7 +66,7 @@ theorem atom_one {s : Front} (hs : 1 ≤ s.val.re) {v : ℝ} (hv : v ∈ Icc (0:
       (benefit_mem ⟨le_rfl,zero_le_one⟩).1
   apply (atom_split s hv).trans
   rw [add_mul]
-  apply add_le_add_right
+  apply add_le_add_left
   have hw := Real.rpow_le_rpow_of_exponent_ge hp hv.2 hs
   rw [Real.rpow_one] at hw
   rw [abs_of_nonpos (sub_nonpos.mpr hw)]

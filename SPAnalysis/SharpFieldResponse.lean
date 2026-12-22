@@ -51,7 +51,7 @@ private theorem fixed_two (u v : Law) (hu : finiteInverse u) (hv : finiteInverse
     rw [tsum_mul_left] at h
     exact n.trans h
   apply (abs_add_le _ _).trans
-  apply ((add_le_add_right (abs_add_le _ _) _).trans)
+  apply ((add_le_add_left (abs_add_le _ _) _).trans)
   rw [abs_mul,abs_mul]
   change _ ≤ (r:ℝ)*(|d 1|+2*|d 2|)*(z.1:ℝ)+((r:ℝ)/4*|d 2|+2*gapAfter u v 3)
   linarith only [bd1,bd2,bdT]

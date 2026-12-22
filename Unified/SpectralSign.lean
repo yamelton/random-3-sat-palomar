@@ -34,7 +34,7 @@ theorem fair_sign {g : Table} (hs : ∀ i j, g i j = g j i) (n : ℕ) :
   refine Finset.sum_congr rfl fun p hp => ?_
   have e : (n+1:ℝ) * (Nat.choose n p.1 : ℝ) =
       (Nat.choose (n+1) (p.1+1) : ℝ) * (p.1+1:ℝ) := by
-    exact_mod_cast Nat.succ_mul_choose_eq n p.1
+    exact_mod_cast Nat.add_one_mul_choose_eq n p.1
   simp only [h,f,Nat.cast_add,Nat.cast_one,pow_succ]
   field_simp
   linarith only [congrArg (fun x => x * g (p.1+1) p.2) e]

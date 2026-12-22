@@ -76,7 +76,7 @@ theorem next_approx (h : A.Models T) {n : ℕ} {v : Vec} {e : ℤ} (he : A.Appro
   push_cast
   rw [div_mul_eq_mul_div]
   exact div_le_div_of_nonneg_right
-    (mul_le_mul_of_nonneg_left (add_le_add_left (upper _ h.pos) _) (by norm_num)) (by positivity)
+    (mul_le_mul_of_nonneg_left (add_le_add_right (upper _ h.pos) _) (by norm_num)) (by positivity)
 
 end Plan
 

@@ -78,7 +78,7 @@ theorem Good.stable (h : D.Good W b δ) (g : T.Public) (hg : 0 < (T.seen W b).at
     change ((D.product W b g).map Prod.snd).map _ = _
     rw [product,Law.prod_snd]; rfl
   refine le_trans ?_
-    (mul_le_mul_of_nonneg_left (add_le_add_left (mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_left (add_le_add_right (mul_le_mul_of_nonneg_left
       (Law.E_mono _ fun i => D.extra_tv W b g i s) (mul_nonneg (by norm_num) hn)) _) (by norm_num))
   rw [hc] at H ⊢
   exact H
@@ -94,7 +94,7 @@ theorem Good.stable_mean (h : D.Good W b δ) (u : T.Kind) (g : T.Public)
     (extra W b g u) (extra_bound W b g u)).trans (h.distinct g hg)
   rw [← D.joint_extra]
   have hn := zero_le_one.trans D.toRequest.one_le
-  exact H.trans (mul_le_mul_of_nonneg_left (add_le_add_left
+  exact H.trans (mul_le_mul_of_nonneg_left (add_le_add_right
     (mul_le_mul_of_nonneg_left (sub_le_iff_le_add'.mp hm) (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) hn)) _) (by norm_num))
 
 theorem AccurateLimit.stable (h : D.AccurateLimit) (hw : T.Runs W ε) (u : T.Kind) :

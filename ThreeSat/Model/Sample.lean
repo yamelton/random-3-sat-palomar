@@ -40,7 +40,7 @@ theorem given_tv (P : Law Ω) (E : Ω → Prop) :
       · simp only [ind_false hx,ind_true hx,zero_mul,zero_add]
         exact (test_range P (P.given E) x).2
     exact sub_le_iff_le_add'.mpr <| he.trans
-      (add_le_add_right (mul_le_of_le_one_left
+      (add_le_add_left (mul_le_of_le_one_left
         ((P.given E).E_nonneg (fun x => (test_range P (P.given E) x).1)) (P.mass_le E)) _)
   · rw [given,dif_neg h,tv_self]; exact mass_nn _ _
 

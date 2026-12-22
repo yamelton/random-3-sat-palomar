@@ -1,4 +1,5 @@
 module
+public import OAI.Probability.DilutedSpin.PoissonCompat
 public import Unified.SpectralKernel
 import all Unified.SpectralKernel
 @[expose] public section
@@ -19,8 +20,8 @@ theorem mass_eq {r : ℝ} (hr : 0 ≤ r) (d n : ℕ) :
     (mass d r n : ℝ) = pmf (r * (d+1:ℝ) / 2) n := by
   let L : ℝ := r * (d+1:ℝ) / 2
   have hp : 0 ≤ L := by unfold L; positivity
-  change (((poissonPMF L.toNNReal).toMeasure {n}).toNNReal : ℝ) = pmf L n
-  rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)]
+  change ((poissonMeasure L.toNNReal {n}).toNNReal : ℝ) = pmf L n
+  rw [poissonMeasure_singleton]
   change ((ENNReal.ofReal (poissonPMFReal L.toNNReal n)).toNNReal : ℝ) = _
   change (ENNReal.ofReal (poissonPMFReal L.toNNReal n)).toReal = _
   rw [ENNReal.toReal_ofReal poissonPMFReal_nonneg,

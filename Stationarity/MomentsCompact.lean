@@ -63,7 +63,7 @@ def ofMeasure (μ : Measure X) [IsProbabilityMeasure μ] : Law X := by
       (le_abs_self (f x)).trans (by simpa only [Real.norm_eq_abs] using f.norm_coe_le_norm x))
     have hl := integral_mono (integrable_const (-‖f‖)) (hi f) (fun x =>
       (abs_le.mp (by simpa only [Real.norm_eq_abs] using f.norm_coe_le_norm x)).1)
-    simp only [integral_const, measureReal_univ_eq_one, one_smul] at hu hl
+    simp only [integral_const, probReal_univ, one_smul] at hu hl
     exact ⟨hl,hu⟩
   · intro f g
     exact integral_add (hi f) (hi g)
@@ -139,14 +139,14 @@ theorem continuous_mixedMoment (n l : ℕ) :
 
 theorem closed_admissible (ρ : ProbabilityMeasure UnitI) : IsClosed (admissible ρ) := by
   have hf : Continuous (fun μ : ProbabilityMeasure Square =>
-      μ.map (measurable_fst.aemeasurable : AEMeasurable (Prod.fst : Square → UnitI) μ)) :=
+      μ.map (Prod.fst : Square → UnitI)) :=
     ProbabilityMeasure.continuous_map continuous_fst
   have hclosed := isClosed_eq hf (continuous_const (y := ρ))
   have prior : IsClosed {μ : ProbabilityMeasure Square |
       (μ : Measure Square).map Prod.fst = (ρ : Measure UnitI)} := by
     have he (μ : ProbabilityMeasure Square) :
         (μ : Measure Square).map Prod.fst = (ρ : Measure UnitI) ↔
-          μ.map (measurable_fst.aemeasurable : AEMeasurable (Prod.fst : Square → UnitI) μ) = ρ :=
+          μ.map (Prod.fst : Square → UnitI) = ρ :=
       by
         constructor
         · intro h
@@ -169,7 +169,7 @@ theorem compact_admissible (ρ : ProbabilityMeasure UnitI) : IsCompact (admissib
 theorem nonempty_admissible (ρ : ProbabilityMeasure UnitI) : (admissible ρ).Nonempty := by
   let diag : UnitI → Square := fun x => (x,x)
   have hd : Measurable diag := measurable_id.prodMk measurable_id
-  refine ⟨ρ.map hd.aemeasurable, ?_, ?_⟩
+  refine ⟨ρ.map diag, ?_, ?_⟩
   · rw [ProbabilityMeasure.toMeasure_map, Measure.map_map measurable_fst hd]
     exact Measure.map_id'
   · intro l

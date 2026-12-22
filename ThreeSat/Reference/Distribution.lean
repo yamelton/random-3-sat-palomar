@@ -1,4 +1,5 @@
 module
+public import OAI.Probability.DilutedSpin.PoissonCompat
 public import ThreeSat.Reference.Geometry
 import all ThreeSat.Reference.Geometry
 public import ThreeSat.Tree.Process

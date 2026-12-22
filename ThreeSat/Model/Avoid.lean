@@ -24,7 +24,7 @@ theorem hit_bound {A : Type} (P : Law A) (v : A) (n : ℕ) :
     simp only [Law.E_map]
     simp only [Law.E_add,Law.E_const] at H
     rw [Nat.cast_succ,add_mul,one_mul,add_comm]
-    exact H.trans (add_le_add_left ih _)
+    exact H.trans (add_le_add_right ih _)
 
 theorem pin_hit {A : Type} (P : Law A) (v : A) (n : ℕ) [NeZero n] :
     (Pin.pins P n).mass (fun xs => v ∈ xs) ≤ n * P.atom v := by

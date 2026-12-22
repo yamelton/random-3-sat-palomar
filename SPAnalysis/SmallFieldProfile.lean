@@ -29,7 +29,7 @@ private theorem gauss_numbers (s : ℝ≥0) (hs : 0 < s) (u d e target : ℝ)
     ((Real.le_sqrt (inv_pos.mpr dp).le (by positivity)).2 dcheck)
   have rhs := Gaussian.sech2_lower s hs (by norm_num : (0:ℝ) < 4/5) (39/40)
   change 2*(39/40:ℝ)*U-(39/40:ℝ)^2/2*D*(1+Real.exp _) ≤ _ at rhs
-  have m := mul_le_mul dd (add_le_add_left ec 1) (by positivity) dp.le
+  have m := mul_le_mul dd (add_le_add_right ec 1) (by positivity) dp.le
   linarith only [rhs,check,uu,m]
 
 private theorem gauss5 :
@@ -70,7 +70,7 @@ theorem five_six_output_moments {k : ℕ} (small : k=5 ∨ k=6) {t : ℝ} (ht : 
     simpa only [pow_one] using pow_le_pow_of_le_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num) (Nat.succ_pos n)
   have eqn := update_moment_spread k (by omega) t.toNNReal x n
   change _ ≤ (1/2:ℝ)^(n+1)+(1/2-(1/2:ℝ)^(n+1))*∫ ab, fieldSpread ab.1 ab.2 ∂μ at eqn
-  exact eqn.trans ((add_le_add_left (mul_le_mul_of_nonneg_left spread (sub_nonneg.mpr c)) _).trans_eq
+  exact eqn.trans ((add_le_add_right (mul_le_mul_of_nonneg_left spread (sub_nonneg.mpr c)) _).trans_eq
     (by simp only [b,Nat.succ_eq_add_one]; ring))
 
 end SurveyPropagation.Common

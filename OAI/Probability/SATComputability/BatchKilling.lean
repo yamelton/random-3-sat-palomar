@@ -42,7 +42,7 @@ theorem batchKillProbability_ge {n : ℕ} [NeZero n]
     congr 1
     apply FiniteLaw.expect_congr
     intro c
-    split_ifs <;> rfl
+    split <;> first | exact if_pos (by assumption) | exact if_neg (by assumption)
   have hp : (FiniteLaw.uniform : FiniteLaw (Fin d → Fin k → SignedLiteral n)).expect
       (fun cs => ∏ j, f (cs j)) = (1 - oneTestKill U k)^d := by
     rw [uniformFiniteLaw_pi]

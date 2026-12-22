@@ -62,7 +62,7 @@ theorem pair_inverse [P.data.Bounds] : inv E.warning - 1 ≤ 8/10 := by
       (moment_high hp 6 (by decide) (by decide))) (moment_nonneg _ _)
   have hc : ∑ i ∈ range 6, E.b i^2 ≤ 1 + ∑ j ∈ range 5, (hi (j+1):ℝ)^2 := by
     rw [show 6=5+1 by rfl,sum_range_succ',b_zero,one_pow,add_comm]
-    apply add_le_add_left
+    apply add_le_add_right
     refine sum_le_sum fun j hj => ?_
     have := mem_range.mp hj
     exact pow_le_pow_left₀ (show 0 ≤ E.b (j+1) from moment_nonneg _ _)

@@ -50,7 +50,7 @@ private theorem row_omitted (f : ℕ → ℝ) (x y : ℤ) {w : ℕ} (hw : w≤11
     ∑ j ∈ range 11200, f j ≤
       ∑ j ∈ range w, f j + ((x*suffix R0 w+y*suffix R1 w : ℤ):ℝ)/(scale:ℝ) := by
   rw [← sum_range_add_sum_Ico f hw]
-  apply add_le_add_left
+  apply add_le_add_right
   have he (r : ℕ → ℤ) : suffix r w=∑ j ∈ Ico w 11200, r j := by
     rw [suffix,Radar.total_eq,Radar.total_eq,sum_Ico_eq_sub _ hw]
   rw [he R0,he R1,mul_sum,mul_sum,← sum_add_distrib,Int.cast_sum,sum_div]
@@ -68,7 +68,7 @@ theorem Budget.omitted (hb : Budget n m k F0 F1 R0 R1) (v : ℕ → ℕ → ℝ)
     unfold allowance scale frontScale rearScale
     push_cast
     ring
-  apply le_trans _ (add_le_add_left hl _)
+  apply le_trans _ (add_le_add_right hl _)
   rw [Euclid.total,extend v hb.rows,loss,Radar.total_eq,Int.cast_sum,sum_div,← sum_add_distrib]
   refine sum_le_sum fun i hi => row_omitted _ _ _ ?_ (h i (mem_range.mp hi))
   by_cases e : i<n

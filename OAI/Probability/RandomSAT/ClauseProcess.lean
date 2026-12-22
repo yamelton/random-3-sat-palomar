@@ -382,7 +382,7 @@ theorem head_incidence_ratio {v k : ℕ} (hk : 0 < k) (hkv : k ≤ v) :
     simpa only [Nat.succ_eq_add_one, hks, add_comm] using (Nat.choose_succ_succ v (k - 1)).symm
   have hmult : ((v : ℝ) + 1) * (v.choose (k - 1) : ℝ) =
       ((v + 1).choose k : ℝ) * (k : ℝ) := by
-    exact_mod_cast (by simpa only [Nat.succ_eq_add_one, hks] using Nat.succ_mul_choose_eq v (k - 1))
+    exact_mod_cast (by simpa only [Nat.succ_eq_add_one, hks] using Nat.add_one_mul_choose_eq v (k - 1))
   have hpow : (2 : ℝ) ^ (k - 1) * 2 = 2 ^ k := by
     rw [← pow_succ, hks]
   have hcpos : (0 : ℝ) < (v + 1).choose k := by

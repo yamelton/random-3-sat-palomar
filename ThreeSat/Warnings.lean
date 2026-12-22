@@ -14,7 +14,11 @@ open Peel
 
 inductive Colour
   | A | B | C
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype Colour where
+  elems := {.A, .B, .C}
+  complete c := by cases c <;> simp
 
 namespace Warning
 open Colour

@@ -86,7 +86,7 @@ theorem soft_cap {E : Experiment} {r : ℝ≥0} (hr : 2*(r:ℝ) ≤ β)
   have hd : 2*(r:ℝ)*height E ≤ β*(133/10000) :=
     (mul_le_mul_of_nonneg_left hh (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) r.coe_nonneg)).trans
       (by linarith only [hr])
-  refine (exp_le_exp.mpr ((level_up _ _ _ _).trans (add_le_add_left hd _))).trans ?_
+  refine (exp_le_exp.mpr ((level_up _ _ _ _).trans (add_le_add_right hd _))).trans ?_
   rw [add_comm,exp_add]
   exact mul_le_mul_of_nonneg_right exp_cap (exp_pos _).le
 

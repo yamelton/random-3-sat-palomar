@@ -1,4 +1,5 @@
 module
+public import OAI.Probability.DilutedSpin.PoissonCompat
 public import SPAnalysis.FieldAttenuation
 import all SPAnalysis.FieldAttenuation
 public import SPAnalysis.GramLaws

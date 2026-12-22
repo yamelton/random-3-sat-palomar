@@ -51,15 +51,15 @@ theorem three_weighted_columns (ρ : ℝ≥0) (w : Law) {z : ℝ}
   have half : (y+v/2)^2 ≤ R := by
     have p := two_term B (C/2) (c 1) (c 2)
     have hb : (C/2)^2 ≤ C^2 := by nlinarith only [sq_nonneg C]
-    have h := mul_le_mul_of_nonneg_right (add_le_add_left hb (B^2)) (add_nonneg (sq_nonneg (c 1)) (sq_nonneg (c 2)))
+    have h := mul_le_mul_of_nonneg_right (add_le_add_right hb (B^2)) (add_nonneg (sq_nonneg (c 1)) (sq_nonneg (c 2)))
     rw [b2,c2] at h
     rw [b2] at p
     exact (show (y+v/2)^2=(B*c 1+(C/2)*c 2)^2 by dsimp [y,v]; ring).le.trans (p.trans h)
   have g := low_mode_bound ρ w hz (triad x y v)
   rw [triad_norm,triad_mode_zero] at g
-  have r1 := (triad_mode_one x y v).trans (add_le_add_left (div_le_div_of_nonneg_right half (by norm_num : (0:ℝ)≤2)) _)
+  have r1 := (triad_mode_one x y v).trans (add_le_add_right (div_le_div_of_nonneg_right half (by norm_num : (0:ℝ)≤2)) _)
   have r0 := div_le_div_of_nonneg_right plus (by norm_num : (0:ℝ)≤8)
-  have po := add_le_add (add_le_add_left r0 (z^2*(2*x^2+y^2+2*v^2/3))) (mul_le_mul_of_nonneg_left r1 z0)
+  have po := add_le_add (add_le_add_right r0 (z^2*(2*x^2+y^2+2*v^2/3))) (mul_le_mul_of_nonneg_left r1 z0)
   have inc := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right desc (sq_nonneg (c 2))) (sq_nonneg z)
   let L := threeBound z (u 0) (u 1) (u 2)
   have s1 := mul_le_mul_of_nonneg_right (le_max_left ((z/2+z^2)*u 0) ((1/8+z/2)*(u 1+3*u 2/2)+z^2*u 1)) (sq_nonneg (c 0))

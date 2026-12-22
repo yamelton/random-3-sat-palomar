@@ -74,7 +74,7 @@ theorem moved {P : Process} {E : Experiment} (h : E.Calibrated) (hp : E.prior = 
     level E.warning P.rate (rowS 20 p) (rowT 20 q) ≤
       level (diag E).warning P.rate (rowS 20 p) (rowT 20 q)+Bypass21.shift p := by
   apply (close_level h hp hp' hs _ _).trans
-  apply add_le_add_left
+  apply add_le_add_right
   have hh := mul_le_mul hr (coeff_cap p) (norm_nonneg _) (by norm_num)
   rw [Bypass21.shift]
   linarith only [hh]

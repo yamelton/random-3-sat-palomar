@@ -18,7 +18,7 @@ private def includeMessage (r : Message) : ClosedMessage := ⟨r, r.2.1, r.2.2.l
 private theorem measurable_include : Measurable includeMessage :=
   measurable_subtype_coe.subtype_mk
 private def compactifyLaw (x : Law) : ProbabilityMeasure ClosedMessage :=
-  x.map measurable_include.aemeasurable
+  x.map includeMessage
 
 private def reset (r : ClosedMessage) : Message :=
   ⟨if (r:ℝ) < 1 then r.val else 0, by
@@ -66,7 +66,7 @@ private theorem closed_limit_no_atom {seq : ℕ → Law} (M : ℝ)
   simpa [Function.comp_def, one_div] using bounded ((1/2)^n) (by positivity)
 
 private def resetLaw (ν : ProbabilityMeasure ClosedMessage) : Law :=
-  ν.map reset_measurable.aemeasurable
+  ν.map reset
 
 private theorem include_reset_eq {ν : ProbabilityMeasure ClosedMessage}
     (h : (ν : Measure ClosedMessage) {r | ¬(r:ℝ)<1}=0) :

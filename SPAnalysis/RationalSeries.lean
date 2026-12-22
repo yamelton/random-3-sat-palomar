@@ -42,9 +42,9 @@ private theorem nat_exchange (r n j : ℕ) :
     (n+1)*(r+1).choose (j+1)*n.choose j=(r+1)*(n+1).choose (j+1)*r.choose j := by
   calc
     _ = ((n+1)*n.choose j)*(r+1).choose (j+1) := by ring
-    _ = ((n+1).choose (j+1)*(j+1))*(r+1).choose (j+1) := by rw [Nat.succ_mul_choose_eq]
+    _ = ((n+1).choose (j+1)*(j+1))*(r+1).choose (j+1) := by rw [Nat.add_one_mul_choose_eq]
     _ = ((r+1).choose (j+1)*(j+1))*(n+1).choose (j+1) := by ring
-    _ = _ := by rw [←Nat.succ_mul_choose_eq,Nat.succ_eq_add_one]; ring
+    _ = _ := by rw [←Nat.add_one_mul_choose_eq,Nat.succ_eq_add_one]; ring
 
 private theorem extend_coeff (A B D : ℂ) (m n M : ℕ) (h : m≤M) :
     rationalCoeff A B D m n =

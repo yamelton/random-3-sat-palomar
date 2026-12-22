@@ -90,7 +90,7 @@ theorem signed_eq (f : Nat → Nat) (xs : List Nat) (hl : xs.length = n)
   have he := h i hin
   rw [List.getElem?_eq_getElem (hl ▸ hin),Option.some.injEq] at he
   unfold Linear.tab signed
-  rw [Array.getElem_ofFn,List.getElem_toArray,List.getElem_map]
+  erw [Array.getElem_ofFn,List.getElem_toArray,List.getElem_map]
   simp only [he]
 
 theorem read_row (h : Encoded n s rows) (i : Nat) (hi : i < rows.length) :

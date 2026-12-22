@@ -1,4 +1,5 @@
 module
+public import OAI.Probability.DilutedSpin.PoissonCompat
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import SPAnalysis.Score
 import all SPAnalysis.Score
@@ -94,7 +95,7 @@ private theorem poisson_integral_of_hasSum (rate : ℝ≥0) (f : ℕ → ℝ) (h
     Integrable f (poissonMeasure rate) ∧ (∫ n, f n ∂poissonMeasure rate) = v := by
   have hnon (n : ℕ) : 0 ≤ poissonPMFReal rate n * f n := mul_nonneg poissonPMFReal_nonneg (hf n)
   have mass (n : ℕ) : poissonMeasure rate {n} = ENNReal.ofReal (poissonPMFReal rate n) :=
-    (poissonPMF rate).toMeasure_apply_singleton n (measurableSet_singleton n)
+    poissonMeasure_singleton rate n
   have val : (∫⁻ n, ENNReal.ofReal (f n) ∂poissonMeasure rate) = ENNReal.ofReal v := by
     rw [lintegral_countable',← h.tsum_eq, ENNReal.ofReal_tsum_of_nonneg hnon h.summable]
     exact tsum_congr fun n => by rw [mass,ENNReal.ofReal_mul poissonPMFReal_nonneg,mul_comm]
@@ -283,7 +284,7 @@ theorem score_identity (k : ℕ) (hk : 2 < k) (α : ℝ≥0) :
       Real.log (Real.cosh (imbalance h d))) (μ.prod μ) := base.sub hc
   rw [integral_sub nextTerm hw,integral_sub base hc,
     integral_add (integrable_const (-Real.log 2)) htotal,integral_const,ev] at point
-  simp only [measureReal_univ_eq_one,one_smul] at point
+  simp only [probReal_univ,one_smul] at point
   have prod : (w:ℝ)/2 = Common.p k := by
     change Common.p (k-1)/2=Common.p k
     conv_rhs => rw [show k=k-1+1 by omega,Common.p,pow_succ]

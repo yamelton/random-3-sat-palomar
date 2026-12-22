@@ -3,7 +3,7 @@ public import Stationarity.MomentTail
 import all Stationarity.MomentTail
 public import Stationarity.Spectral
 import all Stationarity.Spectral
-public import Mathlib.Analysis.NormedSpace.FunctionSeries
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
 @[expose] public section
 
 

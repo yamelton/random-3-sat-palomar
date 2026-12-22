@@ -1,4 +1,5 @@
 module
+public import OAI.Probability.DilutedSpin.PoissonCompat
 public import SPAnalysis.Moments
 import all SPAnalysis.Moments
 public import Mathlib.Probability.ProbabilityMassFunction.Integrals
@@ -53,7 +54,7 @@ theorem compound_transform (rate : ℝ≥0) (w : Law) (g : Factor → ℝ) (u : 
   have ht : 0 ≤ t := integral_nonneg hu₀
   have cond (n : ℕ) := conditional_transform hg hp w hu n
   have mass (n : ℕ) : (poissonMeasure rate) {n} = ENNReal.ofReal (poissonPMFReal rate n) :=
-    (poissonPMF rate).toMeasure_apply_singleton n (measurableSet_singleton n)
+    poissonMeasure_singleton rate n
   have val (n : ℕ) : ∫⁻ a, ENNReal.ofReal (g a) ∂(conditionalSign w n : Measure Factor) =
       ENNReal.ofReal (t^n) := by
     rw [← ofReal_integral_eq_lintegral_ofReal (cond n).1 (ae_of_all _ hg₀), (cond n).2]

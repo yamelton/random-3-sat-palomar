@@ -1,4 +1,6 @@
 module
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.MeanInequalities
@@ -57,6 +59,7 @@ theorem hasDerivAt (ht : f.den t ≠ 0) :
   have ha := ((hasDerivAt_id' t).const_mul f.a).add_const f.b
   have hc := ((hasDerivAt_id' t).const_mul f.c).add_const f.d
   convert HasDerivAt.div ha hc ht using 1
+  · rfl
   unfold det den
   ring
 
@@ -340,7 +343,7 @@ theorem calibrated_moment_bound [IsFiniteMeasure μ] {T Y : Ω → ℝ} {h : ℝ
     rw [Real.norm_eq_abs]
     exact abs_le.mpr ⟨by linarith only [hw.1, hz.2], by linarith only [hz.1, hw.2]⟩
   have i₂ : Integrable (fun z => T z^(l+n) * (Y z - T z)) μ := by
-    refine i₁.bdd_mul' (c := (1:ℝ)) (mT.pow_const _).aestronglyMeasurable ?_
+    refine i₁.bdd_mul (c := (1:ℝ)) (mT.pow_const _).aestronglyMeasurable ?_
     filter_upwards [ht] with z hz
     rw [Real.norm_of_nonneg (pow_nonneg hz.1 _)]
     exact pow_le_one₀ hz.1 hz.2

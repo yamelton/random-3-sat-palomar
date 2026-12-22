@@ -67,10 +67,10 @@ theorem output_le :
     (sub_le_sub_left (Background.limits z h).2.2 1))
 
 def survival (w : Intensity) : ProbabilityMeasure I :=
-  (process w).law.map measurable_fst.aemeasurable
+  (process w).law.map Prod.fst
 
 def row (w : Intensity) : ProbabilityMeasure I :=
-  (survival w).map flipUnit_meas.aemeasurable
+  (survival w).map flipUnit
 
 theorem survival_moment (n : ℕ) :
     (∫ x, (x:ℝ)^n ∂(survival w : Measure I)) = Real.exp (exponent w n) := by

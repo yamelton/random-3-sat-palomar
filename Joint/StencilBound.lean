@@ -22,7 +22,7 @@ theorem shift (p : ℤ[X]) : mass (X*p) ≤ mass p := by
 theorem sub_bound (p q : ℤ[X]) (z : ℤ) (h : mass q ≤ mass p) :
     mass (q - C z * p) ≤ (1 + |z|) * mass p := by
   rw [add_mul,one_mul]
-  refine le_trans ?_ (add_le_add_right h (|z| * mass p))
+  refine le_trans ?_ (add_le_add_left h (|z| * mass p))
   unfold mass
   rw [Finset.mul_sum,← Finset.sum_add_distrib]
   refine Finset.sum_le_sum fun i _ => ?_

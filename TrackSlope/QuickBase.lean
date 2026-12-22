@@ -110,7 +110,10 @@ private theorem err_eq (i : ℕ) :
   change 1+(1-(i ^^^ offset)) = 1+(1-(i-offset+(offset-i)))
   by_cases h : i = offset
   · subst i; simp
-  · have hh : i ^^^ offset ≠ 0 := mt Nat.xor_eq_zero.mp h
+  · have hh : i ^^^ offset ≠ 0 := by
+      intro he
+      apply h
+      simpa [Nat.xor_assoc] using congrArg (fun x : ℕ => x ^^^ offset) he
     omega
 
 theorem quickExp_eq : quickExp = exp := by

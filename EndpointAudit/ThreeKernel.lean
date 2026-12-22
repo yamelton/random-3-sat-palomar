@@ -80,6 +80,7 @@ def nextCoeff (a : PairI) (h n j : Nat) : PairI :=
   ⟨overNat (add (signedScale a.re realFactor) (scale a.im j)) divisor,
    overNat (sub (signedScale a.im realFactor) (scale a.re j)) divisor⟩
 
+set_option backward.do.legacy true in
 def kernelsFor (hs : Array Nat) (seg : Array Interp) (maxMode lowIndex : Nat) : Array Mode := Id.run do
   let mut gs0 := #[zero]
   let mut gs1 := #[whole 2]

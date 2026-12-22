@@ -73,10 +73,10 @@ theorem piece_eq (i k : ℕ) (hk : k < 166) :
   simp only [piece,charge,Charge.select,Limit.tax,readN,readM,
     prior_eq false k 0 hk (by decide),Node.val]
   by_cases he : (n k).degree ≤ (n i).degree
-  · rw [if_pos he,if_pos he]
+  · erw [if_pos he,if_pos he]
     rw [as_mul,as_mul,as_mul,weight_eq,weight_eq]
     exact ⟨rfl,rfl⟩
-  · rw [if_neg he,if_neg he]
+  · erw [if_neg he,if_neg he]
     refine ⟨rfl,?_⟩
     exact zero_times _
 

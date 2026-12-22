@@ -41,7 +41,7 @@ theorem point_map {m : PackedMap} {x : Array ℤ} {out : Array Grid} {A : ℕ �
           rw [abs_mul]
           have term := mul_le_mul_of_nonneg_right (coeff j (len ▸ mem_range.mp hj) i hi) (abs_nonneg (value x[j]!))
           apply term.trans_eq
-          simp only [value,abs_div,abs_of_pos grid_pos,Int.cast_abs,Int.cast_natAbs]
+          simp only [value,abs_div,abs_of_pos grid_pos,Int.cast_abs,Nat.cast_natAbs]
           ring
         have hh := (abs_sum_le_sum_abs (fun j => (A j i-value (coeffInt m j i))*value x[j]!) _).trans
           (sum_le_sum (fun j hj => round j hj))
@@ -53,7 +53,7 @@ theorem point_map {m : PackedMap} {x : Array ℤ} {out : Array Grid} {A : ℕ �
           apply sum_congr rfl; intro j _
           ring
         · dsimp only [err,st]; rw [tv]; push_cast
-          simp only [value,←sum_div,←mul_sum,Int.cast_natAbs,Int.cast_abs]
+          simp only [value,←sum_div,←mul_sum,Nat.cast_natAbs,Int.cast_abs]
           ring
       have p : (2:ℝ)^gridBits=(gridOne:ℝ) := by simp [gridOne]
       have L := div_le_div_of_nonneg_right (floor_bound (v i-err) gridBits) grid_pos.le

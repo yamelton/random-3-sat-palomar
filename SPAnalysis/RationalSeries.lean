@@ -17,7 +17,7 @@ private theorem atom_series (D x : ℂ) (h : ‖D*x‖<1) (j : ℕ) :
   have zero : (∑ n ∈ range j, (n.choose j:ℂ)*D^(n-j)*x^(n+1)) = 0 := by
     apply sum_eq_zero; intro n hn; simp [Nat.choose_eq_zero_of_lt (mem_range.mp hn)]
   rw [zero,sub_zero]
-  convert (hasSum_choose_mul_geometric_of_norm_lt_one j h).mul_left (x^(j+1)) using 1
+  convert! (hasSum_choose_mul_geometric_of_norm_lt_one j h).mul_left (x^(j+1)) using 1
   · funext n; rw [Nat.add_sub_cancel, Nat.add_assoc, pow_add x n (j+1),mul_pow]
     ring
   · rw [div_pow]; ring
@@ -30,7 +30,7 @@ theorem rational_series (A B D x : ℂ) (m : ℕ) (h : ‖D*x‖<1) :
     HasSum (fun n => rationalCoeff A B D m n*x^(n+1)) ((A+B*x/(1-D*x))^m-A^m) := by
   let W (j : ℕ) := (m.choose (j+1):ℂ)*A^(m-(j+1))*B^(j+1)
   have sums := hasSum_sum (s:=range m) (fun j _ => (atom_series D x h j).mul_left (W j))
-  convert sums using 1
+  convert! sums using 1
   · funext n; rw [rationalCoeff,sum_mul]; apply sum_congr rfl; intro j _; unfold W; ring
   · rw [add_comm A,add_pow, sum_range_succ']
     simp only [pow_zero,one_mul,Nat.sub_zero,Nat.choose_zero_right,Nat.cast_one,mul_one]
@@ -44,7 +44,7 @@ private theorem nat_exchange (r n j : ℕ) :
     _ = ((n+1)*n.choose j)*(r+1).choose (j+1) := by ring
     _ = ((n+1).choose (j+1)*(j+1))*(r+1).choose (j+1) := by rw [Nat.add_one_mul_choose_eq]
     _ = ((r+1).choose (j+1)*(j+1))*(n+1).choose (j+1) := by ring
-    _ = _ := by rw [←Nat.add_one_mul_choose_eq,Nat.succ_eq_add_one]; ring
+    _ = _ := by rw [←Nat.add_one_mul_choose_eq]; ring
 
 private theorem extend_coeff (A B D : ℂ) (m n M : ℕ) (h : m≤M) :
     rationalCoeff A B D m n =

@@ -27,7 +27,7 @@ theorem seed_response (ρ : ℝ≥0) (w : Law) (hw : finiteInverse w) (p : Messa
     rw [frequencyMeasure,integral_prod F fi]
     have i := fi.integral_prod_left
     change Integrable (fun n : ℕ => ∫ t : ℝ, F (n,t)) (Measure.count : Measure ℕ) at i
-    rw [integral_countable' i]
+    rw [integral_countable i]
     simpa only [eqn,measureReal_def,Measure.count_singleton,ENNReal.toReal_one,one_smul] using (insertion_spectrum ρ w p).tsum_eq
   rw [MeasureTheory.L2.inner_def,←val]
   apply integral_congr_ae

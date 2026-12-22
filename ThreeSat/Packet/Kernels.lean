@@ -39,10 +39,10 @@ theorem front_ok (b : Bool) {y : ℝ} (hy : y ∈ Icc (0:ℝ) 1) :
   rw [← abs_neg,neg_sub,sub_neg_eq_add,add_comm]
   cases b
   · simpa only [frontTarget,desired,if_true,Bool.false_eq_true,if_false,neg_neg,Real.exp_log hp,
-      ent,neg_mul,sub_neg_eq_add,mul_comm (Real.log (1-y))] using hh
+      ent,neg_mul,sub_neg_eq_add,mul_comm (Real.log (1-y))] using! hh
   · simp only [frontTarget,benefit,ζ,if_true,Real.rpow_def_of_pos hp]
     simp only [desired,if_true,neg_neg,Real.exp_log hp] at hh
-    convert hh using 2; ring
+    convert! hh using 2; ring
 
 theorem root_exp {p : ℝ} (hp : 0 < 1-p) :
     (1-p)*(1-p)*√((1-p)⁻¹) = exp (log (1-p)*(3/2)) := by
@@ -64,12 +64,12 @@ theorem rear_ok (b : Bool) {p : ℝ} (hp : p ∈ Ico (0:ℝ) 1) :
   cases b
   · simp only [Bool.false_eq_true,if_false] at hh
     simp only [rearTarget,depth,Bool.false_eq_true,if_false]
-    convert hh using 2
+    convert! hh using 2
     field_simp
   · simp only [if_true] at hh
     simp only [rearTarget,depth,if_true]
     rw [← root_exp hv] at hh
-    convert hh using 2; ring
+    convert! hh using 2; ring
 
 def allowance (b : Bool) : ℝ := if b then 7/10^11 else 6/10^12
 

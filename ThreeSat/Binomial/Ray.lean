@@ -23,7 +23,7 @@ open MeasureTheory.Measure
 theorem count_eval {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     {f : ℕ → E} (h : Integrable f count) :
     (∫ i, f i ∂count) = ∑' i, f i := by
-  simp only [integral_countable' h,Measure.real,count_singleton,ENNReal.toReal_one,one_smul]
+  simp only [integral_countable h,Measure.real,count_singleton,ENNReal.toReal_one,one_smul]
 
 theorem good_bound {f : ℕ → ℂ} {g : ℕ → ℝ} {a : ℝ} (hg : HasSum g a)
     (h : ∀ i, ‖f i‖^2 ≤ g i) : Good count f ∧ size count f ≤ a := by

@@ -53,7 +53,7 @@ private theorem raw_norm (n j h : ℕ) :
   apply div_le_div_of_nonneg_right _ (by positivity)
   apply (Complex.norm_le_abs_re_add_abs_im _).trans_eq
   change |((RoundedBinomial.value n j h).1:ℝ)|+|((RoundedBinomial.value n j h).2:ℝ)|=_
-  simp only [Int.cast_natAbs,Int.cast_abs]
+  simp only [Nat.cast_natAbs,Int.cast_abs]
 
 private theorem shortened {n j L h : ℕ} (hn : n≤32) (hj : j≤1024) (lh : L≤h) (hr : h≤R)
     {w : I} (cut : shortTail n j L w=true) {v : ℝ} (wt : w.Contains v) (v0 : 0≤v) :

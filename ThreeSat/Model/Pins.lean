@@ -77,7 +77,7 @@ theorem reverse_index (b : ℕ) : (T.indices b).map Sum.swap = T.flip.indices b 
 
 theorem reverse_pins : T.reversePins ∘ T.pins = T.flip.pins := by
   funext b
-  rw [Function.comp_apply,reversePins,pins,pins,pins_map,T.reverse_index]
+  erw [Function.comp_apply,reversePins,pins,pins,pins_map,T.reverse_index]
 
 theorem budget_le (b : ℕ) :
     T.budget (T.pins b) ≤ ((b:ℝ)+1) * log (Fintype.card T.X) := by

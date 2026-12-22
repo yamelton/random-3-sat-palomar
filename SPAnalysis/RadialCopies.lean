@@ -49,7 +49,7 @@ private theorem spatial_scale (z : ℝ) : radialScale (logisticShare z) ≤ Real
   · exact onpos z h
   · simpa only [share_neg,complement_scale,abs_neg] using onpos (-z) (by linarith)
 
-private def term (s V : ℝ) (r n : ℕ) : ℝ :=
+def term (s V : ℝ) (r n : ℕ) : ℝ :=
   (radialCoeff s r n * ((V*radialScale s : ℝ):ℂ)^n).re
 
 private theorem positive_terms {s V : ℝ} (hs : 0<s) (hu : s<1) (v0 : 0≤V) (v1 : V≤1)
@@ -88,7 +88,7 @@ private theorem positive_terms {s V : ℝ} (hs : 0<s) (hu : s<1) (v0 : 0≤V) (v
 private theorem term_zero (s V : ℝ) (r : ℕ) : term s V r 0=s^r := by
   simp [term,radialCoeff,radialMap,←Complex.ofReal_pow]
 
-private theorem constant_cost {s : ℝ} (p : 0≤s) (u : s≤1) (r : ℕ) (hr : 0<r) :
+theorem constant_cost {s : ℝ} (p : 0≤ s) (u : s≤1) (r : ℕ) (hr : 0<r) :
     |(s^r+(1-s)^r-1)/2| ≤ r*(1-s)/2 := by
   have t := sub_nonneg.mpr u
   have sub1 : 1-s ≤ 1 := by linarith

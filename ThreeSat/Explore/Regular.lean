@@ -90,7 +90,7 @@ theorem commit (hh : ∀ᶠ z in l, p z ∈ (d z).l.pool ∧ q z ∈ (d z).r.poo
   · intro j
     by_cases he : i = j
     · subst j
-      simpa only [Desk.commit,Pi.sub_apply,unitCount,if_pos rfl] using
+      simpa only [Desk.commit,Pi.sub_apply,unitCount,if_pos rfl] using!
         single_scale h.top h.counts i (P.active i).1.le
     · simpa only [Desk.commit,Pi.sub_apply,unitCount,if_neg he,tsub_zero] using h.counts j
 

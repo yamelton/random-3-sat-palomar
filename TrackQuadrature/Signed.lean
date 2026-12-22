@@ -94,7 +94,7 @@ def turn (x : A) : A := ⟨x.h.turn,x.l.turn⟩
 def plus (x y : A) : A := ⟨x.l.plus y.l,x.h.plus y.h⟩
 def minus (x y : A) : A := ⟨x.l.minus y.h,x.h.minus y.l⟩
 def stretch (x : A) (n : ℕ) : A := ⟨x.l.stretch n,x.h.stretch n⟩
-def over (x : A) (n : ℕ) : A := ⟨x.l.lower n,x.h.upper n⟩
+def «over» (x : A) (n : ℕ) : A := ⟨x.l.lower n,x.h.upper n⟩
 def widen (x : A) (n : ℕ) : A := ⟨x.l.minus (.ofNat n),x.h.plus (.ofNat n)⟩
 def asB (x : A) : B := ⟨x.l.pos,x.h.pos⟩
 def isPos (x : A) : Bool := Nat.ble x.l.n x.l.p
@@ -128,7 +128,7 @@ theorem minus (hx : R a x) (hy : R b y) : R (a.minus b) (sub x y) :=
   hx.plus hy.turn
 theorem stretch (hx : R a x) (n : ℕ) : R (a.stretch n) (scale x n) := by
   refine ⟨validScale hx.good n,?_,?_⟩ <;> simp [A.stretch,scale,hx.good,hx.lo,hx.hi]
-theorem over (hx : R a x) {n : ℕ} (hn : 0<n) : R (a.over n) (overNat x n) := by
+theorem «over» (hx : R a x) {n : ℕ} (hn : 0<n) : R (a.over n) (overNat x n) := by
   refine ⟨I.valid_of_contains (I.contains_overNat (present hx.good) hn),?_,?_⟩ <;>
     simp [A.over,overNat,hx.good,hn,hx.lo,hx.hi]
 

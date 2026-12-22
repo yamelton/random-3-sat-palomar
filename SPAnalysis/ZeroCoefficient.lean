@@ -39,7 +39,7 @@ theorem zero_coefficient (j : ℕ) (t : ℝ) :
 private theorem polynomial_density_int (P : ℝ[X]) :
     Integrable (fun t : ℝ => P.eval t*density 2 t) := by
   induction P using Polynomial.induction_on' with
-  | add f g hf hg => simpa only [eval_add,add_mul] using hf.add hg
+  | add f g hf hg => simpa only [eval_add,add_mul] using! hf.add hg
   | monomial i c =>
     simp only [eval_monomial]
     simpa only [mul_assoc] using (moment_density_integrable 2 i (by decide)).const_mul c

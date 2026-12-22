@@ -61,7 +61,8 @@ theorem charge_ok (b : Band) (cost height z w : B) :
   let k := (Z.int (2*b.eps)).mul (zhi z)
   let t := (zhi w).smul (10^6)
   have he : Value.leftSide b z.val w.val=true ↔ k.val≤t.val := by
-    simp [Value.leftSide,k,t,val_hi,Limit.scale,mul_comm w.val.hi]
+    simp [decide_eq_true_eq,Value.leftSide,k,t,val_hi,Limit.scale,mul_comm w.val.hi]
+    exact decide_eq_true_iff
   by_cases h : k.val≤t.val
   · have eq := pick_le h
     unfold k t at eq
@@ -111,7 +112,7 @@ theorem run_ok (b : Band) (s : Frame) (x v g u : ℕ) :
         (asBox (s.root b.pol)) ((u:ℤ)-2^62) := by
   simp only [run,term,threshold,charge_ok,Value.term,Value.xAt,Value.dAt,Value.vAt,
     larger_ok,val_sq,B.val_zero,B.val_add,B.val_sub,B.val_mul,B.val_scale,B.val_div,
-    val_level,val_tilt,val_price,as_into,Nat.cast_ofNat]
+    val_level,val_tilt,val_price,as_into,Nat.cast_ofNat] <;> rfl
 
 noncomputable def cell (b : Band) (x v g u : Mat) (i j : ℕ) :=
   run term b (frame i j) (x i j) (v i j) (g i j) (u i j)

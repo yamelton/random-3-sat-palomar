@@ -26,7 +26,7 @@ variable {E D : Experiment} {u v : ℝ} {m n : ℕ}
 
 theorem first {P : ThreeSat.Tree.Process} (hp : E.prior = P.data.ν) : Budget E 1 (14/3) := by
   refine ⟨Coordinate.inv E,?_,inverse hp⟩
-  simpa only [pow_one] using Mean.of_int E.finite
+  simpa only [pow_one] using! Mean.of_int E.finite
 
 theorem mono (h : Budget E m u) (hu : u ≤ v) : Budget E m v := by
   obtain ⟨c,hc,he⟩ := h; exact ⟨c,hc,he.trans hu⟩
@@ -44,7 +44,7 @@ theorem product (h : Budget E m u) (k : Budget D n v) :
   have hf : Measurable f := xGap_meas.pow_const _
   have hb (p : Point × Point) : f (conjunction p) ≤ xGap p.1 ^ m * xGap p.2 ^ n := by
     have hh : xGap (conjunction p) ≤ xGap p.2 := by
-      convert conjunction_gap (p.2,p.1) using 1
+      convert! conjunction_gap (p.2,p.1) using 1
       change (1-x p.1*x p.2)⁻¹ = (1-x p.2*x p.1)⁻¹
       rw [mul_comm (x p.1)]
     rw [show f (conjunction p)=_ from pow_add (xGap (conjunction p)) m n]

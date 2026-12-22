@@ -85,7 +85,11 @@ theorem symm {f : S → ℂ} (hm : Measurable f) (hi : Integrable f B.law)
     have hx : (fun t => conj (B.w n t • f (B.loc n t))) =
         (fun t => B.w n (-t) • f (B.loc n (-t))) := by
       funext t
-      simp only [hf,NNReal.smul_def,w,Complex.real_smul,B.even,map_mul,Complex.conj_ofReal]
+      rw [hf]
+      have hw : B.w n (-t) = B.w n t := Subtype.ext (B.even n t)
+      rw [hw]
+      change conj (B.weight n t • f (B.loc n t)) = B.weight n t • conj (f (B.loc n t))
+      simp [Complex.real_smul]
     rw [hx]
     exact integral_neg_eq_self (fun t => B.w n t • f (B.loc n t)) volume
   have hs := hasSum_integral_measure (μ:=B.row) hi

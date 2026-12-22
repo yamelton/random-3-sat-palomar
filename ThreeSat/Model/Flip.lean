@@ -9,6 +9,7 @@ import all ThreeSat.Matching.Exchange
 open Filter Finset ThreeSat.Discrete Real ThreeSat.Matching ThreeSat.Scale
 open scoped Classical Topology
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
 
 namespace ThreeSat.Model
 
@@ -35,7 +36,7 @@ theorem restorePublic (z : T.Public) : T.flip.reversePublic (T.reversePublic z) 
 
 theorem reverse_H (I : T.Indices) : (T.reversePins I).H = I.H :=
   I.map_injective _ fun _ _ _ _ h => by
-    simpa only [restoreList] using congrArg (List.map Sum.swap) h
+    simpa only [restoreList] using! congrArg (List.map Sum.swap) h
 
 theorem flip_law {x : T.Profile} (hx : T.room x) :
     (T.law x).map T.reverseConfig = T.flip.law x := by
@@ -46,7 +47,7 @@ theorem flip_law {x : T.Profile} (hx : T.room x) :
 
 theorem flip_record {x : T.Profile} (hx : T.room x) (I : T.Indices) :
     (T.record I x).map T.reverseRecord = T.flip.record (T.reversePins I) x := by
-  rw [record,record,hidden,hidden,← T.flip_law hx]
+  unfold record hidden; rw [← T.flip_law hx]
   apply Law.ext
   intro f
   simp only [Law.E_map,Law.E_prod,reverseRecord,reversePins]
@@ -63,12 +64,12 @@ theorem flip_show (z : T.Record) :
 
 theorem flip_view {x : T.Profile} (hx : T.room x) (I : T.Indices) :
     T.flip.view (T.reversePins I) x = (T.view I x).map T.reversePublic := by
-  rw [view,view,← T.flip_record hx,Law.map_map,Law.map_map]
+  unfold view; rw [← T.flip_record hx,Law.map_map,Law.map_map]
   exact Law.map_congr _ fun z _ => T.flip_show z
 
 theorem flip_cost {x : T.Profile} (hx : T.room x) (I : T.Indices) :
     T.flip.cost (T.reversePins I) x = T.cost I x := by
-  rw [cost,cost,T.flip_view hx,T.reverse_H]
+  unfold cost; rw [T.flip_view hx,T.reverse_H]
   have hi : Function.Injective T.reversePublic := Function.LeftInverse.injective T.restorePublic
   rw [Law.map_injective _ _ (fun _ _ _ _ h => hi h)]
   have he : T.flip.code x = T.code x :=
@@ -79,7 +80,7 @@ theorem flip_H (I : T.Indices) (b : ℕ) :
     T.flip.H (T.reversePins I) b = T.H I b := by
   funext x
   have hb : T.flip.fitsBox b x = T.fitsBox b x := rfl
-  rw [H,H,hb,flip_room]
+  unfold H; rw [hb,flip_room]
   by_cases hx : T.room x
   · rw [T.flip_cost hx I]
   · simp [hx]

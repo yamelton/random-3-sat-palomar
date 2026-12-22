@@ -1,4 +1,6 @@
 module
+import all Init.Data.Range.Basic
+import all Init.Data.Array.Basic
 public import TrackGrams.Lift
 import all TrackGrams.Lift
 public meta import TrackGrams.Lift

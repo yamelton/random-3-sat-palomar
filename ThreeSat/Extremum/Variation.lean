@@ -36,7 +36,7 @@ theorem flip_action (U V : Experiment) (r : ℝ≥0)
       HasDerivAt (fun s => poissonFlip r (z s) i j) (d i j) t := by
     have hu := Thin.flip_deriv (z := z) (d := fun i j => 2*(U.c i j-V.c i j)) hz i j
     rw [flip_diff] at hu
-    convert ((hu.sub_const 1).const_mul (r:ℝ)).exp using 1
+    convert! ((hu.sub_const 1).const_mul (r:ℝ)).exp using 1
     unfold d
     rw [← he,poissonFlip]
     ring
@@ -83,7 +83,7 @@ theorem track_deriv (h : E.Calibrated) (d : D.Calibrated) (hp : E.prior = D.prio
   have hh (i : ℕ) := (conv_mean W U i m.2).sub (conv_mean W V i m.2)
   have hw := ((hh 1).scale (2*(r:ℝ))).sub ((hh (m.1+2)).scale (2*(r:ℝ)))
   have hb := (push_mean W (input E D A) m).scale (-(2*(r:ℝ)))
-  convert (shape_deriv E D r 1 m.2 ht).sub (shape_deriv E D r (m.1+2) m.2 ht) using 1
+  convert! (shape_deriv E D r 1 m.2 ht).sub (shape_deriv E D r (m.1+2) m.2 ht) using 1
   refine hb.eq.symm.trans (Eq.trans ?_ hw.eq)
   apply integral_congr_ae
   filter_upwards with p

@@ -29,11 +29,11 @@ theorem flip : Growth T.flip l N x :=
   ⟨h.top,by rw [Template.goal_flip]; exact h.scale⟩
 
 theorem left : Scaled l N (fun z => T.n (x z)) T.L.d :=
-  fun i => by simpa only [Template.goal_l] using h.scale (T.l i)
+  fun i => by simpa only [Template.goal_l] using! h.scale (T.l i)
 theorem right : Scaled l N (fun z => T.k (x z)) T.R.d :=
   h.flip.left
 theorem edge : Scaled l N (fun z => T.m (x z)) T.P.e :=
-  fun i => by simpa only [Template.goal_e,sub_zero,one_mul] using h.scale (T.e i)
+  fun i => by simpa only [Template.goal_e,sub_zero,one_mul] using! h.scale (T.e i)
 theorem first : Scaled l N (fun z => (T.summary (x z)).1) T.L.mass :=
   h.left.collect _
 theorem second : Scaled l N (fun z => (T.summary (x z)).2.1) T.R.mass :=

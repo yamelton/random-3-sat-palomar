@@ -67,7 +67,7 @@ theorem side_sum {a b : ℝ} (ha : a ∈ Ioc (0:ℝ) 1) (hb : b ∈ Ioc (0:ℝ) 
     HasSum (side a b) ((a+b-a*b)⁻¹) := by
   have h := cross_ok ha hb
   have hh := (hasSum_geometric_of_lt_one h.1 h.2).div_const (a+b)
-  convert hh using 1
+  convert! hh using 1
   rw [div_eq_mul_inv,← mul_inv,sub_mul,cross,div_mul_cancel₀ _ (add_pos ha.1 hb.1).ne',one_mul]
 
 theorem regular_sum {a b : ℝ} (ha : a ∈ Ioc (0:ℝ) 1) (hb : b ∈ Ioc (0:ℝ) 1) :

@@ -50,10 +50,10 @@ theorem row_expansion (ρ : ℝ≥0) (w : Law) (p : Message) (r : ℕ) :
   have hs := ((innerSL ℝ (T (coordVector r))).hasSum (T.hasSum (seed_expansion p))).mul_left (((r:ℝ)+1)/2)
   have eqn : (((r:ℝ)+1)/2)*inner ℝ (T (coordVector r)) (T (seed p))=rowValue ρ w (r+1) p := by
     rw [gram_response]; field_simp
-  rw [innerSL_apply,eqn] at hs
+  rw [innerSL_apply_apply,eqn] at hs
   apply hs.congr_fun
   intro h
-  simp only [innerSL_apply,map_smul,smul_eq_mul,momentCoefficient,gramEntry,T]
+  simp only [innerSL_apply_apply,map_smul,smul_eq_mul,momentCoefficient,gramEntry,T]
   ring
 
 theorem gram_order_on_coordinates (ρ : ℝ≥0) (w : Law) {d : ℕ} (v : Fin d → ℝ) :

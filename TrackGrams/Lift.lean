@@ -23,10 +23,15 @@ def extend (tests : List Name) : CoreM Unit := do
     for ci in data.constants do
       if (`TrackGrams.Accessible).isPrefixOf ci.name then
         done := done.insert (ci.name.replacePrefix `TrackGrams.Accessible .anonymous) ci.name
+  done := done.insert `WellFounded.fix `TrackGrams.Accessible.WellFounded.fix
   let (_,s) ← (tests.forM (fun n => do
     let m ← visit n
-    unless m == `TrackGrams.Accessible ++ n do
-      IO.println s!"No recursion was replaced under {n}.")).run {env,done}
+    if m == n then
+      let some d := env.find? n | throw <| IO.userError s!"Unknown test {n}"
+      let us := d.levelParams.map Level.param
+      let type := Expr.forallE `q pickTy d.type .default
+      let value := Expr.lam `q pickTy (mkConst n us) .default
+      push (.defnDecl {name:=`TrackGrams.Accessible ++ n, levelParams:=d.levelParams, type, value, hints:=.regular 1, safety:=.safe}))).run {env,done}
   for d in s.generated do addDecl d
 
 def reduced (n : Name) : Expr := mkApp (mkConst (`TrackGrams.Accessible ++ n)) (pick 0)

@@ -34,7 +34,7 @@ theorem modes_recover_norm (f : ModeSpace) : HasSum (modeEnergy f) (‖f‖^2) :
   have r : (∫ ω, inner ℝ (f ω) (f ω) ∂frequencyMeasure)=(∫ ω, g ω ∂frequencyMeasure) := by
     apply integral_congr_ae
     exact ae_of_all _ fun ω => by simp [RCLike.inner_apply,g,sq]
-  rw [r,frequencyMeasure,integral_prod g gi,integral_countable' gi.integral_prod_left]
+  rw [r,frequencyMeasure,integral_prod g gi,integral_countable gi.integral_prod_left]
   simp [measureReal_def,modeEnergy,g]
 
 theorem low_mode_bound (ρ : ℝ≥0) (w : Law) {z : ℝ}

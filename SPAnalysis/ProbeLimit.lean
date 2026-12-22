@@ -22,7 +22,7 @@ def radius (n : ℕ) : Message :=
 
 theorem radius_pos (n : ℕ) : 0 < (radius n:ℝ) := by dsimp [radius]; positivity
 theorem radius_half (n : ℕ) : (radius n:ℝ) ≤ 1/2 := by
-  simpa only [pow_one] using pow_le_pow_of_le_one (by norm_num : 0 ≤ (1/2:ℝ)) (by norm_num) (by omega : 1 ≤ n+1)
+  simpa only [pow_one] using! pow_le_pow_of_le_one (by norm_num : 0 ≤ (1/2:ℝ)) (by norm_num) (by omega : 1 ≤ n+1)
 
 theorem radius_zero : Tendsto (fun n => (radius n:ℝ)) atTop (𝓝 (0:ℝ)) := by
   simpa [radius,pow_succ] using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)).mul_const (1/2:ℝ)

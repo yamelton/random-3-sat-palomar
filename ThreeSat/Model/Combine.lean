@@ -2,6 +2,7 @@ module
 public import ThreeSat.Model.Balance
 import all ThreeSat.Model.Balance
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! The signed sum of actual public entropy increments. -/

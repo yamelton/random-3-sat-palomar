@@ -38,7 +38,7 @@ theorem integral_zeroLift {f : ℝ → ℝ} (fm : Measurable f) (fi : Integrable
     by_cases hn : n=0 <;> simp [zeroLift,hn]
   have i := ii.integral_prod_left
   change Integrable (fun n : ℕ => ∫ t : ℝ, zeroLift f (n,t)) (Measure.count : Measure ℕ) at i
-  rw [integral_countable' i]
+  rw [integral_countable i]
   simp [measureReal_def,val]
 
 def nonzeroPart (r : ℕ) (ω : Frequencies) := if ω.1=0 then 0 else signedCoefficient r ω

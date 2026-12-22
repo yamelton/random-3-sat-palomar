@@ -107,7 +107,6 @@ theorem Trace.integral {E D Ω : Experiment} {r : ℝ≥0} (h : Trace E D Ω r) 
     field_simp [ha.ne']
     linarith only [h.diff i j]
   have hv := congrArg (fun A : Experiment => ∫ p, g p ∂A.law) hh
-  dsimp only at hv
   rw [blend_int ht hd hw,blend_int ht he hu] at hv
   field_simp [ha.ne'] at hv
   linarith only [hv]

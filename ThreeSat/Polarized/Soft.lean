@@ -37,7 +37,7 @@ theorem soft_mean (E : Experiment) : Mean E.law soft (height E) := by
   exact one_div_le_one_div_of_le (pre_ok p).1
     (show pre p ≤ √(pre p) by
       exact Real.le_sqrt_of_sq_le (by rw [sq]; exact mul_le_of_le_one_right (pre_ok p).1.le (pre_ok p).2))
-    |> (by simpa only [one_div] using ·)
+    |> (by simpa only [one_div] using! ·)
 
 theorem absolute_wave (t : Rear) (p : Point) :
     wave (erase t).val (pre p) = (‖wave t.val (pre p)‖:ℂ) := by

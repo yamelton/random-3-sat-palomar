@@ -87,7 +87,7 @@ theorem updated_moment_halfline (k : ℕ) (hk : 2 < k) (α : ℝ≥0) (x : Law) 
   change Integrable (fun n : ℕ => ∫ t : ℝ, F (n,t)) (Measure.count : Measure ℕ) at ins
   have su : Summable (fun n : ℕ => ∫ t : ℝ, F (n,t)) := (integrable_count_iff.mp ins).of_norm
   have totals : (∑' n : ℕ, ∫ t : ℝ, F (n,t)) = ∫ ω, F ω ∂frequencyMeasure := by
-    rw [frequencyMeasure,integral_prod F hi,integral_countable' ins]
+    rw [frequencyMeasure,integral_prod F hi,integral_countable ins]
     simp [measureReal_def]
   have h := su.hasSum.mul_left (((r:ℝ)+1)/4)
   rw [totals] at h

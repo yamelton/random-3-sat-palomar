@@ -72,7 +72,7 @@ def add (a b : R) : R :=
 def sub (a b : R) : R := a.add b.neg
 def scale (a : R) (n : ℕ) : R :=
   bif a.good then ⟨a.l.times n,a.h.times n⟩ else bad
-def over (a : R) (n : ℕ) : R :=
+def «over» (a : R) (n : ℕ) : R :=
   bif a.good && Nat.ble 1 n then ⟨a.l.downDiv n,a.h.upDiv n⟩ else bad
 def larger (a b : R) : R :=
   bif a.good && b.good then ⟨a.l.upper b.l,a.h.upper b.h⟩ else bad

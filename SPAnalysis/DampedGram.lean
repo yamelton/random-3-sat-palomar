@@ -16,13 +16,13 @@ private theorem att_bound (ρ : ℝ≥0) (w : Law) (ω : Frequencies) : ‖atten
   rw [attenuation,Real.norm_of_nonneg (Real.sqrt_nonneg _)]
   exact (Real.sqrt_le_one).mpr (damping_le_one ..)
 
-private theorem att_mem (ρ : ℝ≥0) (w : Law) (f : ModeSpace) :
+theorem att_mem (ρ : ℝ≥0) (w : Law) (f : ModeSpace) :
     MemLp (fun ω => attenuation ρ w ω*f ω) 2 frequencyMeasure := by
   have hm : Measurable (attenuation ρ w) := measurable_from_prod_countable_right fun n => (damping_measurable ρ w n).sqrt
   apply (Lp.memLp f).of_le (hm.aestronglyMeasurable.mul (Lp.aestronglyMeasurable f))
   exact ae_of_all _ fun ω => (norm_mul _ _).le.trans (mul_le_of_le_one_left (norm_nonneg _) (att_bound ..))
 
-private def att (ρ : ℝ≥0) (w : Law) (f : ModeSpace) : ModeSpace := (att_mem ρ w f).toLp _
+def att (ρ : ℝ≥0) (w : Law) (f : ModeSpace) : ModeSpace := (att_mem ρ w f).toLp _
 
 private theorem att_rep (ρ : ℝ≥0) (w : Law) (f : ModeSpace) :
     (fun ω => att ρ w f ω) =ᵐ[frequencyMeasure] (fun ω => attenuation ρ w ω*f ω) :=
@@ -34,7 +34,7 @@ private theorem att_contract (ρ : ℝ≥0) (w : Law) (f : ModeSpace) : ‖att �
   rw [h,norm_mul]
   exact mul_le_of_le_one_left (norm_nonneg _) (att_bound ..)
 
-private def attLinear (ρ : ℝ≥0) (w : Law) : ModeSpace →ₗ[ℝ] ModeSpace where
+def attLinear (ρ : ℝ≥0) (w : Law) : ModeSpace →ₗ[ℝ] ModeSpace where
   toFun := att ρ w
   map_add' f g := by
     apply Lp.ext
@@ -50,7 +50,7 @@ private def attLinear (ρ : ℝ≥0) (w : Law) : ModeSpace →ₗ[ℝ] ModeSpace
     rw [h,ht,hs,hf]; ring
 
 def attenuationMap (ρ : ℝ≥0) (w : Law) : ModeSpace →L[ℝ] ModeSpace :=
-  (attLinear ρ w).mkContinuous 1 (fun f => by simpa only [one_mul] using att_contract ρ w f)
+  (attLinear ρ w).mkContinuous 1 (fun f => by simpa only [one_mul] using! att_contract ρ w f)
 
 theorem attenuation_rep (ρ : ℝ≥0) (w : Law) (f : ModeSpace) :
     (fun ω => attenuationMap ρ w f ω) =ᵐ[frequencyMeasure] (fun ω => attenuation ρ w ω*f ω) := att_rep ρ w f
@@ -74,7 +74,7 @@ theorem damped_seed (ρ : ℝ≥0) (w : Law) (p y : Message) :
     measurable_from_prod_countable_right fun n => (damping_measurable ρ w n).sqrt
   have fm : Measurable f := by
     have hh := (dm.mul (basic_meas p)).mul (dm.mul (basic_meas y))
-    simpa only [funext eqn] using hh
+    simpa only [funext eqn] using! hh
   have pos (ω : Frequencies) : 0 ≤ f ω := mul_nonneg (ground_nonneg ..) (Real.exp_nonneg _)
   have val := (integrate_modes fm pos (damped_ground_integrable ρ w p y) (gram_average ρ w p y)).2
   rw [MeasureTheory.L2.inner_def,←show (∫ ω, f ω ∂frequencyMeasure)=kernelValue ρ w p y from val]

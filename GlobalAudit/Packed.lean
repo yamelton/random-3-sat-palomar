@@ -69,6 +69,7 @@ structure PackedMap where
   coeffError : Int
   deriving Inhabited
 
+set_option backward.do.legacy true in
 def buildMap (rows cols : Nat) (coefficient : Nat → Nat → I) : Option PackedMap := Id.run do
   if rows == 0 || cols == 0 then return none
   let mut packed := Array.mkEmpty cols

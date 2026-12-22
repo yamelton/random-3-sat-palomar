@@ -76,7 +76,7 @@ theorem sound {z : T.Config} (h : T.Valid x z) :
   refine ⟨hu.first,hu.second,fun p q e =>
     (T.L.S.mem_slots Prod.fst).mp (mem_product.mp (hu.inside e)).1,?_,?_⟩
   · intro p q e
-    simpa only [F.three] using hv p q e
+    simpa only [F.three] using! hv p q e
   · intro p q e
     have hh : q.2 < 3 := by simpa only [F.three] using (hv p q e).2
     change T.L.name p = T.R.publicTag q.1.1 (index q.2).val

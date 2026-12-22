@@ -76,7 +76,7 @@ theorem energy_nonneg {N : ℕ} (P : Fin N → Message) (c : Fin N → ℝ) (n :
 theorem energy_origin {N : ℕ} (P : Fin N → Message) (c : Fin N → ℝ) :
     HasSum (fun n => ∫ t : ℝ, energy P c n t) (kernelForm originValue P c) := by
   simpa only [mul_one] using energy_sum P c (fun _ _ => 1) originValue
-    (fun p y n => by simpa using ground_integrable p y n) (fun p y => by simpa only [mul_one] using at_origin_series p y)
+    (fun p y n => by simpa using! ground_integrable p y n) (fun p y => by simpa only [mul_one] using! at_origin_series p y)
 
 theorem energy_actual {N : ℕ} (ρ : ℝ≥0) (w : Law) (P : Fin N → Message) (c : Fin N → ℝ) :
     HasSum (fun n => ∫ t : ℝ, energy P c n t*damping ρ w n t) (kernelForm (kernelValue ρ w) P c) :=

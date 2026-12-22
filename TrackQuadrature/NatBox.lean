@@ -69,7 +69,7 @@ def minus (a b : B) : B := ⟨a.l-b.h,a.h-b.l⟩
 def times (a b : B) : B := ⟨a.l*b.l/U,ceil (a.h*b.h) U⟩
 def timesOver (a b : B) (d : ℕ) : B := ⟨a.l*b.l/(U*d),ceil (a.h*b.h) (U*d)⟩
 def stretch (a : B) (n : ℕ) : B := ⟨a.l*n,a.h*n⟩
-def over (a : B) (d : ℕ) : B := ⟨a.l/d,ceil a.h d⟩
+def «over» (a : B) (d : ℕ) : B := ⟨a.l/d,ceil a.h d⟩
 def inv (a : B) : B := ⟨U^2/a.h,ceil (U^2) a.l⟩
 def quo (a b : B) : B := a.times b.inv
 
@@ -122,7 +122,7 @@ theorem stretch (hx : R a x) (n : ℕ) : R (a.stretch n) (scale x n) := by
   refine ⟨validScale hx.good n,?_,?_⟩ <;>
     simp [B.stretch,scale,hx.good,hx.lo,hx.hi]
 
-theorem over (hx : R a x) {d : ℕ} (pd : 0<d) : R (a.over d) (overNat x d) := by
+theorem «over» (hx : R a x) {d : ℕ} (pd : 0<d) : R (a.over d) (overNat x d) := by
   refine ⟨(hx.pos.over pd).1.good,?_,?_⟩ <;>
     simp [B.over,overNat,hx.good,pd,ceil_cast,hx.lo,hx.hi]
 

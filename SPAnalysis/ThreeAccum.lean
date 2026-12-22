@@ -25,7 +25,7 @@ theorem raw_add {a w : I} {x v : ℝ} (ha : a.Contains (x*(G:ℝ))) (hw : w.Cont
     have pos : 0≤(z:ℝ) := by exact_mod_cast le_of_not_gt hn
     exact ⟨add_le_add ha.1 (mul_le_mul_of_nonneg_right hw.1 pos),add_le_add ha.2 (mul_le_mul_of_nonneg_right hw.2 pos)⟩
 
-private def numerator (n j i : ℕ) : ℤ := (value n j (i+1)).1*((i+1:ℕ):ℤ)
+def numerator (n j i : ℕ) : ℤ := (value n j (i+1)).1*((i+1:ℕ):ℤ)
 
 theorem column_at (n j L : ℕ) (w : I) (s : Array I) :
     (addColumn n j L w s).size=s.size ∧ ∀ i < s.size,(addColumn n j L w s)[i]! =

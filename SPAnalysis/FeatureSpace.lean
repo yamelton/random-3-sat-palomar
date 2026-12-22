@@ -56,7 +56,7 @@ theorem integrate_modes {f : Frequencies → ℝ} (fm : Measurable f) (f0 : ∀ 
   refine ⟨prod,?_⟩
   rw [frequencyMeasure,integral_prod f prod]
   change (∫ n, g n ∂(Measure.count : Measure ℕ))=_
-  rw [integral_countable' gi]
+  rw [integral_countable gi]
   simpa [measureReal_def] using hs.tsum_eq
 
 theorem seed_integral (p y : Message) :
@@ -65,14 +65,14 @@ theorem seed_integral (p y : Message) :
   have eqn (ω : Frequencies) : basicFeature p ω*basicFeature y ω=ground p y ω.1 ω.2 := by
     unfold basicFeature ground
     linear_combination (feature ω.1 ω.2 p*feature ω.1 ω.2 y)*(Real.sq_sqrt (density_nonneg ω.1 ω.2))
-  apply integrate_modes ((basic_meas p).mul (basic_meas y))
+  apply integrate_modes (f := fun ω => basicFeature p ω * basicFeature y ω) ((basic_meas p).mul (basic_meas y))
   · intro ω; rw [eqn]; exact ground_nonneg .. 
   · intro n; simp_rw [eqn]; exact ground_integrable _ _ _
   · simp_rw [eqn]; exact at_origin_series p y
 
 abbrev ModeSpace := Lp ℝ 2 frequencyMeasure
 
-private theorem seed_mem (p : Message) : MemLp (basicFeature p) 2 frequencyMeasure := by
+theorem seed_mem (p : Message) : MemLp (basicFeature p) 2 frequencyMeasure := by
   apply (memLp_two_iff_integrable_sq (basic_meas p).aestronglyMeasurable).2
   simpa only [sq] using (seed_integral p p).1
 

@@ -48,7 +48,7 @@ theorem t_small (i : ℕ) : t i ≤ 1/2 := by
 theorem t_mem (i : ℕ) : t i ∈ Ioo (0:ℝ) 1 :=
   ⟨by unfold t; positivity,(t_small i).trans_lt (by norm_num)⟩
 theorem t_lim : Tendsto t atTop (𝓝 0) := by
-  simpa only [t,Nat.cast_succ,Function.comp_def] using
+  simpa only [t,Nat.cast_succ,Function.comp_def] using!
     tendsto_one_div_add_atTop_nhds_zero_nat.comp (tendsto_add_atTop_nat 1)
 
 theorem rem_lim (z : ℂ) (n : ℕ) :
@@ -62,7 +62,7 @@ theorem rem_lim (z : ℂ) (n : ℕ) :
   apply tendsto_tsum_of_dominated_convergence (f := f)
     (rem_summable z n (y := 1/2) (by constructor <;> norm_num)).norm
   · intro k
-    simpa only [Complex.ofReal_zero] using
+    simpa only [Complex.ofReal_zero] using!
       ((Complex.continuous_ofReal.continuousAt.tendsto.comp t_lim).pow k).const_mul
         (coeff z (k+n))
   refine Eventually.of_forall fun i k => ?_

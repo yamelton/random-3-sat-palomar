@@ -120,7 +120,7 @@ theorem selection {ε a : ℝ} (he : ε ∈ Set.Ioo (0:ℝ) 1) (ha : a ∈ Set.I
     have ht' : Q.N = fun b : ℕ => (b:ℝ)^8 := by ext; simp [Q,Window.N,terminal]
     refine ⟨he,by rw [← ht']; exact Q.size,fun i => ?_⟩
     have hi := (Q.fast i).comp ht
-    simpa only [Function.comp_def,ht'] using hi
+    simpa only [Function.comp_def,ht'] using! hi
   · filter_upwards [hx] with b h
     have h' := div_le_div_of_nonneg_right h.2 (show 0 ≤ (b:ℝ)^8 by positivity)
     rw [add_div,mul_div_assoc,show Q.weights b = _ from T.terminal_weights he b] at h'

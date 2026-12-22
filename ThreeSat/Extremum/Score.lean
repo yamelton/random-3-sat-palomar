@@ -42,7 +42,7 @@ theorem arc_eq (hp : E.prior = D.prior) (ht : t ∈ Icc (0:ℝ) 1) (P : Process)
 
 theorem price_deriv (b : ℝ) {u : ℝ → ℝ} {a : ℝ} (h : HasDerivAt u a t) :
     HasDerivAt (fun s => price b (u s)) (-2 * (b-u t) * (u t*a)) t := by
-  convert ((((h.const_sub b).pow 2).mul ((h.const_mul 2).const_add b)).div_const 3) using 1
+  convert! ((((h.const_sub b).pow 2).mul ((h.const_mul 2).const_add b)).div_const 3) using 1
   norm_num
   ring
 
@@ -51,11 +51,11 @@ theorem slope_at (h : E.Calibrated) (d : D.Calibrated) (hp : E.prior = D.prior)
     HasDerivAt (arc P E D m) (slopeScore P E D (blend E D ht) m) t := by
   have ha := ((track_deriv h d hp P.rate m ht).pow 2).const_mul (weight m.1)
   have he : HasDerivAt (fun s => Thin.line E.c D.c s (m.1+2) m.2) (turn E D m) t := by
-    convert (((hasDerivAt_id' t).const_sub 1).mul_const (E.c (m.1+2) m.2)).add
+    convert! (((hasDerivAt_id' t).const_sub 1).mul_const (E.c (m.1+2) m.2)).add
       ((hasDerivAt_id' t).mul_const (D.c (m.1+2) m.2)) using 1
     unfold turn; ring
   have hb := ((price_deriv (E.b (m.2+1)) he).const_mul (weight m.1)).const_mul (2*(P.rate:ℝ))
-  convert ha.sub hb using 1
+  convert! ha.sub hb using 1
   rw [slopeScore,track_eq E D _ _ ht,Experiment.remaining,blend_cal h d hp ht,Experiment.b,
     blend_prior hp ht,← blend_c E D ht]
   unfold Experiment.remaining Experiment.deficit

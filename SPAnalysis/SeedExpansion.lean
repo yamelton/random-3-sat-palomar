@@ -39,10 +39,10 @@ theorem seed_expansion (p : Message) :
     intro j
     by_cases eqn : j=r
     · subst j
-      simp [a,innerSL_apply,coordinate_inner]; ring
-    · simp only [a,innerSL_apply,real_inner_smul_right,coordinate_inner,if_neg eqn,if_neg (Ne.symm eqn),mul_zero]
+      simp [a,innerSL_apply_apply,coordinate_inner]; ring
+    · simp only [a,innerSL_apply_apply,real_inner_smul_right,coordinate_inner,if_neg eqn,if_neg (Ne.symm eqn),mul_zero]
   have paired (f : ModeSpace) : HasSum (fun j => (p:ℝ)^(j+1)*inner ℝ f (coordVector j)) (inner ℝ f v) := by
-    simpa only [a,innerSL_apply,real_inner_smul_right] using (innerSL ℝ f).hasSum hs
+    simpa only [a,innerSL_apply_apply,real_inner_smul_right] using! (innerSL ℝ f).hasSum hs
   have diff : ⟪v,v⟫=⟪seed p,v⟫ := by
     apply (paired v).unique
     apply (paired (seed p)).congr_fun
@@ -55,7 +55,7 @@ theorem seed_expansion (p : Message) :
   have ns : ‖v-seed p‖^2=0 := by
     rw [norm_sub_sq_real,←real_inner_self_eq_norm_sq,←real_inner_self_eq_norm_sq,diff,real_inner_comm (seed p) v,gram]
     ring
-  have eqn : v=seed p := sub_eq_zero.mp (norm_eq_zero.mp (pow_eq_zero ns))
+  have eqn : v=seed p := sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp ns))
   exact eqn ▸ hs
 
 end SurveyPropagation.Fourier

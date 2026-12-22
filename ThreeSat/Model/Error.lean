@@ -50,7 +50,7 @@ def penalty (ε : ℝ) := (∑ a, T.L.penalty ε a) + ∑ a, T.R.penalty ε a
 theorem penalty_zero : Tendsto T.penalty (𝓝 0) (𝓝 0) := by
   have H := (tendsto_finset_sum univ (fun a _ => T.L.penalty_zero a)).add
     (tendsto_finset_sum univ (fun a _ => T.R.penalty_zero a))
-  simpa only [penalty,sum_const_zero,add_zero] using H
+  simpa only [penalty,sum_const_zero,add_zero] using! H
 
 namespace Runs
 variable {T} {W : Window T.C} {ε : ℝ} (h : T.Runs W ε)

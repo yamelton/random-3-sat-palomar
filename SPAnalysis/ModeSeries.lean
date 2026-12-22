@@ -22,7 +22,7 @@ private theorem integrated_slice (n : ℕ) {f : ℝ → ℝ}
     (∫ ω, slice n f ω ∂frequencyMeasure) = ∫ t : ℝ, f t := by
   have eqn (k : ℕ) : (∫ t : ℝ, slice n f (k,t)) = if k=n then ∫ t, f t else 0 := by
     by_cases e : k=n <;> simp [slice,e]
-  rw [frequencyMeasure,integral_prod _ i,integral_countable' i.integral_prod_left]
+  rw [frequencyMeasure,integral_prod _ i,integral_countable i.integral_prod_left]
   simp [eqn,measureReal_def]
 
 /-- The expansion of a single sampled cosine integral in the inserted warning.
@@ -62,7 +62,7 @@ theorem warning_mode_series (n : ℕ) (H : ℝ → ℝ) (hm : Measurable H)
     have pairInt := L2.integrable_inner (𝕜:=ℝ) v u
     rw [L2.inner_def,integral_congr_ae eqn,integrated_slice n (pairInt.congr eqn)]
   have hs := (innerSL ℝ v).hasSum (seed_expansion p)
-  simp only [innerSL_apply,real_inner_smul_right,pairing _ _ (seed_rep p),
+  simp only [innerSL_apply_apply,real_inner_smul_right,pairing _ _ (seed_rep p),
     pairing _ _ (coordVector_rep _)] at hs
   exact hs.congr_fun (fun j => mul_comm _ _)
 

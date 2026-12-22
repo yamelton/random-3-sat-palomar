@@ -79,7 +79,7 @@ theorem plus (hx : Pos x) (hy : Pos y) : Pos (add x y) := by
   rw [add,hx.good,hy.good]
   exact add_nonneg hx.nn hy.nn
 
-theorem over (hx : Pos x) {n : ℕ} (hn : 0 < n) :
+theorem «over» (hx : Pos x) {n : ℕ} (hn : 0 < n) :
     Pos (overNat x n) ∧ (overNat x n).hi ≤ x.hi := by
   have hv := I.valid_of_contains (I.contains_overNat (present hx.good) hn)
   refine ⟨⟨hv,?_⟩,?_⟩

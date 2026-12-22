@@ -71,7 +71,7 @@ theorem lift_response_bound (ρ : ℝ≥0) (u v : Law) (r : ℕ) (a b Z : ℝ) (
       rw [integral_fun_fst (fun z : Factor => (z:ℝ)),probReal_univ,one_smul,sign_mean]
     rw [gap_integral,←Real.norm_eq_abs]
     have bd := norm_integral_le_of_norm_le (f := fun z : Pair => (∫ p, rhs r z p ∂(v : Measure Message))-(∫ p, rhs r z p ∂(u : Measure Message)))
-      ((int.const_mul a).add (integrable_const (μ := μ) b)) (ae_of_all _ fun z => by simpa only [Real.norm_eq_abs] using fixedField z)
+      ((int.const_mul a).add (integrable_const (μ := μ) b)) (ae_of_all _ fun z => by simpa only [Real.norm_eq_abs] using! fixedField z)
     refine bd.trans_eq ?_
     change (∫ z, a*(z.1:ℝ)+b ∂μ)=_
     rw [integral_add (int.const_mul a) (integrable_const _),integral_const_mul,integral_const,probReal_univ,one_smul,val]
@@ -98,7 +98,7 @@ theorem insertion_estimate (ρ : ℝ≥0) (u v w : Law) (hu : finiteInverse u) (
     rw [integral_fun_fst (fun z : Factor => (z:ℝ)),probReal_univ,one_smul,sign_mean]
   rw [gap_integral,←Real.norm_eq_abs]
   have hb := ((int.const_mul (r:ℝ)).mul_const d).add (integrable_const (μ := μ) (2*tailGap u v))
-  have bd := norm_integral_le_of_norm_le (f := fun z : Pair => (∫ p, rhs r z p ∂(v : Measure Message))-(∫ p, rhs r z p ∂(u : Measure Message))) hb (ae_of_all _ fun z => by simpa only [Real.norm_eq_abs] using fixed_field u v hu hv z r)
+  have bd := norm_integral_le_of_norm_le (f := fun z : Pair => (∫ p, rhs r z p ∂(v : Measure Message))-(∫ p, rhs r z p ∂(u : Measure Message))) hb (ae_of_all _ fun z => by simpa only [Real.norm_eq_abs] using! fixed_field u v hu hv z r)
   refine bd.trans_eq ?_
   change (∫ z, (r:ℝ)*(z.1:ℝ)*d+2*tailGap u v ∂μ)=_
   rw [integral_add ((int.const_mul (r:ℝ)).mul_const d) (integrable_const _),integral_mul_const,

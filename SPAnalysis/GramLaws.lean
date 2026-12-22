@@ -24,7 +24,7 @@ theorem ground_nonneg (p y : Message) (n : ℕ) (t : ℝ) : 0 ≤ ground p y n t
 
 theorem ground_integrable (p y : Message) (n : ℕ) : Integrable (ground p y n) := by
   let one : Factor := ⟨1,by norm_num,by norm_num⟩
-  simpa [ground,gramIntegrand,character,mode,one] using gram_integrable p y n (one,one)
+  simpa [ground,gramIntegrand,character,mode,one] using! gram_integrable p y n (one,one)
 
 theorem pair_character (ρ : ℝ≥0) (w : Law) (n : ℕ) (t : ℝ) :
     (∫ z, character n t z ∂(Response.pairLaw ρ w : Measure Pair)) = damping ρ w n t := by

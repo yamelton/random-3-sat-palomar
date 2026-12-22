@@ -96,7 +96,7 @@ theorem rescale_bound {x : I} (hx : Within x cb) {d a : ℕ}
     omega
   have U : m*d ≤ cb + 16 := by
     have q := Int.emod_lt_of_pos (-cb) H
-    have t := Int.emod_add_ediv (-cb) d
+    have t := Int.emod_add_mul_ediv (-cb) d
     unfold m ceilDiv
     rw [neg_mul,mul_comm _ (d:ℤ)]
     omega
@@ -168,8 +168,7 @@ theorem tail_valid (n j : ℕ) :
   exact add_nonneg (hp r) (hp t)
 
 theorem band_valid (x : I) : ok (signedBand x)=true := by
-  simp only [signedBand,ok,decide_eq_true_eq]
-  omega
+  exact decide_eq_true (show min 0 x.lo ≤ max 0 x.hi from (min_le_left _ _).trans (le_max_left _ _))
 
 theorem high_valid (n r : ℕ) (hr : r < 64) : ok (highRow n)[r]! = true := by
   rw [ref_high _ _ hr]

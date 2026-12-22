@@ -42,7 +42,7 @@ theorem mass_pos (n : ℕ) : 0 < mass n := by unfold mass; positivity
 theorem outer_pos (n : ℕ) : 0 < outer n := mul_pos (scale_pos _) (mass_pos _)
 
 theorem mass_series : HasSum mass 1 := by
-  convert
+  convert!
     (hasSum_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)).mul_right (1/2) using 1
   norm_num
 
@@ -62,7 +62,7 @@ include h
 theorem Canonical.total (n : ℕ) : Mean volume (density n) (mass n) := by
   rw [← funext (h.rows n)]
   have he := side_mean A zero_lt_one zero_lt_one n
-  convert he.congr (g:=denominator A n) (fun t => by
+  convert! he.congr (g:=denominator A n) (fun t => by
     simp [Spectrum.mode,ThreeSat.Mellin.wave]) using 1
   simp only [mass,Spectrum.side,Spectrum.cross,pow_succ,one_mul]
   ring

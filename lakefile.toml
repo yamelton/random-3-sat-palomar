@@ -235,7 +235,7 @@ moreLeanArgs = ["-s", "65536"]
 
 [[lean_lib]]
 name = "TrackPower"
-moreLeanArgs = ["-s", "65536"]
+moreLeanArgs = ["-s", "524288"]
 
 [[lean_lib]]
 name = "TrackQuadrature"

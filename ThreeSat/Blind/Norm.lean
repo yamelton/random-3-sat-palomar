@@ -84,7 +84,7 @@ theorem step_bound (h : E.Calibrated) (he : E.prior = P.data.ν)
   intro z
   have hx := (below_both hk ht hp u z).trans (mul_le_mul_of_nonneg_left
     ((div_le_iff₀ (weight_pos ht p)).mp (hg (u,z))) hK)
-  simpa only [mul_assoc,mul_left_comm,mul_comm] using
+  simpa only [mul_assoc,mul_left_comm,mul_comm] using!
     (mul_le_mul_of_nonneg_left hx P.rate.2)
 
 end ThreeSat.Blind

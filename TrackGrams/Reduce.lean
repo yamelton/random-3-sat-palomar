@@ -6,7 +6,7 @@ import all TrackGrams.Nonneg
 
 namespace TrackGrams
 open SPA SPA.Global SPA.Global.Reference SPA.ThreeBox
-set_option maxHeartbeats 600000
+set_option maxHeartbeats 2800000
 set_option maxRecDepth 8192
 
 abbrev ReduceState := MProd ℕ I
@@ -97,6 +97,12 @@ theorem reduce_spec (n i : ℕ) (v : Reduction)
     rw [E,reduce_continue _ close]
     exact ih (i+1) (reduceHalf v) (half_order h) U
 
+private theorem final_state (w : Reduction) (hl : w.lo ≤ w.hi) (hu : w.hi ≤ minArg) :
+    NonnegI w.state.snd ∧ w.state.snd.hi ≤ unit/32 := by
+  refine ⟨⟨decide_eq_true (Int.ofNat_le.mpr hl),Int.ofNat_nonneg _⟩,?_⟩
+  rw [← minArg_eq]
+  exact Int.ofNat_le.mpr hu
+
 theorem reduction_result (a b : ℕ) (h : a ≤ b) (p : a ≤ maxArg) :
     let w := reduceArg ⟨a,min b maxArg,0⟩ 20
     reductionLoop ⟨a,min (b:ℤ) maxArg⟩ = w.state ∧
@@ -105,10 +111,6 @@ theorem reduction_result (a b : ℕ) (h : a ≤ b) (p : a ≤ maxArg) :
   have H := reduce_spec 20 0 v (le_min h p) ((min_le_right b _).trans cap_size)
   dsimp only
   rw [reductionLoop,Std.Legacy.Range.forIn_eq_forIn_range',←Nat.cast_min]
-  refine ⟨H.1,⟨?_,?_⟩,?_⟩
-  · exact decide_eq_true (Int.ofNat_le.mpr H.2.1)
-  · exact Int.ofNat_nonneg _
-  · rw [←minArg_eq]
-    exact Int.ofNat_le.mpr H.2.2
+  exact ⟨H.1,final_state (reduceArg v 20) H.2.1 H.2.2⟩
 
 end TrackGrams

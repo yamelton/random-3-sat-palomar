@@ -102,7 +102,7 @@ private theorem finite_rep {N : ℕ} (P : Fin N → Message) (c : Fin N → ℝ)
     (fun ω => (∑ i ∈ s, c i • seed (P i) : ModeSpace) ω) =ᵐ[frequencyMeasure]
       (fun ω => ∑ i ∈ s, c i*basicFeature (P i) ω) := by
   induction s using Finset.induction_on with
-  | empty => simpa only [Finset.sum_empty] using (Lp.coeFn_zero ℝ 2 frequencyMeasure)
+  | empty => simpa only [Finset.sum_empty] using! (Lp.coeFn_zero ℝ 2 frequencyMeasure)
   | insert i s hi ih =>
     simp only [Finset.sum_insert hi]
     filter_upwards [Lp.coeFn_add (c i • seed (P i)) (∑ j ∈ s, c j • seed (P j)),

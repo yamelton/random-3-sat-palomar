@@ -127,7 +127,6 @@ theorem insertion_spectrum (ρ : ℝ≥0) (w : Law) (p : Message) :
   rw [show 2*((∫ z, siteChange p z ∂μ)+Real.log (1-(p:ℝ)))-2*Real.log (1-(p:ℝ))=2*meanSiteChange ρ w p by unfold meanSiteChange; dsimp [μ]; ring] at h
   apply h.congr_fun
   intro n
-  dsimp only
   rw [inter]
   have i : Integrable (fun t => singleGround p n t*damping ρ w n t) := by
     apply (singleGround_int p n).norm.mono' ((singleGround_int p n).aestronglyMeasurable.mul (damping_measurable ρ w n).aestronglyMeasurable)

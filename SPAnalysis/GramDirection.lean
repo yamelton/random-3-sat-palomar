@@ -34,7 +34,7 @@ theorem shock_row (ρ : ℝ≥0) (w u v : Law) (hu : finiteInverse u) (hv : fini
   apply a.unique
   apply b.congr_fun
   intro j
-  simp only [innerSL_apply,map_smul,smul_eq_mul,momentCoefficient,gramEntry,shock]
+  simp only [innerSL_apply_apply,map_smul,smul_eq_mul,momentCoefficient,gramEntry,shock]
   ring
 
 /-- A common finite-section bound controls the full vector of output moment

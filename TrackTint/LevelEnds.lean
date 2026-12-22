@@ -18,9 +18,9 @@ open ThreeSat ThreeSat.Enclosure TrackPower TrackStability
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 8192
 
-private def low (c u : ℤ) :=
+def low (c u : ℤ) :=
   Phase.rateBox.mid*(c-tol)/D + (Phase.rateBox.mid*u/D+2)
-private def high (c u : ℤ) :=
+def high (c u : ℤ) :=
   Phase.rateBox.mid*(c+tol)/D +
   ((Phase.rateBox.mid*(tol+u)+Phase.rateBox.err*(mag c+tol+u))/D+2)
 

@@ -41,7 +41,7 @@ theorem scale_le_envelope (k j : ℕ) : metricScale k j ≤ weight k (j+1) :=
 theorem weight_summable {k : ℕ} (hk : 3 ≤ k) : Summable (metricWeight k) := by
   have shifted : Summable (fun j : ℕ => 1/((j:ℝ)+1)^2) := by
     apply (summable_nat_add_iff 1).mp
-    simpa only [Response.tower,Nat.cast_add,Nat.cast_one,add_assoc,one_add_one_eq_two] using Response.tower_sum.1
+    simpa only [Response.tower,Nat.cast_add,Nat.cast_one,add_assoc,one_add_one_eq_two] using! Response.tower_sum.1
   apply Summable.of_nonneg_of_le (fun j => (metric_weight_pos k j).le) _ shifted
   intro j
   let H := (j:ℝ)+1
@@ -51,7 +51,7 @@ theorem weight_summable {k : ℕ} (hk : 3 ≤ k) : Summable (metricWeight k) := 
   have ub : momentCap k j ≤ 1/H := min_le_right .. 
   have le1 := ub.trans ((div_le_one hp).mpr h1)
   have p1 : metricScale k j ≤ momentCap k j := by
-    simpa only [pow_one] using pow_le_pow_of_le_one a.le le1 (by omega : 1 ≤ k-2)
+    simpa only [pow_one] using! pow_le_pow_of_le_one a.le le1 (by omega : 1 ≤ k-2)
   have sc : metricScale k j ≤ 1/H := p1.trans ub
   change metricScale k j/H ≤ 1/H^2
   exact (div_le_div_of_nonneg_right sc hp.le).trans_eq (by ring)

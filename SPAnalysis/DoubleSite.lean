@@ -104,7 +104,7 @@ theorem double_site (p y : Message) (z : Pair) :
   have eqn := funext single
   rw [eqn]; unfold delta; ring
 
-private def unitFactor : Factor := ⟨1,by norm_num,by norm_num⟩
+def unitFactor : Factor := ⟨1,by norm_num,by norm_num⟩
 
 theorem two_at_origin (p y : Message) :
     delta p (delta y (fun ab => siteCost ab.1 ab.2)) (unitFactor,unitFactor) =

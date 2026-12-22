@@ -1,0 +1,33 @@
+version: v0.4
+project:
+  name: The random 3-SAT threshold
+  description: >-
+    The probability of satisfiability of a random 3-CNF with independent
+    uniform signed clauses has a threshold in the closed interval
+    [4.26678429402444381060675, 4.26678429402444381061325].
+    Each clause uses three distinct variables.
+  authors: [Dimitris Achlioptas, Fedor Vorobyev]
+  responsible_maintainers: [Fedor Vorobyev]
+  license: CC-BY-4.0
+classification:
+  arxiv: [math.PR, cs.DM]
+automation:
+  methods:
+    - method: agentic
+      tool_setup: OpenAI Codex (GPT-6) adapted the published Lean sources and prepared the comparison statement.
+    - method: certificate checking
+      tool_setup: Lean metaprograms generate proof terms for the finite estimates.
+review:
+  status: unchecked
+  notes: The port is under development. The archived proof uses a different toolchain.
+sources:
+  - title: The Random k-SAT Threshold
+    authors: [Dimitris Achlioptas, Fedor Vorobyev]
+    type: paper
+    url: https://arxiv.org/abs/2612.21251
+    relationship: formalizes
+  - title: Lean formalization of the random k-SAT threshold
+    authors: [Dimitris Achlioptas, Fedor Vorobyev]
+    type: other
+    url: https://doi.org/10.5281/zenodo.25277249
+    relationship: adapts

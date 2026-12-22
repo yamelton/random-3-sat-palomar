@@ -1,0 +1,24 @@
+module
+public import TrackBatch.FormsRoundProgram
+public meta import TrackBatch.FormsRoundProgram
+public import TrackBatch.FormsSheetsProgram
+public meta import TrackBatch.FormsSheetsProgram
+public import TrackBatch.Proposal17
+public meta import TrackBatch.Proposal17
+@[expose] public section
+
+set_option Elab.async false
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+set_option pp.maxSteps 200
+set_option exponentiation.threshold 1024
+
+run_cmd Lean.Elab.Command.liftCoreM do
+  let w ← TrackBatch.Index.Build.readRaw (← TrackBatch.Index.Build.readDefinition ``TrackHigh.W17.radWord)
+  TrackBatch.Forms.Generation.Sheets.sheets "17" ThreeSat.Window.band17.s (TrackPower.Dense.digit 52 w)
+
+run_cmd Lean.Elab.Command.liftCoreM <|
+  TrackBatch.Forms.Generation.Round.replay "17" ThreeSat.Window.band17.r ThreeSat.Window.band17.s ThreeSat.Window.band17.f.toNat
+
+#print axioms TrackBatch.Forms.form17.parts.ok
+#print axioms TrackBatch.Forms.form17.words.ok

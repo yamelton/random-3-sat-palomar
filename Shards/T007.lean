@@ -1,0 +1,12 @@
+module
+public import Shards.Prepare
+public meta import Shards.Prepare
+@[expose] public section
+
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+set_option Elab.async false
+
+run_cmd Lean.Elab.Command.liftCoreM <| K3Shards.prove 7 "SPA.Global.segment_tests._nativeDecide_1_1" true
+

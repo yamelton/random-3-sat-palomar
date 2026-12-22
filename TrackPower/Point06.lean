@@ -1,0 +1,15 @@
+module
+public import TrackPower.PointData
+public meta import TrackPower.PointData
+public import TrackReference.W06
+public meta import TrackReference.W06
+@[expose] public section
+
+
+set_option Elab.async false
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+set_option pp.maxSteps 5000
+
+run_cmd Lean.Elab.Command.liftCoreM <|
+  TrackPower.Window.Gen.points "06" ThreeSat.Window.band06

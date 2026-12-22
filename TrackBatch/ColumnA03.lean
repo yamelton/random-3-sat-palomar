@@ -1,0 +1,14 @@
+module
+public import TrackBatch.ColumnGenerator
+public meta import TrackBatch.ColumnGenerator
+@[expose] public section
+
+set_option Elab.async false
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+run_cmd Lean.Elab.Command.liftCoreM <| TrackBatch.Columns.Generation.generate true 3
+#print axioms TrackBatch.Columns.lineA3
+run_cmd Lean.Elab.Command.liftCoreM <| TrackBatch.Columns.Generation.generate true 4
+#print axioms TrackBatch.Columns.lineA4
+run_cmd Lean.Elab.Command.liftCoreM <| TrackBatch.Columns.Generation.generate true 5
+#print axioms TrackBatch.Columns.lineA5

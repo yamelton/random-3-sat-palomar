@@ -1,0 +1,13 @@
+module
+public import TrackBatch.ColumnTablesB
+public meta import TrackBatch.ColumnTablesB
+public import TrackBatch.WideGenerator
+public meta import TrackBatch.WideGenerator
+@[expose] public section
+
+set_option Elab.async false
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+set_option pp.maxSteps 200
+run_cmd Lean.Elab.Command.liftCoreM <| TrackBatch.Wide.Generation.makeGrid false true
+#print axioms TrackBatch.Wide.gridB1.ok

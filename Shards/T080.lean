@@ -1,0 +1,13 @@
+module
+public import Shards.Bridge
+public meta import Shards.Bridge
+public import TrackMidpoint.FrontChecks
+public meta import TrackMidpoint.FrontChecks
+@[expose] public section
+
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+set_option Elab.async false
+
+run_cmd Lean.Elab.Command.liftCoreM <| K3Shards.evidence 80 "ThreeSat.Midpoint.order_first._nativeDecide_1_1" `TrackMidpoint.passed080

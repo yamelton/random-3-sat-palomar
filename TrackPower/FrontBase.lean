@@ -1,0 +1,19 @@
+module
+public import TrackPower.Phases
+public meta import TrackPower.Phases
+public import TrackMidpoint.FrontFast
+public meta import TrackMidpoint.FrontFast
+public import TrackMidpoint.FrontReady
+public meta import TrackMidpoint.FrontReady
+@[expose] public section
+
+
+open TrackPower.Signal.Emit
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+set_option Elab.async false
+
+run_cmd Lean.Elab.Command.liftCoreM <| raysDef true
+run_cmd Lean.Elab.Command.liftCoreM <| paintDef true false
+run_cmd Lean.Elab.Command.liftCoreM <| paintDef true true
+

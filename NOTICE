@@ -1,0 +1,24 @@
+Attribution for the random 3-SAT formalization
+
+Stationarity/ and Unified/ adapt 104 modules from Dimitris Achlioptas and
+Fedor Vorobyev, Lean 4 formalization of the random k-SAT threshold for k ≥ 5
+(14 December 2026), https://doi.org/10.5281/zenodo.25168570.
+Those modules are licensed under Creative Commons Attribution 4.0
+International, https://creativecommons.org/licenses/by/4.0/.
+Of these files, 80 are unchanged. The other 24 adapt imports, arguments and
+proofs to Lean and mathlib 4.24.0, including the Riesz representation
+interface and removal of an unused dependency in Unified/Identification.lean.
+
+vendor/av/ contains the two Lean projects and certificate data of
+Achlioptas and Vorobyev, https://arxiv.org/abs/2611.40512v2.
+vendor/av/SHA256SUMS is their complete published manifest. The installer
+checks the digest of that manifest, then checks every bundled input
+against it. The upstream README and archived records are omitted.
+scripts/inputs.py materializes a separate copy under vendor/derived/
+with explicit finite inputs, bounded loops, an explicit zero for a
+rational sum and two adjusted heartbeat limits.
+
+OAI/ contains adapted portions of the OpenAI math project at
+https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68.
+See OAI/PORT.md for source credits and changes and OAI/LICENSE for the
+Apache License, Version 2.0.

@@ -1,0 +1,14 @@
+module
+public import TrackPower.RearBase
+public meta import TrackPower.RearBase
+public import TrackPower.Ribbon
+public meta import TrackPower.Ribbon
+@[expose] public section
+
+
+open TrackPower.Signal.Emit
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+set_option Elab.async false
+
+run_cmd Lean.Elab.Command.liftCoreM <| ribbon `high3 false false true 1194 398

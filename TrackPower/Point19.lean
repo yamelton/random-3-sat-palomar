@@ -1,0 +1,15 @@
+module
+public import TrackSlope.Fragments
+public meta import TrackSlope.Fragments
+public import TrackReference.W19
+public meta import TrackReference.W19
+@[expose] public section
+
+
+set_option Elab.async false
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+set_option pp.maxSteps 5000
+
+run_cmd Lean.Elab.Command.liftCoreM <|
+  TrackSlope.Fragments.points "19" ThreeSat.Window.band19

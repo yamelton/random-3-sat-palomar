@@ -1,0 +1,50 @@
+# The random 3-SAT threshold
+
+**Work in progress.** This is a Lean 4.35.0 port of the k = 3 proof by
+Dimitris Achlioptas and Fedor Vorobyev. The full port has yet to pass a clean
+build and independent replay. For the verified original, use the
+[archived release](https://doi.org/10.5281/zenodo.25277249).
+
+[Challenge.lean](Challenge.lean) states the threshold result using Mathlib.
+An ordered formula has ⌊cn⌋ independent clauses. Each clause chooses three
+distinct variables uniformly and assigns independent uniform signs. For a
+fixed nonnegative density below the threshold the probability of satisfiability
+tends to one. Above the threshold it tends to zero. The statement makes no
+claim about satisfiability exactly at the threshold.
+
+[Solution.lean](Solution.lean) pairs the threshold property from
+`Random3SAT.Verified.theorem_1_1` with
+`Random3SAT.Verified.threshold_interval` for the same real number.
+The closed interval is [4.26678429402444381060675, 4.26678429402444381061325].
+See [The Random k-SAT Threshold](https://arxiv.org/abs/2612.21251)
+and [optimization problem 52a](https://teorth.github.io/optimizationproblems/constants/52a.html).
+
+## Build targets
+
+With elan installed, run these from the repository root.
+
+```sh
+lake exe cache get
+lake build +Challenge
+lake build +Solution
+```
+
+Challenge intentionally leaves the comparison theorem open. Solution has
+a proof term and prints its axioms. The acceptable axioms are propext,
+Classical.choice and Quot.sound. Intermediate computations use native_decide.
+The final proof must discharge those dependencies before registration.
+
+## Changes and attribution
+
+This tree contains the dependencies of the published replay theorem, including
+the prepared analysis and endpoint sources. The port combines the Lake packages,
+adds explicit module boundaries, and adapts metaprograms and string processing.
+The transfer matrix now uses integer rows elaborated from the original
+`ThreeSat/Reference/transfer.dat`. The finite checks still have to establish
+the required inequalities for those rows. This changes how the coefficients
+enter the proof, and drops the separate proof of the old string parser.
+
+[NOTICE](NOTICE) preserves the source release's attribution and describes
+its original directory layout. The prepared sources are now at the root.
+The project uses [CC BY 4.0](LICENSE) subject to the existing notices for
+reused code, including [OAI/PORT.md](OAI/PORT.md) and [OAI/LICENSE](OAI/LICENSE).

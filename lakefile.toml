@@ -1,0 +1,329 @@
+name = "three_sat"
+version = "0.1.0"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "SurveyLink"
+
+[[lean_lib]]
+name = "ThreeSat"
+
+[[lean_lib]]
+name = "OAI"
+
+[[lean_lib]]
+name = "SatCalc"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatResidual"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatProfile"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatLinear"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatPos"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatBall"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatGrid"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatPhase"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatPrice"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatBatch"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatSchur"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatPacket"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatRadar"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatFront"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatRear"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatSignal"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatOperator"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatOmit"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatTint"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatShade"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatPole"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatPrior"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatCap"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatRoll"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatSlope"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatLift"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatHigh"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatCondense"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatLow"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatValue"
+precompileModules = true
+
+[[lean_lib]]
+name = "SatWindow"
+precompileModules = true
+
+[[lean_lib]]
+name = "Isolate"
+
+[[lean_lib]]
+name = "Reduction"
+
+[[lean_lib]]
+name = "Criterion"
+
+[[lean_lib]]
+name = "Gap"
+
+[[lean_lib]]
+name = "Manuscript"
+
+[[lean_lib]]
+name = "Direct"
+
+[[lean_lib]]
+name = "Consequences"
+
+[[lean_lib]]
+name = "KernelReduction"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "Joint"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "Shards"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "Stationarity"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "Unified"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "Bypass21"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "BypassFinite"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "BypassHigh"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "BypassLow"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "BypassPrice"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "BypassShared"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackBatch"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackGrams"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackKThree"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackMidpoint"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackOrbitPanel"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackPanelStair"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackPanels"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackPower"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackQuadrature"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackReference"
+moreLeanArgs = ["-s", "524288"]
+
+[[lean_lib]]
+name = "TrackSharpFront"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackSharpPos"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackSharpSmall"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackSharpSum"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackSharpValue"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackSharpZero"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackSlope"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackStability"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackStair"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackStairBound"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackStairGrid"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackStairLow"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackStairValue"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "TrackTint"
+moreLeanArgs = ["-s", "65536"]
+
+[[lean_lib]]
+name = "SPAnalysis"
+[[lean_lib]]
+name = "EndpointAudit"
+precompileModules = true
+
+[[lean_lib]]
+name = "EndpointChecks"
+
+[[lean_lib]]
+name = "PanelChecks"
+precompileModules = true
+
+[[lean_lib]]
+name = "GlobalAudit"
+precompileModules = true
+
+[[lean_lib]]
+name = "GlobalChecks"
+
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

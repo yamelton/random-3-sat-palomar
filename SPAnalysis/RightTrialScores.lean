@@ -19,7 +19,7 @@ attribute [local irreducible] retained
 
 private theorem tolerance_contains : (rat 1 (10^18)).Contains (1/10^18:ℝ) := by
   have h := I.contains_rat 1 (1000000000000000000:ℤ) (by decide)
-  convert h using 2 <;> norm_num
+  convert! h using 2 <;> norm_num
 
 theorem positive_of_certificate (r : Trial) (hr : r∈trials) (hk : 2<r.k) (α : ℝ≥0) {t : I}
     (ht : t.Contains (α:ℝ)) (cert : certifiesPositive r t=true) :
@@ -61,7 +61,7 @@ theorem printed_right_trial_positive (r : Trial) (hr : r∈trials) (hk : 2<r.k) 
   have printedRate : r.right.Contains ((r.right10:ℝ)/10^10) := by
     have v := I.contains_rat (r.right10:ℤ) (10^10) (by decide)
     norm_num only [Int.cast_natCast,Int.cast_pow,Int.cast_ofNat,Int.reducePow,Int.cast_ofNat] at v ⊢
-    convert v using 2
+    exact v
   exact positive_of_certificate r hr hk _ (by rw [Real.coe_toNNReal _ (by positivity)]; exact printedRate) (allRows r hr)
 
 end SPA.SiteQuadrature

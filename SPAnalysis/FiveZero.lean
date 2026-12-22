@@ -27,7 +27,7 @@ theorem exact_left (r : Trial) (hr : r∈trials) (hk : 2<r.k) :
   rw [eqn]
   have v := I.contains_rat (r.left10:ℤ) (10^10) (by decide)
   norm_num only [Int.cast_natCast,Int.cast_pow,Int.cast_ofNat,Int.reducePow] at v ⊢
-  convert v using 2
+  convert! v using 2
 
 set_option maxHeartbeats 900000 in
 theorem selected_left_negative_ge_five {k : ℕ} (low : 5≤k) (η : ℝ → SurveyPropagation.Law)

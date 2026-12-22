@@ -45,7 +45,7 @@ theorem input_mass {k : ℕ} (hk : k=3 ∨ k=4) (i : Fin (panelCount k)) {t : �
     have u := endpoint_upper b[63]! (I.valid_of_contains last)
     have o : one.Contains (1:ℝ) := by simpa [one] using I.contains_whole 1
     have z := I.contains_overNat (I.contains_mul (I.contains_powI u (k-2)) (I.contains_sub (I.contains_sub D.cap o) pref.1)) (by decide : 0<2)
-    simpa only [T,inputTail,back,D.same_k,show k-1-1=k-2 by omega] using z
+    simpa only [T,inputTail,back,D.same_k,show k-1-1=k-2 by omega] using! z
   have actual_tail := orbit_tail_bound (k:=k) (by omega) fin cap mx
   have bound : (∑' j : ℕ,(SurveyPropagation.moment x (256+j+1))^(k-1))≤T.upper := by
     apply actual_tail.trans
@@ -71,7 +71,7 @@ theorem input_mass {k : ℕ} (hk : k=3 ∨ k=4) (i : Fin (panelCount k)) {t : �
   have arg := I.contains_neg (I.contains_mul lh (I.contains_add pref.2 upperTail))
   have fbox : F.Contains (Real.exp (lam*(P+T.upper))) := by
     have reciprocal := I.contains_recipPos (I.contains_expNeg arg flags.1) flags.2
-    simpa only [Real.exp_neg,inv_inv] using reciprocal
+    simpa only [Real.exp_neg,inv_inv] using! reciprocal
   have f5 := I.real_lt_of_below fbox (I.contains_whole 5) tr.boundedF
   have mass := orbit_warning_sum (k:=k) (by omega) fin mx bound
   have ew : Real.exp ((ρ:ℝ)*Common.warningTail k x)≤Real.exp (lam*(P+T.upper)) :=

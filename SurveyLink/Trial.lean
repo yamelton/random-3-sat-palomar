@@ -89,7 +89,7 @@ def trial : SPA.Trial where
     (36893488145492604999, 229),
     (36893488147279461268, 1)]
 
-private theorem valid : Valid trial := by
+theorem valid : Valid trial := by
   unfold Valid
   record_decision
 

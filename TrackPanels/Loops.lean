@@ -15,7 +15,7 @@ set_option maxRecDepth 8192
 def rowOK (p : Panel) (D j : ℕ) :=
   decide (p.lower[j]! < p.upper[j]!) && decide (p.upper[j]! < D)
 
-abbrev PairBox := MProd Box Box
+abbrev PairBox := Box × Box
 
 def boxStep (p : Panel) (D j : ℕ) (s : PairBox) : Option (ForInStep PairBox) := do
   guard (rowOK p D j)
@@ -47,6 +47,7 @@ def familyOK (data : Panels) (count : ℕ) :=
   decide (data.denominator=10^9) && decide (data.orders=orders) && decide (orders.size=64) &&
     decide (orders[0]! = 1) && decide (orders.back! = 256) && decide (data.panels.size=count)
 
+set_option backward.do.legacy true in
 def familyLoop (k : ℕ) (data : Panels) (start width den count : ℕ) := do
   guard (familyOK data count)
   let s ← forIn (m:=Option) [:count] #[] (familyStep k data start width den)

@@ -64,7 +64,7 @@ def output (n : ℕ) (b : Bool) :=
 theorem out_limit (b : Bool) :
     Limit (fun n => output T h n b) (incoming T b) := by
   cases b
-  · simpa only [output,Bool.not_false,column_law] using supply_limit T false
+  · simpa only [output,Bool.not_false,column_law] using! supply_limit T false
   · exact output_limit h (half T) (supply_limit T false)
 
 end ThreeSat.Approximation

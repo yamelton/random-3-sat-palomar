@@ -41,7 +41,7 @@ theorem at_mode {n : ℕ} (hn : n<33) :
 
 theorem rate_box : (overNat (scale row3.left 3) 2).Contains (rate:ℝ) := by
   have a := exact_left row3 (by simp [trials]) (by decide)
-  simpa [rate,countRate,alpha,mul_comm] using I.contains_overNat (I.contains_scale a 3) (by decide : 0<2)
+  simpa [rate,countRate,alpha,mul_comm] using! I.contains_overNat (I.contains_scale a 3) (by decide : 0<2)
 
 theorem sample {n j : ℕ} (hn : n<33) (hj : j<1025) :
     data[n]!.1[j]!.Contains (damping rate warnings n ((j:ℝ)/16)) ∧
@@ -60,8 +60,8 @@ theorem sample {n j : ℕ} (hn : n<33) (hj : j<1025) :
   have de := column_samples row3 (by simp [trials]) (by decide) n rate rate_box ps j hj
   change pp[j]!.Contains _ at de
   have eqn : (weights rr (marksFor row3) n).2[j]! = nodeWeight pp n j := by simp [weights,pp,getElem!_pos,hj]
-  have orig : (weight 0 0).Contains 0 := by
-    simpa only [weight,if_true,Int.cast_zero] using I.contains_whole 0
+  have orig : (SiteQuadrature.weight 0 0).Contains 0 := by
+    simpa only [SiteQuadrature.weight,if_true,Int.cast_zero] using! I.contains_whole 0
   have mass : (nodeWeight pp n j).Contains (amplitude n j) := by
     by_cases atZero : n=0 ∧ j=0
     · obtain ⟨rfl,rfl⟩ := atZero
@@ -70,8 +70,8 @@ theorem sample {n j : ℕ} (hn : n<33) (hj : j<1025) :
     · have q := I.contains_mul (weight_contains n j (by omega) (by omega)) de
       by_cases j0 : j=0
       · have nz : n≠0 := by omega
-        simpa [nodeWeight,amplitude,nz,j0] using I.contains_overNat q (by decide : 0<64)
-      · simpa [nodeWeight,amplitude,atZero,j0] using I.contains_overNat q (by decide : 0<32)
+        simpa [nodeWeight,amplitude,nz,j0] using! I.contains_overNat q (by decide : 0<64)
+      · simpa [nodeWeight,amplitude,atZero,j0] using! I.contains_overNat q (by decide : 0<32)
   rw [←eqn] at mass
   have p0 : 0≤(data[n]!.2[j]!).lower := div_nonneg (by exact_mod_cast w.1.2) I.unit_pos.le
   rw [at_mode hn] at p0 w

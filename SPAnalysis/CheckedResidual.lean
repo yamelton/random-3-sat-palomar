@@ -25,7 +25,7 @@ theorem checked_residual (r : Trial) (hr : r∈trials) (hk : 5≤r.k)
   let diff (j : ℕ) := SurveyPropagation.moment z (j+1)-SurveyPropagation.moment x (j+1)
   let head (j : ℕ) := (headCeiling r.k j)^m*(diff j)^2/((j:ℝ)+1)
   let v := max (SurveyPropagation.moment z R) (SurveyPropagation.moment x (R+1))
-  have mp : 0<m := by dsimp [m]; omega
+  have mp : 0< m := by dsimp [m]; omega
   have hbox : (sum R fun j =>
       let d := sub y[j]! (moment (atoms r) (j+1))
       overNat (mul (powI (momentCeiling r.k (j+1)) m) (mul d d)) (j+1)).Contains
@@ -56,6 +56,6 @@ theorem checked_residual (r : Trial) (hr : r∈trials) (hk : 5≤r.k)
     have b := mul_le_mul_of_nonneg_right a (sq_nonneg (diff j))
     change _≤head j
     dsimp only [head,diff] at *
-    convert div_le_div_of_nonneg_right b (by positivity : 0≤(j:ℝ)+1) using 1 <;> ring
+    convert! div_le_div_of_nonneg_right b (by positivity : 0≤(j:ℝ)+1) using 1 <;> ring
 
 end SPA.MomentQuadrature

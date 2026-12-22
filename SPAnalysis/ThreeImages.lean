@@ -17,15 +17,15 @@ set_option exponentiation.threshold 512
 attribute [local irreducible] data rawImage
 
 private theorem harmonic_lookup (N : ℕ) : (harmonicArray N : Array I).size=N+1 ∧
-    ∀ i ≤ N,(harmonicArray N : Array I)[i]! = harmonic i := by
-  let P (j : ℕ) (a : Array I) := a.size=j+1 ∧ ∀ i ≤ j,a[i]! = harmonic i
-  apply bounded_range N P _ #[zero] ⟨rfl,by simp [harmonic]⟩
+    ∀ i ≤ N,(harmonicArray N : Array I)[i]! = MomentQuadrature.harmonic i := by
+  let P (j : ℕ) (a : Array I) := a.size=j+1 ∧ ∀ i ≤ j,a[i]! = MomentQuadrature.harmonic i
+  apply bounded_range N P _ #[zero] ⟨rfl,by simp [MomentQuadrature.harmonic]⟩
   intro j _ a ha
   let z := add a.back! (rat 1 ((j+1:ℕ):ℤ))
-  have last : a.back! = harmonic j := by
-    change a[a.size-1]! = harmonic j
+  have last : a.back! = MomentQuadrature.harmonic j := by
+    change a[a.size-1]! = MomentQuadrature.harmonic j
     simpa only [ha.1,Nat.add_sub_cancel] using ha.2 j le_rfl
-  refine ⟨by simpa [ha.1],?_⟩
+  refine ⟨by simpa using ha.1,?_⟩
   intro i hi
   have newI : i<(a.push z).size := by simp [ha.1]; omega
   rw [getElem!_pos _ i newI]
@@ -78,7 +78,7 @@ theorem images_contain (i : ℕ) (hi : i<R) :
     have a := I.contains_overNat (I.contains_scale last 4) (by decide : 0<2^16)
     have q := I.contains_add a (I.contains_add (I.contains_rat 1 (10^10) (by decide))
       (I.contains_rat (33*1025) tolerance (by decide)))
-    convert q using 1; push_cast; ring
+    convert! q using 1; push_cast; ring
   have hw := finiteInverse_productLaw 2 (by decide) trial (TrialLaw.finite row3 (TrialLaw.valid_printed _ (by simp [trials])))
   have grid := refined_moment_error 3 (by decide) alpha trial i hi hw trial_field
   change |act-(1/2+finiteMesh (dampedMomentCell rate warnings i 32) 16 1024)|≤4*u/2^16+1/10^10 at grid
@@ -94,7 +94,7 @@ theorem images_contain (i : ℕ) (hi : i<R) :
     exact ⟨by simpa only [I.lower,I.upper,Int.cast_neg,neg_div] using (abs_le.mp err).1,(abs_le.mp err).2⟩
   have z := I.contains_add cen sym
   rw [show center+(act-center)=act by ring] at z
-  have up : act≤1 := by simpa [SurveyPropagation.moment] using moment_antitone (update 3 (by decide) alpha trial) (Nat.zero_le (i+1))
+  have up : act≤1 := by simpa [SurveyPropagation.moment] using! moment_antitone (update 3 (by decide) alpha trial) (Nat.zero_le (i+1))
   have full := I.contains_cap z 0 unit (by simpa using moment_nonneg (update 3 (by decide) alpha trial) (i+1))
     (by simpa only [div_self I.unit_pos.ne'] using up)
   unfold images

@@ -47,7 +47,7 @@ theorem output_in_panel {k i : ℕ} {d : Domain} (w : DomainFacts k i d) {x : Su
       exact (Rat.cast_le.mpr low).trans ((cast_qLo _).symm ▸ (e.trans m.1))
     · rw [zero (le_of_not_gt p),Rat.cast_zero]; exact moment_nonneg _ _
   · have e := (div_le_div_iff_of_pos_right I.unit_pos).2 (by exact_mod_cast hiI : ((out[j]!).hi:ℝ)≤d.inner[j]!.hi)
-    exact (m.2.trans e).trans (by simpa only [cast_qHi] using (Rat.cast_le (K:=ℝ)).mpr hi)
+    exact (m.2.trans e).trans (by simpa only [cast_qHi] using! (Rat.cast_le (K:=ℝ)).mpr hi)
 
 /-- A one-step assertion on the 64 real moments. The inverse bound, which
 is needed at intermediate iterates, is already verified separately. -/

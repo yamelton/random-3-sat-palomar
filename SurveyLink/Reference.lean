@@ -29,7 +29,7 @@ theorem atom_total : mass (singles atoms) = Reference.unit := by record_decision
 theorem atom_sites : OnMsg Reference.unit (singles atoms) := by
   have hh : (singles atoms).all
       (fun p => decide (0 ≤ p.1 ∧ p.1 < Reference.unit ∧ 0 ≤ p.2)) = true := by record_decision
-  simpa only [List.all_eq_true,decide_eq_true_eq] using hh
+  simpa only [List.all_eq_true,decide_eq_true_eq] using! hh
 
 theorem atom_moments (i : ℕ) :
     moment ξ i = average Reference.unit (singles atoms) (·^i) := by
@@ -74,6 +74,7 @@ theorem field_log : SmallLog (field (warning : Measure Message)) := by
 theorem center_rate : countRate 3 Reference.center.toNNReal = freq := by
   ext
   norm_num [freq,intensity,Reference.center,countRate]
+  rfl
 
 theorem center_score :
     |score 3 (by decide) Reference.center.toNNReal ξ| ≤ 23/10^23 := by

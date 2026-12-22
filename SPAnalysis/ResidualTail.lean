@@ -28,7 +28,7 @@ private theorem tail_step (m : ℕ) {a : ℝ} (ha : 0<a) :
 
 /-- Bound the entire squared distance by finitely many weighted
 differences and a telescoping tail starting just after moment R. -/
-theorem distance_head_tail (x y : Law) (m R : ℕ) (mp : 0<m) (rp : 0<R) (u : ℕ → ℝ)
+theorem distance_head_tail (x y : Law) (m R : ℕ) (mp : 0< m) (rp : 0<R) (u : ℕ → ℝ)
     (u0 : ∀ j,0≤u j) (ceiling : ∀ j, R≤j → u j≤1/((j:ℝ)+1))
     (v : ℝ) (vx : moment x R≤v) (vy : moment y (R+1)≤v) :
     let w := fun j : ℕ => (u j)^m/((j:ℝ)+1)
@@ -77,7 +77,7 @@ theorem distance_head_tail (x y : Law) (m R : ℕ) (mp : 0<m) (rp : 0<R) (u : �
     _ = _ := by dsimp [A]; ring
 
 /-- The tail estimate for the cap C/h, by rescaling the moment weights. -/
-theorem distance_head_tail_scaled (x y : Law) (m R : ℕ) (mp : 0<m) (rp : 0<R)
+theorem distance_head_tail_scaled (x y : Law) (m R : ℕ) (mp : 0< m) (rp : 0<R)
     (u : ℕ → ℝ) (u0 : ∀ j,0≤u j) {C : ℝ} (cp : 0<C)
     (ceiling : ∀ j, R≤j → u j≤C/((j:ℝ)+1)) (v : ℝ) (vx : moment x R≤v) (vy : moment y (R+1)≤v) :
     let w := fun j : ℕ => (u j)^m/((j:ℝ)+1)

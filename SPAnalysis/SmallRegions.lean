@@ -23,7 +23,7 @@ private theorem positive_first_tests :
 
 noncomputable section
 theorem small_mean_positive {k : ℕ} (hk : k=3 ∨ k=4) (i : Fin (panelCount k)) {x : Law}
-    (hx : x∈smallCarrier k i (groupCap k:ℝ)) : 0<moment x 1 := by
+    (hx : x∈smallCarrier k i (groupCap k:ℝ)) : 0< moment x 1 := by
   have pass : positiveFirst k i=true := by
     rcases hk with rfl|rfl
     · exact List.all_eq_true.mp positive_first_tests.1 i.val (List.mem_range.mpr i.isLt)

@@ -66,7 +66,7 @@ theorem transport (b : Bool) {g : Inside → ℝ} (hg : ∀ u, Ready b u.v → V
 
 theorem power_error (b : Bool) (i : ℕ) :
     |power S n b i - (fresh S n b).E (fun u => (number b u).val^i)| ≤ i*S.spread b n := by
-  simpa only [Law.E_const,mul_one] using transport S n b (g := fun _ => 1)
+  simpa only [Law.E_const,mul_one] using! transport S n b (g := fun _ => 1)
     (fun _ _ => one_ok) (f := fun x => x^i) (fun hx hy => pow_lip hx hy i)
 
 theorem test_lip {x y : ℝ} (hx : Valid x) (hy : Valid y) (i : ℕ) :

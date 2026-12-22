@@ -78,7 +78,7 @@ theorem exponential (x : ℝ) : Tendsto (sumExp x) atTop (𝓝 (exp x)) := by
 
 omit h in
 theorem tends : Tendsto (slope t) atTop (𝓝 t) := by
-  simpa only [mul_div_cancel_right₀ _ (Real.exp_pos _).ne'] using
+  simpa only [mul_div_cancel_right₀ _ (Real.exp_pos _).ne'] using!
     ((exponential t).const_mul t).div ((exponential t).comp (shift 1)) (Real.exp_pos _).ne'
 
 theorem generating (x : ℝ) : Tendsto (fun n => (count h n).E (fun d => x^d))

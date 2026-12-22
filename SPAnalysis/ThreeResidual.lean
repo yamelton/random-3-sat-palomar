@@ -17,7 +17,7 @@ attribute [local irreducible] panelBounds panel data images
 
 abbrev threePanel : Fin (panelCount 3) := ⟨33,by decide⟩
 theorem three_trial_member : trial ∈ TrialLaw.smallCarrier 3 threePanel (groupCap 3:ℝ) := by
-  simpa only [groupCap,if_true,Rat.cast_div,Rat.cast_ofNat] using TrialLaw.printed_three_mem.mem_carrier
+  simpa only [groupCap,if_true,Rat.cast_div,Rat.cast_ofNat] using! TrialLaw.printed_three_mem.mem_carrier
 
 theorem cap_real (j : ℕ) (hj : headSize≤j) : panelUpper 3 33 j = (11/6)/((j:ℝ)+1) := by
   rw [panelUpper,inputUpper,if_neg (Nat.not_lt.mpr hj)]
@@ -40,7 +40,7 @@ theorem three_checked_residual :
       rw [ceiling,if_pos hj,eqb,panelUpper,inputUpper,if_pos hj,ThreeBox.upperPt,if_pos good]
       exact ⟨le_rfl,le_rfl⟩
     · rw [ceiling,if_neg hj,cap_real _ (le_of_not_gt hj)]
-      convert I.contains_rat 11 (6*((j:ℤ)+1)) (by positivity) using 1 <;> push_cast <;> field_simp <;> ring
+      convert! I.contains_rat 11 (6*((j:ℤ)+1)) (by positivity) using 1 <;> push_cast <;> field_simp <;> ring
   have hs : (sum R fun j =>
       let d := sub y[j]! (moment (atoms row3) (j+1))
       overNat (mul (ceiling j) (mul d d)) (j+1)).Contains (∑ j ∈ Finset.range R,head j) := by

@@ -22,7 +22,7 @@ theorem three_sharper_trial_positive :
     (by simp [SPA.trials]) (by decide) _ _ SPA.SiteQuadrature.three_sharper_check
   rw [Real.coe_toNNReal _ (by norm_num [threeSharperDensity])]
   have h := SPA.I.contains_rat 426678429403 (10^11) (by decide)
-  convert h using 1
+  convert! h using 1
   norm_num [SPA.ThreeScore.strongerDensity, threeSharperDensity]
 
 /-- At the sharper density, panel 34 contains the selected limit of the

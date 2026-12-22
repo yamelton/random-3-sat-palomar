@@ -44,8 +44,8 @@ theorem one (h : T.FixedLimit l (fun z => (K z).messages)) :
     have hh := (h.right k ψ').div_const (T.P.mass k)
     rw [zero_div] at hh
     refine hh.congr fun z => ?_
-    rw [Template.gap,← Pair.reverse_messages,← update_send]
-    exact (by rw [← mul_sub]; exact mul_div_cancel_left₀ _ hp)
+    erw [Template.gap,← Pair.reverse_messages,← update_send]
+    exact (by erw [← mul_sub]; exact mul_div_cancel_left₀ _ hp)
   · have hh := (h.left k ψ).div_const (T.P.mass k)
     rw [zero_div] at hh
     refine hh.congr fun z => ?_

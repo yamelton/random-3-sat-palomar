@@ -85,7 +85,7 @@ theorem columns_eq (ms : Array Mark) (n : ℕ) :
     refine ⟨by simp,?_⟩
     intro j hj
     simp [getElem!_pos,Array.size_replicate,hj,foldI]
-  have go (i : ℕ) (_ : i<ms.size) (a : Array I) (p : P i a) :
+  have go (i : ℕ) (_ : i< ms.size) (a : Array I) (p : P i a) :
       P (i+1) (pass 1025 a (contribution ms n i)) := by
     obtain ⟨size,entry⟩ := pass_at _ _ p.1 (contribution ms n i)
     refine ⟨size,?_⟩
@@ -105,7 +105,7 @@ theorem mass_size (ms : Array Mark) (n : ℕ) : (masses ms n).size=ms.size := by
   | zero => simp [masses]
   | succ _ ih => simp [masses,ih]
 
-theorem mag_ok {ms : Array Mark} {i : ℕ} (hi : i<ms.size) {a : M}
+theorem mag_ok {ms : Array Mark} {i : ℕ} (hi : i< ms.size) {a : M}
     (h : M.R a ms[i]!) (n : ℕ) : B.R (mag a n) (masses ms n)[i]! := by
   induction n with
   | zero =>

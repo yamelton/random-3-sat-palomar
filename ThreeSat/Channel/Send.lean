@@ -53,7 +53,7 @@ theorem send_E (k : T.P.K) (f : Output T K → ℝ) :
     T.P.mass k * ((T.P.refLaw k).bind (send T K)).E f =
       ∑ a, ∑ j ∈ T.L.all a, T.socketFee a j k *
         ((T.L.prior a).bind ((Near T a j).signal K)).E (fun x => f ⟨a,j,x⟩) := by
-  simpa only [Law.E_const] using send_joint T K k (fun x _ => f x)
+  simpa only [Law.E_const] using! send_joint T K k (fun x _ => f x)
 
 theorem post_send (k : T.P.K) :
     posterior (T.P.refLaw k) (send T K) =

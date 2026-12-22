@@ -54,8 +54,8 @@ private theorem row_contains (r : Trial) (hr : r∈trials) (hk : 1<r.k) (n : ℕ
   have ix : j<c.size := by omega
   have ip : j<psi.size := by omega
   have look : psi[j]! = columnDamping rate (markColumns ms n)[j]! := by
-    have hh : psi[j]! = damp rate c[j]! := by simp [psi,getElem!_pos,ix]
-    simpa only [c,same_columns] using hh
+    have hh : psi[j]! = damp rate (getElem! c j) := by simp [psi,getElem!_pos,ix]
+    simpa only [c,same_columns] using! hh
   have okPsi : ok psi[j]! = true := by
     change psi.all ok=true at good
     simpa [getElem!_pos,ip] using Array.all_eq_true.mp good j ip
@@ -94,7 +94,7 @@ theorem retained_contains (r : Trial) (hr : r∈trials) (hk : 2<r.k)
     (by change 0≤2*unit; exact mul_nonneg (by decide) I.int_unit_pos.le) (by norm_num) constants_valid.1
   have base := I.contains_sub (I.contains_sub (I.contains_mul rt cost) ln)
     (I.contains_mul (I.contains_scale ht (r.k-1)) clause)
-  convert I.contains_add base sums using 1
+  convert! I.contains_add base sums using 1
   dsimp only [finiteSite,w,ρ,printedWarnings,printedLaw]; ring
 
 end SPA.SiteQuadrature

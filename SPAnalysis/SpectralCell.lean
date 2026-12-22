@@ -59,7 +59,7 @@ theorem spectral_cell_upper (k : ℕ) (hk : 0<k-1) (x : SurveyPropagation.Law) (
   have mr : (∫ p,mark (node n (((j:ℝ)+1)/64)) p ∂(productLaw (k-1) hk x:Measure Message)).re≤ R+1 := by linarith only [hright]
   have mx := max_le_max ml mr
   rw [max_add_add_right] at mx
-  change _≤max L R+caps.meshError.lower
+  change _≤ max L R+caps.meshError.lower
   linarith only [cl,mx,meshBound]
 
 /-- The checked zero-frequency upper endpoint controls every frequency
@@ -86,10 +86,10 @@ theorem spectral_mode_upper (k : ℕ) (hk : 0<k-1) (x : SurveyPropagation.Law) (
 including when a nonpositive lower endpoint causes the cell to be skipped. -/
 theorem correction_lower_bound {sn f weight : I} {s y v ω : ℝ} (hs : sn.Contains s)
     (hf : ok f=true) (hw : weight.Contains v) (vpos : 0<v) (vω : v≤ω)
-    (fy : y≤f.upper) (sy : y≤s) :
+    (fy : y≤f.upper) (sy : y≤ s) :
     let bound := overNat (mul (sub sn f) weight) mesh
     max 0 bound.lower ≤ (s-y)*ω/(mesh:ℝ) := by
-  have enc := I.contains_overNat (I.contains_mul (I.contains_sub hs (I.upper_mem hf)) hw) (by decide : 0<mesh)
+  have enc := I.contains_overNat (I.contains_mul (I.contains_sub hs (I.upper_mem hf)) hw) (by decide : 0< mesh)
   apply max_le
   · exact div_nonneg (mul_nonneg (sub_nonneg.mpr sy) (vpos.le.trans vω)) (Nat.cast_nonneg _)
   · apply enc.1.trans

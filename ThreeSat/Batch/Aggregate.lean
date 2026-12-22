@@ -61,7 +61,7 @@ theorem subtotal (ha : Canonical A) (hm : m < orders a) (hn : n < orders a) (hi 
       exact ih (fun q hq => hl q (List.mem_cons_of_mem _ hq)) _ _
         (hx.add (component_ok ha hm hn (hl p (List.mem_cons_self ..))))
   rw [chart,Phase.get _ hi]
-  simpa only [zero_add] using hw (block i) (fun _ hp => hp) _ _ Enclosure.zero
+  simpa only [zero_add] using! hw (block i) (fun _ hp => hp) _ _ Enclosure.zero
 
 def value (x : ℤ) := (x:ℝ)/S
 theorem s_pos : 0 < (S:ℝ) := by norm_num [S]

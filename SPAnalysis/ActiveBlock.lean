@@ -51,7 +51,7 @@ private theorem extend_sound (w : ℕ → I) (i : ℕ) (s t : Box)
 theorem positive_block_facts (k : ℕ) (b : MomentBounds) (A tau : I) (out : Box)
     (got : positiveBlock k b A tau=some out) :
     atMost (mul A (powI (overNat (sub b.cap one) (2*(headSize+1))) (k-2))) tau=true ∧
-      ActiveFacts (excessBox k b A tau) headSize out ∧ activeSizeOK k out.size=true ∧ out.size≤maxDim := by
+      ActiveFacts (excessBox k b A tau) headSize out ∧ activeSizeOK k out.size=true ∧ out.size≤ maxDim := by
   let w := excessBox k b A tau
   let body (i : ℕ) (s : Box) := (extendActive w i s).map ForInStep.yield
   let test := atMost (mul A (powI (overNat (sub b.cap one) (2*(headSize+1))) (k-2))) tau

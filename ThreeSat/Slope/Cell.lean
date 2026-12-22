@@ -28,24 +28,30 @@ open ThreeSat.Tint
 def Sound (g u η z : ℝ) (c : Cell) :=
   Point g u η z (cq c) (ca c) (cb c) (cv c) (ce c)
 
-set_option maxRecDepth 4096 in
-theorem quad_ok {g u : ℝ} {x : Fixed} {y : Roof} {p v : ℤ}
-    (a : Base u x) (b : Top g y) (h : GoodStep x y p) (hv : 0 ≤ mass v) (z : ℤ) :
-    Sound g u (mass v) (lift z S) (quad canonical x y v z p) := by
-  let ep := entry canonical p
-  let q := price canonical x y p
+private theorem quad_general (T : Guide) {g u : ℝ} {x : Fixed} {y : Roof} {p v : ℤ}
+    (a : Base u x) (b : Top g y) (h : GoodStep x y p) (hv : 0 ≤ mass v) (z : ℤ)
+    (hw : HoldsUp (entry T p) (exp (lift p P)))
+    (hq : lift (price T x y p) unit ∈ Icc (0:ℝ) 1)
+    (hs : slope g (u+lift p P) ≤ lift (price T x y p) unit) :
+    Sound g u (mass v) (lift z S) (quad T x y v z p) := by
+  let ep := entry T p
+  let q := price T x y p
   let e := z*(E0/S)-v*p
-  have hw : HoldsUp ep (exp (lift p P)) := exp_table h.1
   refine point (e:=lift e E0) (f:=mass v * lin x.eu ep) (δ:=mass v * debt x ep)
-    (legal a b h) (bound a b h) (a.con hw) ?_ ?_ (scale_e z v p)
+    hq hs (a.con hw) ?_ ?_ (scale_e z v p)
       (scale_v x.eu ep v q e p)
   · rw [mul_assoc, ← mul_sub,abs_mul,abs_of_nonneg hv]
     exact mul_le_mul_of_nonneg_left (a.due hw) hv
-  change _ ≤ cb (quad canonical x y v z p)
-  have he : cb (quad canonical x y v z p) = mass v*debt x ep+1/(S:ℝ) :=
+  change _ ≤ cb (quad T x y v z p)
+  have he : cb (quad T x y v z p) = mass v*debt x ep+1/(S:ℝ) :=
     scale_b x ep v
   rw [he,add_comm]
   exact add_le_add le_rfl (scale_a x.eu ep v q e)
+
+theorem quad_ok {g u : ℝ} {x : Fixed} {y : Roof} {p v : ℤ}
+    (a : Base u x) (b : Top g y) (h : GoodStep x y p) (hv : 0 ≤ mass v) (z : ℤ) :
+    Sound g u (mass v) (lift z S) (quad canonical x y v z p) :=
+  quad_general canonical a b h hv z (exp_table h.1) (legal a b h) (bound a b h)
 
 theorem mass_ok (p q : Beam) : mass (p.wt*q.wt) = eta p * eta q := by
   simp only [mass,lift,eta,Int.cast_mul,Int.cast_pow,div_mul_div_comm,sq]

@@ -68,10 +68,11 @@ theorem primitive_cons (x t : I) (c : Box) :
 
 theorem mesh_rat (j : ℕ) : rat j mesh = point ((j:ℤ)*(unit/64)) := by
   have E : unit = unit/64*64 := by decide
-  simp only [rat,if_pos (by decide : (0:ℤ)<mesh),mesh,Nat.cast_ofNat,point,ceilDiv,if_pos (by decide : (64:ℤ)>0)]
+  simp only [rat,mesh,Nat.cast_ofNat,point,ceilDiv]
   have F : (j:ℤ)*unit=j*(unit/64)*64 := by rw [mul_assoc,← E]
   rw [F,←neg_mul,Int.mul_ediv_cancel _ (by decide : (64:ℤ) ≠ 0),
     Int.mul_ediv_cancel _ (by decide : (64:ℤ) ≠ 0),neg_neg]
+  rfl
 
 theorem mesh_ok (j : ℕ) : ok (rat j mesh)=true := by rw [mesh_rat]; exact point_ok _
 

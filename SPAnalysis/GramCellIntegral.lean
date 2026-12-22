@@ -29,7 +29,7 @@ private theorem damp_cont (ρ : ℝ≥0) (w : SurveyPropagation.Law) (n : ℕ) :
 private def reg (n : ℕ) (t : ℝ) := if n=0 then 2*density 2 t else density n t
 private theorem reg_cont (n : ℕ) : Continuous (reg n) := by
   by_cases h : n=0
-  · simpa only [reg,h,if_true] using continuous_const.mul (density_continuous 2 (by decide))
+  · simpa only [reg,h,if_true] using! continuous_const.mul (density_continuous 2 (by decide))
   · change Continuous (fun t => if n=0 then 2*density 2 t else density n t)
     simpa only [if_neg h] using density_continuous n (Nat.pos_of_ne_zero h)
 private theorem reg_val (n : ℕ) {t : ℝ} (tp : 0<t) : reg n t=gramWeight n t := by
@@ -50,7 +50,7 @@ theorem weighted_quadratic_cell {d : ℕ} (ρ : ℝ≥0) (w : SurveyPropagation.
     have dp := damp_cont ρ w n
     have den (t : ℝ) : σ-τ*damping ρ w n t≠0 := ne_of_gt (by linarith only [mul_le_of_le_one_right t0 (damping_le_one ρ w n t),st])
     exact (continuous_const.sub ((continuous_const.mul dp).div (continuous_const.sub (continuous_const.mul dp)) den)).mul (reg_cont n)
-  have m0 : (0:ℝ)<mesh := by norm_num [mesh]
+  have m0 : (0:ℝ)< mesh := by norm_num [mesh]
   have lr : l<r := by linarith only [width,one_div_pos.mpr m0]
   have lower : Ioc l r ⊆ {t | c*(mesh:ℝ)≤weight t} := by
     intro t ht; change c*(mesh:ℝ)≤(s-resolventFactor σ τ (damping ρ w n t))*reg n t
@@ -74,7 +74,7 @@ theorem checked_quadratic_cell {d : ℕ} (ρ : ℝ≥0) (w : SurveyPropagation.L
     {sn f left right decay : I} (hs : sn.Contains s) (hf : ok f=true)
     (hl : left.Contains l) (hr : right.Contains r) (he : decay.Contains (Real.exp (-Real.pi*r)))
     (pw : pos (cellWeightBox n right left decay)=true)
-    (atMode : ∀ t ∈ Ioc l r, resolventFactor σ τ (damping ρ w n t)≤s)
+    (atMode : ∀ t ∈ Ioc l r, resolventFactor σ τ (damping ρ w n t)≤ s)
     (atCell : ∀ t ∈ Ioc l r, resolventFactor σ τ (damping ρ w n t)≤f.upper) :
     let bound := overNat (mul (sub sn f) (ThreeBox.lowerPt (cellWeightBox n right left decay))) mesh
     max 0 bound.lower*(∑ i,v i*((∫ t in l..r,poly i t)/(r-l)))^2 ≤
@@ -87,7 +87,7 @@ theorem checked_quadratic_cell {d : ℕ} (ρ : ℝ≥0) (w : SurveyPropagation.L
   change decide (0<wt.lo)=true at poslo
   have point : (ThreeBox.lowerPt wt).Contains wt.lower := by simp [ThreeBox.lowerPt,good,I.Contains,I.lower,I.upper]
   have wp : 0<wt.lower := div_pos (by exact_mod_cast of_decide_eq_true poslo) I.unit_pos
-  have m0 : (0:ℝ)<mesh := by norm_num [mesh]
+  have m0 : (0:ℝ)< mesh := by norm_num [mesh]
   apply weighted_quadratic_cell ρ w n l0 width t0 st poly continuous_poly v (le_max_left 0 bound.lower)
   intro t ht
   have dw := checked_cell_weight n l0 ht.1.le (l0.trans_lt ht.1) ht.2 hl hr he good

@@ -57,7 +57,7 @@ theorem row_moments (r : Trial) (hr : r∈trials) (hk : 2<r.k) (n R : ℕ)
   let w := printedWarnings r hr (by omega)
   have sample := column_samples r hr hk n ρ rt good
   constructor
-  · simpa only [Nat.cast_zero,zero_div] using sample 0 (by decide)
+  · simpa only [Nat.cast_zero,zero_div] using! sample 0 (by decide)
   · intro i hi
     let cells := Array.ofFn fun j : Fin 1025 => nodeMoments n j.val R psi[j.val]!
     change (Array.ofFn (fun h : Fin R => sum 1025 fun j => (cells[j]!)[h.val]!))[i]!.Contains _
@@ -109,11 +109,11 @@ theorem printed_updated_moments (r : Trial) (hr : r∈trials) (hk : 2<r.k) (α :
     rw [entry] at pass ⊢
     exact row_moments r hr hk n R ρ rt pass
   have tiny : (rat 1 (10^15)).Contains (1/10^15:ℝ) := by
-    convert I.contains_rat 1 (1000000000000000:ℤ) (by decide) using 2 <;> norm_num
+    convert! I.contains_rat 1 (1000000000000000:ℤ) (by decide) using 2 <;> norm_num
   have herr : err.Contains (4*damping ρ w 24 0/2^12+1/10^15) := by
     have h := I.contains_add (I.contains_overNat (I.contains_scale (each 24 (by decide)).1 4)
       (by decide : 0<2^12)) tiny
-    convert h using 1; push_cast; ring
+    convert! h using 1; push_cast; ring
   dsimp only
   intro i hi
   let finite := 1/2+finiteMesh (dampedMomentCell ρ w i 24) 16 1024

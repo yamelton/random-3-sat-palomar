@@ -43,7 +43,7 @@ private theorem decay_entry (a : I) (n j : ℕ) (hj : j≤n) :
       simp only [Array.back!,sz,Nat.add_sub_cancel]
       exact ih n le_rfl
 
-private def meshDecay := expNeg (neg (overNat SPA.pi mesh))
+def meshDecay := expNeg (neg (overNat SPA.pi mesh))
 private theorem power_real (j : ℕ) (okP : ok (decayPower meshDecay j)=true) :
     (decayPower meshDecay j).Contains (Real.exp (-Real.pi*((j:ℝ)/mesh))) := by
   induction j with

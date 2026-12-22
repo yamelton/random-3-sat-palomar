@@ -23,9 +23,8 @@ theorem damping_mix_upper (ρ : ℝ≥0) (u v : Law) (s : Icc (0:ℝ) 1) (n : �
   have comb := mixedWarnings_integral u v s (fun p => (mark (node n t) p).re) (mark_int_all u n t).re (mark_int_all v n t).re
   have project (w : Law) : (∫ p, (mark (node n t) p).re ∂(w:Measure Message))=
       (∫ p, mark (node n t) p ∂(w:Measure Message)).re := integral_re (mark_int_all w n t)
-  dsimp only at comb
   rw [project,project,project] at comb
-  have upper : (1-(s:ℝ))*a+(s:ℝ)*b≤max a b := by
+  have upper : (1-(s:ℝ))*a+(s:ℝ)*b≤ max a b := by
     linarith only [mul_le_mul_of_nonneg_left (le_max_left a b) (sub_nonneg.mpr s.2.2),
        mul_le_mul_of_nonneg_left (le_max_right a b) s.2.1]
   have one : (∫ p,mark (node n t) p ∂(mixedWarnings u v s:Measure Message)).re ≤ max a b := comb.le.trans upper

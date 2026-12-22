@@ -10,7 +10,7 @@ set_option maxHeartbeats 150000
 set_option maxRecDepth 8192
 set_option exponentiation.threshold 512
 
-private def side (b : Band) (v : Box) :=
+def side (b : Band) (v : Box) :=
   Value.tilt b*v+(Value.angle b*squareBox v).div 4
 
 def sides (b : Band) (x : Box) :=

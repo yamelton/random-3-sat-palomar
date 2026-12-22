@@ -35,7 +35,6 @@ theorem posterior_of_guess (ν : Law I) (K : I → Law A) (G : A → Law I)
   apply Law.atom_ext
   intro i
   have hg := congrArg (fun Q => Law.atom Q (a,i)) he
-  dsimp only at hg
   rw [Law.joint_atom,Law.joint_atom] at hg
   exact mul_left_cancel₀ ha.ne' hg
 

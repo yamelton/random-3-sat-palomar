@@ -44,10 +44,163 @@ private partial def visit (env : Environment) (modules : Array Name) (n : Name) 
   else if changed then
     modify fun s => {s with dependent := s.dependent.push n, tainted := s.tainted.insert n}
 
+/-- The order of the leaves of Random3SAT.checker in the 4.24 release.
+Dependency traversal order and generated private prefixes vary between Lean versions. -/
+def releaseTests : Array String := #[
+  "SPA.Global.three_input_tests._nativeDecide_1_1",
+  "SPA.Global.four_input_tests._nativeDecide_1_1",
+  "_private.SPAnalysis.SmallRegions.0.SurveyPropagation.positive_first_tests._nativeDecide_1_1",
+  "SPA.Global.three_four_gram_blocks._nativeDecide_1_1",
+  "SPA.Global.four_sixteen_gram_blocks._nativeDecide_1_1",
+  "SPA.Global.five_two_gram_blocks._nativeDecide_1_1",
+  "SPA.Global.segment_tests._nativeDecide_1_1",
+  "SPA.Global.Reference.order_range._nativeDecide_1_1",
+  "SPA.Global.Reference.weight_data._nativeDecide_1_2",
+  "SPA.printed_mesh_guards._nativeDecide_1_1",
+  "SPA.SiteQuadrature.constants_valid._nativeDecide_1_1",
+  "SPA.Global.Reference.all_matrices_checked._nativeDecide_1_1",
+  "SurveyPropagation.Fourier.orbit_alias._nativeDecide_1_1",
+  "SPA.Global.orbit_tail_budget._nativeDecide_1_1",
+  "SPA.Global.input_mass._nativeDecide_1_4",
+  "SPA.Global.Grid.expTable_test._nativeDecide_1_1",
+  "SPA.Global.Grid.gridExp_contains._nativeDecide_1_1",
+  "SPA.Global.orbit_trace._nativeDecide_1_6",
+  "SPA.Global.orbit_trace._nativeDecide_1_8",
+  "SPA.Global.orbit_trace._nativeDecide_1_4",
+  "SPA.Global.small_orbits_of_image._nativeDecide_1_1",
+  "SPA.Global.start_contains._nativeDecide_1_1",
+  "SPA.Global.four_entry_and_invariance._nativeDecide_1_1",
+  "SPA.Global.three_entry_and_invariance._nativeDecide_1_1",
+  "SPA.Global.domain_tests._nativeDecide_1_1",
+  "SPA.MomentQuadrature.five_through_ten_left_checks._nativeDecide_1_1",
+  "SPA.printed_trial_guards._nativeDecide_1_1",
+  "_private.SPAnalysis.ResidualScalars.0.SPA.MomentQuadrature.five_head_tail_check._nativeDecide_1_1",
+  "_private.SPAnalysis.ResidualScalars.0.SPA.MomentQuadrature.checked_factors._nativeDecide_1_1",
+  "SPA.SiteQuadrature.positive_printed_right._nativeDecide_1_1",
+  "_private.SPAnalysis.PrintedPanels.0.SurveyPropagation.TrialLaw.three_faces._nativeDecide_1_1",
+  "_private.SPAnalysis.PrintedPanels.0.SurveyPropagation.TrialLaw.four_faces._nativeDecide_1_1",
+  "SPA.ThreeLeft.left_test._nativeDecide_1_1",
+  "SPA.ThreeLeft.radius_nonneg._nativeDecide_1_1",
+  "SPA.MomentQuadrature.four_left_test._nativeDecide_1_1",
+  "SPA.SiteQuadrature.three_sharper_check._nativeDecide_1_1",
+  "_private.SurveyLink.Panel.0.ThreeSat.Link.inclusion_ok._nativeDecide_1_1",
+  "_private.SurveyLink.Stationary.0.ThreeSat.Link.faces_ok._nativeDecide_1_1",
+  "_private.ThreeSat.Stability.Checks.0.ThreeSat.Stability.Check.checkedI._nativeDecide_1_1",
+  "_private.ThreeSat.Stability.Prices.0.ThreeSat.Stability.icheck._nativeDecide_1_1",
+  "ThreeSat.Stability.priceI_tail._nativeDecide_1_1",
+  "_private.ThreeSat.Stability.Prices.0.ThreeSat.Stability.jzero._nativeDecide_1_1",
+  "_private.ThreeSat.Stability.Checks.0.ThreeSat.Stability.Check.checkedJ._nativeDecide_1_1",
+  "_private.ThreeSat.Stability.Prices.0.ThreeSat.Stability.jone._nativeDecide_1_1",
+  "_private.ThreeSat.Stability.Prices.0.ThreeSat.Stability.jcheck._nativeDecide_1_1",
+  "ThreeSat.Window.test06._nativeDecide_1_1",
+  "ThreeSat.Window.test08._nativeDecide_1_1",
+  "ThreeSat.Window.test18._nativeDecide_1_1",
+  "ThreeSat.Window.test17._nativeDecide_1_1",
+  "ThreeSat.Window.test02._nativeDecide_1_1",
+  "ThreeSat.Window.test12._nativeDecide_1_1",
+  "ThreeSat.Window.test10._nativeDecide_1_1",
+  "ThreeSat.Window.test20._nativeDecide_1_1",
+  "ThreeSat.Coordinate.inv_cap._nativeDecide_1_3",
+  "ThreeSat.Stencil.common_pos._nativeDecide_1_1",
+  "ThreeSat.Stencil.ok._nativeDecide_1_1",
+  "ThreeSat.Stencil.budget._nativeDecide_1_1",
+  "ThreeSat.Packet.form_left._nativeDecide_1_1",
+  "ThreeSat.Packet.snug_left._nativeDecide_1_1",
+  "ThreeSat.Packet.passed_left._nativeDecide_1_1",
+  "ThreeSat.Packet.passed_right._nativeDecide_1_1",
+  "ThreeSat.Packet.form_right._nativeDecide_1_1",
+  "ThreeSat.Midpoint.capQ_bound._nativeDecide_1_1",
+  "ThreeSat.Curvature.tail_ok._nativeDecide_1_1",
+  "ThreeSat.Curvature.ratio_ok._nativeDecide_1_1",
+  "ThreeSat.Prior.first_zero._nativeDecide_1_1",
+  "ThreeSat.Radar.alpha_sum._nativeDecide_1_1",
+  "ThreeSat.Midpoint.unique_second._nativeDecide_1_1",
+  "ThreeSat.Radar.rear_op._nativeDecide_1_1",
+  "ThreeSat.Radar.rearData_ready._nativeDecide_1_1",
+  "ThreeSat.Radar.rearData_run._nativeDecide_1_1",
+  "ThreeSat.Radar.beta_sum._nativeDecide_1_1",
+  "ThreeSat.Midpoint.paid_second._nativeDecide_1_1",
+  "ThreeSat.Midpoint.order_second._nativeDecide_1_1",
+  "ThreeSat.Midpoint.paid_first._nativeDecide_1_1",
+  "ThreeSat.Midpoint.budget._nativeDecide_1_1",
+  "ThreeSat.Radar.frontData_run._nativeDecide_1_1",
+  "ThreeSat.Radar.frontData_ready._nativeDecide_1_1",
+  "ThreeSat.Radar.front_op._nativeDecide_1_1",
+  "ThreeSat.Midpoint.order_first._nativeDecide_1_1",
+  "ThreeSat.Midpoint.unique_first._nativeDecide_1_1",
+  "ThreeSat.Window.test15._nativeDecide_1_1",
+  "ThreeSat.Window.test19._nativeDecide_1_1",
+  "ThreeSat.Window.test14._nativeDecide_1_1",
+  "ThreeSat.Window.test09._nativeDecide_1_1",
+  "ThreeSat.Window.test03._nativeDecide_1_1",
+  "ThreeSat.Window.test00._nativeDecide_1_1",
+  "ThreeSat.Window.test04._nativeDecide_1_1",
+  "ThreeSat.Window.test22._nativeDecide_1_1",
+  "ThreeSat.Window.test16._nativeDecide_1_1",
+  "ThreeSat.Window.test05._nativeDecide_1_1",
+  "ThreeSat.Window.test07._nativeDecide_1_1",
+  "ThreeSat.Window.test21._nativeDecide_1_1",
+  "ThreeSat.Window.test13._nativeDecide_1_1",
+  "ThreeSat.Window.test11._nativeDecide_1_1",
+  "ThreeSat.Window.test01._nativeDecide_1_1",
+  "_private.SurveyLink.Trial.0.ThreeSat.Link.valid._nativeDecide_1_1",
+  "_private.SurveyLink.Probe.0.ThreeSat.Link.checked_heads._nativeDecide_1_1",
+  "ThreeSat.Link.atom_total._nativeDecide_1_1",
+  "ThreeSat.Link.atom_sites._nativeDecide_1_1",
+  "ThreeSat.Reference.gap_check._nativeDecide_1_1",
+  "ThreeSat.Reference.checked_run._nativeDecide_1_1",
+  "ThreeSat.Reference.coarse_good._nativeDecide_1_1",
+  "ThreeSat.Reference.checked_sites._nativeDecide_1_1",
+  "ThreeSat.Reference.checked_base._nativeDecide_1_1",
+  "ThreeSat.Reference.checked_shift._nativeDecide_1_1",
+  "ThreeSat.Reference.checked_marks._nativeDecide_1_1",
+  "ThreeSat.Reference.coarse_mass._nativeDecide_1_1",
+  "ThreeSat.Reference.gap_mass._nativeDecide_1_1",
+  "ThreeSat.Reference.norm_check._nativeDecide_1_1",
+  "ThreeSat.Reference.out_valid._nativeDecide_1_1",
+  "_private.SurveyLink.Trial.0.ThreeSat.Link.checked_ok._nativeDecide_1_1",
+  "ThreeSat.Reference.fine_good._nativeDecide_1_1",
+  "ThreeSat.Reference.score_pass._nativeDecide_1_1",
+  "ThreeSat.Reference.fine_mass._nativeDecide_1_1",
+  "ThreeSat.Link.trial_upper._nativeDecide_1_1",
+  "ThreeSat.Prior.ok._nativeDecide_1_1",
+  "ThreeSat.Phase.atoms_ok._nativeDecide_1_1",
+  "ThreeSat.Tint.paid_shade._nativeDecide_1_1",
+  "ThreeSat.Curvature.length_ok._nativeDecide_1_1",
+  "ThreeSat.Curvature.nodup._nativeDecide_1_1",
+  "ThreeSat.Batch.unique._nativeDecide_1_1",
+  "ThreeSat.Batch.certified._nativeDecide_1_1",
+  "ThreeSat.Batch.ready._nativeDecide_1_1",
+  "ThreeSat.Discount.clean._nativeDecide_1_1",
+  "ThreeSat.Curvature.edge_ok._nativeDecide_1_1",
+  "ThreeSat.Curvature.cost_ok._nativeDecide_1_1",
+  "ThreeSat.Curvature.witnessed._nativeDecide_1_1",
+  "ThreeSat.Profile.verify_prices._nativeDecide_1_1"]
+
+def releaseName (n : Name) : String :=
+  let suffix := toString (privateToUserName n)
+  (releaseTests.find? fun s => s == suffix || s.endsWith (".0." ++ suffix)).getD suffix
+
+private def reorderTests (tests : Array Name) : CoreM (Array Name) := do
+  let mut byName : Std.HashMap String Name := {}
+  for n in tests do
+    let .thmInfo info ← getConstInfo n | throwError "Expected theorem {n}"
+    let test := info.value.appArg!.getAppArgs[0]!
+    let key := releaseName test.constName!
+    if byName.contains key then throwError "Duplicate test {key}"
+    byName := byName.insert key n
+  let missing := releaseTests.filter fun s => !byName.contains s
+  let extra := byName.keys.filter fun s => !releaseTests.contains s
+  unless missing.isEmpty && extra.isEmpty do
+    throwError "Missing tests {missing}, unexpected tests {extra}"
+  return releaseTests.map fun s => byName[s]!
+
 def inventory (roots : Array Name) : CoreM Inventory := do
   let env ← getEnv
   let (_, report) ← (roots.forM (visit env env.header.moduleNames)).run {}
   logInfo m!"Found {report.tests.size} closed tests and {report.dependent.size} dependent declarations."
+  if roots == #[`Random3SAT.paper] then
+    return { report with tests := ← reorderTests report.tests }
   return report
 
 private inductive Bundle where

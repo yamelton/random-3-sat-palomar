@@ -45,6 +45,14 @@ The transfer matrix now uses integer rows elaborated from the original
 the required inequalities for those rows. This changes how the coefficients
 enter the proof, and drops the separate proof of the old string parser.
 
+The replay generator matches the 129 named checks to the original order of
+`Random3SAT.checker`, accounting for Lean's private name prefixes. It rejects
+missing, duplicate or unrecognized checks. For check 125, the port proves
+that each sample block has distinct elements and checks that every sample
+maps back to its block index. This replaces a single large duplicate check.
+The power and midpoint proofs use concrete inputs and explicit character
+lists to reduce the size of intermediate kernel reductions.
+
 [NOTICE](NOTICE) preserves the source release's attribution and describes
 its original directory layout. The prepared sources are now at the root.
 The project uses [CC BY 4.0](LICENSE) subject to the existing notices for

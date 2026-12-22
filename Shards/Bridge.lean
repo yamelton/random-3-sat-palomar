@@ -15,7 +15,7 @@ namespace K3Shards
 
 def evidence (i : Nat) (expected : String) (certificate : Name) : CoreM Unit := do
   let some n := (← index).lookup i | throwError "Invalid shard {i}"
-  unless toString n == expected do throwError "Unexpected test {n}"
+  unless Isolate.releaseName n == expected do throwError "Unexpected test {n}"
   let t ← IO.monoMsNow
   let .thmInfo pr ← getConstInfo certificate | throwError "Expected theorem {certificate}"
   unless pr.levelParams.isEmpty do throwError "Unexpected universe parameters"

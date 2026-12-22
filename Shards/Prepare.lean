@@ -48,7 +48,7 @@ def key (i : Nat) := Name.num `K3Shards.proof i
 
 def prove (i : Nat) (expected : String) (wf : Bool) : CoreM Unit := do
   let some n := (← index).lookup i | throwError "Invalid shard {i}"
-  unless toString n == expected do throwError "Unexpected test {n}"
+  unless Isolate.releaseName n == expected do throwError "Unexpected test {n}"
   let t ← IO.monoMsNow
   IO.println s!"Started {i} {n}"
   (← IO.getStdout).flush

@@ -38,8 +38,33 @@ open ThreeSat.Mesh ThreeSat.Blind
 def points := (List.range G).flatMap block
 def retained : Finset Pick := points.toFinset
 
-set_option maxRecDepth 65536
-theorem clean : points.Nodup := by record_decision
+theorem sample_nodup (i : Nat) : (block i).Nodup := by
+  rw [block]
+  split
+  · exact List.nodup_singleton _
+  apply List.Nodup.map _ List.nodup_range
+  intro x y he
+  have ht := congrArg Prod.snd he
+  dsimp only at ht
+  omega
+
+def owner (p : Nat × Int) : Nat :=
+  if p.1 < 8 then 360*p.1 + (p.2+180).toNat else p.1 - 8 + 2880
+
+def ownerCheck := (List.range G).all fun i => (block i).all fun p => decide (owner p = i)
+
+private theorem from_owners (ok : ownerCheck = true) : points.Nodup := by
+  apply List.nodup_flatMap.mpr
+  have own : ∀ i ∈ List.range G, ∀ p ∈ block i, owner p = i := by
+    simpa [ownerCheck,List.all_eq_true] using ok
+  refine ⟨fun i _ => sample_nodup i, ?_⟩
+  refine List.Pairwise.imp_of_mem ?_ (List.nodup_range (n:=G))
+  intro i j hi hj hne p hpi hpj
+  exact hne ((own i hi p hpi).symm.trans (own j hj p hpj))
+
+theorem clean : points.Nodup := by
+  apply from_owners
+  record_decision
 theorem count : points.length = 7560 := by record_decision
 
 theorem block_mode {i : ℕ} (hi : i < G) : mode i ≤ 20 := by

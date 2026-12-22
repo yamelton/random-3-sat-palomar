@@ -9,18 +9,7 @@ The inverse index changes at mode 8, where each block becomes a full row. -/
 namespace TrackBatch
 open ThreeSat.Discount
 
-theorem block_nodup (i : Nat) : (block i).Nodup := by
-  rw [block]
-  split
-  · exact List.nodup_singleton _
-  apply List.Nodup.map _ List.nodup_range
-  intro x y he
-  have ht := congrArg Prod.snd he
-  dsimp only at ht
-  omega
-
-def owner (p : Nat × Int) : Nat :=
-  if p.1 < 8 then 360*p.1 + (p.2+180).toNat else p.1 - 8 + 2880
+theorem block_nodup (i : Nat) : (block i).Nodup := sample_nodup i
 
 theorem owner_eq {i : Nat} {p : Nat × Int} (hp : p ∈ block i) : owner p = i := by
   rw [block] at hp
@@ -42,7 +31,9 @@ theorem passed122 :
     decide ((List.range G).all (fun i => decide (block i).Nodup) = true) = true :=
   decide_eq_true <| List.all_eq_true.mpr (fun i _ => decide_eq_true <| block_nodup i)
 
-theorem passed125 : decide points.Nodup = true := decide_eq_true points_nodup
+theorem passed125 : decide (ownerCheck = true) = true :=
+  decide_eq_true <| List.all_eq_true.mpr fun _ _ =>
+    List.all_eq_true.mpr fun _ hp => decide_eq_true (owner_eq hp)
 
 #print axioms TrackBatch.passed122
 #print axioms TrackBatch.passed125

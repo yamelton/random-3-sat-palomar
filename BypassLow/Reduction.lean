@@ -51,12 +51,12 @@ def index : CoreM (List (Nat × Name)) := do
   let rest ← leaves `Random3SAT.remaining
   unless all.length == 129 && all.eraseDups.length == 129 && rest.length == 79 &&
       all.filter rest.contains == rest &&
-      toString all[86]! == "ThreeSat.Window.test00._nativeDecide_1_1" &&
-      toString all[88]! == "ThreeSat.Window.test22._nativeDecide_1_1" &&
-      toString all[92]! == "ThreeSat.Window.test21._nativeDecide_1_1" &&
-      toString all[95]! == "ThreeSat.Window.test01._nativeDecide_1_1" &&
-      toString all[122]! == "ThreeSat.Batch.certified._nativeDecide_1_1" &&
-      toString all[128]! == "ThreeSat.Profile.verify_prices._nativeDecide_1_1" do
+      Isolate.releaseName all[86]! == "ThreeSat.Window.test00._nativeDecide_1_1" &&
+      Isolate.releaseName all[88]! == "ThreeSat.Window.test22._nativeDecide_1_1" &&
+      Isolate.releaseName all[92]! == "ThreeSat.Window.test21._nativeDecide_1_1" &&
+      Isolate.releaseName all[95]! == "ThreeSat.Window.test01._nativeDecide_1_1" &&
+      Isolate.releaseName all[122]! == "ThreeSat.Batch.certified._nativeDecide_1_1" &&
+      Isolate.releaseName all[128]! == "ThreeSat.Profile.verify_prices._nativeDecide_1_1" do
     throwError "The original decision list has changed"
   return (List.range' 1 all.length).zip all
 
@@ -162,10 +162,10 @@ def emit (route : Route) (rules : Substitution.Rules := []) : CoreM Unit := do
   let mut direct := 0
   let mut wf := 0
   for (i,n) in baseline do
-    if WFConversion.extra.contains (toString n) then
+    if WFConversion.extra.contains (Isolate.releaseName n) then
       proofs := proofs.insert n (← checkProof n (WFConversion.target n))
       wf := wf + 1
-    else if selected.contains (toString n) then
+    else if selected.contains (Isolate.releaseName n) then
       direct := direct + 1
       proofs := proofs.insert n (← checkProof n (.num `Conversion.proven direct))
     else unless route.skip.contains i || rest.contains n do

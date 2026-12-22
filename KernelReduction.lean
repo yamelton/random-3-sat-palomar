@@ -152,7 +152,7 @@ def prove (n : Name) : M Unit := do
 
 def run (env : Environment) (tests : List Name) : IO State := do
   unless tests.length == extra.length && tests.eraseDups.length == extra.length &&
-      tests.all (fun n => extra.contains (toString n)) do
+      tests.all (fun n => extra.contains (Isolate.releaseName n)) do
     throw <| IO.userError "Unexpected set of tests with well-founded recursion"
   let (_,s) ← (init *> tests.forM prove).run {env}
   for n in tests do
@@ -283,10 +283,10 @@ def emit : CoreM Unit := do
   let all ← bits d.value
   unless all.length == 129 && all.eraseDups.length == 129 do
     throwError "Expected exactly 129 distinct tests"
-  let (extra,other) := all.partition (fun n => WFConversion.extra.contains (toString n))
-  let (small,rest) := other.partition (fun n => selected.contains (toString n))
+  let (extra,other) := all.partition (fun n => WFConversion.extra.contains (Isolate.releaseName n))
+  let (small,rest) := other.partition (fun n => selected.contains (Isolate.releaseName n))
   unless small.length == selected.length && !rest.isEmpty &&
-      selected.all (fun s => small.any (fun n => toString n == s)) do
+      selected.all (fun s => small.any (fun n => Isolate.releaseName n == s)) do
     throwError "Unexpected tests in the direct group"
   let prepared ← WFConversion.run env extra
   for decl in prepared.generated do

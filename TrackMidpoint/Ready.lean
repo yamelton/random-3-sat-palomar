@@ -32,7 +32,7 @@ theorem norm_eq (xs : List Nat) :
 theorem stat_total (A : Linear.Big) (n : Nat) :
     (Linear.stats A n).1 = total n (fun i => mag (Linear.val A i)) := by
   induction n with
-  | zero => rfl
+  | zero => unfold total; rw [show Array.range 0 = #[] from Array.eq_empty_of_size_eq_zero (by simp)]; rfl
   | succ n ih =>
     rw [Linear.stats,total,Array.range_succ,Array.foldl_append]
     simp only [ih]

@@ -33,7 +33,7 @@ def grTimesNonneg (a : Grid) (b : Int) : Grid := ⟨downProduct a.lo b, upProduc
 def laneBits : Nat := 192
 def laneBase : Nat := 2^laneBits
 
-private def packAux (a : Array Int) (bias : Int) (start len : Nat) (fuel : Nat) : Nat :=
+def packAux (a : Array Int) (bias : Int) (start len : Nat) (fuel : Nat) : Nat :=
   match fuel with
   | 0 => Id.run do
     let mut out := 0

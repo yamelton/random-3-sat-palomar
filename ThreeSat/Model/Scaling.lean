@@ -22,7 +22,7 @@ theorem fast_shift [Fintype ι] (h : Fast l A S s v) (ht : Size l A S)
     (hv : ∀ i, 0 < v i) (u : Vec ι) :
     Fast l A S (fun z => move u (s z)) v := by
   intro i
-  simpa only [sub_zero] using
+  simpa only [sub_zero] using!
     (h i).tsub (v := fun _ => u i) (ht.const (u i)) ((h.large ht hv u).mono fun _ hz => hz i)
 
 variable {P : Palette}
@@ -57,13 +57,13 @@ theorem moved (u : T.Profile) : T.Scales ε l A S (fun n => move u (s n)) :=
   ⟨h.range,h.size,fast_shift h.fast h.size (fun i => (T.active h.range i).1) u⟩
 
 theorem left : Fast l A S (fun z => T.n (s z)) T.L.d :=
-  fun i => by simpa only [goal_l] using h.fast (T.l i)
+  fun i => by simpa only [goal_l] using! h.fast (T.l i)
 
 theorem right : Fast l A S (fun z => T.k (s z)) T.R.d :=
   h.flip.left
 
 theorem edges : Fast l A S (fun z => T.m (s z)) (fun i => (1-ε)*T.P.e i) :=
-  fun i => by simpa only [goal_e] using h.fast (T.e i)
+  fun i => by simpa only [goal_e] using! h.fast (T.e i)
 
 theorem pools : Fast l A S (fun z => T.L.S.pools (T.n (s z))) T.P.e :=
   T.L.pools_fast h.left
@@ -74,7 +74,7 @@ theorem classes : Fast l A S (fun z => T.L.counts (T.n (s z))) T.L.mass :=
 theorem publicEdges : Fast l A S (fun z => collect T.P.f (T.m (s z)))
     (fun j => (1-ε)*T.P.mass j) := by
   have H := fast_collect h.edges T.P.f
-  simpa only [aggregate,Palette.mass,mul_sum] using H
+  simpa only [aggregate,Palette.mass,mul_sum] using! H
 
 theorem pos : ∀ᶠ z in l, ∀ i, 0 < s z i :=
   h.fast.large h.size (fun i => (T.active h.range i).1) (fun _ => 1)

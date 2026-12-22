@@ -87,13 +87,13 @@ theorem shift (h : E.Calibrated) (k : ℕ) :
   apply duo_test (g := fun w => U w ^ k / normal w) (Z_m.sub z0_m) _
     _ (by fun_prop) (int_ordinary E k)
   · intro z
-    rw [z0_eq]
+    rw [Pi.sub_apply,z0_eq]
     linarith only [Z_nn z,mul_nonneg (xr z.1).1 (xr z.2).1]
   · intro i j
     refine (((E.b_mean (i+1)).prod (E.b_mean (j+1))).sub
       ((E.c_mean 1 i).prod (E.c_mean 1 j))).congr ?_ ?_
     · intro z
-      rw [z0_eq,Z,Info.mixed,Info.mixed,pow_succ,pow_succ]
+      rw [Pi.sub_apply,z0_eq,Z,Info.mixed,Info.mixed,pow_succ,pow_succ]
       ring
     · rw [h,h,sub_self]
 

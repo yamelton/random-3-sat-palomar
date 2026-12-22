@@ -59,11 +59,12 @@ private lemma weighted_continuous (ρ : Measure I) [IsFiniteMeasure ρ] :
   apply LipschitzWith.of_dist_le_mul
   intro f g
   simp only [dist_eq_norm, NNReal.coe_mk]
-  rw [← integral_sub (cont_int ρ (continuous_subtype_val.mul f.continuous))
-    (cont_int ρ (continuous_subtype_val.mul g.continuous)), mul_comm]
+  erw [← integral_sub (cont_int ρ (continuous_subtype_val.mul f.continuous))
+    (cont_int ρ (continuous_subtype_val.mul g.continuous))]
+  rw [mul_comm _ ‖f - g‖]
   apply norm_integral_le_of_norm_le_const
   refine Eventually.of_forall fun x => ?_
-  rw [← mul_sub, norm_mul, Real.norm_of_nonneg x.2.1]
+  simp only [Pi.mul_apply]; rw [← mul_sub, norm_mul, Real.norm_of_nonneg x.2.1]
   exact (mul_le_of_le_one_left (norm_nonneg _) x.2.2).trans ((f-g).norm_coe_le_norm x)
 
 private lemma weighted_poly (h : moments μ = moments ν) (p : Polynomial ℝ) :
@@ -108,7 +109,7 @@ private lemma recover (h : ∀ᵐ x : I ∂μ, 0 < (x : ℝ)) (f : C(I, ℝ)) :
       (norm_nonneg _) hq.le
   · refine h.mono fun x hx => ?_
     have he : Tendsto (fun n : ℕ => (x : ℝ) + 1 / den n) atTop (𝓝 (x : ℝ)) := by
-      simpa only [add_zero] using
+      simpa only [add_zero] using!
         (tendsto_const_nhds (x := (x : ℝ))).add tendsto_one_div_add_atTop_nhds_zero_nat
     have e := (tendsto_const_nhds (x := (x : ℝ))).mul
       ((tendsto_const_nhds (x := f x)).div he hx.ne')

@@ -49,7 +49,7 @@ private theorem derivative (r : ℕ) {q s w : ℝ} (sum : q+s+w=1) :
   have ne := ((za.const_sub 1).const_mul (q:ℂ)).div ((za.const_mul (q:ℂ)).const_sub 1) (by simp)
   have h := (po.pow r).add (ne.pow r)
   have eqn : (q:ℂ)+(s:ℂ)+(w:ℂ)=1 := by exact_mod_cast sum
-  convert h using 1
+  convert! h using 1
   simp
   linear_combination -(r:ℂ)*(q:ℂ)^(r-1)*(q:ℂ)*eqn
 
@@ -110,7 +110,7 @@ theorem insertion_series (r : ℕ) {q s w : ℝ} (q0 : 0 ≤ q) (q1 : q < 1)
       dsimp [F,maps,posMap,negMap]; push_cast; rfl
     rw [eqn] at hs
     have hh := Complex.reCLM.hasSum hs
-    convert hh using 1
+    convert! hh using 1
     · funext h
       simp only [Complex.reCLM_apply,←Complex.ofReal_pow,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,
         zero_mul,sub_zero]; ring

@@ -27,7 +27,7 @@ theorem weight (L : Rule) : Residual.weight L = mass L := by
     | cons p R ih =>
       rw [List.foldl_cons,ih]
       simp [mass,add_assoc]
-  simpa only [zero_add] using he L 0
+  simpa only [zero_add] using! he L 0
 
 theorem absolute (L : Rule) : Residual.absolute L = variation L := by
   have he (R : Rule) (a : ℤ) :
@@ -37,7 +37,7 @@ theorem absolute (L : Rule) : Residual.absolute L = variation L := by
     | cons p R ih =>
       rw [List.foldl_cons,ih]
       simp [variation,add_assoc,abs_eq_max_neg]
-  simpa only [zero_add] using he L 0
+  simpa only [zero_add] using! he L 0
 
 theorem bound (D : ℤ) (n : ℕ) (L : Rule) : Residual.bound D n L = localCost D n L := by
   induction n generalizing L with

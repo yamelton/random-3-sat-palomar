@@ -43,7 +43,7 @@ theorem radial_ok (n : ℕ) {x : ℝ} (hx : x ∈ Icc (0:ℝ) 1) :
 theorem radial_lim (x : ℝ) : Tendsto (fun n => radial n x) atTop (𝓝 x) := by
   have hi := (tendsto_const_nhds (x:=(1:ℝ))).sub
     (((tendsto_const_nhds (x:=(1:ℝ))).sub tendsto_one_div_add_atTop_nhds_zero_nat).mul_const (1-x))
-  simpa only [sub_zero,one_mul,sub_sub_cancel] using hi
+  simpa only [sub_zero,one_mul,sub_sub_cancel] using! hi
 
 variable {f : ℝ → ℝ} {M e : ℝ}
 

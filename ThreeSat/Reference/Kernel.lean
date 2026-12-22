@@ -40,14 +40,12 @@ theorem log_eval (hd : 0 < D) (hs : OnMsg D Q) :
     have hh := (Real.hasSum_pow_div_log_of_abs_lt_one hu).mul_left (p.2:ℝ)
     rw [eval_cons]
     refine (hh.add (ih fun _ hp => hs _ (List.mem_cons_of_mem _ hp))).congr_fun fun i => ?_
-    dsimp only
     rw [eval_cons,add_div,mul_div_assoc]
 
 theorem kernel_sum (hd : 0 < D) (he : 0 < E) (hs : OnMsg D Q) (ht : OnMsg E R) :
     HasSum (fun i : ℕ => mom D Q (i+1)*mom E R (i+1)/(i+1:ℝ)) (kernel D E Q R) := by
   refine ((log_eval (mul_pos hd he) (on_cross hs ht)).div_const (mass (cross Q R):ℝ)).congr_fun
     fun i => ?_
-  dsimp only
   rw [mom,mom,← cross_mom,Propagation.average]
   ring
 
@@ -55,7 +53,6 @@ theorem energy_sum (hd : 0 < D) (he : 0 < E) (hs : OnMsg D Q) (ht : OnMsg E R) :
     HasSum (fun i : ℕ => (mom D Q (i+1)-mom E R (i+1))^2/(i+1:ℝ)) (energy D E Q R) := by
   refine (((kernel_sum hd hd hs hs).sub ((kernel_sum hd he hs ht).mul_left 2)).add
     (kernel_sum he he ht ht)).congr_fun fun i => ?_
-  dsimp only
   ring
 
 def approx (e : ℕ) (Q R : Rule) :=

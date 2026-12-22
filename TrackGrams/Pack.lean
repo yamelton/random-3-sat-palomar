@@ -9,7 +9,6 @@ open SPA SPA.Global SPA.Global.Reference SPA.Global.PackedMap SPA.ThreeBox
 set_option maxHeartbeats 600000
 set_option maxRecDepth 8192
 
-open private SPA.Global.packAux from GlobalAudit.Packed
 
 def digitAt (a : Array ℤ) (bias : ℤ) (start i : ℕ) : ℕ :=
   (a[start+i]! - bias).toNat

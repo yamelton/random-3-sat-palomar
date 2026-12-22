@@ -1,4 +1,6 @@
 module
+import all Init.Data.Range.Basic
+import all Init.Data.Array.Basic
 public import TrackGrams.DataPrep
 import all TrackGrams.DataPrep
 public meta import TrackGrams.DataPrep

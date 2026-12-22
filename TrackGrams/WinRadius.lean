@@ -24,7 +24,7 @@ theorem peak_eq {G : Limit.Grid} {x v d : Mat} (hg : GridOK G x v d)
     {j : ℕ} (hj : j < 91) (n : ℕ) (hn : n ≤ 166) :
     (peak d j n : ℤ) = maximum n (fun i => (Limit.getAt G i j).d) := by
   induction n with
-  | zero => rfl
+  | zero => unfold maximum; rw [show Array.range 0 = #[] from Array.eq_empty_of_size_eq_zero (by simp)]; rfl
   | succ n ih =>
     rw [maximum,Array.range_succ,Array.foldl_append]
     change (↑(max (peak d j n) (d n j)) : ℤ) =

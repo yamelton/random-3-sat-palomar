@@ -28,7 +28,6 @@ private theorem fields {f : Nat → Nat} {n : Nat}
   intro j hj
   rw [pick_eq (by decide) hf] at h
   have he := congrArg (fun v => Lanes.lane 32 v j) h
-  dsimp only at he
   have hs (i : Nat) (_ : i < n) : (f i >>> 0) &&& (2^17-1) < base 32 :=
     lt_of_le_of_lt Nat.and_le_right (by decide)
   rw [lane_forward hs j hj,lane_forward hf j hj] at he

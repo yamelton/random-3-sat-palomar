@@ -113,8 +113,9 @@ def install (tests : List Name) : CoreM Unit := do
   let env ← getEnv
   let (_,s) ← (init *> tests.forM (fun n => do
     let m ← visit n
-    unless m == `TrackGrams.Accessible ++ n do
-      throw <| IO.userError s!"No recursion was replaced under {n}.")).run {env}
+    if m == n then
+      -- A test without WellFounded.fix can use ordinary kernel conversion.
+      push (.defnDecl {name:=`TrackGrams.Accessible ++ n, levelParams:=[], type:=.forallE `q pickTy (mkConst `Bool) .default, value:=.lam `q pickTy (mkConst n) .default, hints:=.regular 1, safety:=.safe}))).run {env}
   for d in s.generated do addDecl d
 
 def prove (n goal : Name) : CoreM Unit := do

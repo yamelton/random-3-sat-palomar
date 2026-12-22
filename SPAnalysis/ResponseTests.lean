@@ -22,7 +22,7 @@ private theorem addMark_meas (first : Bool) : Measurable (fun z : Pair × Messag
   cases first <;> simp only [addMark, Bool.false_eq_true, if_false, if_true] <;> unfold SurveyPropagation.insert <;> fun_prop
 
 def markedLaw (ρ : ℝ≥0) (w v : Law) (side : Bool) : ProbabilityMeasure Pair :=
-  ((pairLaw ρ w).prod v).map (addMark_meas side).aemeasurable
+  ((pairLaw ρ w).prod v).map (fun z => addMark side z.1 z.2)
 
 def mean (μ : ProbabilityMeasure Pair) (f : Pair → ℝ) : ℝ := ∫ z, f z ∂(μ : Measure Pair)
 
@@ -136,10 +136,10 @@ theorem polynomial_extension (ρ : ℝ≥0) (u v : Law) {f : Pair → ℝ} (hf :
     refine ⟨F,fun s => (ρ:ℝ)*c*F s,by dsimp [F,A]; fun_prop,?_,?_⟩
     · intro s
       have hA (l : ℕ) : HasDerivAt (A l) (warningPower v l-warningPower u l) s := by
-        convert (((hasDerivAt_id s).const_sub 1).mul_const (warningPower u l)).add
+        convert! (((hasDerivAt_id s).const_sub 1).mul_const (warningPower u l)).add
           ((hasDerivAt_id s).mul_const (warningPower v l)) using 1 <;> ring
       have dh := ((((hA i).sub_const 1).add ((hA j).sub_const 1)).const_mul (ρ:ℝ)).exp
-      convert dh using 1 <;> dsimp [F,A,c] <;> ring
+      convert! dh using 1 <;> dsimp [F,A,c] <;> ring
     · intro s
       have eqn : F s = mean (pairLaw ρ (mixedWarnings u v s)) (monomial i j) := by
         rw [power_mean,mixedWarnings_power,mixedWarnings_power]

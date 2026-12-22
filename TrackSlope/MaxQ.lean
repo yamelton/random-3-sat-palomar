@@ -76,7 +76,7 @@ theorem bounded (h : Prices T q r s) : Bounded q r s := fun i hi j hj => (h i hi
 theorem maximum_eq (h : Prices T q r s) (j : ℕ) (hj : j < s) :
     Cascade.maximum r (fun i => Linear.val (Radar.get T i) j) = (peak q r j:ℤ) := by
   induction r with
-  | zero => rfl
+  | zero => unfold Cascade.maximum; rw [show Array.range 0 = #[] from Array.eq_empty_of_size_eq_zero (by simp)]; rfl
   | succ r ih =>
     rw [maximum_succ,ih (fun i hi => h i (by omega)),(h r (by omega) j hj).1,
       peak,Nat.cast_max]

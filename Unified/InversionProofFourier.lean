@@ -23,13 +23,13 @@ theorem gauss_limit (hf : Integrable f) (hc : ContinuousAt f 0) :
   have hg : Integrable g :=
     GaussianFourier.integrable_cexp_neg_mul_sq_norm_add (by simpa) _ _
   have e : (∫ w, 𝓕 g w • f w) = ∫ w, g w • 𝓕 f w := by
-    simpa using (VectorFourier.integral_fourierIntegral_smul_eq_flip (L := innerₗ ℝ)
+    simpa using! (VectorFourier.integral_fourierIntegral_smul_eq_flip (L := innerₗ ℝ)
       Real.continuous_fourierChar continuous_inner hg hf)
   calc
     _ = ∫ w, 𝓕 g w • f w := by
       congr with w
       dsimp only [g]
-      rw [fourierIntegral_gaussian_innerProductSpace' (by simpa)]
+      rw [fourier_gaussian_innerProductSpace' (by simpa)]
       simp only [div_inv_eq_mul,inv_inv]
       ring_nf
     _ = _ := by rw [e]; simp [g]
@@ -45,7 +45,7 @@ private theorem finite_limit {g : ℝ → ℝ} (hg : Continuous g) (hn : ∀ x, 
     {F : ℕ → ℝ → ℝ} (hm : ∀ n, Continuous (F n)) (hp : ∀ n x, 0 ≤ F n x)
     (hi : ∀ n, Integrable (F n)) (ht : ∀ x, Tendsto (fun n => F n x) atTop (𝓝 (g x)))
     {a : ℝ} (hl : Tendsto (fun n => ∫ x, F n x) atTop (𝓝 a)) : Integrable g := by
-  have H := lintegral_liminf_le (μ:=volume) (f:=fun n x => ENNReal.ofReal (F n x))
+  have H := lintegral_liminf_le (u:=atTop) (μ:=volume) (f:=fun n x => ENNReal.ofReal (F n x))
     (fun n => (hm n).measurable.ennreal_ofReal)
   have e (x : ℝ) := (ENNReal.tendsto_ofReal (ht x)).liminf_eq
   have eq (n : ℕ) := ofReal_integral_eq_lintegral_ofReal (hi n) (Eventually.of_forall (hp n))

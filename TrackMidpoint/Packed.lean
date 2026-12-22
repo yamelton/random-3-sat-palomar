@@ -23,8 +23,13 @@ def grid (f : Nat → Int) (n : Nat) (ws : List Nat) : Array Linear.Big :=
 def Correct (n : Nat) (s : String) (z : Nat) : Prop :=
   ascii s.data = true ∧ words s = unpack n z
 
-theorem certify (n : Nat) (s : String) (z : Nat)
-    (ha : ascii s.data = true) (hw : words s = unpack n z) : Correct n s z := ⟨ha,hw⟩
+theorem certify (n : Nat) (cs : List Char) (z : Nat)
+    (ha : ascii cs = true) (hw : wordsAux cs 7 0 = unpack n z) :
+    Correct n (String.ofList cs) z := by
+  change ascii (String.ofList cs).toList = true ∧
+    wordsAux (String.ofList cs).toList 7 0 = unpack n z
+  rw [String.toList_ofList]
+  exact ⟨ha,hw⟩
 
 theorem read_row (f : Nat → Int) {s : String} {n z : Nat} (h : Correct n s z) :
     read f s = row f n z := by
@@ -103,8 +108,12 @@ def propose (id : Name) (n : Nat) (s : String) : CoreM Expr := do
   let a := mkRawNatLit n
   let text := mkStrLit s
   let goal := mkApp3 (mkConst `TrackMidpoint.Packed.Correct) a text z
-  let same := refl (ltype (mkConst `Nat)) (mkApp (mkConst `TrackMidpoint.words) text)
-  prove id goal (mkApp5 (mkConst `TrackMidpoint.Packed.certify) a text z reflTrue same)
+  let mut cs := lnil (mkConst `Char)
+  for c in s.toList.reverse do
+    cs := lcons (mkConst `Char) (mkApp (mkConst `Char.ofNat) (mkRawNatLit c.toNat)) cs
+  let lhs := mkApp3 (mkConst `TrackMidpoint.wordsAux) cs (mkRawNatLit 7) (mkRawNatLit 0)
+  let same := refl (ltype (mkConst `Nat)) lhs
+  prove id goal (mkApp5 (mkConst `TrackMidpoint.Packed.certify) a cs z reflTrue same)
   return z
 
 def generate (source rows sound : Name) (height width : Nat) (tinted : Bool) : CoreM Unit := do

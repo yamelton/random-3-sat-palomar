@@ -219,8 +219,12 @@ theorem testDecay (hq : 0 < q) (ha : ∀ i, a i ∈ Ioc (0 : ℝ) 1) :
     ring
   have h := W.iterate_test hq (coordL i) hB hL j z hz
   change |((T ^ j) (W.J z)) i| ≤ _ at h
-  rw [ContinuousLinearMap.coe_pow] at h
-  rw [Module.End.pow_apply, ContinuousLinearMap.coe_coe]
+  have ep : T.toLinearMap ^ j = (T ^ j).toLinearMap := by
+    clear h
+    induction j with
+    | zero => rfl
+    | succ j ih => rw [pow_succ,pow_succ,ih]; rfl
+  rw [ep]
   apply h.trans_eq
   unfold B
   ring

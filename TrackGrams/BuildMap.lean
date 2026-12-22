@@ -10,7 +10,6 @@ namespace TrackGrams
 open SPA SPA.Global SPA.Global.Reference SPA.Global.PackedMap SPA.ThreeBox
 set_option maxHeartbeats 600000
 set_option maxRecDepth 8192
-open private SPA.Global.packAux from GlobalAudit.Packed
 
 abbrev ColState := MProd (Option (Option PackedMap)) (MProd (Array ℤ) (MProd ℤ (MProd ℤ ℤ)))
 abbrev MapState := MProd (Option (Option PackedMap)) (MProd ℤ (MProd (Array ℕ) (MProd ℕ (Array ℤ))))

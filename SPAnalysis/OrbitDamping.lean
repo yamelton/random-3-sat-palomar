@@ -91,7 +91,7 @@ theorem orbit_damping_sound (X : Grid) (H O Q U : ℤ) (hH : 0≤H) (hO : 0≤O)
     change _≤value (((_+_)+_)+_)
     simp only [value_add]
     apply Ht.trans
-    simpa only [value_add] using add_le_add (add_le_add (add_le_add E1 E2) E3) E4
+    simpa only [value_add] using! add_le_add (add_le_add (add_le_add E1 E2) E3) E4
   · exact ⟨cap.2,by
       change |Real.exp z-(value p+value 0*value Q*h+u*value 0)|≤value (max (p-total.lo) (total.hi-p))
       simp only [value_zero,zero_mul,mul_zero,add_zero,value_max,value_sub,abs_le]

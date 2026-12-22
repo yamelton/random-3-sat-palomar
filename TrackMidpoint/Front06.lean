@@ -10,6 +10,6 @@ public meta import SatFront
 
 set_option Elab.async false
 set_option maxHeartbeats 0
-set_option maxRecDepth 524288
+set_option maxRecDepth 1048576
 
 run_cmd Lean.Elab.Command.liftCoreM <| TrackMidpoint.Build.part false 6 12

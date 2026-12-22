@@ -54,7 +54,7 @@ def coeffInt (m : PackedMap) (j i : ℕ) : ℤ := (coeffDigit m j i:ℤ)+m.shift
 structure Widths (m : PackedMap) (span : ℕ → ℕ) : Prop where
   fits : ∀ j < m.packed.size,m.packed[j]! < laneBase^m.rows
   cap : ∀ j < m.packed.size, ∀ i < m.rows, coeffDigit m j i ≤ span j
-  sum : (∑ j ∈ range m.packed.size,span j)≤m.rangeSum
+  sum : (∑ j ∈ range m.packed.size,span j)≤ m.rangeSum
 
 theorem dot_integer (m : PackedMap) (x : Array ℤ) {span : ℕ → ℕ} (w : Widths m span)
     (len : x.size=m.packed.size) (safe : (packedSums m x x.size).biggest*m.rangeSum<laneBase)
@@ -63,7 +63,7 @@ theorem dot_integer (m : PackedMap) (x : Array ℤ) {span : ℕ → ℕ} (w : Wi
     readLane s.positive s.negative s.bias i=∑ j ∈ range x.size, coeffInt m j i*x[j]! := by
   let s := packedSums m x x.size
   have ft := sums_facts m x x.size
-  have checked (v : ℕ → ℕ) (vv : ∀ j < x.size, v j≤s.biggest) :
+  have checked (v : ℕ → ℕ) (vv : ∀ j < x.size, v j≤ s.biggest) :
       lane laneBase (∑ j ∈ range x.size, m.packed[j]!*v j) i=∑ j ∈ range x.size, coeffDigit m j i*v j := by
     have eqn := dot_no_carry (B:=laneBase) (by decide) v (coeffDigit m) span
       (n:=m.rows) (cols:=x.size) (fun j hj => w.cap j (len ▸ hj)) vv

@@ -417,7 +417,7 @@ theorem gap_mass : mass gapRule = mass coarse ^ 2 := by record_decision
 theorem out_valid : OnMsg square outRule := by
   have hh : outRule.all (fun p => decide (0 ≤ p.1 ∧ p.1 < square ∧ 0 ≤ p.2)) = true := by
     record_decision
-  simpa only [List.all_eq_true,decide_eq_true_eq] using hh
+  simpa only [List.all_eq_true,decide_eq_true_eq] using! hh
 theorem norm_check : normCheck outRule (singles atoms) := by record_decision
 
 end ThreeSat.Reference

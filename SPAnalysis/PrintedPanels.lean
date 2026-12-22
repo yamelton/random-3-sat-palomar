@@ -19,7 +19,7 @@ namespace SurveyPropagation.TrialLaw
 
 /-- Rational faces read from the numerical project's own panel tables.
 Array indices in the input are zero based. -/
-private def panelData (k i : ℕ) : Option (ℕ × Array (ℕ × ℕ × ℕ)) := do
+def panelData (k i : ℕ) : Option (ℕ × Array (ℕ × ℕ × ℕ)) := do
   let data ← (PanelChecks.loadPanels k).toOption
   let box ← data.panels[i]?
   guard (data.denominator = 10^9 && data.orders.size = 64 &&
@@ -27,13 +27,13 @@ private def panelData (k i : ℕ) : Option (ℕ × Array (ℕ × ℕ × ℕ)) :=
   let rows := (Array.range 64).map fun j => (data.orders[j]!,box.lower[j]!,box.upper[j]!)
   return (data.denominator,rows)
 
-private def lower (f : ℕ × ℕ × ℕ) (d : ℕ) : ℚ := f.2.1/d
-private def upper (f : ℕ × ℕ × ℕ) (d : ℕ) : ℚ := f.2.2/d
+def lower (f : ℕ × ℕ × ℕ) (d : ℕ) : ℚ := f.2.1/d
+def upper (f : ℕ × ℕ × ℕ) (d : ℕ) : ℚ := f.2.2/d
 
-private def facesPass (r : SPA.Trial) (d : ℕ) (fs : Array (ℕ × ℕ × ℕ)) : Bool :=
+def facesPass (r : SPA.Trial) (d : ℕ) (fs : Array (ℕ × ℕ × ℕ)) : Bool :=
   fs.all fun f => decide (lower f d < rationalMoment r f.1 ∧ rationalMoment r f.1 < upper f d)
 
-private def panelPass (r : SPA.Trial) (i : ℕ) (M : ℚ) : Bool :=
+def panelPass (r : SPA.Trial) (i : ℕ) (M : ℚ) : Bool :=
   match panelData r.k i with
   | none => false
   | some (d,fs) => facesPass r d fs && decide (rationalInverse r < M)
@@ -70,7 +70,7 @@ private theorem mem_of_pass (r : SPA.Trial) (hr : Valid r) (i : ℕ) (M : ℚ)
 
 theorem printed_three_mem :
     inSmallPanel 3 33 (14/3) (law SPA.row3 (valid_printed _ (by simp [SPA.trials]))) := by
-  convert mem_of_pass SPA.row3 (valid_printed _ (by simp [SPA.trials])) 33 (14/3) three_faces using 1; norm_num
+  convert! mem_of_pass SPA.row3 (valid_printed _ (by simp [SPA.trials])) 33 (14/3) three_faces using 1; norm_num
 
 theorem printed_four_mem :
     inSmallPanel 4 6 5 (law SPA.row4 (valid_printed _ (by simp [SPA.trials]))) := by

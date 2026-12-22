@@ -20,7 +20,7 @@ def allowed (i : Nat) := Nat.ble i 2000 && Nat.beq (i%20) 0
 def fee (d : Nat) (x : Item) := x.wt^2 * Int.ofNat (capNum (x.key.1+d))
 def rear (d i : Nat) := fee d (item (beam rearData i))
 
-private def inspect (z i : Nat) (s : Int) :=
+def inspect (z i : Nat) (s : Int) :=
   bif allowed i then decide (read z i = s) else true
 
 noncomputable def trace (d z : Nat) (xs : List Item) : Nat → Int → Bool :=

@@ -36,7 +36,10 @@ theorem ok_recip {x : I} (hx : ok x = true) (pos : 0 < x.lo) : ok (recipPos x)=t
 theorem ok_abs {x : I} (hx : ok x = true) : ok (absI x) = true := by
   have := show x.lo ≤ x.hi from of_decide_eq_true hx
   simp only [absI,hx,Bool.not_true,Bool.false_eq_true,if_false]
-  split_ifs <;> simp only [ok,decide_eq_true_eq,neg] <;> omega
+  split_ifs with h₁ h₂
+  · exact hx
+  · exact decide_eq_true (show -x.hi ≤ -x.lo from neg_le_neg this)
+  · exact decide_eq_true (show 0 ≤ max (-x.lo) x.hi from le_max_of_le_right (by omega))
 
 theorem ok_add {x y : I} (hx : ok x = true) (hy : ok y = true) : ok (add x y)=true :=
   I.valid_of_contains (I.contains_add (lower_ok hx) (lower_ok hy))

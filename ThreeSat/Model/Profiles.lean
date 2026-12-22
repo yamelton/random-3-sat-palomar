@@ -88,7 +88,7 @@ theorem fits {x : T.Profile} (hx : T.room x) :
 
 theorem flip_room (x : T.Profile) : T.flip.room x ↔ T.room x := and_comm
 theorem flip_slack (x : T.Profile) : T.flip.slack x ↔ T.slack x := by
-  rw [slack,slack,flip_room]
+  unfold slack; rw [flip_room]
   exact and_congr_right fun _ => and_congr_right fun _ => and_comm
 
 theorem dec_restore {ι : Type} {x : Vec ι} {i : ι} (h : 0 < x i) :

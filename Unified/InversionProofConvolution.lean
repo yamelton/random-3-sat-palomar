@@ -22,9 +22,9 @@ instance freq_finite (n : ℕ) : IsFiniteMeasure (freq n) := by
     rw [freq]
     infer_instance
 
-instance freq_atomless (n : ℕ) : NoAtoms (freq n) := by
+instance freq_atomless (n : ℕ) : NullSingletonClass (freq n) := by
   cases n with
-  | zero => exact (inferInstance : NoAtoms seed)
+  | zero => exact (inferInstance : NullSingletonClass seed)
   | succ n =>
     constructor
     intro x

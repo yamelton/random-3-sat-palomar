@@ -26,7 +26,7 @@ private theorem squares_contains {b : I} {t : ℝ} (h : b.Contains (Real.exp t))
   have r := nat_range_invariant P (fun _ v => mul v v) go 0 m b (by simpa [P] using h)
   simpa [P,squares,Std.Legacy.Range.forIn_eq_forIn_range',Std.Legacy.Range.size] using r
 
-private def Inv (x : ℝ) (s : S) := s.2.Contains (x/(2:ℝ)^s.1) ∧ 0≤s.2.lo
+private def Inv (x : ℝ) (s : S) := s.2.Contains (x/(2:ℝ)^s.1) ∧ 0≤ s.2.lo
 private theorem reduction (x : ℝ) (ks : List ℕ) (s : S) (hs : Inv x s) :
     Inv x (forIn (m:=Id) ks s halve) := by
   induction ks generalizing s with
@@ -34,7 +34,7 @@ private theorem reduction (x : ℝ) (ks : List ℕ) (s : S) (hs : Inv x s) :
   | cons k ks ih =>
     rw [List.forIn_cons]
     by_cases cut : s.2.hi≤unit/32
-    · simpa [halve,cut] using hs
+    · simpa [halve,cut] using! hs
     · simp only [halve,if_neg cut]
       apply ih
       constructor
@@ -89,7 +89,7 @@ theorem contains_expNeg {a : I} {x : ℝ} (hx : a.Contains x) (okOut : ok (expNe
     change (initial a).Contains (y/(2:ℝ)^0) ∧ 0≤ -a.hi
     rw [pow_zero,div_one]
     refine ⟨⟨?_,?_⟩,neg_nonneg.mpr hi⟩
-    · change ((-a.hi:ℤ):ℝ)/(unit:ℝ)≤min (-x) _
+    · change ((-a.hi:ℤ):ℝ)/(unit:ℝ)≤ min (-x) _
       rw [Int.cast_neg,neg_div]
       apply le_min (neg_le_neg hx.2)
       change -((a.hi:ℝ)/(unit:ℝ))≤(bits:ℝ)

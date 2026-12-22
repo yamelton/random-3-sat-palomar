@@ -42,7 +42,7 @@ instance : IsFiniteMeasure seed0 := by
 
 instance : IsFiniteMeasure seed := by unfold seed; infer_instance
 
-instance : NoAtoms seed := by
+instance : NullSingletonClass seed := by
   constructor
   intro x
   rw [seed,Measure.map_apply (by fun_prop) (measurableSet_singleton x)]

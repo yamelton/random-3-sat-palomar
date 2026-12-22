@@ -1,6 +1,7 @@
 module
 public import Stationarity.MomentTail
 import all Stationarity.MomentTail
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 @[expose] public section
@@ -23,7 +24,7 @@ def priorCoord : C(Square, UnitI) := ⟨Prod.fst, continuous_fst⟩
 /-- The reported probability as a continuous map. -/
 def reportCoord : C(Square, UnitI) := ⟨Prod.snd, continuous_snd⟩
 
-private def putBit (b : UnitI) (p : Square) : Square := (p.1, b)
+def putBit (b : UnitI) (p : Square) : Square := (p.1, b)
 
 private theorem measurable_putBit (b : UnitI) : Measurable (putBit b) :=
   measurable_fst.prodMk measurable_const
@@ -174,7 +175,7 @@ theorem calibrated_of_condExp {μ : Measure Square} [IsProbabilityMeasure μ]
   have h2 : Integrable X μ := hx.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   change (∫ p, (X * g) p ∂μ) = _
   rw [← integral_condExp priorInfo_le]
-  exact integral_congr_ae ((condExp_mul_of_stronglyMeasurable_right hg h1 h2).trans
+  exact integral_congr_ae ((condExp_mul_of_aestronglyMeasurable_right hg.aestronglyMeasurable h1 h2).trans
     (hc.mul (Filter.EventuallyEq.rfl : g =ᵐ[μ] g)))
 
 theorem calibrated_iff_condExp (μ : Measure Square) [IsProbabilityMeasure μ] :

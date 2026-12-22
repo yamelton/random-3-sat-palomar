@@ -83,7 +83,7 @@ theorem rowPath_deriv (E D : Experiment) (ht : t ∈ Icc (0:ℝ) 1) (i j : ℕ) 
   rw [Experiment.product_c,Experiment.product_c,blend_c]
   have ha := ((hasDerivAt_id' t).const_sub 1).mul_const (E.c i j)
   have hb := (hasDerivAt_id' t).mul_const (D.c i j)
-  convert (ha.add hb).pow 2 using 1
+  convert! (ha.add hb).pow 2 using 1
   norm_num [Thin.line]
   ring
 

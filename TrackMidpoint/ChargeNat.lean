@@ -12,7 +12,7 @@ The phase is biased by 2D so no sign branch is needed in a coordinate. -/
 namespace TrackMidpoint.Charge
 open ThreeSat ThreeSat.Enclosure ThreeSat.Radar TrackBatch
 
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 4000000
 set_option maxRecDepth 8192
 set_option exponentiation.threshold 1024
 
@@ -48,16 +48,25 @@ private theorem castShift (x k : Nat) :
   push_cast
   rfl
 
+private theorem numbers_aux (p q H U Z w : Nat) {h z b : Box}
+    (hh : Positive h H 32) (hz : Phase z Z) (hb : Positive b U 2) :
+    (Nat.add (Nat.shiftLeft p 466) (Nat.add (Nat.shiftLeft (Nat.mul H w) 261)
+      (Nat.shiftLeft (Nat.mul U w) 260)) : Int) -
+    (Nat.add (Nat.shiftLeft q 466) (Nat.mul (Nat.mul H w) Z) : Int) =
+    residual ((p : Int) - q) h z b w := by
+  have he : z.mid = (Z:Int)-2*D := by have := hz.1; omega
+  simp only [castAdd,castMul,castShift,residual,ideal,hh.1,he,hb.1]
+  rw [show (2:Int)^466 = 2^163*(D*W) by decide,show (2:Int)^261 = 2*D by decide,
+    show (2:Int)^260 = D from rfl]
+  ring
+
 theorem numbers (n H U Z w : Nat) (x y : Radix.Data) {h z b : Box}
     (hh : Positive h H 32) (hz : Phase z Z) (hb : Positive b U 2) :
     (topNum n (Nat.mul H w) (Nat.mul U w) x y : Int) -
       (lowNum (Nat.mul H w) Z x y : Int) =
     residual (Radix.inner 128 n (2^47) (2^62) x y) h z b w := by
-  have he : z.mid = (Z:Int)-2*D := by have := hz.1; omega
-  simp only [topNum,lowNum,castAdd,castMul,castShift,residual,ideal,Radix.inner,hh.1,he,hb.1]
-  rw [show (2:Int)^466 = 2^163*(D*W) by decide,show (2:Int)^261 = 2*D by decide,
-    show (2:Int)^260 = D from rfl]
-  ring
+  exact numbers_aux (Radix.pos 128 n (2^47) (2^62) x y)
+    (Radix.neg (2^47) (2^62) x y) H U Z w hh hz hb
 
 theorem component_eq (n H U Z w : Nat) (x y : Radix.Data) {h z b : Box}
     (hh : Positive h H 32) (hz : Phase z Z) (hb : Positive b U 2) :

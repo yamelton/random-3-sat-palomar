@@ -64,12 +64,12 @@ theorem f_deriv {z : ℂ} (hz : z ∈ strip (19/40)) (p : Point) :
     rw [g,m.f_zero hz h.symm,zero_mul]
     exact (hasDerivAt_const _ _).congr_of_eventuallyEq (he.mono fun _ h => h.symm)
   have h₁ : HasDerivAt m.A ((m.c:ℂ)*I) z := by
-    simpa only [mul_one] using ((((hasDerivAt_id' z).const_mul (m.c:ℂ)).mul_const I).const_add m.a)
+    simpa only [mul_one] using! ((((hasDerivAt_id' z).const_mul (m.c:ℂ)).mul_const I).const_add m.a)
   have h₂ : HasDerivAt m.B ((m.e:ℂ)*I) z := by
-    simpa only [mul_one] using ((((hasDerivAt_id' z).const_mul (m.e:ℂ)).mul_const I).const_add m.b)
+    simpa only [mul_one] using! ((((hasDerivAt_id' z).const_mul (m.e:ℂ)).mul_const I).const_add m.b)
   unfold g f
   simp_rw [wave_exp h,wave_exp (pre_ok p).1]
-  convert (h₁.const_mul (log (post p):ℂ)).cexp.mul
+  convert! (h₁.const_mul (log (post p):ℂ)).cexp.mul
     (h₂.const_mul (log (pre p):ℂ)).cexp using 1
   ring
 
@@ -87,7 +87,7 @@ theorem M_diff (E : Experiment) : DifferentiableOn ℂ (m.M E) (strip (9/20)) :=
   intro z hz
   have hz' := inner hz (Metric.mem_ball_self (by norm_num))
   have he := hasDerivAt_integral_of_dominated_loc_of_deriv_le
-    (F:=m.f) (F':=m.g) (μ:=E.law) (x₀:=z) (show (0:ℝ)<1/40 by norm_num)
+    (F:=m.f) (F':=m.g) (μ:=E.law) (x₀:=z) (Metric.ball_mem_nhds z (show (0:ℝ)<1/40 by norm_num))
     (Eventually.of_forall fun _ => Measurable.aestronglyMeasurable (by unfold f wave; fun_prop))
     (m.f_int hz' E) (Measurable.aestronglyMeasurable (by unfold g f wave; fun_prop))
     (ae_of_all _ fun p w hw => m.g_le (inner hz hw) p) (E.finite.const_mul 80)

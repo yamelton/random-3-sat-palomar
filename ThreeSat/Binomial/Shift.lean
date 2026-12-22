@@ -61,7 +61,6 @@ theorem coeff_le (hz : ‖z‖ ≤ 1) (n : ℕ) : ‖coeff z n‖ ≤ 1 := by
     have hp : ‖(n:ℂ)+1‖ = (n:ℝ)+1 := by
       rw [← Complex.ofReal_natCast,← Complex.ofReal_one,← Complex.ofReal_add,
         Complex.norm_real,Real.norm_eq_abs,abs_of_pos (by positivity)]
-    dsimp only at he
     rw [norm_mul,norm_mul,hp] at he
     apply le_of_mul_le_mul_left _ (by positivity : 0 < (n:ℝ)+1)
     rw [he,mul_one]

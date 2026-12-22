@@ -45,7 +45,7 @@ theorem ray_step (w : ℕ → ℝ) (n : ℕ) {y : ℝ} (hy : y ∈ Ioo (0:ℝ) 1
     have hn := Complex.ofReal_ne_zero.mpr hy.1.ne'
     field_simp
   · subst i; simp [ray,slot]
-  · simp [ray,slot,if_neg h.ne',if_neg h.not_ge,if_neg (show ¬n+1 ≤ i by omega)]
+  · simp [ray,slot,h.not_gt,if_neg h.ne',if_neg h.not_ge,if_neg (show ¬n+1 ≤ i by omega)]
 
 theorem ray_lim (w : ℕ → ℝ) (n i : ℕ) :
     Tendsto (fun j => ray w n (t j) i) atTop (𝓝 (slot w n i)) := by

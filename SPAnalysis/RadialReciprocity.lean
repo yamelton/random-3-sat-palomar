@@ -36,7 +36,7 @@ theorem radial_explicit (s : ℝ) (r n : ℕ) :
       rw [one_mul]; field_simp [den]; ring
     simpa only [eqn,Complex.sub_re,←Complex.ofReal_pow,Complex.ofReal_re,F,radialMap] using expan
 
-theorem inserted_scale_series {s : ℝ} (s0 : 0≤s) (s1 : s≤1) (p : Message) (n : ℕ) :
+theorem inserted_scale_series {s : ℝ} (s0 : 0≤ s) (s1 : s≤1) (p : Message) (n : ℕ) :
     HasSum (fun r => (rationalCoeff 1 ((s:ℂ)-1) s n r).re*(p:ℝ)^(r+1)) (insertedScale s p^n-1) := by
   have small := (mul_le_of_le_one_left p.2.1 s1).trans_lt p.2.2
   have hp : ‖(s:ℂ)*(p:ℂ)‖<1 := by

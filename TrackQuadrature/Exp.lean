@@ -111,7 +111,7 @@ private theorem shrink_ok {a : B} {x : I} (hx : R a x) (h : a.l < bits*U) :
     (min_le_right _ (bits*U)).trans (by decide)
   unfold shrink
   rw [Std.Legacy.Range.forIn_eq_forIn_range']
-  simpa only [reducedExp,List.length_range'] using
+  simpa only [reducedExp,List.length_range'] using!
     halve_ok hc 0 (List.range' 0 20) (by rwa [List.length_range'])
 
 private theorem sqrs_ok {a : B} {x : I} (hx : R a x) (n : ℕ) :

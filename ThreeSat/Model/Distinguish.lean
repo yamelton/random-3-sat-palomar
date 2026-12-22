@@ -53,7 +53,6 @@ theorem ideal_joint (W : Window T.C) (b : ℕ) (a : T.L.A) {ε : ℝ} (he : ε �
   let lift (q : T.Public × T.Graph) : T.Reading a := ((q.1,j),q.2)
   have H := congrArg (fun P : Law ((T.Public × T.Graph) × T.Secret a) =>
     P.E fun p => f (lift p.1,p.2)) (D.observed_eq W b)
-  dsimp only at H
   rw [Law.E_map,Law.E_joint,Insertion.joint,← D.exposed,Law.E_map] at H
   simp only [Insertion.expose,Insertion.hidden,lift,D] at H
   simp only [Law.E_map,starView,starMark,Sample.view,Sample.item,hiddenAt,idealReading]

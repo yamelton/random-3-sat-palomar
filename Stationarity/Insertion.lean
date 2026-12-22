@@ -20,8 +20,8 @@ namespace Stationarity
 theorem eq_of_twoPoint_tests (w : ℕ × ℕ → ℝ) (hw : ∀ i, w i ∈ Ioc (0:ℝ) 1)
     {x y : MomentSpace} (h : ∀ s ∈ twoPointFamily w hw, ⟪s,x⟫ = ⟪s,y⟫) :
     x = y := by
-  apply (twoPointFamily_dense w hw).eq_of_inner_right
-  rintro ⟨s,hs⟩
+  apply (twoPointFamily_dense w hw).eq_of_inner_right ℝ
+  intro s hs
   change ⟪s,x⟫ = ⟪s,y⟫
   induction hs using Submodule.span_induction with
   | mem s hs => exact h s hs

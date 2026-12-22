@@ -35,7 +35,7 @@ theorem mark_at_atom {p : I × I} {v w : ℝ} (hv : p.1.Contains v) (hw : p.2.Co
   refine ⟨hw,root,?_⟩
   intro j hj
   have c := (phases_contains (base:=cisUnit (overNat (logCost p.1) 16)) phase 1024).2 j hj
-  convert c using 2; push_cast; ring
+  convert! c using 2; push_cast; ring
 
 private theorem mark_value_exact (p : Message) (n j : ℕ) :
     (mark (node n ((j:ℝ)/16)) p).re=markValue n j (p:ℝ) := by
@@ -44,7 +44,7 @@ private theorem mark_value_exact (p : Message) (n j : ℕ) :
     congr 1; ring
   simp [mark,node,Complex.exp_re,Complex.mul_re,Complex.mul_im,markValue,root]
 
-theorem finite_mark_average (r : Trial) (hr : TrialLaw.Valid r) (m : ℕ) (hm : 0<m) (n j : ℕ) :
+theorem finite_mark_average (r : Trial) (hr : TrialLaw.Valid r) (m : ℕ) (hm : 0< m) (n j : ℕ) :
     (∫ p,mark (node n ((j:ℝ)/16)) p ∂(productLaw m hm (TrialLaw.law r hr):Measure Message)).re =
       atomAverage (exactProducts (exactAtoms r) m) (markValue n j) := by
   let w := productLaw m hm (TrialLaw.law r hr)

@@ -31,7 +31,7 @@ theorem positive_cosine_coefficient (a b : Factor) (r j : ℕ) :
   have ii : Integrable (fun t => density (j+1) t*Real.cos (t*z)^2) := by
     apply di.mono' ((density_meas _).mul (cm.pow_const 2)).aestronglyMeasurable
     filter_upwards [] with t
-    rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (density_nonneg ..) (sq_nonneg _))]
+    rw [Pi.mul_apply,Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (density_nonneg ..) (sq_nonneg _))]
     have q := Real.abs_cos_le_one (t*z)
     apply mul_le_of_le_one_right (density_nonneg ..)
     nlinarith only [sq_abs (Real.cos (t*z)),mul_self_le_mul_self (abs_nonneg _) q]
@@ -46,7 +46,7 @@ theorem positive_cosine_coefficient (a b : Factor) (r j : ℕ) :
   have explicit (p : Message) : HasSum (fun h => B*(D s h+D u h)*(p:ℝ)^(h+1)) (F p) := by
     have one := inserted_scale_series (range a b).1 (range a b).2 p (j+1)
     have two := inserted_scale_series (range b a).1 (range b a).2 p (j+1)
-    convert ((one.add two).mul_left B) using 1
+    convert! ((one.add two).mul_left B) using 1
     · funext h; dsimp only [D,s,u]; ring
     · dsimp only [F,s,u]; ring
   have mass := warning_series_unique make explicit r

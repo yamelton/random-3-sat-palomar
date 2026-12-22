@@ -11,7 +11,7 @@ import all SPAnalysis.CheckedExpNeg
 noncomputable section
 open SurveyPropagation.Fourier
 namespace SPA.Global
-set_option maxRecDepth 8000
+set_option maxRecDepth 65536
 
 private theorem nullable_div {p q : I} {a b : ℝ} (hp : p.Contains a) (hq : q.Contains b) :
     divPos p q=invalid ∨ (divPos p q).Contains (a/b) := by
@@ -40,6 +40,11 @@ private def stepWeight (base : ℕ) (left : I) (i : ℕ) (w : I) : I :=
   let b := base+2*i
   mul w (overNat (add (rat (b*b) 4) (mul left left)) ((b+1)*(b+2)))
 
+private theorem cell_repr (n : ℕ) (right left u : I) :
+    cellWeightBox n right left u =
+      forIn (m:=Id) [:(n-baseMode n)/2] (baseWeightBox (baseMode n) right u)
+        (fun i w => .yield (stepWeight (baseMode n) left i w)) := rfl
+
 /-- At every positive frequency inside a cell, the weight passed to the matrix
 test is a lower bound for its exact density. Mode zero uses its t² weighting. -/
 theorem checked_cell_weight (n : ℕ) {l t r : ℝ} (l0 : 0≤l) (lt : l≤t) (tp : 0<t) (tr : t≤r)
@@ -47,16 +52,16 @@ theorem checked_cell_weight (n : ℕ) {l t r : ℝ} (l0 : 0≤l) (lt : l≤t) (t
     (okW : ok (cellWeightBox n right left u)=true) :
     (cellWeightBox n right left u).lower ≤ gramWeight n t := by
   let b := baseMode n
-  have initial := base_box b hr hu
   by_cases zeroMode : n=0
   · subst n
     have zW : cellWeightBox 0 right left u = baseWeightBox 0 right u := by
       simp [cellWeightBox,baseMode,Std.Legacy.Range.forIn_eq_forIn_range',Std.Legacy.Range.size]
     rw [zW] at okW ⊢
-    change (baseWeightBox 0 right u).lower ≤ t^2*density 0 t
-    rcases initial with i|i
+    rw [gramWeight,if_pos rfl]
+    rcases base_box 0 hr hu with i|i
     · change baseWeightBox 0 right u=invalid at i; rw [i] at okW; contradiction
     · exact i.1.trans (zero_cell_bound tp tr)
+  have initial := base_box b hr hu
   have bpos : 0<b := by simp only [b,baseMode,if_neg zeroMode]; split <;> decide
   have initialBound : cellBase b r≤density b t := by
     dsimp only [b,baseMode]
@@ -85,10 +90,8 @@ theorem checked_cell_weight (n : ℕ) {l t r : ℝ} (l0 : 0≤l) (lt : l≤t) (t
   have h := I.nat_range_invariant P (stepWeight b left) go 0 j _ start
   have endidx : b+2*j=n := by
     dsimp [j,b,baseMode]; split_ifs <;> omega
-  have repr : cellWeightBox n right left u = forIn (m:=Id) [:j] (baseWeightBox b right u)
-      (fun i w => .yield (stepWeight b left i w)) := rfl
   have fin : P j (cellWeightBox n right left u) := by
-    rw [repr,Std.Legacy.Range.forIn_eq_forIn_range']; simpa [Std.Legacy.Range.size] using h
+    rw [cell_repr,Std.Legacy.Range.forIn_eq_forIn_range']; simpa [Std.Legacy.Range.size] using h
   rcases fin with h|⟨c,hc,d⟩
   · rw [h] at okW; contradiction
   · rw [endidx] at d
@@ -98,7 +101,7 @@ theorem checked_cell_weight (n : ℕ) {l t r : ℝ} (l0 : 0≤l) (lt : l≤t) (t
 true value when the executable accepts it. -/
 theorem mesh_decay_contains (okE : ok (expNeg (neg (overNat SPA.pi mesh)))=true) :
     (expNeg (neg (overNat SPA.pi mesh))).Contains (Real.exp (-Real.pi/(mesh:ℝ))) := by
-  have h := I.contains_expNeg (I.contains_neg (I.contains_overNat I.contains_pi (by decide : 0<mesh))) okE
+  have h := I.contains_expNeg (I.contains_neg (I.contains_overNat I.contains_pi (by decide : 0< mesh))) okE
   simpa only [neg_div] using h
 
 /-- One update of the decay accumulator in `modeTables` advances to the

@@ -46,18 +46,18 @@ theorem multiplier_rep {a : Frequencies → ℝ} {C : ℝ} (m : Measurable a) (b
   unfold multiplier
   exact MemLp.coeFn_toLp _
 
-private theorem damping_m (ρ : ℝ≥0) (w : Law) : Measurable (fun ω : Frequencies => damping ρ w ω.1 ω.2) :=
+theorem damping_m (ρ : ℝ≥0) (w : Law) : Measurable (fun ω : Frequencies => damping ρ w ω.1 ω.2) :=
   measurable_from_prod_countable_right (damping_measurable ρ w)
 
 def resolved (ρ : ℝ≥0) (w : Law) {σ τ : ℝ} (t0 : 0 ≤ τ) (st : τ<σ) (v : ModeSpace) : ModeSpace :=
-  multiplier (C := 1) ((measurable_const.mul (damping_m ρ w)).div (measurable_const.sub (measurable_const.mul (damping_m ρ w)))).sqrt
+  multiplier (a := fun ω => Real.sqrt (resolventFactor σ τ (damping ρ w ω.1 ω.2))) (C := 1) ((measurable_const.mul (damping_m ρ w)).div (measurable_const.sub (measurable_const.mul (damping_m ρ w)))).sqrt
     (fun ω => by
       change |Real.sqrt (resolventFactor σ τ (damping ρ w ω.1 ω.2))| ≤ 1
       rw [abs_of_nonneg (Real.sqrt_nonneg _)]
       exact Real.sqrt_le_one.mpr (resolve_scalar t0 st (show 0 ≤ damping ρ w ω.1 ω.2 from Real.exp_nonneg _) (damping_le_one ..)).2.2.2.1) v
 
 private def comparison (ρ : ℝ≥0) (w : Law) {σ τ : ℝ} (t0 : 0 ≤ τ) (st : τ<σ) (v : ModeSpace) : ModeSpace :=
-  multiplier (C := Real.sqrt (σ/(σ-τ))) ((measurable_const.sub (measurable_const.mul (damping_m ρ w))).div_const _).sqrt
+  multiplier (a := fun ω => resolventWeight σ τ (damping ρ w ω.1 ω.2)) (C := Real.sqrt (σ/(σ-τ))) ((measurable_const.sub (measurable_const.mul (damping_m ρ w))).div_const _).sqrt
     (fun ω => by
       change |resolventWeight σ τ (damping ρ w ω.1 ω.2)| ≤ _
       have h := resolve_scalar t0 st (show 0 ≤ damping ρ w ω.1 ω.2 from Real.exp_nonneg _) (damping_le_one ..)

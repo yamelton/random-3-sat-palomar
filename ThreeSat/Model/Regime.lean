@@ -73,7 +73,6 @@ theorem likely_bound {D : ℝ}
   have hn := (T.randomArray W b).E_mono (g := fun Q =>
     D+δ/2 + C * ind (¬T.delta Q ≤ D+δ/2)) (f := T.delta) (by
       intro Q
-      dsimp only
       by_cases hh : T.delta Q ≤ D+δ/2
       · simp [hh]
       rw [ind_true hh,mul_one]

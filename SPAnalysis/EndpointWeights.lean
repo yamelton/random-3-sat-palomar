@@ -22,7 +22,7 @@ theorem next_grid_weight {g : I} (n j : ℕ) (p : 0<n ∨ 0<j)
     · have h := congrArg Complex.im eqn; simp [node] at h; omega
   rw [density_step n _ nz]
   have h := I.contains_mul hg (I.contains_rat ((64*n*n+j*j:ℕ):ℤ) ((256*(n+1)*(n+2):ℕ):ℤ) (by positivity))
-  convert h using 1; push_cast; simp only [div_eq_mul_inv,mul_inv_rev]; ring
+  convert! h using 1; push_cast; simp only [div_eq_mul_inv,mul_inv_rev]; ring
 
 theorem zero_frequency_start (good : ok (recipPos pi)=true) :
     (recipPos pi).Contains (density 2 0) ∧ (whole 2).Contains (density 1 0) := by
@@ -50,9 +50,10 @@ theorem coefficient_tick {a : PairI} (n j h : ℕ)
     refine ⟨?_,?_⟩
     · simpa [factor,z,node] using I.contains_sub (I.contains_whole (h:ℤ)) (I.contains_rat n 2 (by decide))
     · simpa [factor,z,node] using I.contains_neg (I.contains_rat j 16 (by decide))
-  have raw : (times a factor).Contains (c*z) :=
-    ⟨I.contains_sub (I.contains_mul ha.1 f.1) (I.contains_mul ha.2 f.2),
-      I.contains_add (I.contains_mul ha.1 f.2) (I.contains_mul ha.2 f.1)⟩
+  have raw : (times a factor).Contains (c*z) := by
+    refine ⟨?_,?_⟩
+    · rw [Complex.mul_re]; exact I.contains_sub (I.contains_mul ha.1 f.1) (I.contains_mul ha.2 f.2)
+    · rw [Complex.mul_im]; exact I.contains_add (I.contains_mul ha.1 f.2) (I.contains_mul ha.2 f.1)
   have eqn : coefficient (node n ((j:ℝ)/16)) (h+1) = (c*z)/(((h+1:ℕ):ℝ):ℂ) := by
     simp [coefficient,c,z,mul_comm]
   have step : coefficientTick a n j (h+1) =

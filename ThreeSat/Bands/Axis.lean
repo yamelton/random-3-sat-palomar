@@ -88,7 +88,7 @@ theorem lift_zero (T : Design) (t : Rear) (E D : Experiment) (r : ℝ≥0) (y : 
   have hq := ((ext_diff T (east 1 t) E D r).differentiableAt width_mem).hasDerivAt
   refine ⟨by simp [lift,he],?_⟩
   apply HasDerivAt.deriv
-  convert (hq.const_mul 2).mul (hu.pow 2) using 1
+  convert! (hq.const_mul 2).mul (hu.pow 2) using 1
   simp [he]
 
 theorem real_bound (m : Motion) (i : Index) (x u : ℝ) {a b : ℝ} (hb : 0 ≤ b)

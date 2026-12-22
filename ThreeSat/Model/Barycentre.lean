@@ -56,7 +56,7 @@ theorem bary_right (k : T.P.K) (i : T.P.I) {δ : ℝ} (hd : 0 < δ) :
   filter_upwards [h.flip.bary_left k i hd,h.flip_sample] with b hb he g hg
   have hp : 0 < (T.flip.seen W b).atom (T.reversePublic g) := by
     obtain ⟨z,hz,rfl⟩ := seen_cases hg
-    rw [seen,he,← T.flip_show]
+    unfold seen; rw [he,← T.flip_show]
     exact (hz.trans_le ((T.sample W b).atom_le_map _ _)).trans_le (Law.atom_le_map _ _ _)
   have H := hb _ hp
   rw [flip_empirical he hg] at H

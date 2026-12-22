@@ -21,7 +21,6 @@ private theorem density_decay (n : ℕ) {D : ℝ} (d : 0<D) :
     exact (grid_decay 1 0 0 N d).congr_left (fun t => by simp [modulatedGrid,phase])
   have delta := ((partial_decay (n+1)).sub (partial_decay n)).const_mul_left (-8/((n:ℝ)+1))
   refine delta.congr_left (fun t => ?_)
-  dsimp only
   rw [show finiteMomentSpectrum 1 0 (n+1) (t/D)=finiteMomentSpectrum 1 0 n (t/D)+
       1/4*continuousMomentMode 0 (n+1) (t/D) by simp [finiteMomentSpectrum,Finset.sum_range_succ]]
   simp only [add_sub_cancel_left,continuousMomentMode,Nat.succ_ne_zero,if_false,signedCoefficient]
@@ -50,7 +49,7 @@ theorem site_sample_decay (z V : ℝ) (N : ℕ) {D : ℝ} (d : 0<D) :
     refine (isBigO_of_le _ (g:=fun t : ℝ => density (j+1) (t/D)) (fun t => ?_)).trans (density_decay j d)
     rw [norm_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (Real.abs_cos_le_one _)
   have s := IsBigO.sum (s:=Finset.range N) (fun j _ => (pos j).const_mul_left (V^(j+1)))
-  exact ((zero.add s).const_mul_left (1/4:ℝ)).congr_left (fun t => by rw [finite_site_modes]; ring)
+  exact ((zero.add s).const_mul_left (1/4:ℝ)).congr_left (fun t => by rw [finite_site_modes]; simp only [Finset.sum_apply,Pi.add_apply,Pi.mul_apply]; ring)
 
 /-- The complete frequency mesh for the site cost, including the
 regularized zero frequency and the translated logarithmic mode. -/

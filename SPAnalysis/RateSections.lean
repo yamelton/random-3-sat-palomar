@@ -65,7 +65,7 @@ theorem rate_frame_between (w : Law) {a b u v : ℝ≥0} (ha : 0<a) (hb : 0<b) (
   have rp : 0<(r:ℝ) := by
     have h : min a b≤r := calc
       min a b = u*min a b+v*min a b := by rw [←add_mul,uv,one_mul]
-      _ ≤ r := add_le_add (mul_le_mul_left' (min_le_left ..) _) (mul_le_mul_left' (min_le_right ..) _)
+      _ ≤ r := add_le_add (mul_le_mul_of_nonneg_left (min_le_left ..) (by positivity)) (mul_le_mul_of_nonneg_left (min_le_right ..) (by positivity))
     exact lt_of_lt_of_le (lt_min ha hb) h
   have qp : 0≤rateLoss a b*σ := mul_nonneg (by unfold rateLoss; positivity) sp
   intro s g

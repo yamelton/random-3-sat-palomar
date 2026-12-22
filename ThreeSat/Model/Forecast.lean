@@ -31,7 +31,7 @@ variable {J Y I : Type} [Fintype J] [Fintype Y] (D : T.Insertion J Y I)
 omit [Fintype J] [Fintype Y] in
 theorem integrate_ratio {P U : Law I} (h : P.AC U) (v : I → ℝ) :
     P.E v = U.E (fun i => ratio P U i * v i) := by
-  have hs : P.support ⊆ U.support := by simpa [Finset.subset_iff] using h
+  have hs : P.support ⊆ U.support := by simpa [Finset.subset_iff] using! h
   rw [P.E_eq_on _ hs,U.E_eq]
   exact sum_congr rfl fun i hi => by
     rw [ratio,← mul_assoc,mul_div_cancel₀ _ ((U.mem i).mp hi).ne']

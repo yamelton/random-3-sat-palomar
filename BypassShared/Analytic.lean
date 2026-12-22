@@ -86,7 +86,7 @@ theorem bottom_pos {s x : ℝ} (hs : s ∈ Icc (0:ℝ) 1) (hx : x ∈ Icc (0:ℝ
   add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg hs.1 (sub_nonneg.mpr hx.2))
 
 theorem second_nonneg {s x : ℝ} (hs : s ∈ Icc (0:ℝ) 1) (hx : x ∈ Icc (0:ℝ) 1) :
-    0≤second s x :=
+    0≤ second s x :=
   div_nonneg (sub_nonneg.mpr (mul_le_one₀ hs.2 hx.1 hx.2)) (bottom_pos hs hx).le
 
 theorem first_mono {s x y : ℝ} (hs : s ∈ Icc (0:ℝ) 1)
@@ -98,7 +98,7 @@ theorem first_mono {s x y : ℝ} (hs : s ∈ Icc (0:ℝ) 1)
 
 theorem second_anti {s x y : ℝ} (hs : s ∈ Icc (0:ℝ) 1)
     (hx : x ∈ Icc (0:ℝ) 1) (hy : y ∈ Icc (0:ℝ) 1) (h : x≤y) :
-    second s y≤second s x := by
+    second s y≤ second s x := by
   rw [second,second,div_le_div_iff₀ (bottom_pos hs hy) (bottom_pos hs hx)]
   unfold bottom
   nlinarith only [mul_nonneg (sq_nonneg s) (sub_nonneg.mpr h)]

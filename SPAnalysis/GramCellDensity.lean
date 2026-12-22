@@ -13,7 +13,7 @@ namespace SurveyPropagation.Fourier
 private theorem sinh_tangent {x : ℝ} (hx : 0≤x) : Real.sinh x≤x*Real.cosh x := by
   let f (s : ℝ) := s*Real.cosh s-Real.sinh s
   have deriv (s : ℝ) : HasDerivAt f (s*Real.sinh s) s := by
-    convert (((hasDerivAt_id s).mul (Real.hasDerivAt_cosh s)).sub (Real.hasDerivAt_sinh s)) using 1 <;> dsimp [f] <;> ring
+    convert! (((hasDerivAt_id s).mul (Real.hasDerivAt_cosh s)).sub (Real.hasDerivAt_sinh s)) using 1 <;> dsimp [f] <;> ring
   have hm : MonotoneOn f (Ici 0) := monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici _)
     (show Continuous f by unfold f; fun_prop).continuousOn (fun s _ => (deriv s).hasDerivWithinAt)
     (fun s hs => mul_nonneg (interior_subset hs) (Real.sinh_nonneg_iff.mpr (interior_subset hs)))
@@ -24,7 +24,7 @@ private theorem ratio_antitone : AntitoneOn (fun t : ℝ => t/Real.sinh (Real.pi
   let d (t : ℝ) := (Real.sinh (Real.pi*t)-t*(Real.cosh (Real.pi*t)*Real.pi))/(Real.sinh (Real.pi*t))^2
   have deriv (t : ℝ) (ht : 0<t) : HasDerivAt (fun s : ℝ => s/Real.sinh (Real.pi*s)) (d t) t := by
     have den := (Real.hasDerivAt_sinh (Real.pi*t)).comp t ((hasDerivAt_id t).const_mul Real.pi)
-    convert (hasDerivAt_id t).div den (Real.sinh_pos_iff.mpr (mul_pos Real.pi_pos ht)).ne' using 1 <;> dsimp [d] <;> ring
+    convert! (hasDerivAt_id t).div den (Real.sinh_pos_iff.mpr (mul_pos Real.pi_pos ht)).ne' using 1 <;> dsimp [d] <;> ring
   have ht (t : ℝ) (h : t∈interior (Ioi (0:ℝ))) : 0<t := interior_subset h
   apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ioi _) (fun t h => (deriv t h).continuousAt.continuousWithinAt)
     (fun t h => (deriv t (ht t h)).hasDerivWithinAt)

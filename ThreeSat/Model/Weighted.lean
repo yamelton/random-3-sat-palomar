@@ -59,7 +59,7 @@ theorem weight_pool (k : T.P.K) {g : ℕ → T.Record → ℝ} {C : ℝ} (hc : 0
   have hh := Metric.tendsto_nhds.mp (h.scales.publicOpen k).lim δ hd
   filter_upwards [eventually_across.mp hh,h.ordinary,W.cut_pos] with b hb ho hc' z hz
   rw [left_count (ho z hz).2.2]
-  simpa only [Real.dist_eq] using (hb _ (hc' _ (sample_cases hz).1)).le
+  simpa only [Real.dist_eq] using! (hb _ (hc' _ (sample_cases hz).1)).le
 
 theorem weight_class (a : T.L.A) {g : ℕ → T.Record → ℝ} {C : ℝ} (hc : 0 ≤ C)
     (hg : ∀ b z, |g b z| ≤ C) :
@@ -69,7 +69,7 @@ theorem weight_class (a : T.L.A) {g : ℕ → T.Record → ℝ} {C : ℝ} (hc : 
   intro δ hd
   have hh := Metric.tendsto_nhds.mp (h.scales.classes a).lim δ hd
   filter_upwards [eventually_across.mp hh,W.cut_pos] with b hb hc' z hz
-  simpa only [Real.dist_eq] using (hb _ (hc' _ (sample_cases hz).1)).le
+  simpa only [Real.dist_eq] using! (hb _ (hc' _ (sample_cases hz).1)).le
 
 set_option maxHeartbeats 650000 in
 theorem report_limit (a : T.L.A) (i : ℕ) (hF : T.Smooth F) (ψ : T.Test) :

@@ -13,7 +13,7 @@ open MeasureTheory Set SurveyPropagation.Fourier
 namespace SPA.Global
 
 private theorem rowEntry {w : ℕ} (f : Fin w → ℤ) (r : Fin w) :
-    (Vector.ofFn f).get r = f r := by simp [Vector.get]
+    (Vector.ofFn f).get r = f r := by simp [Vector.get] <;> rfl
 
 theorem momentRow_value (j w : ℕ) (r : Fin w) :
     (momentRow j w).get r = gramNumerator j r.val := by
@@ -40,7 +40,7 @@ theorem checked_even_moment (n dim : ℕ) (hn : 0 < n) (j : Fin (dim+1)) :
   simp only [if_neg hn.ne']
   have hp : 0 < (n:ℤ) := by exact_mod_cast hn
   have hd : 0 < (n:ℤ)*2^(n+2*j.val) := by positivity
-  convert I.contains_rat (2*gramNumerator j.val n) _ hd using 1
+  convert! I.contains_rat (2*gramNumerator j.val n) _ hd using 1
   push_cast
   ring
 
@@ -51,7 +51,7 @@ theorem checked_even_zero_moment (dim : ℕ) (j : Fin (dim+1)) :
   rw [moment_table_value, even_zero_moment]
   simp only [if_true]
   have hd : 0 < (2:ℤ)*2^(2+2*j.val) := by positivity
-  convert I.contains_rat (4*gramNumerator j.val 2) _ hd using 1
+  convert! I.contains_rat (4*gramNumerator j.val 2) _ hd using 1
   push_cast
   ring
 

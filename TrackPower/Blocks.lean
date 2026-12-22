@@ -42,31 +42,10 @@ def tag (a : Bool) := if a then `TrackPower.Left else `TrackPower.Right
 def nameFn (a neg : Bool) := tag a ++ (if neg then `negative else `positive)
 def side (a : Bool) := mkConst (if a then ``left else ``right)
 def build (a neg : Bool) : CoreM Unit := do
-  let nm := nameFn a neg
-  -- The initial 31 samples have a negative argument. The short range
-  -- is cheap enough for direct conversion, including rounded-up magnitudes.
-  if neg then
-    let ty := mkConst ``Rule
-    let code := original a neg
-    addDecl (.defnDecl {name:=nm,levelParams:=[],type:=ty,value:=code,hints:=.regular 24,safety:=.safe})
-    addDecl (.thmDecl {
-      name:=nm ++ `correct,levelParams:=[],
-      type:=mkApp3 (mkConst ``Eq [.succ .zero]) ty (mkConst nm) code,
-      value:=mkApp2 (mkConst ``Eq.refl [.succ .zero]) ty (mkConst nm)})
-    return
-  let group := nm ++ `sum
-  let l := listExpr a
-  let ty := mkConst ``Rule
-  let ta := bool a
-  let tn := bool neg
-  let h := mkApp3 (mkConst ``aggregate) ta tn l
-  register group (groupCode a neg (data a).toList) h (mkConst ``TrackPower.Total)
-  let code := mkApp3 (mkConst ``TrackPower.join) ta tn (mkConst group)
-  addDecl (.defnDecl {name:=nm,levelParams:=[],type:=ty,value:=code,hints:=.regular 24,safety:=.safe})
-  let eq := mkApp3 (mkConst ``Eq [.succ .zero]) ty (mkConst nm) (original a neg)
-  let pr := mkApp7 (mkConst ``joined) ta tn l (mkConst group) (mkConst nm)
-    (mkConst (group ++ `correct)) (mkApp2 (mkConst ``Eq.refl [.succ .zero]) ty (mkConst nm))
-  addDecl (.thmDecl {name:=nm ++ `correct,levelParams:=[],type:=eq,value:=pr})
+  -- Let the kernel evaluate the rule on concrete inputs. Comparing the
+  -- fully unrolled arithmetic at symbolic arguments is costly in Lean 4.35.
+  let code := original a neg
+  register (nameFn a neg) code code (mkConst ``Rule)
 
 def proveRange (nm : Name) (p : Expr) (a n step : Nat) : CoreM Unit := do
   let z := mkRawNatLit a

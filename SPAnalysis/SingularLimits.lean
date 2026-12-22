@@ -33,7 +33,7 @@ theorem zero_moment_node (r : ℕ) :
   have hc : Continuous (fun t : ℝ => 2*density 2 t*P.eval t) := (continuous_const.mul (density_continuous 2 (by decide))).mul P.continuous
   have h := ((hc.continuousAt (x := 0)).tendsto.mono_left nhdsWithin_le_nhds).congr' eqn.symm
   change Tendsto _ _ (𝓝 (2*density 2 0*P.eval 0)) at h
-  convert h using 2
+  convert! h using 2
   rw [density_two_origin,show P.eval 0=_ from (zero_polynomial_at_origin r).1]
   rw [div_mul_eq_div_div]; ring
 
@@ -101,7 +101,7 @@ theorem zero_site_node (ρ : ℝ≥0) (w : Law) (hw : finiteInverse w) :
   have hb : Tendsto (fun t : ℝ => t^2*A t) (𝓝 0) (𝓝 0) := by
     simpa using ((tendsto_id (x := 𝓝 (0:ℝ))).pow 2).mul ha
   have slope : Tendsto (fun t : ℝ => dslope Real.exp 0 (t^2*A t)) (𝓝 0) (𝓝 1) := by
-    simpa [dslope_same,Real.deriv_exp] using
+    simpa [dslope_same,Real.deriv_exp] using!
       ((continuousAt_dslope_same.mpr Real.differentiableAt_exp).tendsto.comp hb)
   have eqn : (fun t : ℝ => siteSpectrum ρ w 0 t) =ᶠ[𝓝[≠] 0]
       fun t => 2*density 2 t*A t*dslope Real.exp 0 (t^2*A t) := by
@@ -114,7 +114,7 @@ theorem zero_site_node (ρ : ℝ≥0) (w : Law) (hw : finiteInverse w) :
     rw [←se,←recurrence0 t ht]; ring
   have h := (((density_continuous 2 (by decide)).continuousAt.tendsto.const_mul 2).mul ha).mul slope
   rw [density_two_origin] at h
-  convert (h.mono_left nhdsWithin_le_nhds).congr' eqn.symm using 1
+  convert! (h.mono_left nhdsWithin_le_nhds).congr' eqn.symm using 1
   unfold L; ring
 
 end SurveyPropagation.Fourier

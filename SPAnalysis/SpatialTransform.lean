@@ -21,7 +21,7 @@ def continuousMomentMode (r n : ℕ) (t : ℝ) : ℝ :=
 theorem moment_mode_ae (r n : ℕ) : continuousMomentMode r n =ᵐ[volume]
     fun t => signedCoefficient r (n,t) := by
   by_cases hn : n=0
-  · subst n; simpa [continuousMomentMode,signedCoefficient] using (zero_coefficient_density_ae r).symm
+  · subst n; simpa [continuousMomentMode,signedCoefficient] using! (zero_coefficient_density_ae r).symm
   · exact ae_of_all _ fun t => by simp [continuousMomentMode,hn]
 
 theorem moment_mode_integrable (r n : ℕ) : Integrable (continuousMomentMode r n) := by

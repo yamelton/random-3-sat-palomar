@@ -33,7 +33,7 @@ theorem Scales.proportion (h : T.Scales ε l A S s) (k : T.P.K) (i : T.P.I) :
 theorem Scales.pair (h : T.Scales ε l A S s) {k : T.P.K} (i : T.P.Colour k) :
     Tendsto (fun n => T.pairPrice i (s n)) l (𝓝 ((T.pairRequest k).weight i)) := by
   rw [pair_weight]
-  simpa only [div_mul_div_comm,pairPrice] using
+  simpa only [div_mul_div_comm,pairPrice] using!
     (h.proportion k i).mul (h.flip.proportion k i.val)
 
 theorem pair_limit (T : Template) (k : T.P.K) : (T.pairRequest k).AccurateLimit := by

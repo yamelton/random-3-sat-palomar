@@ -112,7 +112,7 @@ theorem right_bound (ht : T.τ ≤ 1/2) (h : Match E D r) (y : Vector) (s : Fron
     {u : ℝ} (hu : |u| = width) (x : ℝ) :
     ‖lift T (north s k) E D r y (Mesh.line u x)‖ ≤
       rightEnv T y s (Spectrum.tail k x) := by
-  simpa only [mul_one] using lift_bound ht h y (north s k)
+  simpa only [mul_one] using! lift_bound ht h y (north s k)
     (fun i => ‖front i.1 s‖^2 * rearBuffer i.2 (Spectrum.tail k x)) (line_mem hu.le _)
     zero_le_one (c:=1) (fun i => north_bound hu s k i x)
 

@@ -13,7 +13,7 @@ set_option exponentiation.threshold 512
 private def side (b : Band) (v : Box) :=
   Value.tilt b*v+(Value.angle b*squareBox v).div 4
 
-private def sides (b : Band) (x : Box) :=
+def sides (b : Band) (x : Box) :=
   Value.larger (side b (Box.rat b.h0 Limit.span-Value.Hd-x))
     (side b (Box.rat b.h1 Limit.span+Value.Hd-x))
 

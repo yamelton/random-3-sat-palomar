@@ -21,7 +21,7 @@ theorem linear_features_rep {d : ℕ} (v : Fin d → ℝ) (g : Fin d → ModeSpa
     (s : Finset (Fin d)) :
     (fun ω => (∑ i ∈ s,v i • g i : ModeSpace) ω)=ᵐ[frequencyMeasure] (fun ω => ∑ i ∈ s,v i*f i ω) := by
   induction s using Finset.induction_on with
-  | empty => simpa only [Finset.sum_empty] using (Lp.coeFn_zero ℝ 2 frequencyMeasure)
+  | empty => simpa only [Finset.sum_empty] using! (Lp.coeFn_zero ℝ 2 frequencyMeasure)
   | insert i s hi ih =>
     simp only [Finset.sum_insert hi]
     filter_upwards [Lp.coeFn_add (v i • g i) (∑ j ∈ s,v j • g j),Lp.coeFn_smul (v i) (g i),rep i,ih] with ω ha hm hp hh
@@ -59,7 +59,7 @@ def diagonalGram {d : ℕ} (v : Fin d → ℝ) := ∑ i,(v i)^2/((i:ℝ)+1)
 theorem gram_diagonal_identity {d : ℕ} (v : Fin d → ℝ) : HasSum (fullGram v) (diagonalGram v) := by
   have h := (modes_recover_norm (coordSum v)).mul_left (1/2:ℝ)
   rw [coordSum_sq,Finset.mul_sum] at h
-  convert h.congr_fun (g:=fullGram v) (fun n => ?_) using 1
+  convert! h.congr_fun (g:=fullGram v) (fun n => ?_) using 1
   · apply Finset.sum_congr rfl; intro i _; ring
   · rw [modeEnergy,integral_congr_ae (on_mode (coord_mass_rep v) n),half_integral (harmonic_mass_int v n) (harmonic_mass_even v n)]
     unfold fullGram; ring
@@ -95,7 +95,7 @@ theorem resolved_halfline {d : ℕ} (v : Fin d → ℝ) (ρ : ℝ≥0) (w : Law)
     change (Real.sqrt (resolventAt ρ w σ τ ω.1 ω.2))^2*_=_
     rw [Real.sq_sqrt (resolve_bounds ρ w t0 st ω.1 ω.2).1]
   have h := (modes_recover_norm z).mul_left (1/2:ℝ)
-  convert h.congr_fun (g:=resolvedGram v ρ w σ τ) (fun n => ?_) using 1
+  convert! h.congr_fun (g:=resolvedGram v ρ w σ τ) (fun n => ?_) using 1
   · dsimp [z]; ring
   · rw [modeEnergy,integral_congr_ae (on_mode ae n),half_integral (resolved_mass_int v ρ w t0 st n)
       (fun t => by simp only [resolventAt,damping_even,harmonic_mass_even])]

@@ -32,7 +32,7 @@ def momentExcess (μ : Measure Square) (n l : ℕ) : ℝ :=
 private theorem deriv_logCost {t : ℝ} (ht : t < 1) :
     HasDerivAt logCost ((1-t)⁻¹) t := by
   have he := (((hasDerivAt_id' t).const_sub 1).log (sub_pos.mpr ht).ne').neg
-  simpa only [logCost,neg_div,neg_neg,one_div] using he
+  simpa only [logCost,neg_div,neg_neg,one_div] using! he
 
 /-- Derive the pointwise tangent inequality from the bound on the ratio
 of second derivatives. -/
@@ -49,7 +49,7 @@ theorem power_log_tangent {n : ℕ} (hn : 2 ≤ n) {γ : ℝ}
   have he (v : ℝ) (hv : v ∈ Ico (0:ℝ) 1) : HasDerivAt g (h v) v := by
     have hu := ((((hasDerivAt_id' v).const_sub 1).inv (sub_pos.mpr hv.2).ne').const_mul γ).sub
       ((hasDerivAt_pow (n-1) v).const_mul (n:ℝ))
-    convert hu using 1
+    convert! hu using 1
     unfold h
     rw [Nat.cast_sub (show 1 ≤ n by omega), Nat.cast_one, show n-1-1 = n-2 by omega]
     ring

@@ -74,7 +74,8 @@ theorem damped_seed (ρ : ℝ≥0) (w : Law) (p y : Message) :
     measurable_from_prod_countable_right fun n => (damping_measurable ρ w n).sqrt
   have fm : Measurable f := by
     have hh := (dm.mul (basic_meas p)).mul (dm.mul (basic_meas y))
-    simpa only [funext eqn] using! hh
+    rw [← funext eqn]
+    exact hh
   have pos (ω : Frequencies) : 0 ≤ f ω := mul_nonneg (ground_nonneg ..) (Real.exp_nonneg _)
   have val := (integrate_modes fm pos (damped_ground_integrable ρ w p y) (gram_average ρ w p y)).2
   rw [MeasureTheory.L2.inner_def,←show (∫ ω, f ω ∂frequencyMeasure)=kernelValue ρ w p y from val]

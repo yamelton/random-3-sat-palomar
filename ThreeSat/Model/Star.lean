@@ -87,7 +87,7 @@ theorem lists_pos (hv : T.Valid z.1 z.2.2) (h : T.enough z.1) (w : T.L.Row a) :
 theorem options_pos (hv : T.Valid z.1 z.2.2) (h : T.enough z.1) (j : T.L.Pattern a) :
     (T.options j z).Nonempty :=
   by
-    obtain ⟨y⟩ := inferInstanceAs (Nonempty (T.L.Tuple a))
+    obtain ⟨y⟩ := (inferInstance : Nonempty (T.L.Tuple a))
     exact (lists_pos hv h (y,j)).mono (lists_sub hv (y,j))
 
 theorem free_count (hv : T.Valid z.1 z.2.2) :

@@ -113,12 +113,12 @@ theorem tensor_upper (h : Canonical A) (hd : 0 < d) (hu : d ≤ 9/20) (hD : 0 < 
         have hx := mul_le_mul_of_nonneg_left (hc.major i (rowT D k)) (t_nn D hD A k)
         unfold rowT at hx
         rw [hc.value] at hx
-        convert hx using 1
+        convert! hx using 1
         unfold t weightAt blanket
         simp only [id_eq,h.rows]; ring)
     unfold f
     rw [integral_const_mul]
-    convert hw using 1
+    convert! hw using 1
     unfold R V capT t rowT
     simp_rw [mul_left_comm (weightAt _ _ _) (s A D i),← mul_assoc]
     ring

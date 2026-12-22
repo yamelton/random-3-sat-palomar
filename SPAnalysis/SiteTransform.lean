@@ -24,7 +24,7 @@ theorem log_site_continuous (z : ℝ) : Continuous (logSiteMode z) := by
     ((Real.continuous_sinc.comp ((continuous_id.mul continuous_const).div_const _)).pow 2))
 
 private def L (z t : ℝ) := density 0 t*(Real.cos (t*z)-1)
-private def M (j : ℕ) (z t : ℝ) := density (j+1) t*Real.cos (t*z)
+def M (j : ℕ) (z t : ℝ) := density (j+1) t*Real.cos (t*z)
 
 private theorem mi (j : ℕ) (z : ℝ) : Integrable (M j z) := by
   have di : Integrable (density (j+1)) := by simpa using weighted_density_integrable (j+1) 0 (by omega)
@@ -60,7 +60,7 @@ theorem site_zero_copy (z u : ℝ) :
     filter_upwards [show ∀ᵐ t : ℝ, t ≠ 0 by simp [ae_iff]] with t ht
     dsimp only [L]; rw [log_site_regular z ht]
     have h := congrArg (fun a : ℝ => density 0 t*a) (product_cos t u z)
-    dsimp only at h; linarith only [h]
+    linarith only [h]
   rw [integral_congr_ae e,integral_sub (f:=fun t => (L (u+z) t+L (u-z) t)/2) (g:=L u)
     (((li _).add (li _)).div_const _) (li _),integral_div,
     integral_add (li _) (li _)]

@@ -58,7 +58,7 @@ theorem Good.error (hw : T.Runs W ε) (hr : Tendsto r atTop (𝓝 0))
     rw [← Law.E_add]
     exact Law.E_mono_pos _ fun g hg => (D.gap_le W b g).trans
       (add_le_add_right (hb.distinct g hg) _)
-  simpa only [mul_zero,add_zero] using hr.add (he.const_mul (2*D.bound))
+  simpa only [mul_zero,add_zero] using! hr.add (he.const_mul (2*D.bound))
 
 theorem Good.sample_error (h : D.Good W b δ) (g : T.Public)
     (hg : 0 < (T.seen W b).atom g)

@@ -21,14 +21,14 @@ private theorem scan (x : ℝ) (ks : List ℕ) (s : S) (hs : inv x s) :
   | cons i ks ih =>
     rw [List.forIn_cons]
     by_cases high : s.2.lo≥unit
-    · simpa only [twice,if_pos high] using hs
+    · simpa only [twice,if_pos high] using! hs
     · simp only [twice,if_neg high]
       apply ih
       constructor
       · have w := contains_scale hs.1 2
         change (scale s.2 2).Contains ((2:ℝ)^(s.1+1)*x)
         rw [pow_succ]
-        convert w using 1; push_cast; ring
+        convert! w using 1; push_cast; ring
       · rw [scale,valid_of_contains hs.1]
         exact mul_pos hs.2 (by decide)
 
@@ -71,7 +71,7 @@ theorem contains_logBelowOne {a : I} {x : ℝ} (hx : a.Contains x) (valid : ok (
   have ii := contains_logUnit ha (by change 0≤2*unit; exact mul_nonneg (by decide) int_unit_pos.le) (by norm_num) v2
   have fin := contains_sub hh (contains_scale ii s.1)
   rw [Real.log_mul (by positivity) x0.ne',Real.log_pow] at fin
-  convert fin using 1; ring
+  convert! fin using 1; ring
 
 end SPA.I
 

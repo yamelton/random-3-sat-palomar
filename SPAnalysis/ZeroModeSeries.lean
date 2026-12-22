@@ -41,7 +41,7 @@ theorem zero_mode_log (a b : Factor) (p : Message) :
   rw [inserted_sum_log,add_comm (a:ℝ) ((b:ℝ)*(1-(p:ℝ))),inserted_sum_log,add_comm (b:ℝ) (a:ℝ)]
   ring
 
-private theorem share_log_series {s : ℝ} (s0 : 0≤s) (s1 : s≤1) (p : Message) :
+theorem share_log_series {s : ℝ} (s0 : 0≤ s) (s1 : s≤1) (p : Message) :
     HasSum (fun j : ℕ => (s^(j+1)/((j:ℝ)+1))*(p:ℝ)^(j+1)) (shareLog s p) := by
   have small := (mul_le_of_le_one_left p.2.1 s1).trans_lt p.2.2
   apply (Real.hasSum_pow_div_log_of_abs_lt_one
@@ -70,7 +70,7 @@ theorem zero_cosine_difference (a b : Factor) (r : ℕ) :
   have hi : Integrable (fun t => density 0 t*(H t)^2) := by
     apply ((zero_density_integrable z).const_mul (-2)).mono' ((density_meas 0).mul (hm.pow_const 2)).aestronglyMeasurable
     filter_upwards [] with t
-    rw [Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (density_nonneg ..) (sq_nonneg _))]
+    rw [Pi.mul_apply,Real.norm_eq_abs,abs_of_nonneg (mul_nonneg (density_nonneg ..) (sq_nonneg _))]
     dsimp [H]; have h := mul_nonneg (sub_nonneg.mpr (Real.cos_le_one (t*z))) (by linarith only [Real.neg_one_le_cos (t*z)] : 0≤1+Real.cos (t*z))
     have q := mul_nonneg (density_nonneg 0 t) h
     nlinarith only [q]
@@ -98,12 +98,12 @@ theorem zero_cosine_difference (a b : Factor) (r : ℕ) :
     rw [zz,mid] at base
     simp_rw [ch] at hs
     rw [split fi,zero_mode_log a b p,base] at hs
-    convert hs using 1; dsimp [F]; ring
+    convert! hs using 1; dsimp [F]; ring
   · intro p
     have aa := share_log_series (share_range a b).1 (share_range a b).2 p
     have bb := share_log_series (share_range b a).1 (share_range b a).2 p
     have hh := share_log_series (by norm_num : 0≤(1/2:ℝ)) (by norm_num : (1/2:ℝ)≤1) p
-    convert (((aa.add bb).sub (hh.mul_left 2)).mul_left 2) using 1
+    convert! (((aa.add bb).sub (hh.mul_left 2)).mul_left 2) using 1
     funext j; dsimp [C]; ring
 
 end SurveyPropagation.Fourier

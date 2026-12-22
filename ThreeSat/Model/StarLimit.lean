@@ -32,7 +32,7 @@ theorem Scales.star (h : T.Scales ε l A S s) (j : T.L.Pattern a) (y : T.L.Tuple
   rw [he] at H
   rw [star_weight]
   simpa only [mul_div_mul_left _ _ h.range.1.ne',starPrice,Palette.inverse,
-    Face.removed] using H
+    Face.removed] using! H
 
 theorem Scales.collision (h : T.Scales ε l A S s) (j : T.L.Pattern a) :
     Tendsto (fun n => T.starCollision j (s n)) l (𝓝 0) :=

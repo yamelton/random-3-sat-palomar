@@ -4,6 +4,7 @@ import all ThreeSat.Model.Couple
 public import ThreeSat.Model.Barycentre
 import all ThreeSat.Model.Barycentre
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A one-vertex edit changes a public pool by at most the degree. -/
@@ -18,7 +19,7 @@ variable {A B I : Type} {s u : Finset A} {t : Finset B} {r : Edges A B}
 
 theorem left_far (u : Finset A) (r : Edges A B) : left (far u r) = left r \ u := by
   ext p
-  simp only [left_some,mem_far,mem_sdiff]
+  simp only [left_some,mem_far,Finset.mem_sdiff]
   exact ⟨fun ⟨y,hp,hn⟩ => ⟨⟨y,hp⟩,hn⟩,fun ⟨⟨y,hp⟩,hn⟩ => ⟨y,hp,hn⟩⟩
 
 theorem edit_left (f : A → I) (k : I) (hd : Disjoint s u) (r : Edges A B) :

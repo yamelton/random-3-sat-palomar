@@ -38,7 +38,8 @@ theorem capTest_eq {r s : ℕ → ℕ} {t c j k J K : ℕ}
     Discount.above (Phase.cell
       (Phase.levels 20 J K (Reference.marks Reference.atoms)) j k) = (capValue c j k:ℤ) := by
   have hp := price_ends (approx_panel hj hk hr hs) (Int.natCast_nonneg (budget t j k))
-  simp only [capTest,decide_eq_true_eq,estimate] at h
+  have h := of_decide_eq_true h
+  simp only [estimate] at h
   dsimp only at hp
   rw [h.1,h.2,budget_eq ht j hk'] at hp
   simp only [Phase.cell,Phase.levels,lookup_arr _ hj,lookup_arr _ hk]

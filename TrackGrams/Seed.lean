@@ -52,7 +52,7 @@ theorem continuing_one {α : Type} (P : ℕ → α → Prop) (n : ℕ) (start : 
   have aux (i k : ℕ) (a : α) (h : i+k=n) (p : P i a) :
       P n (forIn (m:=Id) (List.range' (i+1) k) a next) := by
     induction k generalizing i a with
-    | zero => simpa [List.range'_zero,List.forIn_nil] using (show P n a by rw [← h]; exact p)
+    | zero => simpa [List.range'_zero,List.forIn_nil] using! (show P n a by rw [← h]; exact p)
     | succ k ih =>
       obtain ⟨b,hb,pb⟩ := step i (by omega) a p
       rw [List.range'_succ,List.forIn_cons,hb]

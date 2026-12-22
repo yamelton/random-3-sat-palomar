@@ -28,7 +28,7 @@ theorem left_switch (a : T.L.A) (i : ℕ) (g : T.Public) (k : T.P.K) (p : T.L.Po
     have H := lift_slots T.L.S (T.switch_inside a i g.1) (T.switch_class a i g.1)
     exact ⟨fun h => port_inv (T.switch_inv a i g.1) p ▸ H _ h,H _⟩
   letI : DecidableEq T.L.Port := fun x y => Classical.propDecidable (x = y)
-  rw [leftPool,leftPool,mem_cell,mem_cell,freeL,freeL,mem_sdiff,mem_sdiff]
+  erw [leftPool,leftPool,mem_cell,mem_cell,freeL,freeL,Finset.mem_sdiff,Finset.mem_sdiff]
   change ((liftPort f p ∈ T.vs g.1 ∧ liftPort f p ∉ left (rename (liftPort f) g.2.2.1))
     ∧ T.L.name (liftPort f p) = k) ↔ _
   rw [mem_left_rename (port_inv (T.switch_inv a i g.1)),hi,he]

@@ -17,8 +17,7 @@ noncomputable section
 namespace Stationarity
 
 def silent (ρ : ProbabilityMeasure UnitI) : Law :=
-  ρ.map (show Measurable (fun x : UnitI => (x,x)) from
-    measurable_id.prodMk measurable_id).aemeasurable
+  ρ.map (fun x : UnitI => (x,x))
 
 def perfect (ρ : ProbabilityMeasure UnitI) : Law :=
   ⟨bitReport (silent ρ : Measure Square) priorCoord, inferInstance⟩

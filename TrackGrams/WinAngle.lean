@@ -17,7 +17,7 @@ def sumNat (f : ℕ → ℕ) : ℕ → ℕ := Nat.rec 0 fun i r => Nat.add r (f 
 theorem sumNat_eq (n : ℕ) (f : ℕ → ℕ) (g : ℕ → ℤ)
     (h : ∀ i < n, (f i : ℤ) = g i) : (sumNat f n : ℤ) = Radar.total n g := by
   induction n with
-  | zero => rfl
+  | zero => unfold Radar.total; rw [show Array.range 0 = #[] from Array.eq_empty_of_size_eq_zero (by simp)]; rfl
   | succ n ih =>
     rw [Radar.total,Array.range_succ,Array.foldl_append]
     change (↑(sumNat f n + f n) : ℤ) = Radar.total n g + g n

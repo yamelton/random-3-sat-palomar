@@ -47,11 +47,11 @@ theorem Aligned.right (h : Aligned n A i (xs++ys)) : Aligned n A (i+xs.length) y
 
 theorem Aligned.head {q : PackedBeam} (h : Aligned n A i (q::xs)) :
     i < A.size ∧ Agreement n (beam A i) q ∧ Limits q := by
-  simpa only [Nat.add_zero,List.getElem_cons_zero] using h 0 (by simp)
+  simpa only [Nat.add_zero,List.getElem_cons_zero] using! h 0 (by simp)
 
 theorem Aligned.tail {q : PackedBeam} (h : Aligned n A i (q::xs)) : Aligned n A (i+1) xs := by
   intro j hj
-  simpa only [List.getElem_cons_succ,show i+(j+1) = i+1+j by omega] using h (j+1) (by simpa)
+  simpa only [List.getElem_cons_succ,show i+(j+1) = i+1+j by omega] using! h (j+1) (by simpa)
 
 abbrev Evaluator := Mode → Bag
 

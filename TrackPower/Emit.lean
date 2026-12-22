@@ -64,11 +64,13 @@ def ray (a : Bool) := group a ++ `rays
 def ph := `TrackPower.Both.phases
 def fee (a : Bool) := if a then `TrackMidpoint.frontCost else `TrackMidpoint.rearCost
 def phasesDef : CoreM Unit := register ph phaseCode (mkConst ``phases) (mkConst ``Phases)
-def raysDef (a : Bool) : CoreM Unit :=
-  register (ray a) (rayCode a) (mkApp (mkConst ``rays) (bool a)) (mkConst ``Rays)
+-- As in Make.build, keep the exact rule until the arguments are concrete.
+def raysDef (a : Bool) : CoreM Unit := do
+  let target := mkApp (mkConst ``rays) (bool a)
+  register (ray a) target target (mkConst ``Rays)
 def paintDef (a neg : Bool) : CoreM Unit := do
   let target := mkApp3 (mkConst ``signals) (bool a) (bool neg) (listExpr a)
-  register (pen a neg) (if neg then target else signalCode a neg) target (mkConst ``Painter)
+  register (pen a neg) target target (mkConst ``Painter)
 
 def sample (a neg b : Bool) :=
   mkApp7 (mkConst ``probe) (bool a) (bool neg) (bool b) (mkConst (pen a neg))

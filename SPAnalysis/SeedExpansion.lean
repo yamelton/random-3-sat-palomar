@@ -39,7 +39,7 @@ theorem seed_expansion (p : Message) :
     intro j
     by_cases eqn : j=r
     · subst j
-      simp [a,innerSL_apply_apply,coordinate_inner]; ring
+      simp only [real_inner_smul_right,ite_true,if_pos rfl,a,innerSL_apply_apply,coordinate_inner]; ring
     · simp only [a,innerSL_apply_apply,real_inner_smul_right,coordinate_inner,if_neg eqn,if_neg (Ne.symm eqn),mul_zero]
   have paired (f : ModeSpace) : HasSum (fun j => (p:ℝ)^(j+1)*inner ℝ f (coordVector j)) (inner ℝ f v) := by
     simpa only [a,innerSL_apply_apply,real_inner_smul_right] using! (innerSL ℝ f).hasSum hs

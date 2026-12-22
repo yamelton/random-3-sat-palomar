@@ -38,7 +38,7 @@ theorem bound_arith (sn f w : ℕ) :
     apply Int.ediv_le_of_le_mul unitP
     rw [zero_mul]
     exact mul_nonpos_of_nonpos_of_nonneg (by omega) (Int.ofNat_nonneg _)
-  rw [Nat.sub_eq_zero_of_le (le_of_not_ge z),show downMul 0 w=0 by simp [downMul]; rfl,
+  rw [Nat.sub_eq_zero_of_le (le_of_not_ge z),show downMul 0 w=0 by simp [downMul],
     Nat.zero_div,Int.toNat_eq_zero]
   exact Int.ediv_le_of_le_mul (by decide : (0:ℤ)<mesh) (by rwa [zero_mul])
 

@@ -86,8 +86,8 @@ def omega (hd : 0 < d) (r : ℝ) (μ : Literal) : Intensity :=
 
 lemma product_moments (d : ℕ) (μ : Literal) (n : ℕ) :
     moments (raw d μ) n = (moments μ.val n)^d := by
-  rw [moments, raw, integral_map (product_cont d).measurable.aemeasurable
-    (continuous_subtype_val.pow _).aestronglyMeasurable]
+  erw [moments, raw, integral_map (product_cont d).measurable.aemeasurable
+    (continuous_subtype_val.pow (n+1)).aestronglyMeasurable]
   change (∫ x : Fin d → I, (∏ i, (x i : ℝ))^(n+1) ∂iid d μ) = _
   simp_rw [← Finset.prod_pow]
   have he := integral_fintype_prod_eq_pow (ι := Fin d) (μ := μ.val) (fun x : I => (x : ℝ)^(n+1))

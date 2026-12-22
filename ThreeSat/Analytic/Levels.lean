@@ -68,7 +68,7 @@ theorem tangent {E D : Experiment} {r : ℝ≥0} (he : m.value E r 0 = m.value D
   have hv := ((m.value_diff D r).differentiableAt width_mem).hasDerivAt
   refine ⟨by simp [cost,residue,he],?_⟩
   apply HasDerivAt.deriv
-  convert (hu.cexp.sub hv.cexp).sub ((hu.sub hv).mul hv.cexp) using 1
+  convert! (hu.cexp.sub hv.cexp).sub ((hu.sub hv).mul hv.cexp) using 1
   simp only [Pi.sub_apply,he]
   ring
 

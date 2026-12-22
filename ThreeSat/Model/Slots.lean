@@ -101,7 +101,7 @@ theorem right_count (h : T.Valid z.1 z.2.2) (k : T.P.K) :
 theorem Scales.publicOpen {ε : ℝ} {α : Type*} {l : Filter α} {A S : α → ℝ} {s : α → T.Profile}
     (h : T.Scales ε l A S s) :
     Fast l A S (fun z => collect T.P.f (T.openings (s z))) (fun k => ε*T.P.mass k) := by
-  simpa only [aggregate,Palette.mass,mul_sum] using fast_collect h.openings T.P.f
+  simpa only [aggregate,Palette.mass,mul_sum] using! fast_collect h.openings T.P.f
 
 
 end Template

@@ -55,7 +55,7 @@ theorem left_last (hz : T.slack z.1) (hj : j ∈ T.L.all a) (k : T.P.K) :
     (T.L.S.mem_slots Prod.fst).mpr ⟨T.end_mem hz a,mem_range.mp hj⟩
   letI : DecidableEq T.L.Port := fun x y => Classical.propDecidable (x = y)
   change (T.last a z.1,j) ∈ cell T.L.name (freeL (T.s z.1) z.2.2.2) k ↔ _
-  rw [mem_cell,freeL,mem_sdiff,and_iff_right hh]
+  erw [mem_cell,freeL,Finset.mem_sdiff,and_iff_right hh]
   change ((T.last a z.1,j) ∉ left z.2.2.2 ∧ T.L.publicTag a j = k) ↔
     _ ∧ j ∉ (T.matched a z.1 z.2.2.2).val
   simp only [matched,mem_filter,hj,true_and,and_comm]

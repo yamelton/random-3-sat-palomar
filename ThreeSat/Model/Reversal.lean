@@ -2,6 +2,7 @@ module
 public import ThreeSat.Model.Slots
 import all ThreeSat.Model.Slots
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 
 
 /-! A single array serves both orientations. -/
@@ -52,7 +53,7 @@ theorem Runs.flip_sample (h : T.Runs W ε) :
   filter_upwards [W.cut_pos,eventually_across.mp h.scales.slack] with b hb hs
   have hp := congrFun T.reverse_pins b
   rw [Function.comp_apply] at hp
-  rw [sample,sample,← hp]
+  unfold sample; rw [← hp]
   apply Law.ext
   intro f
   rw [Law.E_map,Law.E_bind,Law.E_bind]
@@ -65,7 +66,7 @@ theorem flip_message (he : T.flip.sample W b = (T.sample W b).map T.reverseRecor
     {g : T.Public} (hg : 0 < (T.seen W b).atom g) (s : T.Slot) :
     T.flip.message W b (T.reversePublic g) (T.reverseSlot s) = T.message W b g s := by
   obtain ⟨z,hz,rfl⟩ := seen_cases hg
-  rw [message,message,posterior,posterior,he,← T.flip_show]
+  unfold message posterior; rw [he,← T.flip_show]
   apply Law.post_repr _ _ _ _ _ _ hz
   · intro y _
     have hi : Function.Injective T.reversePublic := Function.LeftInverse.injective T.restorePublic
@@ -76,14 +77,14 @@ theorem flip_empirical (he : T.flip.sample W b = (T.sample W b).map T.reverseRec
     {g : T.Public} (hg : 0 < (T.seen W b).atom g) :
     T.flip.empirical W b (T.reversePublic g) = T.reverseArray (T.empirical W b g) := by
   funext u
-  rw [empirical,T.reverse_query,Law.map_map]
+  unfold empirical reverseArray; rw [T.reverse_query,Law.map_map]
   exact Law.map_congr _ fun s _ => flip_message he hg s
 
 theorem Runs.flip_mean (h : T.Runs W ε) (f : T.flip.Array → ℝ) :
     ∀ᶠ b in atTop, (T.flip.seen W b).E (fun g => f (T.flip.empirical W b g)) =
       (T.seen W b).E (fun g => f (T.reverseArray (T.empirical W b g))) := by
   filter_upwards [h.flip_sample] with b hb
-  rw [seen,seen,hb,Law.E_map,Law.E_map,Law.E_map]
+  unfold seen; rw [hb,Law.E_map,Law.E_map,Law.E_map]
   apply Law.E_congr_pos
   intro z hz
   rw [T.flip_show,flip_empirical hb (hz.trans_le ((T.sample W b).atom_le_map T.showAll z))]

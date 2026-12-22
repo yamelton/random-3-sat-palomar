@@ -14,7 +14,7 @@ set_option Elab.async false
 set_option maxHeartbeats 0
 
 /-- Optional progress log for long, single-threaded kernel checks. -/
-private def report (start : Nat) (msg : String) : IO Unit := do
+def report (start : Nat) (msg : String) : IO Unit := do
   let some file ← IO.getEnv "TRACK_MIDPOINT_TRACE" | return ()
   let now ← IO.monoMsNow
   IO.FS.withFile file .append fun f => f.putStrLn s!"{now-start}ms  {msg}"

@@ -22,7 +22,7 @@ private theorem near_log (j : ℕ) : Real.log (1-(nearOne j:ℝ)) = -(2*Real.pi*
 private theorem near_one : Tendsto (fun j : ℕ => (nearOne j:ℝ)) atTop (𝓝 1) := by
   have hh : Tendsto (fun j : ℕ => 2*Real.pi*(j:ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop.const_mul_atTop (by positivity)
-  simpa only [sub_zero] using (tendsto_const_nhds (x := (1:ℝ))).sub (Real.tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp hh))
+  simpa only [sub_zero] using! (tendsto_const_nhds (x := (1:ℝ))).sub (Real.tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp hh))
 
 theorem real_oscillations (f : ℝ → ℝ) (fi : Integrable f) :
     Tendsto (fun j : ℕ => ∫ t : ℝ, f t*Real.cos (2*Real.pi*(t*(j:ℝ)))) atTop (𝓝 0) := by
@@ -35,7 +35,8 @@ theorem real_oscillations (f : ℝ → ℝ) (fi : Integrable f) :
     have ci : Integrable (fun t : ℝ => 𝐞 (-(t*(j:ℝ))) • F t) := by
       apply fe.norm.mono'
       · apply AEStronglyMeasurable.smul _ fe.aestronglyMeasurable
-        exact (Real.continuous_fourierChar.comp (continuous_id.mul continuous_const).neg).aestronglyMeasurable
+        have h : Continuous (fun t : ℝ => 𝐞 (-(t*(j:ℝ)))) := Real.continuous_fourierChar.comp (by fun_prop : Continuous (fun t : ℝ => -(t*(j:ℝ))))
+        exact (continuous_subtype_val.comp h).aestronglyMeasurable
       · exact ae_of_all _ fun t => by simp
     have er : (∫ t : ℝ, (𝐞 (-(t*(j:ℝ))) • F t).re)=(∫ t : ℝ, 𝐞 (-(t*(j:ℝ))) • F t).re := integral_re ci
     rw [←er]

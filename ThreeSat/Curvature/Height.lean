@@ -77,7 +77,7 @@ theorem square_inverse (E : Experiment) :
   have he := (Mean.of_int E.finite).prod (Mean.of_int E.finite)
   have hh (t : Duo) : xGap (conjunction t)^2 ≤ xGap t.1*xGap t.2 := by
     have hu : xGap (conjunction t) ≤ xGap t.2 := by
-      convert conjunction_gap t.swap using 1
+      convert! conjunction_gap t.swap using 1
       change (1-x t.1*x t.2)⁻¹ = (1-x t.2*x t.1)⁻¹
       rw [mul_comm]
     rw [sq]

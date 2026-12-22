@@ -40,7 +40,7 @@ theorem upper_wave (s : Front) (b : ℂ) {p v : ℝ} (hp : p ∈ Ioc (0:ℝ) 1)
   · intro y hy
     have hh := ((((hasDerivAt_id' (y:ℂ)).cpow_const
       (c:=s.val) (Complex.ofReal_mem_slitPlane.mpr hy.1))).mul_const b).real_of_complex
-    simpa only [mul_one] using hh
+    simpa only [mul_one] using! hh
   · intro y hy
     have hh := ((((hasDerivAt_id' (y:ℂ)).cpow_const
       (c:=s.val-1) (Complex.ofReal_mem_slitPlane.mpr hy.1)).const_mul s.val).mul_const b).real_of_complex

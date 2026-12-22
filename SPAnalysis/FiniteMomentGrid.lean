@@ -39,7 +39,7 @@ theorem finite_moment_mesh_tail (ρ : ℝ≥0) (w : Law) (r N J : ℕ) {D : ℝ}
       abs_of_nonneg (div_nonneg cp (by norm_num))]
     have b := mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs
       (fun n => momentSpectrum ρ w r (n,t j)) (Finset.range (N+1))) (show 0≤2/D*(c/4) by positivity)
-    exact (by convert b using 1 <;> dsimp only [B] <;> ring)
+    exact (by convert! b using 1 <;> simp only [B,Pi.mul_apply] <;> ring)
   have maj := sc.mul_left c
   have normS := Summable.of_nonneg_of_le (fun j => norm_nonneg (2/D*f (t j))) bound maj
   dsimp only

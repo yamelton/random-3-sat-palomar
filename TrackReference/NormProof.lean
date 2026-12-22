@@ -7,7 +7,7 @@ import all TrackReference.Norm
 namespace TrackReference
 open ThreeSat ThreeSat.Reference ThreeSat.FixedLog ThreeSat.Quadrature
 set_option maxHeartbeats 0
-set_option maxRecDepth 8192
+set_option maxRecDepth 524288
 set_option Elab.async false
 
 theorem msgS : OnMsg (2^65) singlesA := checked_msg (by decide +kernel)

@@ -1,9 +1,14 @@
 # The random 3-SAT threshold
 
-**Work in progress.** This is a Lean 4.35.0 port of the k = 3 proof by
-Dimitris Achlioptas and Fedor Vorobyev. The full port has yet to pass a clean
-build and independent replay. For the verified original, use the
+This repository ports the k = 3 proof by Dimitris Achlioptas and Fedor
+Vorobyev from Lean 4.24.0 to Lean 4.35.0. The source is the
 [archived release](https://doi.org/10.5281/zenodo.25277249).
+
+**Local verification passed.** Lake built Challenge, Solution and PortTests.Replay.
+Lean reports only `propext`, `Classical.choice` and `Quot.sound` for
+`RandomThreeSAT.threshold_interval`, `Random3SAT.Verified.theorem_1_1` and
+`Random3SAT.Verified.threshold_interval`. Independent Palomar comparison,
+replay and registration remain pending.
 
 [Challenge.lean](Challenge.lean) states the threshold result using Mathlib.
 An ordered formula has ⌊cn⌋ independent clauses. Each clause chooses three
@@ -33,7 +38,13 @@ lake build +Solution
 Challenge intentionally leaves the comparison theorem open. Solution has
 a proof term and prints its axioms. The acceptable axioms are propext,
 Classical.choice and Quot.sound. Intermediate computations use the native evaluator via CertifiedDecision.lean.
-The final proof must discharge those dependencies before registration.
+The replay substitutes proofs for 47 of the original 129 checks and supplies
+kernel proofs for the remaining 82. The final theorem has no native evaluation
+axioms. Check 16 covers all 1,280 exponential table entries in 80 blocks.
+
+A full build can take many hours. The port was checked incrementally on
+Apple silicon with 36 GB of RAM. The largest jobs used substantial swap.
+For a memory-constrained build, set `LEAN_NUM_THREADS=1` before invoking Lake.
 
 ## Changes and attribution
 
@@ -41,7 +52,7 @@ This tree contains the dependencies of the published replay theorem, including
 the prepared analysis and endpoint sources. The port combines the Lake packages,
 adds explicit module boundaries, and adapts metaprograms and string processing.
 The transfer matrix now uses integer rows elaborated from the original
-`ThreeSat/Reference/transfer.dat`. The finite checks still have to establish
+`ThreeSat/Reference/transfer.dat`. The finite checks establish
 the required inequalities for those rows. This changes how the coefficients
 enter the proof, and drops the separate proof of the old string parser.
 

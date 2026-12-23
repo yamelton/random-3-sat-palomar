@@ -10,15 +10,14 @@ import all Joint.Table
 Each block is checked by conversion and all 80 are needed by finish.
 No interval value or condition in entryOK is changed. -/
 
-open Lean Conversion Conversion.WFConversion
+open Lean Conversion
 set_option maxHeartbeats 0
 set_option maxRecDepth 8192
 set_option Elab.async false
 
 namespace K3Entries
 
-def func := mkConst `Lifted.SPA.Global.Grid.entryOK
-def table := mkApp (mkConst `K3Table.block) (mkApp func (pick 0))
+def table := mkApp (mkConst `K3Table.block) (mkConst `SPA.Global.Grid.entryOK)
 def row (i : Nat) := Name.num `K3Entries.checked i
 
 def prove (i : Nat) : CoreM Unit := do
@@ -33,11 +32,10 @@ def finish : CoreM Unit := do
   let mut h := mkApp (mkConst `K3Table.init) table
   for i in [0:80] do
     h := mkApp4 (mkConst `K3Table.step) table (mkRawNatLit i) h (mkConst (row i))
-  let original := mkApp (mkConst `K3Table.block) (mkConst `SPA.Global.Grid.entryOK)
   addDecl (.thmDecl {
     name:=`K3Table.checked, levelParams:=[],
-    type:=mkApp2 (mkConst `K3Table.Checked) original (mkRawNatLit 80),
-    value:=mkApp4 (mkConst `K3Table.transfer) func (pick 0) (pick 1) h})
+    type:=mkApp2 (mkConst `K3Table.Checked) table (mkRawNatLit 80),
+    value:=h})
   validate (← getEnv) `K3Table.checked
 
 end K3Entries

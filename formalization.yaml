@@ -19,7 +19,7 @@ automation:
       tool_setup: Lean metaprograms generate proof terms for the finite estimates.
 review:
   status: unchecked
-  notes: The port is under development. The archived proof uses a different toolchain.
+  notes: The Lean 4.35.0 build and final axiom checks passed locally. No independent review of the port is claimed.
 sources:
   - title: The Random k-SAT Threshold
     authors: [Dimitris Achlioptas, Fedor Vorobyev]

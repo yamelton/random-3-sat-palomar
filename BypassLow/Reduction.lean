@@ -1,4 +1,6 @@
 module
+public import BypassLow.Decisions
+import all BypassLow.Decisions
 public import BypassLow.Substitution
 import all BypassLow.Substitution
 public import Shards.Prepare
@@ -46,9 +48,17 @@ def leaves (n : Name) : CoreM (List Name) := do
   let .defnInfo d ← getConstInfo n | throwError "Expected Boolean definition {n}"
   bits d.value
 
+/-- Reproduce the partition from KernelReduction.emit using the public
+selection lists. The replay can thus import KernelReduction without exposing
+the implementation of the array and range iterators to kernel conversion. -/
+def remainingLeaves : CoreM (List Name) := do
+  return (← leaves `Random3SAT.checker).filter fun bit =>
+    let key := Isolate.releaseName bit
+    !WFConversion.extra.contains key && !selected.contains key
+
 def index : CoreM (List (Nat × Name)) := do
   let all ← leaves `Random3SAT.checker
-  let rest ← leaves `Random3SAT.remaining
+  let rest ← remainingLeaves
   unless all.length == 129 && all.eraseDups.length == 129 && rest.length == 79 &&
       all.filter rest.contains == rest &&
       Isolate.releaseName all[86]! == "ThreeSat.Window.test00._nativeDecide_1_1" &&
@@ -61,7 +71,7 @@ def index : CoreM (List (Nat × Name)) := do
   return (List.range' 1 all.length).zip all
 
 def remainingIndex (route : Route) : CoreM (List (Nat × Name)) := do
-  let rest ← leaves `Random3SAT.remaining
+  let rest ← remainingLeaves
   return (← index).filter fun (i,n) => rest.contains n && !route.skip.contains i
 
 /-- Identify a closed auxiliary proof and the exact Bool that it tested. -/
@@ -74,14 +84,14 @@ def nativeLeaf (n : Name) : CoreM (Name × TheoremVal) := do
   return (t,info)
 
 def checkProof (bit key : Name) : CoreM Expr := do
-  let .thmInfo info ← getConstInfo key | throwError "Missing theorem {key}"
+  let info ← getConstInfo key
   unless info.type == yes (mkConst bit) && info.levelParams.isEmpty do
     throwError "Proof {key} has the wrong type for {bit}"
   return mkConst key
 
 /-- Replace only imported theorems using compiled decisions and definitions
 depending on those theorems. All other references retain their original names. -/
-private def copy (source target : Name) (h condition : Expr)
+def copy (source target : Name) (h condition : Expr)
     (terms : NameMap Expr) (copies : NameMap Name) (alt : Option Expr) : CoreM Unit := do
   let ci ← getConstInfo source
   let transform (e : Expr) := (e.replace fun node =>
@@ -102,21 +112,21 @@ private def copy (source target : Name) (h condition : Expr)
       value := proof info.value, hints := info.hints, safety := .safe }
   | _ => throwError "Unexpected dependent declaration {source}"
 
-private inductive Bundle where
+inductive Bundle where
   | leaf (n : Name) (prop decision test : Expr)
   | both (a b : Bundle) (left right : Expr)
 
-private def Bundle.type : Bundle → Expr
+def Bundle.type : Bundle → Expr
   | .leaf _ p _ _ => p
   | .both _ _ p q => mkAnd p q
 
-private def Bundle.split (b : Bundle) (h : Expr) (acc : NameMap Expr) : NameMap Expr :=
+def Bundle.split (b : Bundle) (h : Expr) (acc : NameMap Expr) : NameMap Expr :=
   match b with
   | .leaf n _ _ _ => acc.insert n h
   | .both a b p q => b.split (mkApp3 (mkConst `And.right) p q h)
       (a.split (mkApp3 (mkConst `And.left) p q h) acc)
 
-private partial def form (names : Array Name) : CoreM Bundle := do
+partial def form (names : Array Name) : CoreM Bundle := do
   if names.size == 0 then throwError "No computations"
   if names.size == 1 then
     let n := names[0]!
@@ -132,12 +142,14 @@ private partial def form (names : Array Name) : CoreM Bundle := do
   let b ← form (names.extract k names.size)
   return .both a b a.type b.type
 
-private def Bundle.bits : Bundle → Expr × Expr
-  | .leaf _ p d test => (test, mkApp2 (mkConst `decide_eq_true_iff) p d)
-  | .both a b p q =>
-    let (u,hu) := a.bits
-    let (v,hv) := b.bits
-    (mkApp2 (mkConst `Bool.and) u v, mkApp6 (mkConst `Isolate.pair_spec) u v p q hu hv)
+/-- Assemble the conjunction of propositions directly from the individual
+kernel-checked equivalences, avoiding conversion of a closed Boolean tree. -/
+def Bundle.certify (proofs : NameMap Expr) : Bundle → CoreM Expr
+  | .leaf _ p _ test => do
+    let some h := proofs.find? test.constName! | throwError "Missing test {test}"
+    return mkApp4 (mkConst `Iff.mp) (yes test) p (mkConst (decisionName test.constName!)) h
+  | .both a b p q => do
+    return mkApp4 (mkConst `And.intro) p q (← a.certify proofs) (← b.certify proofs)
 
 def emit (route : Route) (rules : Substitution.Rules := []) : CoreM Unit := do
   let start ← IO.monoMsNow
@@ -148,7 +160,7 @@ def emit (route : Route) (rules : Substitution.Rules := []) : CoreM Unit := do
   let baseline ← index
   let rest := (← remainingIndex route).map Prod.snd
   let skipped := baseline.filter fun x => route.skip.contains x.1
-  let old ← leaves `Random3SAT.remaining
+  let old ← remainingLeaves
   let nativeSkip := skipped.filter fun x => old.contains x.2
   unless skipped.map Prod.fst == route.skip && rest.length + nativeSkip.length == 79 do
     throwError "Unexpected retention partition"
@@ -179,23 +191,13 @@ def emit (route : Route) (rules : Substitution.Rules := []) : CoreM Unit := do
     seen := seen.insert bit
   for (i,n) in baseline do
     if seen.contains n == route.skip.contains i then throwError "Unexpected membership for ID {i} ({n})"
-  -- The equivalence converts all decisions together, on the pattern of
-  -- Isolate. This avoids unfolding the individual decision procedures.
   let b ← form report.tests
-  let (bits,proof) := b.bits
   let condition := route.ns ++ `testHypotheses
-  let iff := route.ns ++ `testEquivalence
   let passed := route.ns ++ `retained
   addDecl <| .defnDecl {
     name := condition, levelParams := [], type := mkSort .zero,
     value := b.type, hints := .regular 0, safety := .safe }
-  addDecl <| .thmDecl {
-    name := iff, levelParams := [],
-    type := mkApp2 (mkConst `Iff) (yes bits) (mkConst condition), value := proof }
-  IO.println s!"Established decision equivalence after {(← IO.monoMsNow)-start} ms."
-  (← IO.getStdout).flush
-  let combined ← combine bits proofs
-  let link := mkApp4 (mkConst `Iff.mp) (yes bits) (mkConst condition) (mkConst iff) combined
+  let link ← b.certify proofs
   addDecl <| .thmDecl {
     name := passed, levelParams := [],
     type := mkForall `checks .default (yes (mkConst code)) (mkConst condition),
@@ -223,7 +225,7 @@ def emit (route : Route) (rules : Substitution.Rules := []) : CoreM Unit := do
   IO.println s!"Inherited {report.tests.size} original decisions, discharged {report.tests.size-rest.length}, retained {rest.length}."
   IO.println s!"Replaced IDs {route.skip} by the alternate proof."
 
-private def pendingEvidence (route : Route) (rest : List Name) : CoreM (NameMap Expr) := do
+def pendingEvidence (route : Route) (rest : List Name) : CoreM (NameMap Expr) := do
   let report ← Isolate.inventory #[route.ns ++ `paper]
   let mut proofs : NameMap Expr := {}
   for n in report.tests do

@@ -80,9 +80,9 @@ theorem pair_formula (p : Square) : Z (flipPair p) = (p.1:ℝ) + p.2 - (p.1:ℝ)
   ring
 
 theorem S_eq {w : Intensity} (h : w.val ≠ 0) : S w = (background w).mean := by
-  rw [Background.mean,independent_lists h,integral_map flipPair_meas.aemeasurable
+  erw [Background.mean,independent_lists h,integral_map flipPair_meas.aemeasurable
     Z_m.log.neg.aestronglyMeasurable,S,← integral_neg]
-  simp only [pair_formula]
+  simp only [Pi.neg_apply,pair_formula]
 
 theorem poisson_formula {w : Intensity} (h : w.val ≠ 0) :
     0 < S w ∧ R3 w =

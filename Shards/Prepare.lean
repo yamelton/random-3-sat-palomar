@@ -1,4 +1,6 @@
 module
+import all Init.Data.Array.Basic
+import all Init.Data.Range.Basic
 public import KernelReduction
 import all KernelReduction
 public meta import KernelReduction
@@ -40,7 +42,7 @@ def prepare : CoreM Unit := do
   let keys := (← index).filterMap fun (i,n) => if accessibleIds.contains i then some n else none
   let (_,s) ← (keys.forM fun n => do
     let m ← visit n
-    unless m == `Lifted ++ n do throw <| IO.userError s!"No conversion for {n}").run {env,done}
+    unless m == n || m == `Lifted ++ n do throw <| IO.userError s!"No conversion for {n}").run {env,done}
   for d in s.generated do addDecl d
   IO.println s!"Prepared {s.generated.size} declarations for {keys.length} tests."
 
@@ -52,7 +54,7 @@ def prove (i : Nat) (expected : String) (wf : Bool) : CoreM Unit := do
   let t ← IO.monoMsNow
   IO.println s!"Started {i} {n}"
   (← IO.getStdout).flush
-  if wf then
+  if wf && (← getEnv).contains (`Lifted ++ n) then
     let m := `Lifted ++ n
     let tmp := Name.num `K3Shards.reduced i
     let full := mkApp (mkConst m) (pick 0)

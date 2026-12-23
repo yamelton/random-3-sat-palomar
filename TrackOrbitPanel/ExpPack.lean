@@ -27,17 +27,17 @@ def factor (t : ℕ) := Exponential.fast (R.ofI (rat (-1) (256^t)))
 def value (t n : ℕ) := iter n R.one fun _ v => v.mul (factor t)
 def encodedRow (t : ℕ) := tab (fun j => (value t j).grid.asG) 256
 
-private abbrev D := MProd (Array Grid) I
+private abbrev D := I × Array Grid
 private def append (t _i : ℕ) (s : D) : Id (ForInStep D) :=
-  .yield ⟨s.1.push (toGrid s.2),mul s.2 (expNeg (rat (-1) (256^t)))⟩
+  .yield ⟨mul s.1 (expNeg (rat (-1) (256^t))),s.2.push (toGrid s.1)⟩
 private def extend (t : ℕ) (s : Array (Array Grid)) : Id (ForInStep (Array (Array Grid))) :=
-  .yield (s.push (forIn (m:=Id) [:256] (⟨#[],one⟩ : D) (append t)).1)
+  .yield (s.push (forIn (m:=Id) [:256] (⟨one,#[]⟩ : D) (append t)).2)
 
 private theorem row_eq (t : ℕ) :
-    forIn (m:=Id) [:256] (⟨#[],one⟩ : D) (append t) =
-       (⟨encodedRow t,(value t 256).asI⟩ : D) := by
-  let a := fun n => (⟨tab (fun j => (value t j).grid.asG) n,(value t n).asI⟩ : D)
-  have st : a 0=⟨#[],one⟩ := by simp [a,value,iter_zero]
+    forIn (m:=Id) [:256] (⟨one,#[]⟩ : D) (append t) =
+       (⟨(value t 256).asI,encodedRow t⟩ : D) := by
+  let a := fun n => (⟨(value t n).asI,tab (fun j => (value t j).grid.asG) n⟩ : D)
+  have st : a 0=⟨one,#[]⟩ := by simp [a,value,iter_zero]
   have next (i : ℕ) (_hi : i<256) : append t i (a i) = .yield (a (i+1)) := by
     have e : value t (i+1) = (value t i).mul (factor t) := iter_succ _ _ _
     simp only [append,a,tab_succ,e,R.grid_eq,R.mul_eq,factor,Exponential.fast_eq,R.ofI_eq]

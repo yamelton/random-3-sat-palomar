@@ -32,12 +32,11 @@ private theorem max_cap {x y z : I} (hx : below x z=true) (hy : below y z=true) 
   simp only [maxI,below,ok,Bool.and_eq_true,decide_eq_true_eq,if_pos (And.intro hx.1.1 hy.1.1)]
   omega
 
-abbrev OrbitState := MProd I ThreeBox.Box
+abbrev OrbitState := ThreeBox.Box × I
 def update (m : OrbitMatrices) (d : Domain) (_ : ℕ) (s : OrbitState) :
     Option (ForInStep OrbitState) := do
-  let (next,iv) ← orbitImage m d s.2
-  pure ()
-  return .yield ⟨maxI s.1 iv,next⟩
+  let (next,iv) ← orbitImage m d s.1
+  return .yield ⟨next,maxI s.2 iv⟩
 
 private theorem append_last (m : OrbitMatrices) (d : Domain) (l : List ℕ)
     (s t u : OrbitState) (i : ℕ)
@@ -53,14 +52,14 @@ private theorem append_last (m : OrbitMatrices) (d : Domain) (l : List ℕ)
   | cons j l ih =>
     rw [List.cons_append,List.forIn_cons]
     rw [List.forIn_cons] at h
-    cases he : orbitImage m d s.2 with
+    cases he : orbitImage m d s.1 with
     | none =>
       have q : update m d j s=none := by simp [update,he]
       rw [q] at h
       contradiction
     | some y =>
       obtain ⟨b,v⟩ := y
-      let r : OrbitState := ⟨maxI s.1 v,b⟩
+      let r : OrbitState := ⟨b,maxI s.2 v⟩
       have q : update m d j s=some (.yield r) := by simp [update,he,r]
       rw [q] at h ⊢
       exact ih r h
@@ -72,8 +71,8 @@ private theorem range_last (n k : ℕ) :
 theorem Chain.run {a : Model} (ha : a.Exact) {k : ℕ} (hk : k=3 ∨ k=4)
     {i n : ℕ} {x : Vec} (ch : Chain a k i n x) {inv : I}
     (hi : SPA.below inv (inverseCap k)=true) :
-    ∃ z, forIn (m:=Option) (List.range' 0 n 1) (⟨inv,box (initial a.tables)⟩ : OrbitState)
-      (update a.matrices.read (domain k i)) = some ⟨z,box x⟩ ∧ SPA.below z (inverseCap k)=true := by
+    ∃ z, forIn (m:=Option) (List.range' 0 n 1) (⟨box (initial a.tables),inv⟩ : OrbitState)
+      (update a.matrices.read (domain k i)) = some ⟨box x,z⟩ ∧ SPA.below z (inverseCap k)=true := by
   induction ch with
   | start => exact ⟨inv,rfl,hi⟩
   | @step n x y prev h ih =>
@@ -89,8 +88,8 @@ def initialBox := orders.map fun h => rat 1 (2^h)
 theorem Chain.loop {a : Model} (ha : a.Exact) {k : ℕ} (hk : k=3 ∨ k=4)
     {i n : ℕ} {x : Vec} (ch : Chain a k i n x) {inv : I}
     (hi : SPA.below inv (inverseCap k)=true) :
-    ∃ z, forIn (m:=Option) [:n] (⟨inv,initialBox⟩ : OrbitState)
-      (update a.matrices.read (domain k i)) = some ⟨z,box x⟩ ∧ SPA.below z (inverseCap k)=true := by
+    ∃ z, forIn (m:=Option) [:n] (⟨initialBox,inv⟩ : OrbitState)
+      (update a.matrices.read (domain k i)) = some ⟨box x,z⟩ ∧ SPA.below z (inverseCap k)=true := by
   rw [Std.Legacy.Range.forIn_eq_forIn_range',initialBox,initial_eq ha.tables]
   simpa only [Std.Legacy.Range.size,Nat.sub_zero,Nat.add_zero,Nat.div_one,Nat.add_sub_cancel] using
     ch.run ha hk hi

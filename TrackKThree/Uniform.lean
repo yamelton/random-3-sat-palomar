@@ -62,7 +62,7 @@ def rewrite (e : Expr) : Expr :=
 
 def make (n : Name) (special : Bool) : CoreM Unit := do
   let ci ← getConstInfo n
-  let some val := ci.value? | throwError "No proof term at {n}"
+  let some val := ci.value? true | throwError "No proof term at {n}"
   unless ci.levelParams.isEmpty do throwError "Polymorphic source {n}"
   let mut ty := ci.type
   let mut proof := val

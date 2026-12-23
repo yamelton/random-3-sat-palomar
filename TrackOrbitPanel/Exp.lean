@@ -1,4 +1,5 @@
 module
+import all Init.Data.Range.Basic
 public import TrackOrbitPanel.Products
 import all TrackOrbitPanel.Products
 @[expose] public section
@@ -103,8 +104,8 @@ private theorem halves_eq (b n : ℕ) (s : ℕ × R) :
     · simp [readH,h,show s.2.asI.hi ≤ unit/32 from h]
       rfl
     · have h' : ¬s.2.asI.hi ≤ unit/32 := h
-      rw [if_neg h,if_neg h']
-      simpa only [readH,R.over_eq] using ih (b+1) (Nat.add s.1 1,s.2.over 2)
+      erw [if_neg h,if_neg h']
+      simpa only [readH,R.over_eq] using! ih (b+1) (Nat.add s.1 1,s.2.over 2)
 
 private theorem sums_all (x : R) (n : ℕ) :
     readS (sums x n)=forIn (m:=Id) (List.range' 1 n 1) (⟨one,one⟩ : S) (term x.asI) := by
@@ -143,7 +144,7 @@ private theorem finish_eq (x : R) (s : ℕ × R) : (finishFast x s).asI=finish x
   · exact R.asI_bad
   · simp only [R.good_eq,squares_eq,R.reciprocal_eq,R.add_eq,sums_eq,z,Z.val_neg,cap_eq,L x]
     split
-    · exact R.asI_bad
+    · rename_i h; erw [if_pos h]; exact R.asI_bad
     · split
       · rw [R.asI_mk,Z.val_pos,Nat.cast_zero,H]
         simp only [squares_eq,R.reciprocal_eq,R.add_eq,sums_eq,z]

@@ -160,18 +160,20 @@ theorem coords_box {u : Params} {m : Matrices} {v : Input} {d : ℕ → N} {z : 
   simp only [coords,l,h]
   exact same r hr
 
-private theorem unpack (pass : Bool) (v : Input) (f : F) (d : ℕ → N) (w : U) (z y : Vec)
-    (h : (pass && Nat.ble 1 v.q.nat && v.dq.ge0 && v.tail.ge0 &&
+def checkedParts (pass : Bool) (v : Input) (f : F) (d : ℕ → N) (w : U) (z y : Vec) : Bool :=
+  pass && Nat.ble 1 v.q.nat && v.dq.ge0 && v.tail.ge0 &&
     all 64 (fun j => (v.center j).ge0 && (v.radii j).ge0 && (v.top j).ge0) &&
     f.a.pass && f.b.pass && f.c.pass && f.r.pass &&
     all 1235 (fun j => (d j).ok) &&
     w.y.pass && w.d.pass && w.e.pass && w.j.pass && Nat.beq w.e.b 0 &&
-    all 64 (fun j => (z j).good) && sameBox z y)=true) :
+    all 64 (fun j => (z j).good) && sameBox z y
+private theorem unpack (pass : Bool) (v : Input) (f : F) (d : ℕ → N) (w : U) (z y : Vec)
+    (h : checkedParts pass v f d w z y=true) :
     pass=true ∧ Prepared v ∧ (f.a.pass=true ∧ f.b.pass=true ∧ f.c.pass=true ∧ f.r.pass=true) ∧
     all 1235 (fun j => (d j).ok)=true ∧
     (w.y.pass=true ∧ w.d.pass=true ∧ w.e.pass=true ∧ w.j.pass=true) ∧ w.e.b=0 ∧
     all 64 (fun j => (z j).good)=true ∧ sameBox z y=true := by
-  simp only [Bool.and_eq_true,Nat.ble_eq,Nat.beq_eq] at h
+  simp only [checkedParts,Bool.and_eq_true,Nat.ble_eq,Nat.beq_eq] at h
   obtain ⟨⟨⟨⟨⟨⟨⟨h,wy⟩,wd⟩,we⟩,wj⟩,wb⟩,good⟩,same⟩ := h
   obtain ⟨⟨⟨⟨⟨h,fa⟩,fb⟩,fc⟩,fr⟩,dn⟩ := h
   obtain ⟨⟨⟨⟨ht,q⟩,dq⟩,tail⟩,sign⟩ := h
@@ -193,33 +195,33 @@ def fast (u : Params) (e : Digits) (m : Matrices) (pass : Bool) (v : Input) (y :
   let d := node u e v f
   let w := prepareU u m d
   let z := row u m v d w
-  pass && Nat.ble 1 v.q.nat && v.dq.ge0 && v.tail.ge0 &&
-    all 64 (fun j => (v.center j).ge0 && (v.radii j).ge0 && (v.top j).ge0) &&
-    f.a.pass && f.b.pass && f.c.pass && f.r.pass &&
-    all 1235 (fun j => (d j).ok) &&
-    w.y.pass && w.d.pass && w.e.pass && w.j.pass && Nat.beq w.e.b 0 &&
-    all 64 (fun j => (z j).good) && sameBox z y
+  checkedParts pass v f d w z y
+
+private theorem join_transform (e : Digits) (m : Matrices) (v : Input) (pass : Bool) (y : Vec)
+    (ht : pass=true) (hp : (front m v).pass=true)
+    (hw : (rear m (damp e m v (front m v))).pass=true)
+    (hc : (coords m v (damp e m v (front m v)) (rear m (damp e m v (front m v)))).pass=true)
+    (hb : sameBox (coords m v (damp e m v (front m v)) (rear m (damp e m v (front m v)))).vals y=true) :
+    (pass && (transform e m v).pass && sameBox (transform e m v).vals y)=true := by
+  unfold transform
+  exact join _ _ _ _ _ ht hp hw hc hb
 
 theorem inner {u : Params} {e : Digits} {m : Matrices} (hu : u.Exact m)
     {pass : Bool} {v : Input} {y : Vec} (h : fast u e m pass v y=true) :
     (pass && (transform e m v).pass && sameBox (transform e m v).vals y)=true := by
-  let f := prepareF u m v
-  let d := node u e v f
-  let w := prepareU u m d
-  let z := row u m v d w
-  have H := unpack pass v f d w z y h
-  have hv := H.2.1
+  unfold fast at h
+  obtain ⟨ht,hv,F,hd,W,he,hgood,hsame⟩ :=
+    unpack pass v (prepareF u m v) (node u e v (prepareF u m v))
+      (prepareU u m (node u e v (prepareF u m v)))
+      (row u m v (node u e v (prepareF u m v)) (prepareU u m (node u e v (prepareF u m v)))) y h
   have hf := front_agrees hu hv
-  have hz := nodes_eq hu hv hf H.2.2.2.1
+  have hz := nodes_eq hu hv hf hd
   have hw := rear_agrees hu hz
-  have F := H.2.2.1
-  have W := H.2.2.2.2.1
-  have B := H.2.2.2.2.2
-  have fp := hf.pass F.1 F.2.1 F.2.2.1 F.2.2.2
-  have wp := hw.pass W.1 W.2.1 W.2.2.1 W.2.2.2
-  have cp := coords_pass hu hv hz hw B.1 B.2.1
-  have cb := coords_box hu hv hz hw B.1 B.2.2
-  exact join _ _ _ _ _ H.1 fp wp cp cb
+  exact join_transform e m v pass y ht
+    (hf.pass F.1 F.2.1 F.2.2.1 F.2.2.2)
+    (hw.pass W.1 W.2.1 W.2.2.1 W.2.2.2)
+    (coords_pass hu hv hz hw he hgood)
+    (coords_box hu hv hz hw he hsame)
 
 #print axioms inner
 

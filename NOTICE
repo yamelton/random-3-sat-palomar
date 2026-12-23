@@ -22,3 +22,9 @@ OAI/ contains adapted portions of the OpenAI math project at
 https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68.
 See OAI/PORT.md for source credits and changes and OAI/LICENSE for the
 Apache License, Version 2.0.
+
+TrackPanels/Decimal.lean adapts the decimal digit test and accumulation
+from Lean 4.35.0, Init/Data/String/Slice.lean, to iterate over character
+lists. Copyright (c) 2025 Lean FRO, LLC. All rights reserved.
+Authors Henrik Böving and Markus Himmel. Released under Apache 2.0.
+The license text is included in OAI/LICENSE.

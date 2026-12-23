@@ -52,7 +52,7 @@ theorem edges_eq {x : Vec} (h : edges x=true) :
   simp only [Bool.and_eq_true,decide_eq_true_eq]
   exact h i hi
 
-theorem powers_eq (x : Vec) {m : ℕ} (hm : 0<m) (hs : m≤3) :
+theorem powers_eq (x : Vec) {m : ℕ} (hm : 0< m) (hs : m≤3) :
     (box x).map (powI · m) = box (powers x m) := by
   unfold box
   refine tab_map ?_
@@ -71,11 +71,11 @@ theorem grids_eq (x : Vec) :
   intro i _
   exact (R.grid_eq _).symm
 
-theorem leftOver_eq (x : Vec) (k : ℕ) (mom : Moment) {m : ℕ} (hm : 1<m) (hs : m≤3) :
+theorem leftOver_eq (x : Vec) (k : ℕ) (mom : Moment) {m : ℕ} (hm : 1< m) (hs : m≤3) :
     (leftOver x (caps k) mom m).asI =
     overNat (mul (powI (upperPt (box x).back!) (m-1))
       (sub (sub (inverseCap k) one) mom.lo.asI)) 2 := by
-  have hm' : 0<m-1 := by omega
+  have hm' : 0< m-1 := by omega
   have hs' : m-1≤3 := by omega
   simp only [leftOver,show Nat.sub m 1 = m-1 by rfl,R.over_eq,R.mul_eq,R.pow_eq _ hm' hs',R.top_eq,R.sub_eq,caps_eq,
     R.asI_one,box,tab_back _ (by decide : 0<64)]
@@ -85,7 +85,7 @@ theorem factor_eq (a : R) (mom : Moment) (tail : R) :
       (neg (mul (overNat (upperPt a.asI) 2) (add mom.pow.asI (upperPt tail.asI))))) := by
   simp only [factor,R.reciprocal_eq,Exponential.fast_eq,R.neg_eq,R.mul_eq,R.over_eq,R.top_eq,R.add_eq]
 
-theorem inverse_eq (x : Vec) {m : ℕ} (hm : 0<m) (hs : m≤3) (a f : R) :
+theorem inverse_eq (x : Vec) {m : ℕ} (hm : 0< m) (hs : m≤3) (a f : R) :
     (inverse x m a f).asI = sub (add one f.asI)
       (expNeg (neg (mul (overNat (upperPt a.asI) 2) (powI (upperPt (box x)[0]!) m)))) := by
   simp only [inverse,R.sub_eq,R.add_eq,R.asI_one,Exponential.fast_eq,R.neg_eq,R.mul_eq,

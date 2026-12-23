@@ -14,7 +14,7 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 8192
 set_option Elab.async false
 
-private def quoteR (x : I) := mkApp2 (mkConst `OrbitPanel.R.positive)
+private meta def quoteR (x : I) := mkApp2 (mkConst `OrbitPanel.R.positive)
   (mkRawNatLit x.lo.toNat) (mkRawNatLit x.hi.toNat)
 
 elab "orbitScalars%" : term =>

@@ -9,7 +9,8 @@ original panel and positivity tests. -/
 namespace TrackPanels
 open SPA SPA.Global SPA.ThreeBox
 open SurveyPropagation.TrialLaw (panelFaces)
-open private SurveyPropagation.positiveFirst from SPAnalysis.SmallRegions
+def positiveFirst (k i : ℕ) : Bool :=
+  match groupBox k i with | none => false | some b => 0 < b.lower[0]!.lo
 
 set_option maxHeartbeats 500000
 set_option maxRecDepth 8192
@@ -32,8 +33,8 @@ theorem ForGroup.loop (g : ForGroup k i a) :
       headStep,← show sample a j = interpolated a segments[j]! from rfl,q,guard,if_true,pure_bind]
     rfl)
   rw [Std.Legacy.Range.forIn_eq_forIn_range']
-  simpa only [f,show 1+headSize-1=headSize by omega,show 1-1=0 by decide,prefixAt,
-    tab_zero,total,initHeads] using e
+  simpa only [Std.Legacy.Range.size,f,show 1+headSize-1=headSize by omega,show 1-1=0 by decide,prefixAt,
+    tab_zero,total,initHeads] using! e
 
 theorem last_tab (k : ℕ) (a : Box) :
     (tab (top k a) headSize).back! = last k a := by
@@ -116,11 +117,11 @@ theorem Valid.inputs (v : Valid k) (p : Profile) :
   List.all_eq_true.mpr fun _ h => v.input p (List.mem_range.mp h)
 
 theorem Valid.positive (v : Valid k) (p : Profile) :
-    (List.range (count k)).all (SurveyPropagation.positiveFirst k)=true := by
+    (List.range (count k)).all (TrackPanels.positiveFirst k)=true := by
   apply List.all_eq_true.mpr
   intro i hi
   have h := List.mem_range.mp hi
-  simp only [SurveyPropagation.positiveFirst,v.group p h,decide_eq_true_eq]
+  simp only [TrackPanels.positiveFirst,v.group p h,decide_eq_true_eq]
   rw [block,output,tab_get _ (by decide : 0<headSize)]
   exact (v.forGroup p h).first
 

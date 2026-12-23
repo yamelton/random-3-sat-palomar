@@ -25,7 +25,7 @@ def moments (t : Tables) (x : Vec) (m n : ℕ) : Moment :=
       bif Nat.ble 1 j then s.pow.add (w.top.pow m) else s.pow⟩
 
 theorem moments_eq {t : Tables} (ht : t.Exact) (x : Vec) {m n : ℕ}
-    (hm : 0<m) (hs : m≤3) (hn : n≤256) (h : (moments t x m n).pass=true) :
+    (hm : 0< m) (hs : m≤3) (hn : n≤256) (h : (moments t x m n).pass=true) :
     orbitPrefix (box x) m n = some ((moments t x m n).lo.asI,(moments t x m n).pow.asI) := by
   induction n with
   | zero => simp [orbitPrefix,moments,iter_zero]
@@ -54,7 +54,7 @@ theorem ratio_eq (a b : ℕ) : (ratio a b).asI=rat a b := by
   have ui : ok one=true := by decide
   have si : ok (scale one a)=true := by
     simp [scale,ui,ok,one,whole]
-  simp only [overNat,si,Bool.true_and,decide_eq_true_eq,rat,Int.ofNat_pos]
+  simp only [overNat,si,Bool.true_and,decide_eq_true_eq,rat,Int.natCast_pos]
   simp only [scale,ui,↓reduceIte]
   simp only [one,whole,one_mul,mul_comm unit]
 

@@ -16,7 +16,7 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 8192
 set_option Elab.async false
 
-private def packed (field : Grid → ℤ) (row : Array Grid) :=
+private meta def packed (field : Grid → ℤ) (row : Array Grid) :=
   row.foldr (fun g acc => Nat.add (field g).toNat (Nat.shiftLeft acc 64)) 0
 
 elab "orbitExpDigits%" : term =>

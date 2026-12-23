@@ -67,9 +67,9 @@ theorem prepare_eq {t : Tables} (ht : t.Exact) (x : Vec) {k : ℕ} (hk : k=3 ∨
   let f := factor a mom tail
   let iv := inverse x m a f
   let pow := powers x m
-  have hm : 1<m := by unfold m; omega
+  have hm : 1< m := by unfold m; omega
   have hs : m≤3 := by unfold m; omega
-  have hm' : 0<m := by omega
+  have hm' : 0< m := by omega
   change (edges x && mom.pass && tail.good && tail.h.ge0 &&
       f.below (R.one.scale 5) && iv.below cap && allGood pow)=true at h
   simp only [Bool.and_eq_true] at h

@@ -42,14 +42,18 @@ theorem scatter_ok {s : Seg} (hs : s.Valid) (x : R) :
     constructor
     · refine (enc_plus (encode_spot hs.1 _) (encode_spot hs.2.1 _)).congr ?_
       intro r _
-      simp only [basisTerm,spot,R.scale_eq,R.over_eq,Seg.read,if_neg e]
+      simp only [basisTerm,spot,R.scale_eq,R.over_eq,Seg.read]
+      erw [if_neg e]
       by_cases hl : s.l=r
       · have hu : s.u≠r := fun h => e (hl.trans h.symm)
-        rw [if_pos hl,if_neg hu,(spot_zero _).1,if_pos hl]
-      · rw [if_neg hl,(spot_zero _).2,if_neg hl]
+        erw [if_pos hl,if_neg hu,(spot_zero _).1,if_pos hl]
+      · erw [if_neg hl,(spot_zero _).2,if_neg hl]
+        by_cases hu : s.u = r
+        · erw [if_pos hu]
+        · erw [if_neg hu]
     · refine (encode_spot hs.2.2 _).congr ?_
       intro r _
-      simp [curveTerm,spot,Seg.read,e,R.mul_eq,R.abs_eq]
+      simp [curveTerm,spot,Seg.read,e,R.mul_eq,R.abs_eq,decide_eq_true_eq] <;> split_ifs <;> first | rfl | simp_all
 
 def scatterAll (t : Tables) (p : PackedRow) (n : ℕ) : Pair :=
   iter n ⟨R.zero,R.zero⟩ fun h s =>

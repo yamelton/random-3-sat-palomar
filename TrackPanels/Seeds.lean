@@ -1,4 +1,11 @@
 module
+import all Init.Data.String.Iterate
+import all Init.Data.String.Basic
+import all Init.Data.String.Legacy
+import all Init.Data.String.Search
+import all Init.Data.String.Slice
+import all Init.Data.Array.Basic
+import all Init.Data.Range.Basic
 public import TrackPanels.Certifier
 import all TrackPanels.Certifier
 public meta import TrackPanels.Certifier

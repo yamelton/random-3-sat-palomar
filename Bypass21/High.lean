@@ -70,7 +70,7 @@ theorem column (hp : E.prior = process.data.ν) (h : E.Calibrated)
     simp only [diag_c, Nat.zero_add,Nat.add_zero,Split.Design.levelD] at ht
     have hr : 63/10 < (process.rate:ℝ) := rate_bounds.1
     exact level_large hb hx he.1 (by linarith only [hr] : 6 ≤ (process.rate:ℝ))
-      (by simpa only [show Info.weight 0 = 1/2 by norm_num [Info.weight]] using ht)
+      (by simpa only [show Info.weight 0 = 1/2 by norm_num [Info.weight]] using! ht)
   have hm : (0,0) ∈ design.S := by
     by_contra hn
     rw [Split.Design.scale,if_neg hn] at hl

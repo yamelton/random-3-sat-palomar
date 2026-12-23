@@ -65,7 +65,7 @@ def pow (a : R) (n : ℕ) : R :=
   split
   · exact asI_bad
   · simp only [raw,asI,Bool.cond_eq_ite,Z.ge0_true,Z.val_neg,neg_nonneg,ge_iff_le]
-    split_ifs <;> simp only [Z.floor_fine,Z.ceil_fine,Z.val_mul,Z.val_upper,Z.val_lower]
+    split_ifs <;> simp_all only [if_true,if_false,Z.floor_fine,Z.ceil_fine,Z.val_mul,Z.val_upper,Z.val_lower] <;> contradiction
 
 @[simp] theorem reciprocal_eq (a : R) : a.reciprocal.asI=recipPos a.asI := by
   simp only [reciprocal,recipPos,Bool.cond_eq_ite,good_eq,Bool.and_eq_true,Z.lt_true,Z.val_pos,
@@ -88,7 +88,7 @@ def pow (a : R) (n : ℕ) : R :=
   split
   · exact asI_bad
   · simp only [asI]
-    split_ifs <;> simp [neg,SPA.neg]
+    split_ifs <;> simp_all only [Z.val_neg,Z.val_pos,Z.val_upper,Nat.cast_zero,neg,SPA.neg,if_true,if_false]
 
 @[simp] theorem pow_eq (a : R) {n : ℕ} (h : 0<n) (t : n≤3) :
     (a.pow n).asI=powI a.asI n := by

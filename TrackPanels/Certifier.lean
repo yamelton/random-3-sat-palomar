@@ -1,8 +1,8 @@
 module
 public import Shards.T007
 import all Shards.T007
-public import TrackPanels.Profile
-import all TrackPanels.Profile
+public import TrackPanels.Decimal
+import all TrackPanels.Decimal
 @[expose] public section
 
 
@@ -15,7 +15,7 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 8192
 set_option Elab.async false
 
-def rowTest (k i : ℕ) := checks k i && tickRow k i
+def rowTest (k i : ℕ) := readChecks k i && tickRow k i
 def familyTest (k : ℕ) := familyOK (data k) (count k)
 def shapeTest : Bool := decide (∀ j : Fin 256, SPA.Global.segmentTest (j+1) = true)
 
@@ -35,7 +35,7 @@ theorem transfer (F : Pick → ℕ → ℕ → Bool) (q r : Pick) (k n : ℕ)
 def validFor (k : ℕ) (small : k=3 ∨ k=4) (fam : familyTest k=true)
     (rows : Good rowTest k (count k)) : Valid k :=
   ⟨small,Bool.and_eq_true_iff.mpr ⟨fam,List.all_eq_true.mpr (fun i hi =>
-    (Bool.and_eq_true_iff.mp (rows i (List.mem_range.mp hi))).1)⟩⟩
+    (readChecks_eq k i) ▸ (Bool.and_eq_true_iff.mp (rows i (List.mem_range.mp hi))).1)⟩⟩
 
 theorem ticksFor (k : ℕ) (rows : Good rowTest k (count k)) : tickFamily k=true :=
   List.all_eq_true.mpr fun i hi => (Bool.and_eq_true_iff.mp (rows i (List.mem_range.mp hi))).2
@@ -51,7 +51,14 @@ def prepare : CoreM Unit := do
       if (`Lifted).isPrefixOf ci.name then
         done := done.insert (ci.name.replacePrefix `Lifted .anonymous) ci.name
   let (m,s) ← (visit `TrackPanels.rowTest).run {env,done}
-  unless m == `Lifted.TrackPanels.rowTest do throwError "Unexpected row predicate"
+  if m == `TrackPanels.rowTest then
+    let ty := (← getConstInfo m).type
+    addDecl (.defnDecl {
+      name := `Lifted.TrackPanels.rowTest, levelParams := [],
+      type := .forallE `q pickTy ty .default,
+      value := .lam `q pickTy (mkConst m) .default,
+      hints := .regular 1, safety := .safe })
+  else unless m == `Lifted.TrackPanels.rowTest do throwError "Unexpected row predicate"
   for d in s.generated do addDecl d
   IO.println s!"Prepared {s.generated.size} definitions."
   (← IO.getStdout).flush

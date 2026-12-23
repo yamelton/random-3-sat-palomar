@@ -52,11 +52,11 @@ def highAt (e : Digits) (a : ℕ) :=
 
 def damp (e : Digits) (v : R) : R := R.positive (e.lowAt v.l.debt) (e.highAt v.h.debt)
 
-theorem idx_eq (a t : ℕ) : idx a t=Grid.digit a t := rfl
+theorem idx_eq (a t : ℕ) : idx a t=Grid.digit a t := by exact Eq.refl _
 theorem idx_lt (a t : ℕ) : idx a t<256 := by
   rw [idx_eq,Grid.digit_eq]
   exact Nat.mod_lt _ (by decide)
-theorem rest_eq (a : ℕ) : (rest a:ℤ)=Grid.restBits a := rfl
+theorem rest_eq (a : ℕ) : (rest a:ℤ)=Grid.restBits a := by exact Eq.refl _
 theorem rest_le (a : ℕ) : rest a ≤ G := by
   have t := Grid.rest_eq a
   rw [←rest_eq] at t

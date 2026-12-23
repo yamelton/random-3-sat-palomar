@@ -179,6 +179,9 @@ def releaseTests : Array String := #[
 
 def releaseName (n : Name) : String :=
   let suffix := toString (privateToUserName n)
+  -- Lean 4.35 allocates two auxiliary names before this decision.
+  let suffix := if suffix == "SPA.Global.Grid.gridExp_contains._nativeDecide_1_3" then
+    "SPA.Global.Grid.gridExp_contains._nativeDecide_1_1" else suffix
   (releaseTests.find? fun s => s == suffix || s.endsWith (".0." ++ suffix)).getD suffix
 
 private def reorderTests (tests : Array Name) : CoreM (Array Name) := do

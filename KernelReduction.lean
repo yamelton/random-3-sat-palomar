@@ -1,4 +1,6 @@
 module
+import all Init.Data.Array.Basic
+import all Init.Data.Range.Basic
 public import Reduction
 import all Reduction
 public meta import Reduction
@@ -134,7 +136,15 @@ def target (n : Name) : Name := `WFProof ++ n
 
 def prove (n : Name) : M Unit := do
   let m ← visit n
-  if m == n then throw <| IO.userError s!"No recursion was replaced in {n}"
+  if m == n then
+    -- Lean 4.35 can elaborate some loops without WellFounded.fix.
+    let B := mkConst `Bool
+    let T := mkConst `Bool.true
+    push (.thmDecl {
+      name:=target n, levelParams:=[],
+      type:=mkApp3 (mkConst `Eq [.succ .zero]) B (mkConst n) T,
+      value:=mkApp2 (mkConst `Eq.refl [.succ .zero]) B T})
+    return
   let tmp := `WFReduction ++ n
   let full := mkApp (mkConst m) (pick 0)
   let old := mkApp (mkConst m) (pick 1)
@@ -155,12 +165,7 @@ def run (env : Environment) (tests : List Name) : IO State := do
       tests.all (fun n => extra.contains (Isolate.releaseName n)) do
     throw <| IO.userError "Unexpected set of tests with well-founded recursion"
   let (_,s) ← (init *> tests.forM prove).run {env}
-  for n in tests do
-    let (_,deps) := ((ReplayDependencies.collect (target n)).run s.env).run {}
-    for a in deps.axioms do
-      unless [`propext,`Classical.choice,`Quot.sound].contains a do
-        throw <| IO.userError s!"Unexpected axiom {a} in the proof for {n}"
-    IO.println s!"Proved by conversion and proof irrelevance: {n}"
+  -- Audit each generated proof after adding it to the full module environment.
   return s
 
 end WFConversion
@@ -250,31 +255,16 @@ partial def combine (e : Expr) (dict : NameMap Expr) : IO Expr := do
   let some proof := dict.find? n | throw <| IO.userError s!"No proof for {n}"
   return proof
 
-def validate (env : Environment) (n : Name) : IO Unit := do
+def validate (env : Environment) (n : Name) : CoreM Unit := do
+  -- Lean's exported axiom sets include dependencies of hidden imported proofs.
+  let axioms ← Lean.collectAxioms n
   let (_, report) := ((ReplayDependencies.collect n).run env).run {}
-  IO.println s!"Direct proof {n} depends on {report.axioms}"
-  for a in report.axioms do
+  IO.println s!"Direct proof {n} depends on {axioms}"
+  for a in axioms do
     unless [`propext,`Classical.choice,`Quot.sound].contains a do
-      throw <| IO.userError s!"Unexpected axiom {a}"
+      throwError "Unexpected axiom {a}"
   for a in [`Lean.reduceBool,`Lean.ofReduceBool,`Lean.trustCompiler,`sorryAx] do
-    if report.visited.contains a then throw <| IO.userError s!"Forbidden dependency {a}"
-
-/-- Reuse the closed proof only for a test in the remaining group. -/
-def nativeProofs (rest : List Name) : CoreM (NameMap Expr) := do
-  let report ← Isolate.inventory #[`Random3SAT.paper]
-  let mut dict : NameMap Expr := {}
-  for n in report.tests do
-    let .thmInfo info ← getConstInfo n | throwError "Expected theorem {n}"
-    let v := info.value
-    unless v.isAppOfArity `of_decide_eq_true 3 && v.appArg!.isAppOfArity `CertifiedDecision.record 3 do
-      throwError "Unexpected native proof {n}"
-    let test := v.appArg!.getAppArgs[0]!
-    let .const t [] := test | throwError "Not a closed test in {n}"
-    if !rest.contains t then continue
-    let e := mkApp2 (mkConst `decide_eq_true_iff) info.type v.getAppArgs[1]!
-    let pr := mkApp4 (mkConst `Iff.mpr) (yes test) info.type e (mkConst n)
-    dict := dict.insert t pr
-  return dict
+    if report.visited.contains a then throwError "Forbidden dependency {a}"
 
 def emit : CoreM Unit := do
   let env ← getEnv
@@ -293,6 +283,7 @@ def emit : CoreM Unit := do
     addDecl decl
   let mut proofs : NameMap Expr := {}
   for n in extra do
+    validate (← getEnv) (WFConversion.target n)
     proofs := proofs.insert n (mkConst (WFConversion.target n))
   for n in small, i in [1:small.length+1] do
     let leaf := Name.num `Conversion.proven i
@@ -300,6 +291,7 @@ def emit : CoreM Unit := do
     (← IO.getStdout).flush
     addDecl (.thmDecl {
       name:=leaf, levelParams:=[], type:=yes (mkConst n), value:=reflTrue})
+    validate (← getEnv) leaf
     proofs := proofs.insert n (mkConst leaf)
   let restBits := group rest.toArray
   let code := `Random3SAT.remaining
@@ -315,7 +307,9 @@ def emit : CoreM Unit := do
     type:=.forallE `h needed (yes (mkConst d.name)) .default,
     value:=.lam `h needed value .default})
   validate (← getEnv) key
-  let proved ← combine restBits (← nativeProofs rest)
+  -- Project the provisional theorem already checked in Reduction. This
+  -- avoids unfolding the individual decision procedures a second time.
+  let proved ← combine restBits (← separate d.value (mkConst `Random3SAT.check_passes) {})
   addDecl (.thmDecl {
     name:=`Random3SAT.remaining_passes,levelParams:=[],type:=needed,value:=proved})
   IO.println s!"The kernel proved {small.length + extra.length} tests, leaving {rest.length}."

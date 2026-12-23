@@ -28,6 +28,15 @@ theorem massThree : total (three atoms) (fun _ => 1) = 36893488147419103232^3 :=
   rw [massA]
   decide
 
+private theorem score_from_totals {Q R : Rule} {v c a b : ℤ}
+    (hs : FixedLog.site Q = v) (hc : FixedLog.clause R = c)
+    (ma : mass Q = a) (mb : FixedLog.total R (fun _ => 1) = b)
+    (ok : decide (10^23 * |10^20 * b * v - 2*426678429402444381061*a^2*c| ≤
+      22 * 10^20 * a^2 * b * FixedLog.prec) = true) : scorePass Q R = true := by
+  unfold scorePass
+  rw [hs,hc,ma,mb]
+  exact ok
+
 theorem passed114 : decide (scorePass fine (three atoms) = true) = true := by
   apply decide_eq_true
   have hs : FixedLog.site fine = (pairNat 308 dualFine dualFine : ℤ) := by
@@ -35,9 +44,8 @@ theorem passed114 : decide (scorePass fine (three atoms) = true) = true := by
     exact pairNat_eq msgFine msgFine (by decide) (by decide)
   have hc : FixedLog.clause (three atoms) = (pairNat 195 pairsA singlesA : ℤ) :=
     pairNat_eq msgPairs msgS (by decide) (by decide)
-  unfold scorePass
-  rw [hs,hc,checkedSite,checkedClause,massFine,massThree]
-  decide +kernel
+  exact score_from_totals (hs.trans (congrArg Nat.cast checkedSite))
+    (hc.trans (congrArg Nat.cast checkedClause)) massFine massThree (by decide +kernel)
 
 #print axioms TrackReference.passed114
 end TrackReference

@@ -105,7 +105,7 @@ def axisBound (d : ℕ) (Q : Law) :=
 theorem conditioned_bound {Q : Law} (h : PriorSurvival Q) (hc : Calibrated (Q : Measure Square))
     (d n : ℕ) : |conditioned d Q site n| ≤ n * axisBound d Q := by
   let w (ij : ℕ × ℕ) := (Nat.choose n ij.1 : ℝ) / 2^n
-  have hw : (∑ ij ∈ Finset.antidiagonal n, w ij) = 1 := by
+  have hw : (∑ ij ∈ Finset.HasAntidiagonal.antidiagonal n, w ij) = 1 := by
     unfold w
     rw [← Finset.sum_div,Finset.Nat.sum_antidiagonal_eq_sum_range_succ
       (fun i _ => (Nat.choose n i : ℝ))]
@@ -113,7 +113,7 @@ theorem conditioned_bound {Q : Law} (h : PriorSurvival Q) (hc : Calibrated (Q : 
       div_self (by positivity)]
   unfold conditioned
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  apply le_trans (b := ∑ ij ∈ Finset.antidiagonal n, w ij * (n * axisBound d Q))
+  apply le_trans (b := ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal n, w ij * (n * axisBound d Q))
   · refine Finset.sum_le_sum fun ij hij => ?_
     have hw' : 0 ≤ w ij := by unfold w; positivity
     rw [abs_mul,abs_of_nonneg hw']
@@ -122,7 +122,7 @@ theorem conditioned_bound {Q : Law} (h : PriorSurvival Q) (hc : Calibrated (Q : 
       ⟨fixed_safe h d _,(inverse_row h d _).1⟩
     refine (site_rows h₀ (fixedRow_calibrated hc d _) (fixedRow_calibrated hc d ij.2)).trans
       ((log_row h d _).trans ?_)
-    have hl := Finset.mem_antidiagonal.mp hij
+    have hl := Finset.HasAntidiagonal.mem_antidiagonal.mp hij
     have le : (ij.1:ℝ) ≤ n := Nat.cast_le.mpr (by omega)
     exact (mul_le_mul_of_nonneg_left (le_abs_self _) (Nat.cast_nonneg _)).trans
       (mul_le_mul_of_nonneg_right le (abs_nonneg _))

@@ -12,13 +12,13 @@ open MeasureTheory Set Filter Signs AddClause
 variable {Q R : Law} {d : ℕ} {f : Pair → ℝ}
 
 def signs (g : Table) (n : ℕ) :=
-  ∑ p ∈ Finset.antidiagonal n, (Nat.choose n p.1 : ℝ) / 2^n * g p.1 p.2
+  ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, (Nat.choose n p.1 : ℝ) / 2^n * g p.1 p.2
 theorem signs_swap (g : Table) (n : ℕ) :
     signs (fun i j => g j i) n = signs g n := by
   unfold signs
   conv_rhs => rw [← Finset.Nat.sum_antidiagonal_swap]
   refine Finset.sum_congr rfl fun p hp => ?_
-  have e := Finset.mem_antidiagonal.mp hp
+  have e := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
   have k : Nat.choose n p.1 = Nat.choose n p.2 := by rw [← e]; exact Nat.choose_symm_add
   simp only [Prod.fst_swap,Prod.snd_swap,k]
 

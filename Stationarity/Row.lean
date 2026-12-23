@@ -33,7 +33,6 @@ theorem flipLaw_prior {Q R : Law}
     (h : (Q : Measure Square).map Prod.fst = (R : Measure Square).map Prod.fst) :
     (flipLaw Q : Measure Square).map Prod.fst = (flipLaw R : Measure Square).map Prod.fst := by
   have he := congrArg (fun m : Measure UnitI => m.map flipUnit) h
-  dsimp only at he
   rw [Measure.map_map flipUnit_meas measurable_fst, Measure.map_map flipUnit_meas measurable_fst] at he
   unfold flipLaw
   rw [ProbabilityMeasure.toMeasure_map, ProbabilityMeasure.toMeasure_map,

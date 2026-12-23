@@ -80,7 +80,7 @@ theorem after_plus (w : Intensity) :
       ∫ zp, -Real.log (Background.newZ zp.1 zp.2) ∂A.bg.μ.prod w.val := by
   have e : A.bg.μ.prod w.val =
       ((A.law : Measure Square).prod w.val).map (Prod.map flipPair id) := by
-    simpa only [Measure.map_id] using Measure.map_prod_map (A.law : Measure Square)
+    simpa only [Measure.map_id] using! Measure.map_prod_map (A.law : Measure Square)
       w.val flipPair_meas (measurable_id (α := I))
   have hm : Measurable (fun zp : Square × I => -Real.log (Background.newZ zp.1 zp.2)) := by
     unfold Background.newZ

@@ -11,17 +11,17 @@ namespace Stationarity.PoissonMix
 open Signs AddClause
 
 theorem fair_sign {g : Table} (hs : ∀ i j, g i j = g j i) (n : ℕ) :
-    (∑ p ∈ Finset.antidiagonal (n+1), (Nat.choose (n+1) p.1 : ℝ) / 2^(n+1) * g p.1 p.2)
-     = ∑ p ∈ Finset.antidiagonal n, (Nat.choose n p.1 : ℝ) / 2^n * g (p.1+1) p.2 := by
+    (∑ p ∈ Finset.HasAntidiagonal.antidiagonal (n+1), (Nat.choose (n+1) p.1 : ℝ) / 2^(n+1) * g p.1 p.2)
+     = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, (Nat.choose n p.1 : ℝ) / 2^n * g (p.1+1) p.2 := by
   let f (p : ℕ × ℕ) := (Nat.choose (n+1) p.1 : ℝ) / 2^(n+1) * g p.1 p.2
   let h (p : ℕ × ℕ) := (p.1:ℝ) * f p
-  have E : (n+1:ℝ) * (∑ p ∈ Finset.antidiagonal (n+1), f p) =
-      2 * ∑ p ∈ Finset.antidiagonal (n+1), h p := by
+  have E : (n+1:ℝ) * (∑ p ∈ Finset.HasAntidiagonal.antidiagonal (n+1), f p) =
+      2 * ∑ p ∈ Finset.HasAntidiagonal.antidiagonal (n+1), h p := by
     rw [two_mul, ← Finset.Nat.sum_antidiagonal_swap (f := h) (n := n+1)]
     conv_rhs => rhs; rw [Finset.Nat.sum_antidiagonal_swap]
     rw [← Finset.sum_add_distrib,Finset.mul_sum]
     refine Finset.sum_congr rfl fun p hp => ?_
-    have e := Finset.mem_antidiagonal.mp hp
+    have e := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
     have e' : (p.1:ℝ)+p.2 = n+1 := by exact_mod_cast e
     have k : Nat.choose (n+1) p.2 = Nat.choose (n+1) p.1 := by
       rw [← e]; exact Nat.choose_symm_add.symm
@@ -86,8 +86,6 @@ theorem cond_zero (Q R : Law) (d : ℕ) : conditioned d Q (raw d R) 0 = 0 := by
     simp_rw [← insert_site]
     simp [site,Z,pri,post,insert,bracket]
   simp [conditioned,pairLaw,fixedRow,Measure.dirac_prod,Measure.map_dirac,e]
-  rw [Measure.map_dirac (show Measurable (Prod.mk ((0,0):Square) : Square → Pair) by fun_prop),integral_dirac]
-  exact e
 
 theorem cond_one (hq : PriorSurvival Q) (cq : Calibrated (Q : Measure Square))
     (cr : Calibrated (R : Measure Square)) (d : ℕ) :

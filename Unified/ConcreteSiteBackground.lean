@@ -76,7 +76,7 @@ theorem survival_moment (n : ℕ) :
     (∫ x, (x:ℝ)^n ∂(survival w : Measure I)) = Real.exp (exponent w n) := by
   have e := process_moment w 0 n
   rw [Batch.moment, mixedMoment,exponent_zero,zero_add] at e
-  rw [survival,ProbabilityMeasure.toMeasure_map,integral_map measurable_fst.aemeasurable
+  erw [survival,ProbabilityMeasure.toMeasure_map,integral_map (f := fun x : I => (x:ℝ)^n) measurable_fst.aemeasurable
     (continuous_subtype_val.pow n).aestronglyMeasurable]
   simpa only [pow_zero,one_mul] using e
 

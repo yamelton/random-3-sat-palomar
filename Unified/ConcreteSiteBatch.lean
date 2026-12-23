@@ -53,7 +53,7 @@ def bg : Background where
   finite := by
     have hm : Measurable (fun z : Square => L z.2) := by unfold L; fun_prop
     rw [integrable_map_measure hm.aestronglyMeasurable flipPair_meas.aemeasurable]
-    simpa only [Function.comp_def,L,flipPair,flipUnit,sub_sub_cancel] using A.finite
+    simpa only [Function.comp_def,L,flipPair,flipUnit,sub_sub_cancel] using! A.finite
 
 def cost (z : Square) := -Real.log (Z (flipPair z))
 @[fun_prop] theorem cost_m : Measurable cost := (Z_m.comp flipPair_meas).log.neg
@@ -67,7 +67,7 @@ theorem mean_eq : A.bg.mean = ∫ z, cost z ∂(A.law : Measure Square) :=
 
 def start : Batch where
   law := ⟨Measure.dirac ((1,1) : Square),inferInstance⟩
-  symm := Measure.map_dirac measurable_swap _
+  symm := Measure.map_dirac (f := Prod.swap) _
   safe := by simp
   finite := integrable_dirac (by simp)
 

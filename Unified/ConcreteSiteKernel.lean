@@ -69,7 +69,7 @@ def diff (n l : ℕ) (i : Point) :=
   1 - A.transform i ^ n * B.transform i ^ l
 
 theorem diff_int (n l : ℕ) : Integrable (A.diff B n l) spectralMeasure := by
-  simpa only [diff,transform_table] using (A.table B n l).transform_int
+  simpa only [diff,transform_table] using! (A.table B n l).transform_int
 
 theorem logMean_table (n l : ℕ) :
     (A.table B n l).logMean = n * A.logMean + l * B.logMean := by

@@ -82,7 +82,8 @@ theorem wave_split (x : Point × Point) :
 theorem remove_pole (p q : Square) (z : Pair) (x : Point × Point) :
     (kernels μ ν).scalar z p q x =
       project q (project p (compensated x)) z := by
-  rw [← Spectrum.projected,wave_split,project_add,project_add]
+  erw [← Spectrum.projected,wave_split,project_add p (compensated x) (pole x),
+    project_add q (project p (compensated x)) (project p (pole x))]
   simp only [pole_null x p q z,add_zero]
 
 omit [SFinite μ] [SFinite ν] in

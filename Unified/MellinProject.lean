@@ -104,7 +104,6 @@ theorem diff_project (d : ℕ) (hp : PriorSurvival Q) (hr : PriorSurvival R)
     have mg := glue_m
     fun_prop
   · intro p
-    dsimp only
     rw [both,merge_comm (p,0),merge_comm (0,p),abs_mul,abs_of_pos (by norm_num : (0:ℝ) < 1/2)]
     have a := k (p,0)
     have b := k (0,p)

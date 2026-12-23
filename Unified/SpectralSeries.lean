@@ -48,13 +48,13 @@ theorem mix_deriv_succ (H : Table) (n i j : ℕ) (t : ℝ) :
   | zero =>
     have h := (((hasDerivAt_id' t).const_sub 1).mul_const (H (i+1) j)).add
       ((hasDerivAt_id' t).mul_const (H i (j+1)))
-    convert h using 1
+    convert! h using 1
     simp [mix,delta]; ring
   | succ n ih =>
     have h := (((hasDerivAt_id' t).const_sub 1).mul (ih (i+1) j)).add
       ((hasDerivAt_id' t).mul (ih i (j+1)))
-    convert h using 1
-    rw [← show mix H (n+1) i (j+1) t - mix H (n+1) (i+1) j t =
+    convert! h using 1
+    erw [← show mix H (n+1) i (j+1) t - mix H (n+1) (i+1) j t =
       mix (delta H) (n+1) i j t from (mix_delta H _ _ _ _).symm]
     have e := mix_delta H (n+1) i j t
     rw [mix] at e
@@ -125,7 +125,7 @@ theorem term_deriv (L : ℝ) (H : Table) (n : ℕ) (t : ℝ) :
   | zero => exact hasDerivAt_const t (pmf L 0 * H 0 0)
   | succ n =>
     have h := (mix_deriv_succ H n 0 0 t).const_mul (pmf L (n+1))
-    convert h using 1
+    convert! h using 1
     simp only [dterm, term, pmf, pow_succ, Nat.factorial_succ, Nat.cast_mul, Nat.cast_add,
       Nat.cast_one]
     have hn : (n:ℝ)+1 ≠ 0 := by positivity
@@ -156,7 +156,7 @@ theorem mean_deriv (L : ℝ) {H : Table} (h : Growth H) {t : ℝ} (ht : t ∈ Io
   simp only [dterm, zero_add, tsum_mul_left] at D
   exact D
 
-private theorem larger {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) : t ∈ Ioo (-1:ℝ) 2 :=
+theorem larger {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) : t ∈ Ioo (-1:ℝ) 2 :=
   ⟨by linarith [ht.1],by linarith [ht.2]⟩
 
 theorem mean_cont (L : ℝ) {H : Table} (h : Growth H) :

@@ -62,7 +62,7 @@ theorem background_eq {r : ℝ} (hr : 0 ≤ r) (y : Literal) :
   haveI : IsProbabilityMeasure (m.map castFactor) :=
     Measure.isProbabilityMeasure_map factor_meas.aemeasurable
   have e (n : ℕ) : (∫ x, (x:ℝ)^n ∂m.map castFactor) = Real.exp (exponent (generated r y) n) := by
-    rw [integral_map factor_meas.aemeasurable
+    erw [integral_map factor_meas.aemeasurable
       (continuous_subtype_val.pow n).aestronglyMeasurable,exponent_eq_gap hr]
     exact (Direct.power_mean (law y) (Direct.rate r) n).eq
   change ((process (generated r y)).law : Measure Square).map flipPair = _
@@ -85,9 +85,9 @@ theorem message_eq (p : Factor × Factor) : Stationarity.Signs.u (failurePair p)
 
 theorem site_eq {r : ℝ} (hr : 0 ≤ r) (y : Literal) :
     (background (generated r y)).mean = siteCost r (law y) := by
-  rw [Background.mean,background_eq hr,integral_map failure_meas.aemeasurable
+  erw [Background.mean,background_eq hr,integral_map failure_meas.aemeasurable
     Z_m.log.neg.aestronglyMeasurable,siteCost,← integral_neg]
-  simp only [normalizer_eq,siteLog]
+  simp only [Pi.neg_apply,normalizer_eq,siteLog]
 
 theorem update_eq {r : ℝ} (hr : 0 ≤ r) (y : Literal) :
     (background (generated r y)).output.val = ((sides r (law y)).map output).map embed := by

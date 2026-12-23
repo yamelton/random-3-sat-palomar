@@ -17,7 +17,7 @@ def shape (x : ℝ) := soft x - x/2 - Real.log 2
 theorem slope_deriv (x : ℝ) : HasDerivAt slope (phi x ^ 2) x := by
   have ha := Real.hasDerivAt_exp x
   have h : Real.exp x + 1 ≠ 0 := by positivity
-  convert ((ha.div (ha.add_const 1) h).sub_const (1/2)) using 1
+  convert! ((ha.div (ha.add_const 1) h).sub_const (1/2)) using 1
   unfold phi
   rw [div_pow,sq (Real.exp _),← Real.exp_add,add_halves]
   ring

@@ -1,4 +1,5 @@
 module
+public import Mathlib.Data.Finset.NatAntidiagonal
 public import OAI.Probability.DilutedSpin.PoissonCompat
 public import Unified.SpectralKernel
 import all Unified.SpectralKernel
@@ -79,7 +80,7 @@ theorem pmf_split (L : ℝ) (i j : ℕ) :
   ring
 
 def conditioned (d : ℕ) (Q : Law) (f : Pair → ℝ) (n : ℕ) : ℝ :=
-  ∑ ij ∈ Finset.antidiagonal n, ((Nat.choose n ij.1 : ℝ) / 2^n) *
+  ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal n, ((Nat.choose n ij.1 : ℝ) / 2^n) *
     ∫ z, f z ∂pairLaw d Q ij.1 ij.2
 
 theorem total_count {d : ℕ} {r : ℝ} (hr : 0 ≤ r) {Q : Law}
@@ -89,14 +90,14 @@ theorem total_count {d : ℕ} {r : ℝ} (hr : 0 ≤ r) {Q : Law}
   refine ((two_counts hr hf).tsum_fiberwise (fun ij => ij.1 + ij.2)).congr_fun ?_
   intro n
   have e : (fun ij : ℕ × ℕ => ij.1 + ij.2) ⁻¹' {n} =
-      (↑(Finset.antidiagonal n) : Set (ℕ × ℕ)) := by
-    ext x; simp [Finset.mem_antidiagonal]
+      (↑(Finset.HasAntidiagonal.antidiagonal n) : Set (ℕ × ℕ)) := by
+    ext x; simp [Finset.HasAntidiagonal.mem_antidiagonal]
   rw [e]
-  refine Eq.trans ?_ (Finset.tsum_subtype (Finset.antidiagonal n)
+  refine Eq.trans ?_ (Finset.tsum_subtype (Finset.HasAntidiagonal.antidiagonal n)
     (fun ij : ℕ × ℕ => pmf (r * (d+1:ℝ)/2) ij.1 * pmf (r * (d+1:ℝ)/2) ij.2 *
       ∫ z, f z ∂pairLaw d Q ij.1 ij.2)).symm
   rw [conditioned,Finset.mul_sum]
   refine Finset.sum_congr rfl fun ij hij => ?_
-  rw [pmf_split, Finset.mem_antidiagonal.mp hij, mul_assoc]
+  rw [pmf_split, Finset.HasAntidiagonal.mem_antidiagonal.mp hij, mul_assoc]
 
 end Stationarity.PoissonMix

@@ -1,4 +1,5 @@
 module
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Stationarity.Tree
 import all Stationarity.Tree
 @[expose] public section
@@ -65,7 +66,7 @@ theorem cancellation {Q : Law} (hc : Calibrated (Q : Measure Square)) :
     unfold localCost bracket
     have m : Continuous (fun p : Square => 1-a*(p.1:ℝ)) := by fun_prop
     have n : Continuous (fun p : Square => 1-b*(p.2:ℝ)) := by fun_prop
-    exact (Continuous.div (Real.continuous_mul_log.comp n) m
+    exact (Continuous.div ((Real.continuous_mul_log).comp n) m
       (fun p => (pos ha p.1).ne')).sub
         (Continuous.log m (fun p => (pos ha p.1).ne'))
   have hi {f : Square → ℝ} (h : Continuous f) : Integrable f (Q : Measure Square) :=

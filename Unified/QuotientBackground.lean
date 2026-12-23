@@ -39,7 +39,7 @@ theorem site_integrable : Integrable (fun z => -Real.log (Z z)) b.μ := by
   apply b.finite.mono' (Z_m.log.neg.aestronglyMeasurable)
   refine b.safe.mono fun z hz => ?_
   obtain ⟨hp, he, _⟩ := limits z hz
-  rw [Real.norm_of_nonneg (neg_nonneg.mpr (Real.log_nonpos hp.le he))]
+  erw [Real.norm_of_nonneg (neg_nonneg.mpr (Real.log_nonpos hp.le he))]
   exact neg_le_neg (Real.log_le_log (sub_pos.mpr hz)
     (sub_le_sub_left (mul_le_of_le_one_left z.2.2.1 z.1.2.2) 1))
 
@@ -121,7 +121,7 @@ theorem padded_eq (q : ℝ) (w : Intensity) :
       (∫ zp, -Real.log (newZ zp.1 zp.2) ∂b.μ.prod w.val) - w.val.real univ * b.mean := by
     have e := integral_sub hn hi
     rw [integral_fun_fst (fun a : Square => -Real.log (Z a)), smul_eq_mul] at e
-    simpa only [sub_neg_eq_add] using e
+    simpa only [sub_neg_eq_add] using! e
   rw [padded, ← b.gain_eq, hk]
   ring
 

@@ -70,7 +70,7 @@ theorem tree_law (hc : Calibrated (Q : Measure Square)) (hp : PriorSurvival Q)
     (treeUpdate d r Q : Measure Square) = physical (poissonRow d r Q) := by
   have hn : IsProbabilityMeasure (physical (poissonRow d r Q)) := normalized (iidRow_calibrated hc (signCounts d r) d) (poisson_safe hp d r)
   unfold treeUpdate
-  rw [dif_pos hn]
+  erw [dif_pos hn]
   rfl
 
 structure PriorFixed (ρ : ProbabilityMeasure UnitI) (d : ℕ) (r : ℝ) : Prop where

@@ -64,7 +64,7 @@ def poisson : Batch where
   symm := by
     change (A.mixLaw q).map Prod.swap = A.mixLaw q
     rw [mixLaw, Measure.map_sum measurable_swap.aemeasurable]
-    simp only [weightedLaw, Measure.map_smul, Batch.symm]
+    simp only [weightedLaw, Measure.map_smul _ measurable_swap.aemeasurable, Batch.symm]
     rfl
   safe := by
     apply Measure.ae_sum_iff.mpr
@@ -112,7 +112,7 @@ theorem outputTest_int (n : ℕ) : Integrable (outputTest n) (A.law : Measure Sq
 theorem output_moment (n : ℕ) :
     moments A.bg.output.val n = ∫ z, outputTest n z ∂(A.law : Measure Square) := by
   change moments (((A.law : Measure Square).map flipPair).map u) n = _
-  rw [Measure.map_map u_m flipPair_meas, moments, integral_map
+  erw [Measure.map_map u_m flipPair_meas, moments, integral_map
     (u_m.comp flipPair_meas).aemeasurable (continuous_subtype_val.pow _).aestronglyMeasurable]
   rfl
 

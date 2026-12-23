@@ -62,8 +62,8 @@ def mark : Batch where
   law := ⟨single w q,single_prob h⟩
   symm := by
     change (single w q).map Prod.swap = single w q
-    rw [single, Measure.map_add _ _ measurable_swap,Measure.map_smul,Measure.map_smul,
-      Measure.map_dirac measurable_swap, Measure.map_add _ _ measurable_swap,
+    rw [single, Measure.map_add _ _ measurable_swap,Measure.map_smul _ measurable_swap.aemeasurable,Measure.map_smul _ measurable_swap.aemeasurable,
+      Measure.map_dirac, Measure.map_add _ _ measurable_swap,
       Measure.map_map measurable_swap plus_m, Measure.map_map measurable_swap minus_m,
       add_comm (w.val.map (Prod.swap ∘ plus))]
     rfl
@@ -82,7 +82,7 @@ def mark : Batch where
     apply Integrable.smul_measure _ ENNReal.ofReal_ne_top
     apply Integrable.add_measure
     · rw [integrable_map_measure loss_m.aestronglyMeasurable plus_m.aemeasurable]
-      simpa only [Function.comp_def,loss,plus] using
+      simpa only [Function.comp_def,loss,plus] using!
         (integrable_const (μ := w.val) (-Real.log (1:ℝ)))
     · rw [integrable_map_measure loss_m.aestronglyMeasurable minus_m.aemeasurable]
       exact w.property.2.2.2

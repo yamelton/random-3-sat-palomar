@@ -15,7 +15,7 @@ open Filter MeasureTheory Set
 namespace Stationarity
 noncomputable section
 
-private def priorMul (p : UnitI × UnitI) : UnitI :=
+def priorMul (p : UnitI × UnitI) : UnitI :=
   ⟨(p.1:ℝ)*(p.2:ℝ), mul_nonneg p.1.property.1 p.2.property.1,
      (mul_le_of_le_one_right p.1.property.1 p.2.property.2).trans p.1.property.2⟩
 

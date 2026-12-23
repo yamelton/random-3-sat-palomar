@@ -59,8 +59,6 @@ theorem conditioned_iter (d : ℕ) (hp : PriorSurvival Q) (h : Controlled f) (i 
   induction i generalizing f with
   | zero =>
     simp [conditioned,pairLaw,fixedRow,Measure.dirac_prod]
-    rw [Measure.map_dirac (show Measurable (Prod.mk ((0,0):Square) : Square → Pair) by fun_prop),
-      integral_dirac]
     rfl
   | succ i ih =>
     rw [shift_conditioned d hp h,iterate_succ_apply,ih (h.step (kick_gauge d hp))]

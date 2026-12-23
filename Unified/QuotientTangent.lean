@@ -79,7 +79,7 @@ theorem moments_mean (j : ℕ) :
         (HasCompactSupport.of_compactSpace _)
     have he := integral_mono hi (integrable_const (1 : ℝ))
       (fun x => pow_le_one₀ x.2.1 x.2.2)
-    simpa only [integral_const, show (D.Y n 0).val.real univ = 1 by simp, one_smul] using he
+    simpa only [integral_const, show (D.Y n 0).val.real univ = 1 by simp, one_smul] using! he
 
 theorem slope : D.q * mean D.q (delta D.H) 0 =
     2 * ∑' j, Dterm (moments u.val) (moments v.val) (moments y.val) j := by

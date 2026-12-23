@@ -27,8 +27,6 @@ theorem combine_zero (d : ℕ) (Q R : Law) (i : ℕ) :
     combine d Q R i 0 = conditioned d Q site i := by
   have E (z : Pair) : conditioned d R (fun y => site (merge z y)) 0 = site z := by
     simp [conditioned,pairLaw,fixedRow,Measure.dirac_prod]
-    rw [Measure.map_dirac (show Measurable (Prod.mk ((0,0):Square) : Square → Pair) by fun_prop),
-      integral_dirac]
     change site (glue (z.1,0),glue (z.2,0)) = site z
     rw [glue_zero,glue_zero]
   unfold combine
@@ -77,7 +75,7 @@ theorem cond_swap (Q : Law) (d n : ℕ) (g : Pair → ℝ) :
   unfold conditioned
   conv_rhs => rw [← Finset.Nat.sum_antidiagonal_swap]
   refine Finset.sum_congr rfl fun p hp => ?_
-  have e := Finset.mem_antidiagonal.mp hp
+  have e := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
   have k : Nat.choose n p.1 = Nat.choose n p.2 := by rw [← e]; exact Nat.choose_symm_add
   simp only [pairLaw,Prod.fst_swap,Prod.snd_swap,k,integral_prod_swap]
 

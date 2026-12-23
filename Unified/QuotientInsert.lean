@@ -47,10 +47,11 @@ theorem inserted_expansion (y : Literal) (u : Intensity) :
     exact neg_le_neg (Real.log_le_log h₁ h₂)
   have hc := hi.mono' (hL.comp hp).aestronglyMeasurable hbound
   have he (n : ℕ) : moments (μ.map pair) n = moments y.val n * moments u.val n := by
-    rw [moments, integral_map hp.aemeasurable
+    erw [moments, integral_map hp.aemeasurable
       (continuous_subtype_val.pow _).aestronglyMeasurable]
-    simp only [pair, mul_pow]
-    exact integral_prod_mul (fun a : I => (a : ℝ)^(n+1)) (fun b : I => (b : ℝ)^(n+1))
+    change (∫ z, ((z.1 : ℝ) * (z.2 : ℝ))^(n+1) ∂y.val.prod u.val) = _
+    simp only [mul_pow]
+    exact integral_prod_mul (μ := y.val) (ν := u.val) (fun a : I => (a : ℝ)^(n+1)) (fun b : I => (b : ℝ)^(n+1))
   have hs := log_moment_sum ha
     ((integrable_map_measure hL.aestronglyMeasurable hp.aemeasurable).mpr hc)
   simp_rw [he] at hs
@@ -60,7 +61,7 @@ theorem inserted_expansion (y : Literal) (u : Intensity) :
   unfold μ at ht
   rw [integral_fun_snd] at ht
   have h₀ : y.val.real univ = 1 := by simp
-  simpa only [h₀, one_smul] using ht
+  simpa only [h₀, one_smul] using! ht
 
 theorem inserted_nonneg (y : Literal) (u : Intensity) : 0 ≤ inserted y u := by
   rw [← (inserted_expansion y u).1.tsum_eq]

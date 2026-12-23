@@ -33,12 +33,12 @@ theorem soft_int (x : ℝ) :
   have H := integrableOn_exp_Iic x
   have hi : IntegrableOn (fun t => Real.exp t / (Real.exp t + 1)) (Iic x) := by
     refine H.mono' ((Real.continuous_exp.div (Real.continuous_exp.add continuous_const)
-      (fun x => ne_of_gt (by positivity))).aestronglyMeasurable)
+      (fun x => ne_of_gt (add_pos (Real.exp_pos x) zero_lt_one))).aestronglyMeasurable)
       (Eventually.of_forall fun t => ?_)
     rw [Real.norm_eq_abs,abs_of_pos (by positivity)]
     exact div_le_self (Real.exp_pos _).le (le_add_of_nonneg_left (Real.exp_pos _).le)
   have ht : Tendsto soft atBot (𝓝 0) := by
-    simpa [soft] using (Real.tendsto_exp_atBot.add_const 1).log (by norm_num)
+    simpa [soft] using! (Real.tendsto_exp_atBot.add_const 1).log (by norm_num)
   simpa only [sub_zero] using
     integral_Iic_of_hasDerivAt_of_tendsto' (fun t _ => soft_deriv t) hi ht
 
@@ -46,7 +46,7 @@ theorem half_line_sum (x : ℝ) :
     Integrable (fun s => halfLine x s / offset s) seed ∧
     (∫ s, halfLine x s / offset s ∂seed) = ↑(soft x) := by
   have ht : Integrable (fun t => Real.exp (t/2)) (volume.restrict (Iic x)) := by
-    simpa only [one_div,inv_mul_eq_div] using
+    simpa only [one_div,inv_mul_eq_div] using!
       integrableOn_exp_mul_Iic (a:=1/2) (by norm_num) x
   have hint : Integrable (Function.uncurry halfLine)
       ((volume.restrict (Iic x)).prod seed) := by

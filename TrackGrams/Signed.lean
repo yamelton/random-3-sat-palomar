@@ -50,7 +50,7 @@ theorem orient_prod {x y : I} (X : NonnegI x) (Y : NonnegI y) (a b : Bool) :
   cases a <;> cases b <;> simp only [orient,cond_false,cond_true,Bool.false_xor,Bool.true_xor,
     Bool.not_true,Bool.not_false,mul,X.valid,Y.valid,ok_neg X.valid,ok_neg Y.valid,Bool.true_and,
     Bool.false_eq_true,if_false,if_true,if_neg C,if_neg D,if_pos F,if_pos G,if_pos R,if_pos S] <;>
-    simp [neg,ceilDiv,neg_mul,mul_neg]
+    simp [neg,ceilDiv,neg_mul,mul_neg,L,U,show ¬ x.hi ≤ 0 by omega,show ¬ y.hi ≤ 0 by omega]
 
 theorem SignedBox.nonneg {x : SignedBox} (h : x.lo≤x.hi) : NonnegI x.magnitude :=
   ⟨decide_eq_true (Int.ofNat_le.mpr h),Int.ofNat_nonneg _⟩
@@ -71,7 +71,7 @@ theorem SignedBox.prod_eq {x y : SignedBox} (X : x.lo≤x.hi) (Y : y.lo≤y.hi) 
 theorem SignedBox.scale_eq {x : SignedBox} (X : x.lo≤x.hi) (m : ℕ) :
     mul (point m) x.value=(x.scale m).value ∧ (x.scale m).lo≤(x.scale m).hi := by
   have H := SignedBox.prod_eq (x:=⟨false,m,m⟩) le_rfl X
-  simpa only [SignedBox.prod,Bool.false_xor] using H
+  simpa only [SignedBox.prod,Bool.false_xor] using! H
 
 theorem Score.add_spec {s : Score} {x : SignedBox} (h : ok s.value=true) (v : x.lo≤x.hi) :
     SPA.add s.value x.value=(s.add x).value ∧ ok (s.add x).value=true := by

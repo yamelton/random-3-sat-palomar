@@ -104,9 +104,9 @@ theorem Work.OK.modeData {w : Work} (h : w.OK) {n : ℕ} (hn : n<9) :
 theorem Work.OK.tables {w : Work} (h : w.OK) :
     fourierTables w.T w.dim=some w.tables := by
   have T := h.duration
-  have U : (0<w.T && w.T≤12 && 0<w.dim && w.dim≤maxDim)=true := by
+  have U : (0<w.T && w.T≤12 && 0<w.dim && w.dim≤ maxDim)=true := by
     simp only [Bool.and_eq_true,decide_eq_true_eq,maxDim]
-    exact ⟨⟨⟨by omega,by omega⟩,h.dim.1⟩,h.dim.2⟩
+    exact ⟨⟨⟨by omega,by omega⟩,h.dim.1⟩,decide_eq_true h.dim.2⟩
   simp only [fourierTables,U,guard,if_true,pure_bind,Option.bind_eq_bind,Option.bind_some]
   exact tabulate_ok (fun _ i => h.modeData i)
 

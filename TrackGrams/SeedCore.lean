@@ -64,6 +64,7 @@ theorem empty_eq (x : R) :
     empty x = (decide (x.asI.lo=0) && decide (x.asI.hi=0)) := by
   apply Bool.eq_iff_iff.mpr
   simp only [empty,Bool.and_eq_true,Nat.beq_eq,decide_eq_true_eq,R.asI,Z.val]
+  erw [decide_eq_true_eq,decide_eq_true_eq]
   omega
 
 theorem term_eq (m : RawGram) (i j : ℕ) (x y : R) :

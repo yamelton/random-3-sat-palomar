@@ -48,8 +48,8 @@ theorem row_append {α : Type} [Inhabited α] (f : ℕ → α) (m n : ℕ) :
     row f m ++ row (fun j => f (m+j)) n = row f (m+n) := by
   refine arr_eq (by simp) ?_
   intro i hi
-  by_cases L : i<m
-  · rw [get_append_left (by simpa),row_get _ L,row_get _ (show i<m+n by omega)]
+  by_cases L : i< m
+  · rw [get_append_left (by simpa),row_get _ L,row_get _ (show i< m+n by omega)]
   have H : i < m+n := by simpa using hi
   rw [get_append_right (by simpa using le_of_not_gt L) (by simpa using H),row_size,
     row_get _ (show i-m<n by omega),row_get _ H,show m+(i-m)=i by omega]

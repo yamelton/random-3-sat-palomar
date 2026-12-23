@@ -8,8 +8,9 @@ import all GlobalAudit
 
 namespace TrackGrams
 open SPA SPA.Global SPA.Global.Reference SPA.ThreeBox
-set_option maxHeartbeats 100000
+set_option maxHeartbeats 900000
 set_option maxRecDepth 8192
+set_option backward.do.legacy true
 
 theorem family_pass {k n : ℕ} {a : Array GramResult}
     (h : gramFamily k=some a) (s : a.size=n) :
@@ -23,6 +24,19 @@ theorem family_five :
       let x ← (fiveTask 0).execute t
       let y ← (fiveTask 1).execute t
       return #[x,y]) := by
+  rw [gramFamily]
+  simp only [decide_true, Bool.or_true, guard, ite_true, pure_bind, if_neg (show (5:ℕ) ≠ 3 by decide),
+    if_neg (show (5:ℕ) ≠ 4 by decide)]
+  simp only [Option.bind_eq_bind]
+  apply congrArg (Option.bind (fourierTables 8 14))
+  funext t
+  rfl
+
+theorem pair_result {α β : Type} {a : α} {x y : β}
+    (m : Option α) (f g : α → Option β) (e : m = some a)
+    (hx : f a = some x) (hy : g a = some y) :
+    (do let t ← m; let l ← f t; let r ← g t; pure #[l,r]) = some #[x,y] := by
+  simp only [e, Option.bind_eq_bind, Option.bind_some, hx, hy]
   rfl
 
 theorem finish_five {r : Run} {c : Catalog} {u : ℕ → RawEntry}
@@ -36,9 +50,7 @@ theorem finish_five {r : Run} {c : Catalog} {u : ℕ → RawEntry}
   obtain ⟨x,A⟩ := h.run 0 (by decide)
   obtain ⟨y,B⟩ := h.run 1 (by decide)
   refine family_pass (a:=#[x,y]) ?_ rfl
-  rw [family_five,E]
-  simp only [Option.bind_eq_bind,Option.bind_some,A,B]
-  rfl
+  exact family_five.trans (pair_result _ (fiveTask 0).execute (fiveTask 1).execute E A B)
 
 def duration (k : ℕ) := if k=3 then 12 else 8
 def maxActive (k : ℕ) := if k=3 then 15 else if k=4 then 17 else 14

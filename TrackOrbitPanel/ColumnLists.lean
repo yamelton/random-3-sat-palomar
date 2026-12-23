@@ -154,7 +154,7 @@ noncomputable def accelerated (r : ProjectionLists) (u : Params) (e : Digits) (m
 
 theorem accelerated_eq (u : Params) (e : Digits) (m : Matrices) (pass : Bool) (v : Input) (y : Vec) :
     accelerated (table m) u e m pass v y=fast u e m pass v y := by
-  simp only [accelerated,fast,nodeValue_eq,use_eq]
+  simp only [accelerated,fast,checkedParts,nodeValue_eq,use_eq]
 
 end ColumnLists
 end OrbitPanel.Speed

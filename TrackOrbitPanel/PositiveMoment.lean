@@ -303,7 +303,7 @@ def addData (m : Moment) (i : ℕ) (v : R) : Moment :=
       bif Nat.ble 1 i then m.pow.add (v.top.pow 2) else m.pow⟩
 
 theorem advance {i : ℕ} {s : Summary} {v : R} {w : Bounds}
-    (hs : s.pass=true) (hp : s.x≤s.y) (e : Interpolated v w) (g : Nat.ble w.l w.h=true) :
+    (hs : s.pass=true) (hp : s.x ≤ s.y) (e : Interpolated v w) (g : Nat.ble w.l w.h=true) :
     addData s.toMoment i v = (s.add i w).toMoment ∧ (s.add i w).x≤(s.add i w).y := by
   let b := e.ok g
   have E := below_mul b.top.ord b.top.ord
@@ -376,7 +376,7 @@ def step (u : Params) (a : Model) (i : ℕ) (x y : Vec) : Bool :=
 
 private theorem input_good {u : Params} {e : Digits} {m : Matrices}
     {p : Bool} {v : Input} {y : Vec} (h : fast u e m p v y=true) : p=true := by
-  simp only [fast,Bool.and_eq_true] at h
+  simp only [fast,checkedParts,Bool.and_eq_true] at h
   exact h.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1
 
 theorem to_signed {u : Params} {a : Model} (hu : u.Exact a.matrices)

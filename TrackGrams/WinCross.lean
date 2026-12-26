@@ -1,10 +1,12 @@
 module
-public import TrackGrams.WinSigns
-import all TrackGrams.WinSigns
+public import TrackGrams.WinPaired
+import all TrackGrams.WinPaired
 public import TrackGrams.WinRadius
 import all TrackGrams.WinRadius
 public import TrackBatch.Index
 import all TrackBatch.Index
+public import TrackBatch.ColumnArithmetic
+import all TrackBatch.ColumnArithmetic
 @[expose] public section
 
 
@@ -69,14 +71,99 @@ theorem transpose (b : Band) (r : ℕ → ℕ) (B : Chart) (u : Big) (i j : ℕ)
 def matrix (W : ℕ → ℕ) (i j : ℕ) :=
   bif Nat.ble j i then Dense.digit 64 (W i) j else Dense.digit 64 (W j) i
 
+namespace Paired
+
+/-- Keep the signed numerator as two natural numbers. The positive result
+test certifies that subtracting the negative part did not truncate. -/
+def charge (f : ℤ) (w z p q : ℕ) :=
+  let d := Nat.shiftLeft 1000000 146
+  let a := Nat.add (Nat.add (Nat.shiftLeft f.toNat 202) (Nat.shiftLeft d 63)) (Nat.mul w q)
+  let c := Nat.add (Nat.shiftLeft (-f).toNat 202) (Nat.mul w p)
+  Nat.ble 1 z && Nat.beq z (Nat.div (Nat.sub a c) d)
+
+theorem charge_eq {f : ℤ} {w z p q : ℕ} (h : charge f w z p q = true) :
+    (z : ℤ) - Gram.code =
+      ((f*2^202 - (w:ℤ)*((p:ℤ)-q))*2^56) / (2^202*1000000) := by
+  let d : ℕ := 1000000 <<< 146
+  let a := (f.toNat <<< 202) + (d <<< 63) + w*q
+  let c := ((-f).toNat <<< 202) + w*p
+  have he : (a:ℤ) - c = f*2^202 - (w:ℤ)*((p:ℤ)-q) + (Gram.code:ℤ)*d := by
+    have hf : (f.toNat:ℤ) - (-f).toNat = f := by omega
+    unfold a c Gram.code
+    simp only [Nat.shiftLeft_eq]
+    push_cast
+    linear_combination (2:ℤ)^202 * hf
+  unfold charge at h
+  simp only [Bool.and_eq_true,Nat.ble_eq,Nat.beq_eq] at h
+  change 1 ≤ z ∧ z = (a-c)/d at h
+  have hh := TrackBatch.Columns.unbias (by decide : d ≠ 0) he (by omega)
+  rw [h.2,hh,add_sub_cancel_right,
+    show (2:ℤ)^202*1000000 = (d:ℤ)*2^56 by decide,
+    Int.mul_ediv_mul_of_pos_left _ _ (by decide : (0:ℤ)<2^56)]
+
+def bill (b : Band) (r : ℕ → ℕ) (i j z n : ℕ) (u v : Radix.Data) :=
+  let p := Radix.pos 128 n (2^64) (2^47) u v
+  let q := Radix.neg (2^64) (2^47) u v
+  let w := 2000000 * r (5+i/2) * r (5+j/2)
+  let f := bif Nat.beq i j then b.f else 0
+  let same := imaginary i == imaginary j
+  charge f w z (bif same then p else q) (bif same then q else p)
+
+theorem bill_eq {b : Band} {r : ℕ → ℕ} {i j z n : ℕ} {u v : Radix.Data}
+    (h : bill b r i j z n u v = true) :
+    (z:ℤ) - Gram.code = formula b r i j
+      (flipSign i (flipSign j (Radix.inner 128 n (2^64) (2^47) u v))) := by
+  unfold bill at h
+  have he := charge_eq h
+  have hd : (bif Nat.beq i j then b.f else 0) = delta b.f i j := by
+    by_cases hij : i = j <;> simp [hij,delta]
+  rw [hd] at he
+  rw [he,formula,show Tint.R^2*S^2*Slope.unit = 2^202 by decide,
+    show Linear.norm = 2^56 by decide,show Limit.scale = 1000000 by decide]
+  simp only [flipSign,Radix.inner]
+  cases imaginary i <;> cases imaginary j <;>
+    simp <;> ring_nf
+
+def cell (b : Band) (r : ℕ → ℕ) (i j z : ℕ) (x y : Radix.Data) :=
+  let k := Nat.div b.s 4
+  let n := 2*k
+  bif Nat.beq (4*k) b.s && paired (imaginary j) n y.word then
+    let a := bif imaginary j then merge true n x.word else merge false n x.word
+    let u := data (weave k a)
+    let v := data (weave k (Reblock.odd 128 n y.word))
+    bill b r i j z n u v
+  else decide ((z:ℤ) - Gram.code = formula b r i j (dot b.s i j x y))
+
+theorem cell_ok {b : Band} {r : ℕ → ℕ} {i j z : ℕ} {x y : Radix.Data}
+    (h : cell b r i j z x y = true) :
+    (z:ℤ) - Gram.code = formula b r i j (dot b.s i j x y) := by
+  unfold cell at h
+  dsimp only at h
+  cases hg : Nat.beq (4*Nat.div b.s 4) b.s &&
+      paired (imaginary j) (2*Nat.div b.s 4) y.word with
+  | false =>
+    rw [hg,Bool.cond_false] at h
+    exact of_decide_eq_true h
+  | true =>
+    rw [hg,Bool.cond_true] at h
+    have hh := bill_eq h
+    rw [hh]
+    unfold dot
+    cases hj : imaginary j <;> rw [hj] at hg <;>
+      simp only [inner,hg,Bool.cond_false,Bool.cond_true,small]
+
+#print axioms cell_ok
+end Paired
+
 def entry (M : ℕ → Cols.Pair) (b : Band) (r : ℕ → ℕ) (q : ℕ) (i j : ℕ) :=
   let x := weighted b.s q (spectral M b.s i false)
   let y := spectral M b.s j true
-  formula b r i j (dot b.s i j x y)
+  formula b r i j (Paired.dot b.s i j x y)
 
 def rowCheck (M : ℕ → Cols.Pair) (b : Band) (r : ℕ → ℕ) (q : ℕ) (i z : ℕ) :=
-  Gram.allBelow (fun j => decide ((Dense.digit 64 z j : ℤ) - Gram.code =
-    entry M b r q i j)) (i+1)
+  let x := weighted b.s q (spectral M b.s i false)
+  Gram.allBelow (fun j =>
+    Paired.cell b r i j (Dense.digit 64 z j) x (spectral M b.s j true)) (i+1)
 
 def Rows (M : ℕ → Cols.Pair) (b : Band) (r : ℕ → ℕ) (q : ℕ) (W : ℕ → ℕ) :=
   Index.Segment (fun i z => rowCheck M b r q i z = true) 0 172 W
@@ -92,8 +179,15 @@ theorem row_entry {M : ℕ → Cols.Pair} {B : Chart} {b : Band} {r W : ℕ → 
   have h (a : ℕ) (ha : a < 172) (c : ℕ) (hc : c ≤ a) :
       (Dense.digit 64 (W a) c : ℤ) - Gram.code = formula b r a c (cross B u b.s a c) := by
     have row : rowCheck M b r q a (W a) = true := Index.atIndex hw a ha
-    have h' := of_decide_eq_true (Gram.allBelow_true.mp row c (by omega))
-    rw [entry,hq,dot_eq hm hs hu hl ha (by omega) hQ hbound] at h'
+    unfold rowCheck at row
+    dsimp only at row
+    have h' : (Dense.digit 64 (W a) c : ℤ) - Gram.code = entry M b r q a c :=
+      Paired.cell_ok (Gram.allBelow_true.mp row c (by omega))
+    have hy := spectral_ok hm hs hu (show c < 172 by omega) true
+    have hx := weighted_eq hu (spectral_ok hm hs hu ha false) (q:=Dense.digit 32 Q)
+      (fun l _ => hbound l)
+    rw [← spread_eq _ hu] at hx
+    rw [entry,hq,Paired.dot_eq hl hu hx hy,dot_eq hm hs hu hl ha (by omega) hQ hbound] at h'
     exact h'
   rw [Gram.decode,matrix]
   cases he : Nat.ble j i with

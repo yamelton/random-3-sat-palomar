@@ -35,8 +35,14 @@ run_cmd Lean.Elab.Command.liftCoreM do
     let eq := mkApp3 (mkConst `Eq [.succ .zero]) RowTable.rowTy lhs rhs
     let pr := mkApp2 (mkConst `Eq.refl [.succ .zero]) RowTable.rowTy rhs
     RowTable.prove (Name.str `PortTests.Words s!"orbit{i}") eq pr
-    unless (← read rhs.appFn!.appArg!) == v.ls && (← read rhs.appArg!) == v.hs do
+    let y ← RowTable.readRow rhs
+    unless y.rl == v.rl && y.rh == v.rh && y.il == v.il && y.ih == v.ih &&
+        y.ls == v.ls && y.hs == v.hs do
       throwError "bad orbit readback at {i}"
+    if i == 1 && !rhs.isAppOfArity ``RowTable.expand 5 then
+      throwError "expected a single packed word"
+    if i == 512 && !rhs.isAppOfArity ``RowTable.bounds 6 then
+      throwError "expected a separate width"
 
 #print axioms gram6152
 #print axioms orbit9746

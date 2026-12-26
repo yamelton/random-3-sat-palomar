@@ -6,10 +6,12 @@ Vorobyev from Lean 4.24.0 to Lean 4.35.0. The source is the
 
 **Verification status.** The baseline `a135659` built Challenge, Solution and
 PortTests.Replay locally on Lean 4.35.0. Its final axiom reports contained
-only `propext`, `Classical.choice` and `Quot.sound`. This branch reduces
-certificate costs. Selected Lean checks have passed. A fresh build of the
-optimized Solution and independent end-to-end verification are pending.
-See [Certificate checks](CERTIFICATES.md) for measurements and test scope.
+only `propext`, `Classical.choice` and `Quot.sound`. The
+[Palomar submission](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51972211786)
+uses `2242039`. This branch contains additional optimizations. Selected Lean
+checks have passed. A fresh build of this version of Solution and independent
+end-to-end verification are pending. See [Certificate checks](CERTIFICATES.md)
+for measurements and test scope.
 
 [Challenge.lean](Challenge.lean) states the threshold result using Mathlib.
 An ordered formula has ⌊cn⌋ independent clauses. Each clause chooses three

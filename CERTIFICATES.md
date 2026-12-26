@@ -2,6 +2,7 @@
 
 The comparison statement, solution wrapper, comparator configuration,
 dependency revisions and Lean version are unchanged from `a135659`.
+The first four sections describe `2242039`.
 The figures below measure individual operations. A complete optimized
 build, final axiom report and independent replay are still required.
 
@@ -15,7 +16,7 @@ The upper and lower bounds still have to pass with the new witnesses.
 The proposal loop now visits the sum of the cutoffs, previously the sum
 of the full rectangle sizes. The counts from the 18 bands are as follows.
 
-| Operation | Baseline | This branch |
+| Operation | Baseline | `2242039` |
 | --- | ---: | ---: |
 | Candidate pairs | 115,981,000 | 6,506,240 |
 | Sheet columns | 87,320 | 21,700 |
@@ -108,12 +109,99 @@ the entries, 11.699 seconds to check them and 3.112 seconds to verify the
 Gram test. The tests on eight rows above cover the split column encoding.
 These timings should not be extrapolated to a complete build or replay.
 
+## Further reductions after `2242039`
+
+### Paired high-matrix products
+
+For real columns, adjacent samples have equal coordinates. For imaginary
+columns, the signs are opposite. For either sign, two terms combine as
+
+```text
+x₀ y + x₁ (±y) = (x₀ ± x₁) y
+```
+
+The two weighted coordinates may have different prices.
+`TrackHigh.Paired.paired` checks the required symmetry on the right operand.
+If the symmetry fails or the width is indivisible by four, the original
+dot product is used. Otherwise `merge` forms the sum or difference, and
+`weave` interleaves the two halves of each operand into the empty slots.
+The proof checks the permutation, bounds on carries, signed arithmetic
+and rounding. It equates the shortened product with the full one.
+
+When all columns qualify, this halves the 21,700 active positions per
+entry across the 18 bands. In window 09, all 172 columns qualified.
+With cached columns and prices, all 14,878 distinct entries matched the
+earlier output byte for byte. Timings in seconds for the same window
+on one Lean thread are shown below.
+
+| Stage | `2242039` | Paired |
+| --- | ---: | ---: |
+| Propose rows | 3.125 | 1.327 |
+| Check rows | 11.699 | 3.788 |
+| Check the 172×172 Gram matrix | 3.112 | 3.365 |
+
+Lean replay and con-ron in verified mode accepted the 6,928 declarations
+behind nine targets, including the general product and cell theorems,
+both signs, fallback cases and rejection of invalid rounded values.
+
+### Shared tails in the lower matrix
+
+The last rows of a form table can be identical. `commonStart` detects
+the longest constant suffix in which all diagonal 2×2 blocks agree and
+all off-diagonal 2×2 blocks agree. Each of the 25 programs still proves
+its own specialization for the prefix and suffix. Only two evaluations
+per output position are needed for the suffix. `Direct.split_valid`
+combines the two sums before applying the original bias correction.
+
+The 18 cutoff tables have 5,220 trailing zero rows among 21,860 rows.
+Sharing exactly these rows would reduce the number of row contributions
+from 25 × 21 × 21,860 = 11,476,500 to
+21 × (25 × 16,640 + 2 × 5,220) = 8,955,240. This is a count based on
+the cutoffs. The window 09 test detected the expected 190 rows and
+checked 15 tiles, including the first and last diagonal blocks.
+
+### Shorter witnesses
+
+`CertificateWord.lanes` removes a common offset and packs disjoint
+strips into unused bits of each digit. Reconstruction uses at most four
+shift-and-union steps, a mask and addition of the replicated offset.
+The generator compares the complete restored integer with its input,
+falling back to the balanced representation on failure. The kernel
+checks the restored integer in every consuming proof.
+
+- In a sample of 225 real 2,893-entry slice vectors, every vector
+  round-tripped. Counting distinct 8,192-bit leaves by their actual bit
+  lengths gave 43,812,910 bits before and 11,707,384 after packing.
+- A separate test on every fifth vector exported an arithmetic check
+  over 45 vectors from each representation. Both kernels accepted both
+  exports. Their sizes fell from 5,843,382 to 2,256,567 bytes. Export,
+  Lean replay and verified con-ron took 10.283 and 3.362 seconds in total.
+- The triangular Gram factor stores only the prefix through the diagonal.
+  The reverse prefix is shared with the scalar check. A count on the
+  830 baseline rows in window 09 gave 118,984,245 and 22,628,652 distinct
+  leaf bits for the factors and masks. The 129×129 Lean test ran in
+  0.828–0.923 seconds versus 0.837 seconds previously.
+- Orbit intervals store a lower bound and width. A 480-bit lower part
+  and a 160-bit width often fit in one slot. Wider cases use separate
+  words. Both kernels accepted the 526 declarations for the sample rows.
+- Reflected sheets reuse the first sheet with a parity mask and an
+  exact correction. Window 09 passed all 1,100 sheet and 830 form checks
+  with cached price proposals. Their respective loops took 10.840 and
+  9.083 seconds. The tests include a short block of odd length.
+
+The bit counts above measure selected numeric inputs. Actual exported
+files also contain definitions and proofs. The independent replays used
+selected targets with their dependencies. The complete Solution has yet
+to be checked with these changes.
+
 ## Repeating the checks
 
 After installing the dependencies as described in the README, use
 
 ```sh
-lake build +PortTests.Words
+lake build +PortTests.Words +PortTests.LanePacking +PortTests.Paired
+lake build +PortTests.Sheets +PortTests.SliceWords +PortTests.TileTail
+lake build +TrackBatch.Replay09
 lake build +PortTests.Independent
 lake build +PortTests.Power
 lake build +PortTests.Sparse

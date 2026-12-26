@@ -106,11 +106,21 @@ def lineName (a b c : Bool) (m : Nat) := Name.num (familyName a b c) m
 def cellName (a b c : Bool) (m n : Nat) := Name.num (lineName a b c m) n
 def side (a b c : Bool) := mkApp3 (mkConst ``Side) (bool a) (bool b) (bool c)
 
-def dataExpr (z : Data) := mkApp2 (mkConst ``Data.mk) (wordExpr z.word) (nat z.total)
+/-- The weighted output uses the 2^51 bias of TrackBatch.Weighted.
+The reconstructed word is compared in full even if this bias changes. -/
+def dataExpr (z : Data) :=
+  mkApp2 (mkConst ``Data.mk)
+    (CertificateWord.lanes 128 ThreeSat.Discount.G (1 <<< 51) z.word [3,2]) (nat z.total)
+
+/-- Restore the common 48-bit bias after unfolding a slice. -/
+def sliceExpr (a : Bool) (z : Data) :=
+  mkApp2 (mkConst ``Data.mk)
+    (CertificateWord.lanes (width a) ThreeSat.Discount.G bias z.word
+      (if a then [5,4,3,2] else [4,3,2])) (nat z.total)
 
 def entry (a b c : Bool) (m n : Nat) (xs : Stream) : CoreM Value := do
   let z := predict a b c m n xs
-  let data := dataExpr z
+  let data := sliceExpr a z
   let name := cellName a b c m n
   let pr := mkAppN (mkConst ``checked_sound)
     #[bool a,bool b,bool c,nat m,nat n,mkConst (gridName a),data,mkConst (gridOK a),

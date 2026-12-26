@@ -39,14 +39,17 @@ def part (A : Array LowRows.Row) (T : Array Nat) (j l : Nat) :
     out := out.push (LowWord.apply c d x.re x.im,LowWord.apply e f x.re x.im)
   return out
 
-def proposal (A : Array LowRows.Row) (values : Array (Nat × Nat)) (sx d : Nat) : Nat :=
+def rawSum (A : Array LowRows.Row) (values : Array (Nat × Nat)) (d : Nat) : Nat :=
   Id.run do
     let mut z := 0
     for k in [:A.size] do
       let x := A[k]!
       let y := values[k]!
       z := z + (x.wideRe * digit 1024 y.1 d + x.wideIm * digit 1024 y.2 d)
-    return finish A.size sx z
+    return z
+
+def proposal (A : Array LowRows.Row) (values : Array (Nat × Nat)) (sx d : Nat) : Nat :=
+  finish A.size sx (rawSum A values d)
 
 structure Session where
   name : Name

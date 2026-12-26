@@ -117,7 +117,7 @@ def vector (a : Bool) (n : Nat) (xs : Array Packets.Pack) : Data :=
 
 def prepareCell (a b c : Bool) (m n : Nat) (xs : Array Packets.Pack) : CoreM Value := do
   let name := cellName a b c m n
-  define name typ (dataExpr (vector a n xs))
+  define name typ (sliceExpr a (vector a n xs))
   let data := mkConst name
   let p := packetName a b c m
   let pr := mkAppN (mkConst ``transmitted)

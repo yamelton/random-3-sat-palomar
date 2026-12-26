@@ -53,9 +53,48 @@ def Spec.trees (p : Spec) (n : Nat) := Name.num (p.tag ++ `trees) n
 def Spec.proofs (p : Spec) (n : Nat) := Name.num (p.tag ++ `proofs) n
 
 def rowTy := mkConst `TrackGrams.PackedRow
-def rowTerm (y : PackedRow) : Expr :=
-  mkApp6 (mkConst `TrackGrams.PackedRow.mk) (mkRawNatLit y.rl) (mkRawNatLit y.rh)
-    (mkRawNatLit y.il) (mkRawNatLit y.ih) (TrackBatch.CertificateWord.encode y.ls) (TrackBatch.CertificateWord.encode y.hs)
+/-- The order-256 orbit rows use one 640-bit slot per real interval.
+Most lower endpoints need 480 signed bits and the width fits in 160.
+The two wide naturals are recovered before the original equality check. -/
+def slots := TrackBatch.CertificateWord.ones 640 256
+
+def base := Nat.mul (Nat.sub bias640 (2^479)) slots
+
+def bounds (rl rh il ih low delta : Nat) : PackedRow :=
+  ⟨rl,rh,il,ih,low,Nat.add low delta⟩
+
+def expand (rl rh il ih x : Nat) : PackedRow :=
+  let lo := Nat.land x (Nat.mul (2^480-1) slots)
+  let delta := Nat.land (Nat.shiftRight x 480) (Nat.mul (2^160-1) slots)
+  bounds rl rh il ih (Nat.add lo base) delta
+
+def rowTerm (y : PackedRow) : Expr := Id.run do
+  let a := mkRawNatLit y.rl
+  let b := mkRawNatLit y.rh
+  let c := mkRawNatLit y.il
+  let d := mkRawNatLit y.ih
+  let delta := y.hs - y.ls
+  let x := (y.ls - base) ||| (delta <<< 480)
+  let z := expand y.rl y.rh y.il y.ih x
+  if z.ls == y.ls && z.hs == y.hs then
+    return mkApp5 (mkConst ``expand) a b c d (TrackBatch.CertificateWord.encode x)
+  if y.ls ≤ y.hs then
+    return mkApp6 (mkConst ``bounds) a b c d (TrackBatch.CertificateWord.encode y.ls)
+      (TrackBatch.CertificateWord.lanes 640 256 0 delta [4,3,2])
+  return mkApp6 (mkConst ``PackedRow.mk) a b c d (TrackBatch.CertificateWord.encode y.ls)
+    (TrackBatch.CertificateWord.encode y.hs)
+
+/-- Read the checked data for use in subsequent proposals. -/
+def readRow (e : Expr) : CoreM PackedRow := do
+  let read := TrackBatch.CertificateWord.read
+  if e.isAppOfArity ``expand 5 then
+    let #[a,b,c,d,x] := e.getAppArgs | throwError "expected packed orbit row"
+    return expand (← read a) (← read b) (← read c) (← read d) (← read x)
+  let #[a,b,c,d,l,h] := e.getAppArgs | throwError "expected six orbit fields"
+  let f ← if e.isAppOfArity ``bounds 6 then pure bounds
+    else if e.isAppOfArity ``PackedRow.mk 6 then pure PackedRow.mk
+    else throwError "unknown orbit row encoding"
+  return f (← read a) (← read b) (← read c) (← read d) (← read l) (← read h)
 
 def defeq (name : Name) (type value : Expr) : CoreM Unit := do
   addDecl (.defnDecl {name,levelParams:=[],type,value,hints:=.regular 1,safety:=.safe})

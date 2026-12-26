@@ -28,7 +28,7 @@ def generate (lo hi : Nat) : CoreM Unit := do
   for i in [lo:hi] do
     let v := (Bypass21.move (coord i)).toNat
     let z := stripes proposed v i 8
-    let data := mkApp2 (mkConst ``Data.mk) (wordExpr z.word) (nat z.total)
+    let data := mkApp2 (mkConst ``Data.mk) (CertificateWord.lanes 96 G 0 z.word [5]) (nat z.total)
     let e := mkApp2 (mkConst ``Eq.refl [.succ .zero]) (mkConst ``Int)
       (mkApp (mkConst ``Int.ofNat) (nat v))
     let pf := mkApp6 (mkConst ``band_ok) (mkConst ``proposed) (nat v) (nat i) data e trueRefl
@@ -86,7 +86,7 @@ def prepare (size := 64) : CoreM Unit := do
   define blocksName (mkConst ``Blocks) groups
   let data := mkApp2 (mkConst ``List.flatten [.zero]) dTy (mkConst blocksName)
   define rowsName (listTy dTy) data
-  define sumName nTy (wordExpr total)
+  define sumName nTy (CertificateWord.lanes 128 G 0 total [4,2])
   let e := mkApp (mkConst ``rows) mat
   let hr := mkApp3 (mkConst ``Eq [.succ .zero]) (listTy dTy) (mkConst rowsName) e
   prove (rowsName ++ `ok) hr (refl (listTy dTy) (mkConst rowsName))
@@ -209,7 +209,7 @@ def fastColumns (lo hi : Nat) : CoreM Unit := do
       let y := mkConst (colName j)
       let pf := mkApp8 (mkConst ``compiledStrip) (mkConst blocksName) (nat off)
         (mkConst name) (mkConst (name ++ `ok)) (nat (j-off)) y trueRefl (refl nTy y)
-      let _ ← Index.Build.certified (colName j) nTy (mkApp spec (nat j)) (wordExpr z) pf
+      let _ ← Index.Build.certified (colName j) nTy (mkApp spec (nat j)) (CertificateWord.lanes 128 G 0 z [6]) pf
     if b % 4 == 0 then
       IO.println s!"transpose {lo}..{min hi (off+64)} in {(← IO.monoMsNow)-t} ms"
       (← IO.getStdout).flush

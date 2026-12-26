@@ -32,12 +32,40 @@ def partsTy := mkConst ``Parts
 
 def refl (ty x : Expr) := mkApp2 (mkConst ``Eq.refl [.succ .zero]) ty x
 
+/-- Pack two strips of 40-bit entries from each sheet. The original 80-bit
+slots leave room for the subsequent weighted sum. -/
+def sheetExpr (x : Nat) := CertificateWord.lanes 80 1820 (1 <<< 42) x [2]
+
+/-- Reflection negates the imaginary coordinates. Off-parity entries
+therefore tend to sum to 2^43-1 after rounding. Complement their 43
+bits and store a small correction. The proposal is used only when it
+reproduces the second sheet exactly. -/
+def reflectionMask : Nat :=
+  let stripe := Nat.mul (Nat.sub (2^43) 1) (CertificateWord.ones 160 91)
+  let pair := Nat.add (Nat.shiftLeft stripe 80) (Nat.shiftLeft stripe 14560)
+  Nat.mul pair (CertificateWord.ones 29120 5)
+
+def reflected (x correction : Nat) := Nat.add (Nat.xor x reflectionMask) correction
+
+def reflectedExpr (u : Expr) (x y : Nat) : Expr := Id.run do
+  let correction := y - (x ^^^ reflectionMask)
+  if reflected x correction != y then return sheetExpr y
+  let v := CertificateWord.lanes 80 1820 0 correction [16]
+  if correction.log2 ≥ CertificateWord.chunkBits && !v.isAppOfArity ``CertificateWord.restore 5 then
+    return sheetExpr y
+  return mkApp2 (mkConst ``reflected) u v
+
 def cells (start : Nat) (terms : Array Nat) := Id.run do
   let mut out := nil cTy
-  for i in [:terms.size] do
-    let j := terms.size-1-i
-    let v := mkApp4 (mkConst ``Prod.mk [.zero,.zero]) nTy nTy (nat (start+j)) (wordExpr terms[j]!)
-    out := cons cTy v out
+  let put := fun j x tail =>
+    cons cTy (mkApp4 (mkConst ``Prod.mk [.zero,.zero]) nTy nTy (nat (start+j)) x) tail
+  if terms.size % 2 == 1 then
+    out := put (terms.size-1) (sheetExpr terms.back!) out
+  for i in [:terms.size/2] do
+    let j := 2*(terms.size/2-1-i)
+    let u := sheetExpr terms[j]!
+    let v := reflectedExpr u terms[j]! terms[j+1]!
+    out := put j u (put (j+1) v out)
   return out
 
 def block (tag : String) (rad : Expr) (bs : Expr) (i : Nat) (terms : Array Nat) : CoreM Value := do

@@ -64,5 +64,35 @@ theorem valid (r : Nat) (M : Rows) (T : FormData) (sx i z : Nat) (p : Program.Co
   rw [source_eq (Nat.mod_lt _ (by decide))] at h
   exact Program.compact_valid r M T sx i z p hc h
 
+/-- A tail program reads the rows starting at h. -/
+def suffix (h t : Nat) (M : Rows) (T : FormData) (a b : Nat) : Program.Compact :=
+  Program.compact t (fun k => M (h+k)) (fun k => T (h+k)) a b
+
+theorem append (h t : Nat) (M : Rows) (T : FormData) (a b : Nat) (f : Program.Source) :
+    Program.compact (h+t) M T a b Nat.add f =
+    Program.compact h M T a b Nat.add f + suffix h t M T a b Nat.add f := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    let x := f (M (h+t)) (T (h+t) (2*a) (2*b)) (T (h+t) (2*a) (2*b+1))
+      (T (h+t) (2*a+1) (2*b)) (T (h+t) (2*a+1) (2*b+1))
+    change Program.compact (h+t) M T a b Nat.add f + x =
+      Program.compact h M T a b Nat.add f + (suffix h t M T a b Nat.add f + x)
+    rw [ih,Nat.add_assoc]
+
+/-- Independently check both programs against the coefficient table. Only
+the evaluated tail can be reused, and its equality is required explicitly. -/
+theorem split_valid (h t : Nat) (M : Rows) (T : FormData) (sx i z : Nat)
+    (p q : Program.Compact) (u : Nat)
+    (hp : p = Program.compact h M T (i/105) (i/21%5))
+    (hq : q = suffix h t M T (i/105) (i/21%5))
+    (hu : u = q Nat.add (source (i%21)))
+    (hz : z = finish (h+t) sx (p Nat.add (source (i%21)) + u)) :
+    SliceOK (h+t) M T sx i z := by
+  apply valid (h+t) M T sx i z _ rfl
+  rw [append,← hp,← hq,← hu]
+  exact hz
+
 #print axioms valid
+#print axioms split_valid
 end TrackMidpoint.Low.Direct

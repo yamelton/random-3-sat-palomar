@@ -56,6 +56,14 @@ def upper (id : String) (band : Band) (pilot := false) : CoreM Unit := do
   for j in [5:91] do
     let pair ← TrackMidpoint.Build.loadColumn true j
     cols := (cols.push (pair.re.take s)).push (pair.im.take s)
+  -- Each column is reused by up to 172 proposals. The row equations
+  -- below recompute the exact product independently of this cache.
+  let k := s/4
+  let n := 2*k
+  let right := cols.mapIdx fun j c =>
+    if 4*k == s && Paired.paired (imaginary j) n c.rev then
+      some (Paired.data (Paired.weave k (Reblock.odd 128 n c.rev)))
+    else none
   let predicate := mkApp4 (mkConst ``RowProp) M short (mkConst (w ++ `rad)) price
   let mut rows : Array Nat := #[]
   let mut checked : Array Value := #[]
@@ -64,10 +72,16 @@ def upper (id : String) (band : Band) (pilot := false) : CoreM Unit := do
   for i in [(if pilot then 170 else 0):172] do
     let t0 ← IO.monoMsNow
     let x := weighted s q (cols[i]!.data false)
+    let plus := Paired.data (Paired.weave k (Paired.merge false n x.word))
+    let minus := Paired.data (Paired.weave k (Paired.merge true n x.word))
     let mut word := 0
     for j in [:i+1] do
-      let y := cols[j]!.data true
-      let h := formula band r i j (dot s i j x y)
+      let d := match right[j]! with
+        | some y =>
+          let a := bif imaginary j then minus else plus
+          flipSign i (flipSign j (Radix.inner 128 n (2^64) (2^47) a y))
+        | none => dot s i j x (cols[j]!.data true)
+      let h := formula band r i j d
       if h < -(2^63 : ℤ) || h ≥ 2^63 then
         throwError "matrix entry {i},{j} outside word"
       word := word + ((h+2^63).toNat <<< (64*j))

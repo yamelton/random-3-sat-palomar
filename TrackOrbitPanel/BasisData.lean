@@ -28,9 +28,7 @@ theorem basis_exact : basis.Exact :=
 def packedRead (env : Environment) (n j : ℕ) : CoreM TrackGrams.PackedRow := do
   let name := TrackGrams.RowTable.orbit.row n j
   let some (.defnInfo d) := env.find? name | throwError "Missing coefficient row {name}"
-  let #[l,h,a,b,c,e] := d.value.getAppArgs | throwError "Bad coefficient row {name}"
-  return ⟨← Rows.readNat l,← Rows.readNat h,← Rows.readNat a,← Rows.readNat b,
-    ← Rows.readNat c,← Rows.readNat e⟩
+  TrackGrams.RowTable.readRow d.value
 
 def basisRead (first stop : ℕ) : CoreM Basis := do
   let env ← getEnv

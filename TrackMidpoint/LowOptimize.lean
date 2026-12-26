@@ -22,11 +22,12 @@ def sourceCheck (wide : Bool) :=
 def programId (group : Name) (wide : Bool) (slot : Nat) :=
   Name.num (group ++ (if wide then `expanded else `compact)) slot
 
-def unroll (s : Session) (v : Array (Nat × Nat)) (slot : Nat) (wide : Bool) : Expr :=
+def unrollRange (s : Session) (v : Array (Nat × Nat)) (slot : Nat) (wide : Bool)
+    (start stop : Nat) : Expr :=
   Id.run do
     let mut body := mkRawNatLit 0
     let pos := 20*(slot/5)+2*(slot%5)
-    for k in [:s.A.size] do
+    for k in [start:stop] do
       let x := mkConst (Name.num Build.wideName k)
       let item := if wide then
           let y := v[k]!
@@ -38,6 +39,9 @@ def unroll (s : Session) (v : Array (Nat × Nat)) (slot : Nat) (wide : Bool) : E
       body := mkApp2 (mkBVar 1) body item
     let ty := mkConst (if wide then ``Program.Weighted else ``Program.Source)
     return mkLambda `add .default (mkConst ``Program.Add) (mkLambda `f .default ty body)
+
+def unroll (s : Session) (v : Array (Nat × Nat)) (slot : Nat) (wide : Bool) : Expr :=
+  unrollRange s v slot wide 0 s.A.size
 
 def prepare (s : Session) (v : Array (Nat × Nat)) (slot : Nat) (wide : Bool) : CoreM Unit := do
   let t ← IO.monoMsNow

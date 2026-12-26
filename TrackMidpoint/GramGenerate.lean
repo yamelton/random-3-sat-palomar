@@ -18,26 +18,52 @@ open Gram.Generation (balance signed eqTrue)
 set_option Elab.async false
 set_option maxHeartbeats 0
 
+/- A column of the triangular factor needs only the prefix through its
+diagonal. The zero tail is the fixed bias in each 96-bit slot. Keep the
+backward prefix once and reuse it in the checks of all later rows. -/
+def padding (len : Nat) := Nat.mul (CertificateWord.ones 96 len) bias
+
+def forwardWord (n k word : Nat) :=
+  Nat.add word (Nat.shiftLeft (padding (n-k)) (96*k))
+
+def backwardWord (n k rev : Nat) :=
+  Nat.add (Nat.shiftLeft rev (96*(n-k))) (padding (n-k))
+
+def maskWord (k : Nat) := Nat.sub (Nat.shiftLeft 1 (96*k)) 1
+
+def prefixWord (k x : Nat) := CertificateWord.lanes 96 k 0 x [3]
+
+def revName (name : Name) (i : Nat) := (Name.num name i) ++ `backward
+
 def plan (name : Name) (xs : Array Line) : CoreM Expr := do
   let ty := mkConst ``Line
   let mut ls := #[]
   for i in [:xs.size] do
     let l := Name.num name i
     let z := xs[i]!
-    define l ty (mkApp3 (mkConst ``Line.mk) (Build.tagged (i*4+10000) z.word)
-      (Build.tagged (i*4+10001) z.rev) (nat z.total))
+    let n := xs.size
+    let k := i+1
+    let lo := z.word &&& maskWord k
+    let hi := z.rev >>> (96*(n-k))
+    unless forwardWord n k lo == z.word && backwardWord n k hi == z.rev do
+      throwError "nonzero Gram tail in row {i}"
+    let v := revName name i
+    define v (mkConst ``Nat) (prefixWord k hi)
+    let w := mkApp3 (mkConst ``forwardWord) (nat n) (nat k) (prefixWord k lo)
+    let r := mkApp3 (mkConst ``backwardWord) (nat n) (nat k) (mkConst v)
+    define l ty (mkApp3 (mkConst ``Line.mk) w r (nat z.total))
     ls := ls.push (mkConst l)
   define name (natTo ty) (← balance ty ls 0 ls.size)
   return mkConst name
 
-def specialize (id : Name) (stage : Expr) (e n j : Nat) (z : Line) (w : Expr) :
+def specialize (id : Name) (stage rev : Expr) (e n j : Nat) (z : Line) (w : Expr) :
     CoreM Index.Build.Value := do
   let k := j+1
   let v := right n k ⟨z.rev,z.total⟩
-  let mask := (1 <<< (96*k))-1
+  let mask := mkApp (mkConst ``maskWord) (nat k)
   let d := (z.word >>> (96*j)) &&& 2147483647
   let term := mkApp9 (mkConst ``scalar) (nat (64*j)) (nat (96*j))
-    (Build.tagged (4*j+10002) mask) (Build.tagged (4*j+10003) v.word)
+    mask rev
     (nat (k*(bias*bias))) (nat (bias*v.total)) w (nat d) (nat e)
   let ty := mkConst ``Step
   define id ty term
@@ -46,6 +72,7 @@ def specialize (id : Name) (stage : Expr) (e n j : Nat) (z : Line) (w : Expr) :
 
 def history (name rows : Name) (n : Nat) (e : Int) (xs : Array Line) (p : Expr) :
     CoreM (Array Index.Build.Value) := do
+  let some planName := p.constName? | throwError "expected a Gram plan"
   let W := mkConst rows
   let E := Gram.Generation.signed e
   let N := nat n
@@ -55,7 +82,8 @@ def history (name rows : Name) (n : Nat) (e : Int) (xs : Array Line) (p : Expr) 
   let mut out := #[h0]
   for i in [:n-1] do
     let some q := out[i]? | throwError "missing prefix {i}"
-    let r ← specialize (Name.num (name ++ `at) i) stage e.toNat n i xs[i]!
+    let r ← specialize (Name.num (name ++ `at) i) stage
+      (mkConst (revName planName i)) e.toNat n i xs[i]!
       (mkConst (Name.num rows i))
     let label := Name.num (name ++ `prior) (i+1)
     let h := mkApp9 (mkConst ``successor) W N E p (nat i) q.data r.data q.proof r.proof

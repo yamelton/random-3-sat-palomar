@@ -43,11 +43,28 @@ def compare (a : Bool) (samples : List Nat) : CoreM Unit := do
     Make.proveRange (nm ++ `original) p i 1 1
     let h ← IO.getNumHeartbeats
     let tc ← IO.monoMsNow
-    ribbon label a false true i 1
+    let st := mkAppN (mkConst ``stream) (args.set! 6 (mkConst name))
+    Make.proveRange (nm ++ `screened) st i 1 1
     let tt ← IO.monoMsNow
     IO.println s!"{group a} sample {i} original {tc-t} ms {h-hb} heartbeats, screened {tt-tc} ms {(← IO.getNumHeartbeats)-h} heartbeats"
+    let start ← IO.monoMsNow
+    Make.proveRange (nm ++ `values) (Make.predicate a false true) i 1 1
+    let split ← IO.monoMsNow
+    ribbon label a false true i 1
+    let done ← IO.monoMsNow
+    IO.println s!"{group a} sample {i} values {split-start} ms, joint {done-split} ms"
     let test := mkApp9 (mkConst ``path) args[0]! args[3]! args[4]! args[5]!
       n cut limit fast (Make.bool (i != 0))
     Make.proveRange (nm ++ `path) test i 1 1
+
+/-- Check the other sign, the switch of grid, and the concatenation of
+two adjacent high blocks with both original predicates. -/
+def boundaries (a : Bool) : CoreM Unit := do
+  ribbon (`trial ++ `lo) a true false 30 1
+  ribbon (`trial ++ `mid) a false false 31 1
+  ribbon (`trial ++ `high0) a false true 0 1
+  ribbon (`trial ++ `high1) a false true 1 1
+  connectBlocks (group a ++ `trial) (sample a false true) 2 1
+  connectBlocks (Make.tag a ++ `trial) (Make.predicate a false true) 2 1
 
 end PortTests.EnergyTrial

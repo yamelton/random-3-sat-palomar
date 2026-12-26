@@ -46,6 +46,27 @@ theorem append (p : ℕ → Bool) (start n m : ℕ)
   · exact x k hk h
   · exact y k (by omega) (by omega)
 
+/-- Evaluate the value test and the transform at the same sample.
+Reconstructing the input from its projections gives both programs the
+same power expressions. The two projections below are independent of
+any sharing done by the kernel. -/
+def joint (a neg b : Bool) (p : Painter) (f : Rays) (g : Phases) (fee : Cost) (r : Rule)
+    (k : ℕ) :=
+  let w := base b k
+  r w.c.p w.c.n w.e && streamAt a neg p f g fee ⟨⟨w.c.p,w.c.n⟩,w.e⟩
+
+theorem values_checked (a neg b : Bool) (p : Painter) (f : Rays) (g : Phases) (fee : Cost)
+    (r : Rule) (i n : ℕ) (h : Checked (joint a neg b p f g fee r) i n) :
+    Checked (TrackPower.run r b) i n := by
+  intro k hk hu
+  exact (Bool.and_eq_true_iff.mp (h k hk hu)).1
+
+theorem stream_checked (a neg b : Bool) (p : Painter) (f : Rays) (g : Phases) (fee : Cost)
+    (r : Rule) (i n : ℕ) (h : Checked (joint a neg b p f g fee r) i n) :
+    Checked (stream a neg b p f g fee) i n := by
+  intro k hk hu
+  exact (Bool.and_eq_true_iff.mp (h k hk hu)).2
+
 namespace Emit
 open Lean Make
 
@@ -56,25 +77,33 @@ def ribbon (key : Name) (a neg b : Bool) (start len : Nat) : CoreM Unit := do
   let args := (sample a neg b).getAppArgs
   let bound := Energy.Generate.root (!a)
   let inputs := if b then args.set! 6 (mkConst bound) else args
-  let p := mkAppN (mkConst ``stream) inputs
+  let both := inputs.push (mkConst (nameFn a neg))
+  let p := mkAppN (mkConst ``joint) both
   proveRange (nm ++ `run) p start len 1
+  let checks := both ++ #[n,m,mkConst (nm ++ `run)]
+  let vals := mkAppN (mkConst ``values_checked) checks
+  let valType := mkApp3 (mkConst ``Checked) (predicate a neg b) n m
+  addDecl (.thmDecl {name:=tag a ++ key,levelParams:=[],type:=valType,value:=vals})
+  let rows := mkAppN (mkConst ``stream_checked) checks
   let ty := mkApp3 (mkConst ``Checked) (sample a neg b) n m
   let h := if b then
-      mkAppN (mkConst ``restore_bound) (args ++
-        #[mkConst bound,n,m,mkConst (bound ++ `ok),mkConst (nm ++ `run)])
-    else mkAppN (mkConst ``restore) (args ++ #[n,m,mkConst (nm ++ `run)])
+      mkAppN (mkConst ``restore_bound) (args ++ #[mkConst bound,n,m,mkConst (bound ++ `ok),rows])
+    else mkAppN (mkConst ``restore) (args ++ #[n,m,rows])
   addDecl (.thmDecl {name:=nm,levelParams:=[],type:=ty,value:=h})
 
-def connect (a : Bool) (chunks len : Nat) : CoreM Unit := do
-  let p := sample a false true
+def connectBlocks (ns : Name) (p : Expr) (chunks len : Nat) : CoreM Unit := do
   let z := mkRawNatLit 0
   let mut h := mkApp2 (mkConst ``TrackPower.nil) p z
   for i in [0:chunks] do
-    let block := mkConst (group a ++ (Name.mkSimple s!"high{i}"))
+    let block := mkConst (ns ++ (Name.mkSimple s!"high{i}"))
     h := mkApp6 (mkConst ``TrackPower.Signal.append) p z (mkRawNatLit (i*len))
       (mkRawNatLit len) h block
   let ty := mkApp3 (mkConst ``Checked) p z (mkRawNatLit (chunks*len))
-  addDecl (.thmDecl {name:=group a ++ `hi,levelParams:=[],type:=ty,value:=h})
+  addDecl (.thmDecl {name:=ns ++ `hi,levelParams:=[],type:=ty,value:=h})
+
+def connect (a : Bool) (chunks len : Nat) : CoreM Unit := do
+  connectBlocks (group a) (sample a false true) chunks len
+  connectBlocks (tag a) (predicate a false true) chunks len
 
 end Emit
 end TrackPower.Signal

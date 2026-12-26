@@ -55,8 +55,7 @@ theorem pbank {u : List C} (h : u.all phaseFits = true) :
   · exact boundW (h x hx).1
   · exact boundW (h x hx).2
 
-def stream (a neg b : Bool) (p : Painter) (f : Rays) (g : Phases) (fee : Cost) (k : ℕ) :=
-  let w := base b k
+def streamAt (a neg : Bool) (p : Painter) (f : Rays) (g : Phases) (fee : Cost) (w : B) :=
   let v := render p neg w
   let h := illum f w
   let z := rotate g w
@@ -65,10 +64,13 @@ def stream (a neg b : Bool) (p : Painter) (f : Rays) (g : Phases) (fee : Cost) (
     z.all phaseFits && sized 0 2 (anchor a w) &&
     Nat.ble (fee (pack v) (bankH h) (bankR z) (bankI z) (word 0 (anchor a w))) (Charge.allowance a)
 
+def stream (a neg b : Bool) (p : Painter) (f : Rays) (g : Phases) (fee : Cost) (k : ℕ) :=
+  streamAt a neg p f g fee (base b k)
+
 theorem stream_eq (a neg b : Bool) (p : Painter) (f : Rays) (g : Phases) (fee : Cost) (k : ℕ) :
     stream a neg b p f g fee k = probe a neg b p f g fee k := by
   apply Bool.eq_iff_iff.mpr
-  simp only [stream,probe,approve,amounts,Bool.and_eq_true]
+  simp only [stream,streamAt,probe,approve,amounts,Bool.and_eq_true]
   constructor <;> intro h <;> refine ⟨h.1,?_⟩ <;>
     have h₁ := hbank h.1.1.1.2 <;> have h₂ := pbank h.1.1.2 <;>
     simpa only [h₁,h₂.1,h₂.2] using h.2

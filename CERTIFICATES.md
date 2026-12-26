@@ -272,6 +272,40 @@ five predicate checks. Lean replay and verified con-ron accepted the same
 export of both sum checks (739 declarations). This measures one linear
 combination. Other parts of the projection have separate costs.
 
+### Checking values and transforms together
+
+The value proof and transform proof use the same power ladder at the
+same point. `Signal.joint` passes the same input expression to both in
+a single check. `values_checked` and `stream_checked` recover the two
+original predicates. Their validity does not depend on the kernel
+sharing any computation.
+
+Previously, `T060` and `T061` performed separate sequential passes
+through the grids. They now apply `finishLeft` and `finishRight` to
+the proofs from the existing transform blocks. Lean checks the exact
+lengths at both joins. On each side the first grid comprises 31 and
+273 samples. The second grid has 16 blocks of 424 samples in front
+and 8 blocks of 398 samples in the rear. This covers 10,576 samples
+in total.
+
+The sample tests also check two adjacent blocks and the sign change
+at indices 30 and 31. The table gives a new run over the same five
+high-grid samples per side as above. It compares checking the values
+and screened transform in two declarations per point with checking
+both in one. Each sum includes one fallback point.
+
+| Side | Values | Screened transform | Separate total | Joint |
+| --- | ---: | ---: | ---: | ---: |
+| Front | 0.565 s | 1.712 s | 2.277 s | 1.978 s |
+| Rear | 0.203 s | 1.319 s | 1.522 s | 1.555 s |
+
+The rear sample was slightly slower. The joint version allows both
+sides to schedule the value work across the existing transform blocks.
+Lean replay and verified con-ron accepted the eight general targets
+(4,677 declarations) including the two concluding theorems with their
+range hypotheses. Only selected points were evaluated. The effect on
+a complete build has yet to be measured.
+
 ## Repeating the checks
 
 After installing the dependencies as described in the README, use

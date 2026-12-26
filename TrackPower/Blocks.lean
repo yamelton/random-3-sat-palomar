@@ -73,21 +73,21 @@ def predicate (a neg b : Bool) :=
 def targetLeft := decide (pass true left = true) = true
 def targetRight := decide (pass false right = true) = true
 
-def certify (a : Bool) (step : Nat) : CoreM Unit := do
-  let s := tag a
-  let cert := s ++ `ok
-  let pass := s ++ `valid
-  addDecl (.thmDecl {name:=pass,levelParams:=[],type:=yes (mkApp (mkConst ``valid) (listExpr a)),value:=byRefl})
-  proveRange (s ++ `lo) (predicate a true false) 0 31 1
-  proveRange (s ++ `mid) (predicate a false false) 31 273 step
-  proveRange (s ++ `hi) (predicate a false true) 0 (limit a*120+64) step
-  let hn := nameFn a true
-  let hp := nameFn a false
-  let h := mkAppN (mkConst ``sufficient) #[bool a,side a,mkConst pass,mkConst hn,
-    mkConst hp,mkConst (hn ++ `correct),mkConst (hp ++ `correct),
-    mkConst (s ++ `lo),mkConst (s ++ `mid),mkConst (s ++ `hi)]
-  let target := if a then ``targetLeft else ``targetRight
-  addDecl (.thmDecl {name:=cert,levelParams:=[],type:=mkConst target,value:=h})
+/-- Close the value proof using the three ranges from the joint checks.
+The explicit endpoints are checked against the lengths in `sufficient`. -/
+theorem finishLeft
+    (lo : Checked (run Left.negative false) 0 31)
+    (mid : Checked (run Left.positive false) 31 273)
+    (hi : Checked (run Left.positive true) 0 6784) : targetLeft :=
+  sufficient true left (by decide +kernel) Left.negative Left.positive
+    Left.negative.correct Left.positive.correct lo mid hi
+
+theorem finishRight
+    (lo : Checked (run Right.negative false) 0 31)
+    (mid : Checked (run Right.positive false) 31 273)
+    (hi : Checked (run Right.positive true) 0 3184) : targetRight :=
+  sufficient false right (by decide +kernel) Right.negative Right.positive
+    Right.negative.correct Right.positive.correct lo mid hi
 
 end Make
 end TrackPower

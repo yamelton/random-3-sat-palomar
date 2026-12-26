@@ -1,16 +1,15 @@
 module
 public import TrackPower.Blocks
 import all TrackPower.Blocks
-public meta import TrackPower.Blocks
+public import TrackPower.T077
+import all TrackPower.T077
 @[expose] public section
 
-set_option maxHeartbeats 0
-set_option maxRecDepth 524288
-set_option Elab.async false
-open TrackPower.Make
+namespace TrackPower.Left
 
-run_cmd Lean.Elab.Command.liftCoreM do
-  certify true 4
+theorem ok : Make.targetLeft :=
+  Make.finishLeft lo mid hi
 
-#print axioms TrackPower.Left.ok
+#print axioms ok
 
+end TrackPower.Left

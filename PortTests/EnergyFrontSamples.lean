@@ -14,4 +14,9 @@ set_option pp.maxSteps 220
 run_cmd Lean.Elab.Command.liftCoreM <|
   PortTests.EnergyTrial.compare true [0,1360,3200,5030,6783]
 
+run_cmd Lean.Elab.Command.liftCoreM <| PortTests.EnergyTrial.boundaries true
+
 #print axioms TrackPower.Front.sample6783
+#print axioms TrackPower.Left.sample6783
+#print axioms TrackPower.Front.trial.hi
+#print axioms TrackPower.Left.trial.hi

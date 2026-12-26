@@ -1,0 +1,22 @@
+name: Check the optimized random 3-SAT proof with Palomar
+on:
+  push:
+    branches:
+      - palomar-preflight-2242039
+    paths:
+      - .github/workflows/palomar-preflight.yml
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: yamelton/random-3-sat-palomar
+      commit: '2242039ecc5f1bd2ac52aa4f86962e95c4d703af'
+      pipeline_commit: 'e6254aed82dfc3bace3b4a7109c2c29a1cca56e8'
+      request_id: sat2242039ec
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

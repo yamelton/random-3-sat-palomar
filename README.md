@@ -7,11 +7,13 @@ Vorobyev from Lean 4.24.0 to Lean 4.35.0. The source is the
 **Verification status.** The baseline `a135659` built Challenge, Solution and
 PortTests.Replay locally on Lean 4.35.0. Its final axiom reports contained
 only `propext`, `Classical.choice` and `Quot.sound`. The
-[Palomar submission](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51972211786)
-uses `2242039`. This branch contains additional optimizations. Selected Lean
-checks have passed. A fresh build of this version of Solution and independent
-end-to-end verification are pending. See [Certificate checks](CERTIFICATES.md)
-for measurements and test scope.
+[first Palomar check](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51972211786)
+of `2242039` stopped during compilation of two generated tables. This branch
+fixes those compiler panics and reduces the cost of certificate checks.
+Both affected modules and their direct importers passed a targeted build
+with `LEAN_ABORT_ON_PANIC=1`. A full build and independent end-to-end
+verification of this revision remain pending. See
+[Certificate checks](CERTIFICATES.md) for measurements and test scope.
 
 [Challenge.lean](Challenge.lean) states the threshold result using Mathlib.
 An ordered formula has ⌊cn⌋ independent clauses. Each clause chooses three
@@ -32,11 +34,19 @@ and [optimization problem 52a](https://teorth.github.io/optimizationproblems/con
 With elan installed, run these from the repository root.
 
 ```sh
+export LEAN_ABORT_ON_PANIC=1
 lake exe cache get
+lake build +TrackTint.Shade +Bypass21.Data
 lake build +PortTests.Replay
 lake build +Challenge
 lake build +Solution
 ```
+
+Use a fresh build directory to test the compiler setting. Lean can
+otherwise reuse binaries from an earlier build. Explicit `noncomputable`
+on three table readers keeps the compiler from requesting executable
+signatures for generated kernel constants. The kernel still reduces
+the definitions when it checks their proofs.
 
 Challenge intentionally leaves the comparison theorem open. Solution has
 a proof term and prints its axioms. The acceptable axioms are propext,

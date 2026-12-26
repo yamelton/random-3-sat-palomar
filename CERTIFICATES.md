@@ -306,11 +306,32 @@ Lean replay and verified con-ron accepted the eight general targets
 range hypotheses. Only selected points were evaluated. The effect on
 a complete build has yet to be measured.
 
+### Compiler checks for generated tables
+
+`TrackTint.word`, `Bypass21.Table.field` and `Bypass21.Table.lim`
+read kernel declarations produced by the table generators. The
+declarations have no compiled implementations. Marking those three
+readers explicitly `noncomputable` keeps Lean 4.35.0 from trying to
+obtain their executable signatures during boxing.
+
+Recompiling `TrackTint.Shade`, `Bypass21.Data` and their two direct
+importers with `LEAN_ABORT_ON_PANIC=1` succeeded using cached inputs.
+Each of the following proof exports was byte-for-byte identical to
+the export from before the annotation change. Lean replay and verified
+con-ron accepted both files.
+
+| Module | Selected results | Bytes | Declarations |
+| --- | --- | ---: | ---: |
+| `TrackTint.Shade` | `raw_eq`, `digit_bound` | 45,742,357 | 3,652 |
+| `Bypass21.Data` | `witnessed`, `cost_ok`, `edge_ok`, `ready`, `nodup`, `length_ok` | 5,778,876 | 1,718 |
+
 ## Repeating the checks
 
 After installing the dependencies as described in the README, use
 
 ```sh
+export LEAN_ABORT_ON_PANIC=1
+lake build +TrackTint.Level +Bypass21.Design
 lake build +PortTests.EnergyFront +PortTests.EnergyRear
 lake build +PortTests.EnergyFrontSamples +PortTests.EnergyRearSamples
 lake build +PortTests.Words +PortTests.LanePacking +PortTests.Paired

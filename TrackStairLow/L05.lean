@@ -26,6 +26,7 @@ theorem form05_of {T : Array Linear.Big}
     (words:=form05.words) (xs:=form05.parts)
     TrackHigh.right_size (by decide +kernel) (by decide +kernel) (by decide +kernel)
     TrackHigh.W05.rad_eq TrackHigh.W05.rad_bound form05.parts.ok form05.words.ok hp
+    (by decide +kernel)
 
 theorem verified05 : Verified band05 input05 TrackPower.W05.prices := by
   intro T hp

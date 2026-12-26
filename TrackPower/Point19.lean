@@ -1,4 +1,7 @@
 module
+public import TrackStair.ZWidths19
+import all TrackStair.ZWidths19
+public meta import TrackStair.ZWidths19
 public import TrackSlope.Fragments
 import all TrackSlope.Fragments
 public meta import TrackSlope.Fragments
@@ -14,4 +17,4 @@ set_option maxRecDepth 8192
 set_option pp.maxSteps 5000
 
 run_cmd Lean.Elab.Command.liftCoreM <|
-  TrackSlope.Fragments.points "19" ThreeSat.Window.band19
+  TrackSlope.Fragments.stairPoints "19" ThreeSat.Window.band19 TrackPanelStair.cutsZ19

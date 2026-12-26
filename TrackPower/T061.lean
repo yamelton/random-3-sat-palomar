@@ -10,8 +10,6 @@ set_option Elab.async false
 open TrackPower.Make
 
 run_cmd Lean.Elab.Command.liftCoreM do
-  build false false
-  build false true
   certify false 12
 
 #print axioms TrackPower.Right.ok

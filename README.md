@@ -4,11 +4,12 @@ This repository ports the k = 3 proof by Dimitris Achlioptas and Fedor
 Vorobyev from Lean 4.24.0 to Lean 4.35.0. The source is the
 [archived release](https://doi.org/10.5281/zenodo.25277249).
 
-**Local verification passed.** Lake built Challenge, Solution and PortTests.Replay.
-Lean reports only `propext`, `Classical.choice` and `Quot.sound` for
-`RandomThreeSAT.threshold_interval`, `Random3SAT.Verified.theorem_1_1` and
-`Random3SAT.Verified.threshold_interval`. Independent Palomar comparison,
-replay and registration remain pending.
+**Verification status.** The baseline `a135659` built Challenge, Solution and
+PortTests.Replay locally on Lean 4.35.0. Its final axiom reports contained
+only `propext`, `Classical.choice` and `Quot.sound`. This branch reduces
+certificate costs. Selected Lean checks have passed. A fresh build of the
+optimized Solution and independent end-to-end verification are pending.
+See [Certificate checks](CERTIFICATES.md) for measurements and test scope.
 
 [Challenge.lean](Challenge.lean) states the threshold result using Mathlib.
 An ordered formula has ⌊cn⌋ independent clauses. Each clause chooses three
@@ -39,10 +40,10 @@ Challenge intentionally leaves the comparison theorem open. Solution has
 a proof term and prints its axioms. The acceptable axioms are propext,
 Classical.choice and Quot.sound. Intermediate computations use the native evaluator via CertifiedDecision.lean.
 The replay substitutes proofs for 47 of the original 129 checks and supplies
-kernel proofs for the remaining 82. The final theorem has no native evaluation
-axioms. Check 16 covers all 1,280 exponential table entries in 80 blocks.
+kernel proofs for the remaining 82. The baseline final theorem has no native
+evaluation axioms. Check 16 covers all 1,280 exponential table entries in 80 blocks.
 
-A full build can take many hours. The port was checked incrementally on
+A full build can take many hours. The baseline was checked incrementally on
 Apple silicon with 36 GB of RAM. The largest jobs used substantial swap.
 For a memory-constrained build, set `LEAN_NUM_THREADS=1` before invoking Lake.
 

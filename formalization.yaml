@@ -14,12 +14,12 @@ classification:
 automation:
   methods:
     - method: agentic
-      tool_setup: OpenAI Codex (GPT-6) adapted the published Lean sources and prepared the comparison statement.
+      tool_setup: OpenAI Codex (GPT-6) adapted the published Lean sources, prepared the comparison statement and optimized finite certificate checks.
     - method: certificate checking
       tool_setup: Lean metaprograms generate proof terms for the finite estimates.
 review:
   status: unchecked
-  notes: The Lean 4.35.0 build and final axiom checks passed locally. No independent review of the port is claimed.
+  notes: The Lean 4.35.0 baseline passed local build and final axiom checks. The optimization has passed selected checks only. Full verification and independent review remain pending.
 sources:
   - title: The Random k-SAT Threshold
     authors: [Dimitris Achlioptas, Fedor Vorobyev]

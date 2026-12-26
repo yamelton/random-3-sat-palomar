@@ -21,6 +21,15 @@ theorem packedRow (f s : Nat) (xs : Parts) (prices : Nat → Nat) (i w : Nat)
   subst r
   exact programRow f s xs prices i w g hg p he hp hz
 
+/-- Reuse an already checked row only when both the input and the complete
+output word agree. The kernel checks these equalities at every reuse. -/
+theorem sameRow (f s : Nat) (xs : Parts) (prices : Nat → Nat) (i j w z : Nat)
+    (h : FormRow f s xs prices i w) (hp : prices j = prices i) (hw : z = w) :
+    FormRow f s xs prices j z := by
+  unfold FormRow at *
+  rw [hp,hw]
+  exact h
+
 namespace Generation.Round
 open Lean Index.Build
 
@@ -108,6 +117,7 @@ def verify (tag : String) (f s k : Nat) (pf : Name) : CoreM Value := do
   return ⟨w,mkConst pf⟩
 
 def replay (tag : String) (r s f : Nat) : CoreM Unit := do
+  let s ← priceWidth tag s
   let t ← IO.monoMsNow
   blocks tag s
   build tag f
@@ -116,9 +126,21 @@ def replay (tag : String) (r s f : Nat) : CoreM Unit := do
   let ps := mkConst (prices tag)
   let pr := mkApp4 (mkConst ``FormRow) (nat f) (nat s) parts ps
   let mut values := #[]
+  let mut empty : Option Nat := none
   for k in [:r] do
-    let out ← verify tag f s k (payload name k ++ `ok)
-    values := values.push out
+    let cell := payload name k
+    let zero := (← readRaw (← readDefinition (Name.num (prices tag) k))) == 0
+    if let some i := (if zero then empty else none) then
+      let old := payload name i
+      let w := mkConst cell
+      let h := mkAppN (mkConst ``sameRow) #[nat f,nat s,parts,ps,nat i,nat k,mkConst old,w,
+        mkConst (old ++ `ok),refl nTy (nat 0),refl nTy w]
+      prove (cell ++ `ok) (mkApp2 pr (nat k) w) h
+      values := values.push (reference cell)
+    else
+      let out ← verify tag f s k (cell ++ `ok)
+      values := values.push out
+      if zero then empty := some k
     if k == 0 || k%100 == 99 then
       IO.println s!"window {tag}: {k+1}/{r} forms in {(← IO.monoMsNow)-t} ms"
       (← IO.getStdout).flush

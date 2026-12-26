@@ -6,6 +6,36 @@ import all TrackPower.Invoice
 
 /-! Specialize the arithmetic once for the exact submitted tables.
 Equivalence of each specialization is a kernel-checked equality. -/
+namespace TrackPower.Signal
+open ThreeSat.Packet
+
+private theorem reverse_fold {α β : Type} (f : α → β) (xs : List α) (init : List β) :
+    xs.foldl (fun u x => f x :: u) init = (xs.map f).reverse ++ init := by
+  induction xs generalizing init with
+  | nil => rfl
+  | cons x xs ih => simp only [List.foldl_cons,ih,List.map_cons,List.reverse_cons,
+      List.append_assoc,List.singleton_append]
+
+/-- Apply the same checked ladder to construct the ordered transform inputs. -/
+def paintPlan (a neg : Bool) (plan : PowerPlan.Plan) (m e p n r : Nat) : List B :=
+  let x := Q.mk m e
+  let t := B.mk ⟨p,n⟩ r
+  (PowerPlan.applyPlan plan neg x (fun u node power =>
+    let y := if a then power.sub (x.into neg) else power
+    let v := if a then B.one else t.mul t
+    ((lens node).mul y).mul v :: u) []).reverse
+
+theorem paintPlan_eq (a neg : Bool) (l : List Mark) (p : PowerPlan.Plan)
+    (h : p = PowerPlan.schedule l) : paintPlan a neg p = signals a neg l := by
+  subst p
+  funext m e u v r
+  rw [paintPlan,PowerPlan.apply_eq]
+  let f := signal a neg ⟨m,e⟩ ⟨⟨u,v⟩,r⟩
+  change (l.foldl (fun t x => f x :: t) []).reverse = l.map f
+  rw [reverse_fold,List.append_nil,List.reverse_reverse]
+
+end TrackPower.Signal
+
 namespace TrackPower.Signal.Emit
 open Lean ThreeSat.Packet TrackPower.Make
 set_option maxHeartbeats 0
@@ -64,13 +94,20 @@ def ray (a : Bool) := group a ++ `rays
 def ph := `TrackPower.Both.phases
 def fee (a : Bool) := if a then `TrackMidpoint.frontCost else `TrackMidpoint.rearCost
 def phasesDef : CoreM Unit := register ph phaseCode (mkConst ``phases) (mkConst ``Phases)
--- As in Make.build, keep the exact rule until the arguments are concrete.
 def raysDef (a : Bool) : CoreM Unit := do
   let target := mkApp (mkConst ``rays) (bool a)
   register (ray a) target target (mkConst ``Rays)
 def paintDef (a neg : Bool) : CoreM Unit := do
   let target := mkApp3 (mkConst ``signals) (bool a) (bool neg) (listExpr a)
-  register (pen a neg) target target (mkConst ``Painter)
+  let pn := PowerPlan.Build.planName a
+  let nm := pen a neg
+  let ty := mkConst ``Painter
+  let code := mkApp3 (mkConst ``paintPlan) (bool a) (bool neg) (mkConst pn)
+  addDecl (.defnDecl {name:=nm,levelParams:=[],type:=ty,value:=code,hints:=.regular 24,safety:=.safe})
+  let goal := mkApp3 (mkConst ``Eq [.succ .zero]) ty (mkConst nm) target
+  let pf := mkApp5 (mkConst ``paintPlan_eq) (bool a) (bool neg) (listExpr a)
+    (mkConst pn) (mkConst (pn ++ `correct))
+  addDecl (.thmDecl {name:=nm ++ `correct,levelParams:=[],type:=goal,value:=pf})
 
 def sample (a neg b : Bool) :=
   mkApp7 (mkConst ``probe) (bool a) (bool neg) (bool b) (mkConst (pen a neg))

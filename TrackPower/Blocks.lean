@@ -1,6 +1,7 @@
 module
-public import TrackPower.Make
-import all TrackPower.Make
+public import TrackPower.PowerPlan
+import all TrackPower.PowerPlan
+public meta import TrackPower.PowerPlan
 @[expose] public section
 
 
@@ -41,11 +42,12 @@ namespace Make
 def tag (a : Bool) := if a then `TrackPower.Left else `TrackPower.Right
 def nameFn (a neg : Bool) := tag a ++ (if neg then `negative else `positive)
 def side (a : Bool) := mkConst (if a then ``left else ``right)
-def build (a neg : Bool) : CoreM Unit := do
-  -- Let the kernel evaluate the rule on concrete inputs. Comparing the
-  -- fully unrolled arithmetic at symbolic arguments is costly in Lean 4.35.
-  let code := original a neg
-  register (nameFn a neg) code code (mkConst ``Rule)
+
+run_cmd Lean.Elab.Command.liftCoreM do
+  for a in [true,false] do
+    PowerPlan.Build.install a
+    for neg in [true,false] do
+      PowerPlan.Build.buildRule (nameFn a neg) a neg
 
 def proveRange (nm : Name) (p : Expr) (a n step : Nat) : CoreM Unit := do
   let z := mkRawNatLit a

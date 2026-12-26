@@ -32,22 +32,28 @@ structure Slice where
   proof : Expr
   next : Nat
 
-partial def stairTree (nm : Name) (u q z : Expr) (index start n keep : ℕ) : CoreM Slice := do
+/-- Emit only the fragment used at a given leaf. The final leaf can be
+evaluated in the aggregate check itself. Both cases prove the same equality. -/
+partial def stairTree (nm : Name) (u q : Expr) (z index start n keep : ℕ)
+    (last : Bool) : CoreM Slice := do
   let N := mkRawNatLit
   unless 0 < keep && keep ≤ n do throwError "Empty or oversized prefix"
   if n ≤ Fragments.width then
     unless keep == n do throwError "Cut inside a fragment at {start}"
     let key := TrackSlope.Split.fragName start n
     let f := mkConst key
-    let x := mkApp5 (mkConst ``Fragments.take) q z (N index) (N start) (N n)
-    let eqn := Name.num nm index
     let app := mkApp f u
+    if last then
+      return ⟨f,Gen.proof key,app,refl (mkConst ``Bag) app,index+1⟩
+    let part := (z >>> (Fragments.bits*index)) &&& ((1 <<< Fragments.bits)-1)
+    let x := mkApp5 (mkConst ``Fragments.take) q (N part) (N 0) (N start) (N n)
+    let eqn := Name.num nm index
     prove eqn (eq (mkConst ``Bag) app x) (mkApp3 (mkConst ``Gen.eqBag_eq) app x reflTrue)
     return ⟨f,Gen.proof key,x,mkConst eqn,index+1⟩
   let d := (n/40)*20
-  if keep ≤ d then return ← stairTree nm u q z index start d keep
-  let a ← stairTree nm u q z index start d d
-  let b ← stairTree nm u q z a.next (start+d) (n-d) (keep-d)
+  if keep ≤ d then return ← stairTree nm u q z index start d keep last
+  let a ← stairTree nm u q z index start d d false
+  let b ← stairTree nm u q z a.next (start+d) (n-d) (keep-d) last
   let x := mkApp3 (mkConst ``Bag.join) (N d) a.value b.value
   let pr := mkApp9 (mkConst ``TrackSlope.Split.node) (N d) (N (keep-d)) a.program b.program u
     a.value b.value a.proof b.proof
@@ -80,8 +86,8 @@ def row (id : String) (b : Band) (d : Gen.FromBand) (k n : ℕ) : CoreM Expr := 
   declare u (mkConst ``Mode) (Gen.modeExpr m)
   let mode := mkConst u
   let q := mkConst (.num (orig ++ `prices) k)
-  let z := mkConst (← pieceName id k)
-  let r ← stairTree (s ++ `part) mode q z 0 0 b.s n
+  let z ← Gen.readN (← pieceName id k)
+  let r ← stairTree (s ++ `part) mode q z 0 0 b.s n true
   let h := mkApp6 (mkConst ``TrackSlope.Split.root) r.program mode r.value x r.proof reflTrue
   let du := Gen.duetExpr a.1 a.2
   -- Earlier bands may have Prepared for the original evaluator. Its

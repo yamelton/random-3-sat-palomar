@@ -72,4 +72,43 @@ def points (id : String) (b : Band) (count : ℕ := 0) : CoreM Unit := do
   declare v (TrackBatch.Index.Build.natTo ty) (Gen.branch ty (mkConst ∘ Gen.bagAt name) 0 n)
   declare (name ++ `prices) (mkConst ``Words) (Gen.priceExpr (mkConst v))
 
+
+/-- Keep the original fragment boundaries. Cuts must land on a boundary, so
+the existing row proofs can check the same intervals with the same programs. -/
+partial def prefixProposal (c : Gen.Cache) (m : Mode) (start n keep : ℕ) :
+    CoreM Proposal := do
+  if keep == 0 then return ⟨Bag.empty,0,0⟩
+  if keep == n then return ← propose c m start n
+  if n ≤ width || keep > n then throwError "Unaligned cut {keep} in {start}+{n}"
+  let d := (n/40)*20
+  if keep ≤ d then return ← prefixProposal c m start d keep
+  let a ← propose c m start d
+  let b ← prefixProposal c m (start+d) (n-d) (keep-d)
+  return ⟨Bag.join d a.value b.value,a.pieces + (b.pieces <<< (bits*a.size)),a.size+b.size⟩
+
+/-- Only quote prices in the active part of the staircase. A packed natural
+has zero digits past its end. Bounds, the maximum, and both matrix tests
+are proved again for these prices. -/
+def stairPoints (id : String) (b : Band) (cut : ℕ → ℕ) : CoreM Unit := do
+  let start ← IO.monoMsNow
+  let name := Gen.nameFor id
+  let widths := (Array.range b.r).map cut
+  let cap := widths.foldl max 0
+  unless 0 < cap && cap ≤ b.s do throwError "Invalid price width {cap}"
+  let c ← Gen.prepare cap
+  let d ← Gen.fromBand id b.r
+  for k in [:b.r] do
+    let n := widths[k]!
+    let v ← if n == 0 then pure (Proposal.mk Bag.empty 0 0) else do
+      let (_,u) ← Gen.rowArgs d b k
+      prefixProposal c u 0 b.s n
+    unless v.value.q >>> (32*n) == 0 do throwError "Price overflow in row {k}"
+    Gen.declarePoint name k v.value
+    declarePieces name k v.pieces
+  let ty := mkConst ``Nat
+  let prices := name ++ `prices
+  declare (name ++ `priceWidth) ty (mkRawNatLit cap)
+  declare prices (mkConst ``Words) (Gen.branch ty (fun k => mkConst (.num prices k)) 0 b.r)
+  IO.println s!"{name}: {widths.foldl (· + ·) 0} cells, width {cap}, {(← IO.monoMsNow)-start}ms."
+
 end TrackSlope.Fragments

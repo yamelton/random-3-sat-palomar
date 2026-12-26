@@ -18,6 +18,14 @@ set_option maxRecDepth 8192
 def candidates (tag : String) := Name.str `TrackBatch.Forms ("form" ++ tag)
 def prices (tag : String) := (Name.str `TrackPower ("W" ++ tag)) ++ `prices
 
+/-- The maximum active width is emitted beside the price words.
+The proof of every row separately checks that the price word fits. -/
+def priceWidth (tag : String) (limit : Nat) : CoreM Nat := do
+  let name := (Name.str `TrackPower ("W" ++ tag)) ++ `priceWidth
+  let n ← readRaw (← readDefinition name)
+  unless 0 < n && n ≤ limit do throwError "Invalid price width {n} for window {tag}"
+  return n
+
 def proposal (tag : String) (data : Array Nat) : CoreM Unit := do
   let name := candidates tag
   let N := mkConst ``Nat
@@ -81,6 +89,7 @@ def fused (sheets : Array Nat) (p : Nat) := Id.run do
   let mut z := 0
   let mut price := p
   for start in [0:(sheets.size+99)/100] do
+    if price == 0 then break
     let mut t := price &&& ((1<<<3200)-1)
     for i in [100*start:min sheets.size (100*start+100)] do
       let a := t &&& 4294967295
@@ -128,16 +137,17 @@ def reduced (f p z : Nat) : Nat := Id.run do
   return out
 
 def evaluate (tag : String) (r s f : Nat) (rad : Nat → Nat) : CoreM Unit := do
+  let s ← priceWidth tag s
   let t ← IO.monoMsNow
   let rows ← rearRows s
   let v := radii rad
   let terms := rows.map fun (e,m) => sheet v e m
   let t1 ← IO.monoMsNow
   let mut out := #[]
+  let empty := reduced f 0 0
   for i in [:r] do
     let p ← readRaw (← readDefinition (Name.num (prices tag) i))
-    let x := fused terms p
-    out := out.push (reduced f p x)
+    out := out.push (if p == 0 then empty else reduced f p (fused terms p))
   let t2 ← IO.monoMsNow
   proposal tag out
   IO.println s!"window {tag}, {r} × {s} candidates, sheet {t1-t} ms, reduction {t2-t1} ms, literals {(← IO.monoMsNow)-t2} ms"

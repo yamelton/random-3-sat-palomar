@@ -1,7 +1,10 @@
 module
-public import TrackPower.PointData
-import all TrackPower.PointData
-public meta import TrackPower.PointData
+public import TrackStair.ZWidths06
+import all TrackStair.ZWidths06
+public meta import TrackStair.ZWidths06
+public import TrackSlope.Fragments
+import all TrackSlope.Fragments
+public meta import TrackSlope.Fragments
 public import TrackReference.W06
 import all TrackReference.W06
 public meta import TrackReference.W06
@@ -14,4 +17,4 @@ set_option maxRecDepth 8192
 set_option pp.maxSteps 5000
 
 run_cmd Lean.Elab.Command.liftCoreM <|
-  TrackPower.Window.Gen.points "06" ThreeSat.Window.band06
+  TrackSlope.Fragments.stairPoints "06" ThreeSat.Window.band06 TrackPanelStair.cutsZ06

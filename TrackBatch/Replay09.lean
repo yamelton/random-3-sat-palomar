@@ -1,7 +1,7 @@
 module
-public import TrackBatch.FormsGenerator
-import all TrackBatch.FormsGenerator
-public meta import TrackBatch.FormsGenerator
+public import TrackBatch.FormsRoundProgram
+import all TrackBatch.FormsRoundProgram
+public meta import TrackBatch.FormsRoundProgram
 public import TrackBatch.Proposal09
 import all TrackBatch.Proposal09
 public meta import TrackBatch.Proposal09
@@ -18,7 +18,7 @@ run_cmd Lean.Elab.Command.liftCoreM do
   TrackBatch.Forms.Generation.sheets "09" ThreeSat.Window.band09.s (TrackPower.Dense.digit 52 w)
 
 run_cmd Lean.Elab.Command.liftCoreM <|
-  TrackBatch.Forms.Generation.replay "09" ThreeSat.Window.band09.r ThreeSat.Window.band09.s ThreeSat.Window.band09.f.toNat
+  TrackBatch.Forms.Generation.Round.replay "09" ThreeSat.Window.band09.r ThreeSat.Window.band09.s ThreeSat.Window.band09.f.toNat
 
 #print axioms TrackBatch.Forms.form09.parts.ok
 #print axioms TrackBatch.Forms.form09.words.ok

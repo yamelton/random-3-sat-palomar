@@ -50,6 +50,7 @@ def block (tag : String) (rad : Expr) (bs : Expr) (i : Nat) (terms : Array Nat) 
   certified name rowTy f (cells (i*200) terms) pf
 
 def sheets (tag : String) (s : Nat) (rad : Nat → Nat) (radExpr := mkConst (radName tag)) : CoreM Unit := do
+  let s ← priceWidth tag s
   let t ← IO.monoMsNow
   let rows ← rearRows s
   let v := radii rad

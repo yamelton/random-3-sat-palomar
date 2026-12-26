@@ -250,6 +250,28 @@ con-ron accepted the eight general targets including `restore_bound`
 The two full prepared tables passed Lean's kernel on the original three
 axioms. A full grid run and end-to-end replay are still required.
 
+### Projection columns
+
+The projection reserves 192 bits per entry for later weighted sums.
+`Column.term` checks whether the existing column can be represented with
+64 or 96 bits per entry. It uses the original representation if neither
+fits. The reader recovers the complete integer before using the column.
+
+`PortTests.MapWords` took 130 even-numbered columns of the last projection
+from 0 through 258. It checked the packed value, shift, span and error of
+every column and the original column predicate at 0, 1, 64, 129 and 259.
+It then checked the same weighted sum with each representation.
+
+| Representation | Bits before splitting | Setup and readback | Sum |
+| --- | ---: | ---: | ---: |
+| Original | 37,730,547 | 48 ms | 107 ms |
+| Compressed for 128 of 130 columns | 12,589,496 | 74 ms | 17 ms |
+
+Both setups include the round-trip test. Timings exclude imports and the
+five predicate checks. Lean replay and verified con-ron accepted the same
+export of both sum checks (739 declarations). This measures one linear
+combination. Other parts of the projection have separate costs.
+
 ## Repeating the checks
 
 After installing the dependencies as described in the README, use
@@ -259,6 +281,7 @@ lake build +PortTests.EnergyFront +PortTests.EnergyRear
 lake build +PortTests.EnergyFrontSamples +PortTests.EnergyRearSamples
 lake build +PortTests.Words +PortTests.LanePacking +PortTests.Paired
 lake build +PortTests.Sheets +PortTests.SliceWords +PortTests.TileTail
+lake build +PortTests.MapWords
 lake build +TrackBatch.Replay09
 lake build +PortTests.Independent
 lake build +PortTests.Power

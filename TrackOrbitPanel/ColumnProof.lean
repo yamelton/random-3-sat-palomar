@@ -14,8 +14,13 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 8192
 set_option Elab.async false
 
+/-- A column reserves 192 bits for each later accumulation. The
+individual nonnegative entries usually fit in 64 bits. Leading zero
+entries can be left out when reconstructing the same integer. -/
 def Column.term (c : Column) :=
-  mkApp4 (mkConst `OrbitPanel.Column.mk) (TrackBatch.CertificateWord.encode c.packed) (mkRawNatLit c.shift)
+  let n := c.packed.log2 / 192 + 1
+  let w := TrackBatch.CertificateWord.lanes 192 n 0 c.packed [3,2]
+  mkApp4 (mkConst `OrbitPanel.Column.mk) w (mkRawNatLit c.shift)
     (mkRawNatLit c.span) (mkRawNatLit c.err)
 
 def Column.read (e : Expr) : CoreM Column := do

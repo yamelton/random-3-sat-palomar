@@ -1,4 +1,5 @@
 module
+public import TrackBatch.CertificateWord
 public import TrackGrams.RawBatch
 import all TrackGrams.RawBatch
 @[expose] public section
@@ -46,9 +47,8 @@ def expr (n : Name) : CoreM Expr := do
   let some (.defnInfo d) := (← getEnv).toKernelEnv.find? n | throwError s!"Missing data {n}"
   return d.value
 
-def nat (x : Expr) : CoreM Nat := do
-  let .lit (.natVal i) := x | throwError "Expected natural literal"
-  return i
+def nat (x : Expr) : CoreM Nat :=
+  TrackBatch.CertificateWord.read x
 
 def numbers (n : Name) : CoreM (Array Nat) := do
   (← expr n).getAppArgs.mapM nat

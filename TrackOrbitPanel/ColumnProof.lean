@@ -1,4 +1,5 @@
 module
+public import TrackBatch.CertificateWord
 public import TrackOrbitPanel.Assembly
 import all TrackOrbitPanel.Assembly
 public import TrackOrbitPanel.Rows
@@ -14,7 +15,7 @@ set_option maxRecDepth 8192
 set_option Elab.async false
 
 def Column.term (c : Column) :=
-  mkApp4 (mkConst `OrbitPanel.Column.mk) (mkRawNatLit c.packed) (mkRawNatLit c.shift)
+  mkApp4 (mkConst `OrbitPanel.Column.mk) (TrackBatch.CertificateWord.encode c.packed) (mkRawNatLit c.shift)
     (mkRawNatLit c.span) (mkRawNatLit c.err)
 
 def Column.read (e : Expr) : CoreM Column := do

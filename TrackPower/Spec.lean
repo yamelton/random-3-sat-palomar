@@ -1,4 +1,5 @@
 module
+public import TrackBatch.CertificateWord
 public import TrackPower.Block
 import all TrackPower.Block
 public import TrackMidpoint.Program
@@ -92,7 +93,7 @@ def script (nm : Name) (start : Nat) (xs : Expr) (qs : Array PackedBeam) : CoreM
   prove (nm ++ `eq) (eq ty f rhs) (refl ty f)
 
 def natData (x y : Nat) :=
-  mkApp2 (mkConst ``TrackBatch.Radix.Data.mk) (mkRawNatLit x) (mkRawNatLit y)
+  mkApp2 (mkConst ``TrackBatch.Radix.Data.mk) (TrackBatch.CertificateWord.encode x) (mkRawNatLit y)
 
 def modeExpr (m : Mode) := mkApp9 (mkConst ``Mode.mk)
   (mkRawNatLit m.row) (mkRawNatLit m.ref) (mkRawNatLit m.mass) (mkRawNatLit m.top)

@@ -64,11 +64,8 @@ def history (name rows : Name) (n : Nat) (e : Int) (xs : Array Line) (p : Expr) 
     out := out.push x
   return out
 
-def checkRow (id : Name) (W N S E p : Expr) (i : Nat) (q : Index.Build.Value) : CoreM Unit := do
-  let H := mkApp (mkConst ``TrackPower.Dense.lane) W
-  let f := mkApp5 (mkConst ``row) H N S E p
-  let h := mkAppN (mkConst ``checked) #[W,N,S,E,p,nat i,q.data,trueRefl,q.proof,trueRefl]
-  prove id (eqTrue (mkApp f (nat i))) h
+def rowProof (W N S E p : Expr) (i : Nat) (q : Index.Build.Value) : Expr :=
+  mkAppN (mkConst ``checked) #[W,N,S,E,p,nat i,q.data,trueRefl,q.proof,trueRefl]
 
 def certify (name rows : Name) (n : Nat) (s e : Int) (A : Array Nat)
     (only : Option (Array Nat) := Option.none) : CoreM Unit := do
@@ -86,25 +83,25 @@ def certify (name rows : Name) (n : Nat) (s e : Int) (A : Array Nat)
   let N := nat n
   let S := Gram.Generation.signed s
   let E := Gram.Generation.signed e
+  let f := mkApp5 (mkConst ``row) H N S E p
   if let some subset := only then
     for i in subset do
       let ti ← IO.monoMsNow
       let hb ← IO.getNumHeartbeats
       let some hi := hs[i]? | throwError "index out of range"
-      checkRow (Name.num (name ++ `row) i) W N S E p i hi
+      prove (Name.num (name ++ `row) i) (eqTrue (mkApp f (nat i))) (rowProof W N S E p i hi)
       IO.println s!"{name} row {i} in {(← IO.monoMsNow)-ti}ms, {(← IO.getNumHeartbeats)-hb} heartbeats"
     return
-  let f := mkApp5 (mkConst ``row) H N S E p
+  -- Share the fixed part of the triangular test across adjacent rows.
   let mut proof := mkApp (mkConst ``Gram.allEmpty) f
   for i in [:n] do
-    let target := Name.num (name ++ `row) i
     let some hi := hs[i]? | throwError "missing row {i}"
-    checkRow target W N S E p i hi
-    proof := mkApp4 (mkConst ``Gram.extend) f (nat i) proof (mkConst target)
-    if i % 64 == 63 then
+    proof := mkApp4 (mkConst ``Gram.extend) f (nat i) proof (rowProof W N S E p i hi)
+    if i % 8 == 7 then
       let group := Name.num (name ++ `through) i
       prove group (eqTrue (mkApp2 (mkConst ``Gram.allBelow) f (nat (i+1)))) proof
       proof := mkConst group
+    if i % 64 == 63 then
       IO.println s!"{name} rows {i+1}/{n}, {(← IO.monoMsNow)-started}ms"
       (← IO.getStdout).flush
   let ok := mkApp7 (mkConst ``valid) H N S E p trueRefl proof

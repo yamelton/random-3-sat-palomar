@@ -36,7 +36,7 @@ def cells (start : Nat) (terms : Array Nat) := Id.run do
   let mut out := nil cTy
   for i in [:terms.size] do
     let j := terms.size-1-i
-    let v := mkApp4 (mkConst ``Prod.mk [.zero,.zero]) nTy nTy (nat (start+j)) (nat terms[j]!)
+    let v := mkApp4 (mkConst ``Prod.mk [.zero,.zero]) nTy nTy (nat (start+j)) (wordExpr terms[j]!)
     out := cons cTy v out
   return out
 

@@ -80,7 +80,7 @@ def predictedGroup (a b : Bool) (m : Nat) (rs : Array (Array Wide.Ext)) : Packet
     let value := centerWords (orders a) pieces row.size
     Packets.cat (!a) (width a) (Packets.unit value) rest) ⟨0,0⟩
 
-def packExpr (d : Packets.Pack) := mkApp2 (mkConst ``Packets.Pack.mk) (nat d.len) (nat d.word)
+def packExpr (d : Packets.Pack) := mkApp2 (mkConst ``Packets.Pack.mk) (nat d.len) (wordExpr d.word)
 
 def packets (a b c : Bool) (m : Nat) (xs : BatchRows) : CoreM (Array Packets.Pack) := do
   let mut all := nil packTy
@@ -115,13 +115,15 @@ def vector (a : Bool) (n : Nat) (xs : Array Packets.Pack) : Data :=
   let word := d.word - Lanes.tiles w G big
   ⟨word,mass w word⟩
 
-def certify (a b c : Bool) (m n : Nat) (xs : Array Packets.Pack) : CoreM Value := do
-  let data := dataExpr (vector a n xs)
+def prepareCell (a b c : Bool) (m n : Nat) (xs : Array Packets.Pack) : CoreM Value := do
+  let name := cellName a b c m n
+  define name typ (dataExpr (vector a n xs))
+  let data := mkConst name
   let p := packetName a b c m
   let pr := mkAppN (mkConst ``transmitted)
     #[bool a,bool b,bool c,nat m,nat n,mkConst (gridTitle a c),mkConst p,data,
       mkConst (p ++ `ok),trueRefl,trueRefl]
-  return ← certified (cellName a b c m n) typ (mkApp2 (side a b c) (nat m) (nat n)) data pr
+  return ⟨data,pr⟩
 
 def generate (a b c : Bool) (lo hi : Nat) (cols := 0) : CoreM Unit := do
   let t ← IO.monoMsNow
@@ -133,8 +135,8 @@ def generate (a b c : Bool) (lo hi : Nat) (cols := 0) : CoreM Unit := do
     let t ← IO.monoMsNow
     let zs ← packets a b c m xs
     let u ← IO.monoMsNow
-    let values ← (Array.range count).mapM fun n => certify a b c m n zs
-    let _ ← table (lineName a b c m) typ (mkApp (side a b c) (nat m)) values
+    let values ← (Array.range count).mapM fun n => prepareCell a b c m n zs
+    let _ ← blockTable (lineName a b c m) typ (mkApp (side a b c) (nat m)) values 8
     IO.println s!"{title a b c} row {m}: packets {u-t} ms, {count} vectors in {(← IO.monoMsNow)-u} ms"
     (← IO.getStdout).flush
 

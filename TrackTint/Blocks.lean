@@ -37,10 +37,12 @@ def yes (v : Expr) := mkApp3 (mkConst ``Eq [.succ .zero]) (mkConst ``Bool) v (mk
 
 def reflTrue := mkApp2 (mkConst ``Eq.refl [.succ .zero]) (mkConst ``Bool) (mkConst ``Bool.true)
 
-def literal (nm : Name) (n : Nat) : CoreM Unit :=
+def defineWord (nm : Name) (value : Expr) : CoreM Unit :=
   addDecl (.defnDecl {
-    name:=nm, levelParams:=[], type:=mkConst ``Nat, value:=mkRawNatLit n,
+    name:=nm, levelParams:=[], type:=mkConst ``Nat, value:=value,
     hints:=.regular 24, safety:=.safe})
+
+def literal (nm : Name) (n : Nat) : CoreM Unit := defineWord nm (mkRawNatLit n)
 
 def prove (nm : Name) (f : Expr) (size block : Nat) : CoreM Unit := do
   unless block > 0 do throwError "Block length must be positive."

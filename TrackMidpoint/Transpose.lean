@@ -1,4 +1,5 @@
 module
+public import TrackBatch.CertificateWord
 public import TrackMidpoint.Columns
 import all TrackMidpoint.Columns
 public import TrackMidpoint.Program
@@ -33,8 +34,8 @@ def proposeColumn (groups : Array (Array PackedBeam)) (j : Nat) (b : Bool) : Col
     return z
 
 def colExpr (z : Cols.Column) :=
-  mkApp4 (mkConst ``Cols.Column.mk) (mkRawNatLit z.bits) (mkRawNatLit z.word)
-    (mkRawNatLit z.rev) (mkRawNatLit z.total)
+  mkApp4 (mkConst ``Cols.Column.mk) (mkRawNatLit z.bits) (TrackBatch.CertificateWord.encode z.word)
+    (TrackBatch.CertificateWord.encode z.rev) (mkRawNatLit z.total)
 
 def parseCol (v : Expr) : CoreM Cols.Column := do
   let #[a,b,c,d] := v.getAppArgs | throwError "expected column with length, words and sum"

@@ -1,4 +1,5 @@
 module
+public import TrackBatch.CertificateWord
 public import Lean
 @[expose] public section
 
@@ -119,9 +120,8 @@ def readField (env : Environment) (tag : Name) (i : Nat) : CoreM Expr := do
   let some (.defnInfo d) := env.find? name | throwError "Missing value {name}"
   return d.value
 
-def readNat (t : Expr) : CoreM Nat := do
-  let .lit (.natVal n) := t | throwError "Expected a natural numeral"
-  return n
+def readNat (t : Expr) : CoreM Nat :=
+  TrackBatch.CertificateWord.read t
 
 def readAll {β : Type} (tag : Name) (n : Nat) (decode : Expr → CoreM β) : CoreM (Array β) := do
   let env ← getEnv

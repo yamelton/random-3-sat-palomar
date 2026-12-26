@@ -1,4 +1,5 @@
 module
+public import TrackBatch.CertificateWord
 public import TrackMidpoint.Vector
 import all TrackMidpoint.Vector
 @[expose] public section
@@ -24,9 +25,8 @@ def packedTable (rear : Bool) :=
 def packing (rear : Bool) :=
   if rear then `TrackMidpoint.rear_packing else `TrackMidpoint.front_packing
 
-def literal (e : Expr) : CoreM Nat := do
-  let .lit (.natVal n) := e | throwError "expected natural literal"
-  return n
+def literal (e : Expr) : CoreM Nat :=
+  TrackBatch.CertificateWord.read e
 
 def proposeLane (e : Expr) (n : Nat) (neg : Bool) : CoreM Expr := do
   let mut z := 0

@@ -31,8 +31,8 @@ theorem high_cond {T : Array Linear.Big}
       (radii left right (grid band07 input07) band07)
       (maxQ T band07.r band07.s) = true := by
   have hs : band07.s ≤ rearData.size := by rw [TrackMidpoint.rear_size]; decide
-  exact TrackHigh.check (b:=band07) (r:=rad) (Q:=TrackSlope.W07.maxQ)
-    TrackMidpoint.rear_columns hs (by decide) (by decide)
+  exact TrackHigh.checkPrefix (cap:=TrackPower.W07.priceWidth) (b:=band07) (r:=rad) (Q:=TrackSlope.W07.maxQ)
+    TrackMidpoint.rear_columns hs (by decide) (by decide) (by decide) (by decide +kernel)
     (TrackSlope.W07.maxQ_cond h) (TrackSlope.W07.bound_cond h)
     rad_eq spread_eq H.ok gram.valid
 

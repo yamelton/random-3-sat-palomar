@@ -1,4 +1,5 @@
 module
+public import TrackBatch.CertificateWord
 public import Lean
 @[expose] public section
 
@@ -45,6 +46,7 @@ structure Value where
   proof : Expr
 
 def nat := mkRawNatLit
+def wordExpr := TrackBatch.CertificateWord.encode
 def bool (x : Bool) := mkConst (if x then ``Bool.true else ``Bool.false)
 def trueRefl := mkApp2 (mkConst ``Eq.refl [.succ .zero]) (mkConst ``Bool) (bool true)
 def natTo (ty : Expr) := Expr.forallE .anonymous (mkConst ``Nat) ty .default
@@ -61,20 +63,37 @@ def certified (name : Name) (ty P x pr : Expr) : CoreM Value := do
   prove pf (mkApp P (mkConst name)) pr
   return ⟨mkConst name,mkConst pf⟩
 
-partial def assemble (ty P : Expr) (xs : Array Value) (start lo len : Nat) : CoreM Value := do
+/-- At each block root, check the leaf proofs together so that kernel
+reduction can reuse the constant parts of their inputs. The tree and its
+segment predicate are the same for every block size, including zero. -/
+partial def segments (label : Name) (size : Nat) (ty P : Expr) (xs : Array Value) (start lo len : Nat) : CoreM Value := do
   if len == 0 then throwError "empty input segment"
   let i := nat (start+lo)
+  if len ≤ size then
+    let v ← segments label 0 ty P xs start lo len
+    let key := Name.num label (start+lo)
+    let goal := mkApp5 (mkConst ``Segment) ty P i (nat len) v.data
+    prove key goal v.proof
+    return ⟨v.data,mkConst key⟩
   if len == 1 then
     let some v := xs[lo]? | throwError "invalid segment index {lo}"
     let data := mkApp2 (mkConst ``fixed) ty v.data
     let proof := mkApp5 (mkConst ``leaf) ty P i v.data v.proof
     return ⟨data,proof⟩
   let m := len/2
-  let x ← assemble ty P xs start lo m
-  let y ← assemble ty P xs start (lo+m) (len-m)
+  let x ← segments label size ty P xs start lo m
+  let y ← segments label size ty P xs start (lo+m) (len-m)
   let data := mkApp4 (mkConst ``branch) ty (nat (start+lo+m)) x.data y.data
   let proof := mkAppN (mkConst ``link) #[ty,P,i,nat m,nat (len-m),x.data,y.data,x.proof,y.proof]
   return ⟨data,proof⟩
+
+def assemble (ty P : Expr) (xs : Array Value) (start lo len : Nat) : CoreM Value :=
+  segments .anonymous 0 ty P xs start lo len
+
+def blockTable (name : Name) (ty P : Expr) (xs : Array Value) (size : Nat) : CoreM Value := do
+  let v ← segments (name ++ `blocks) size ty P xs 0 0 xs.size
+  let spec := mkApp4 (mkConst ``Segment) ty P (nat 0) (nat xs.size)
+  certified name (natTo ty) spec v.data v.proof
 
 def table (name : Name) (ty P : Expr) (xs : Array Value) (start := 0) : CoreM Value := do
   let v ← assemble ty P xs start 0 xs.size
@@ -83,9 +102,8 @@ def table (name : Name) (ty P : Expr) (xs : Array Value) (start := 0) : CoreM Va
 
 def reference (name : Name) : Value := ⟨mkConst name,mkConst (name ++ `ok)⟩
 
-def readRaw (e : Expr) : CoreM Nat := do
-  let .lit (.natVal n) := e | throwError "expected natural number literal"
-  return n
+def readRaw (e : Expr) : CoreM Nat :=
+  TrackBatch.CertificateWord.read e
 
 def readDefinition (name : Name) : CoreM Expr := do
   let .defnInfo d ← getConstInfo name | throwError "expected definition {name}"

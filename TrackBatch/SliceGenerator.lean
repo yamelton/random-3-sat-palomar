@@ -106,7 +106,7 @@ def lineName (a b c : Bool) (m : Nat) := Name.num (familyName a b c) m
 def cellName (a b c : Bool) (m n : Nat) := Name.num (lineName a b c m) n
 def side (a b c : Bool) := mkApp3 (mkConst ``Side) (bool a) (bool b) (bool c)
 
-def dataExpr (z : Data) := mkApp2 (mkConst ``Data.mk) (nat z.word) (nat z.total)
+def dataExpr (z : Data) := mkApp2 (mkConst ``Data.mk) (wordExpr z.word) (nat z.total)
 
 def entry (a b c : Bool) (m n : Nat) (xs : Stream) : CoreM Value := do
   let z := predict a b c m n xs

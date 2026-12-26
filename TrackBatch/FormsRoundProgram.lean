@@ -101,7 +101,7 @@ def build (tag : String) (f : Nat) : CoreM Unit := do
   IO.println s!"window {tag} symbolic assembly checked in {(← IO.monoMsNow)-t} ms"
   (← IO.getStdout).flush
 
-def verify (tag : String) (f s k : Nat) (pf : Name) : CoreM Value := do
+def rowProof (tag : String) (f s k : Nat) : CoreM Value := do
   let row := payload (candidates tag) k
   let w := mkConst row
   let p ← readDefinition (Name.num (prices tag) k)
@@ -112,9 +112,7 @@ def verify (tag : String) (f s k : Nat) (pf : Name) : CoreM Value := do
   let pr := mkAppN (mkConst ``packedRow) #[nat f,nat s,parts,ps,nat k,w,
     mkConst g,mkConst (g ++ `ok),mkConst r,mkConst (r ++ `ok),p,refl nTy p,trueRefl,
     refl pairTy (pair w (bool true))]
-  let ty := mkApp6 (mkConst ``FormRow) (nat f) (nat s) parts ps (nat k) w
-  prove pf ty pr
-  return ⟨w,mkConst pf⟩
+  return ⟨w,pr⟩
 
 def replay (tag : String) (r s f : Nat) : CoreM Unit := do
   let s ← priceWidth tag s
@@ -135,16 +133,16 @@ def replay (tag : String) (r s f : Nat) : CoreM Unit := do
       let w := mkConst cell
       let h := mkAppN (mkConst ``sameRow) #[nat f,nat s,parts,ps,nat i,nat k,mkConst old,w,
         mkConst (old ++ `ok),refl nTy (nat 0),refl nTy w]
-      prove (cell ++ `ok) (mkApp2 pr (nat k) w) h
-      values := values.push (reference cell)
+      values := values.push (⟨w,h⟩ : Value)
     else
-      let out ← verify tag f s k (cell ++ `ok)
-      values := values.push out
-      if zero then empty := some k
-    if k == 0 || k%100 == 99 then
-      IO.println s!"window {tag}: {k+1}/{r} forms in {(← IO.monoMsNow)-t} ms"
-      (← IO.getStdout).flush
-  let combined ← assemble nTy pr values 0 0 r
+      let out ← rowProof tag f s k
+      if zero then
+        prove (cell ++ `ok) (mkApp2 pr (nat k) out.data) out.proof
+        values := values.push (reference cell)
+        empty := some k
+      else
+        values := values.push out
+  let combined ← segments (name ++ `rowChecks) 8 nTy pr values 0 0 r
   let spec := mkApp5 (mkConst ``Index.Segment) nTy pr (nat 0) (nat r) (mkConst (name ++ `words))
   prove (name ++ `words ++ `ok) spec combined.proof
   IO.println s!"window {tag}: {r} forms checked in {(← IO.monoMsNow)-t} ms"

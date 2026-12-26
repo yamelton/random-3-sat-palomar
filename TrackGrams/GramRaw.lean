@@ -1,4 +1,5 @@
 module
+public import TrackBatch.CertificateWord
 public import TrackGrams.Table
 import all TrackGrams.Table
 @[expose] public section
@@ -45,7 +46,7 @@ def plan : Table.Plan :=
 
 def make (i : Nat) : CoreM Expr := do
   let v := proposeNode i
-  return mkApp2 (mkConst `TrackGrams.RawNode.mk) (mkRawNatLit v.re) (mkRawNatLit v.root)
+  return mkApp2 (mkConst `TrackGrams.RawNode.mk) (TrackBatch.CertificateWord.encode v.re) (mkRawNatLit v.root)
 
 end GramTable
 end TrackGrams

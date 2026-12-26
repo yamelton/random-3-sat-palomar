@@ -1,4 +1,5 @@
 module
+public import TrackBatch.CertificateWord
 public import TrackMidpoint.LowRows
 import all TrackMidpoint.LowRows
 public import TrackMidpoint.Program
@@ -18,7 +19,7 @@ def wideName := `TrackMidpoint.wideFront
 def wideTy := mkConst ``LowRows.Row
 
 def tagged (id x : Nat) : Expr :=
-  mkApp2 (mkConst ``Nat.shiftRight) (mkRawNatLit ((x <<< 16) + id % 65536)) (mkRawNatLit 16)
+  mkApp2 (mkConst ``Nat.shiftRight) (TrackBatch.CertificateWord.encode ((x <<< 16) + id % 65536)) (mkRawNatLit 16)
 
 def untag (e : Expr) : CoreM Nat := do
   unless e.isAppOfArity ``Nat.shiftRight 2 do throwError "expected shifted row word"

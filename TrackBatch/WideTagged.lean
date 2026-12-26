@@ -15,7 +15,7 @@ def tagged (j : Nat) (zs : Array Packets.Pack) := Id.run do
   for i in [:zs.size] do
     let k := zs.size-1-i
     let some d := zs[k]? | continue
-    let shifted := nat ((d.word <<< 16)+(100*j+k))
+    let shifted := wordExpr ((d.word <<< 16)+(100*j+k))
     let word := mkApp2 (mkConst ``Nat.shiftRight) shifted (nat 16)
     let cell := mkApp2 (mkConst ``Packets.Pack.mk) (nat d.len) word
     out := cons packTy cell out
@@ -58,8 +58,8 @@ def generate (a b c : Bool) (lo hi : Nat) (cols := 0) : CoreM Unit := do
     let t ← IO.monoMsNow
     let zs ← packets a b c m xs
     let u ← IO.monoMsNow
-    let values ← (Array.range count).mapM fun n => certify a b c m n zs
-    let _ ← table (lineName a b c m) typ (mkApp (side a b c) (nat m)) values
+    let values ← (Array.range count).mapM fun n => prepareCell a b c m n zs
+    let _ ← blockTable (lineName a b c m) typ (mkApp (side a b c) (nat m)) values 8
     IO.println s!"{title a b c} row {m}: packets {u-t} ms, {count} vectors in {(← IO.monoMsNow)-u} ms"
     (← IO.getStdout).flush
 

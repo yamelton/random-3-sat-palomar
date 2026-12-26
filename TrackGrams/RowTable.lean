@@ -1,4 +1,5 @@
 module
+public import TrackBatch.CertificateWord
 public import TrackGrams.PackedRow
 import all TrackGrams.PackedRow
 public import Lean
@@ -54,7 +55,7 @@ def Spec.proofs (p : Spec) (n : Nat) := Name.num (p.tag ++ `proofs) n
 def rowTy := mkConst `TrackGrams.PackedRow
 def rowTerm (y : PackedRow) : Expr :=
   mkApp6 (mkConst `TrackGrams.PackedRow.mk) (mkRawNatLit y.rl) (mkRawNatLit y.rh)
-    (mkRawNatLit y.il) (mkRawNatLit y.ih) (mkRawNatLit y.ls) (mkRawNatLit y.hs)
+    (mkRawNatLit y.il) (mkRawNatLit y.ih) (TrackBatch.CertificateWord.encode y.ls) (TrackBatch.CertificateWord.encode y.hs)
 
 def defeq (name : Name) (type value : Expr) : CoreM Unit := do
   addDecl (.defnDecl {name,levelParams:=[],type,value,hints:=.regular 1,safety:=.safe})

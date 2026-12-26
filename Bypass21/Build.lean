@@ -28,7 +28,7 @@ def generate (lo hi : Nat) : CoreM Unit := do
   for i in [lo:hi] do
     let v := (Bypass21.move (coord i)).toNat
     let z := stripes proposed v i 8
-    let data := mkApp2 (mkConst ``Data.mk) (nat z.word) (nat z.total)
+    let data := mkApp2 (mkConst ``Data.mk) (wordExpr z.word) (nat z.total)
     let e := mkApp2 (mkConst ``Eq.refl [.succ .zero]) (mkConst ``Int)
       (mkApp (mkConst ``Int.ofNat) (nat v))
     let pf := mkApp6 (mkConst ``band_ok) (mkConst ``proposed) (nat v) (nat i) data e trueRefl
@@ -86,7 +86,7 @@ def prepare (size := 64) : CoreM Unit := do
   define blocksName (mkConst ``Blocks) groups
   let data := mkApp2 (mkConst ``List.flatten [.zero]) dTy (mkConst blocksName)
   define rowsName (listTy dTy) data
-  define sumName nTy (nat total)
+  define sumName nTy (wordExpr total)
   let e := mkApp (mkConst ``rows) mat
   let hr := mkApp3 (mkConst ``Eq [.succ .zero]) (listTy dTy) (mkConst rowsName) e
   prove (rowsName ++ `ok) hr (refl (listTy dTy) (mkConst rowsName))
@@ -118,19 +118,61 @@ def finish : CoreM Unit := do
 
 def fastName := tableName ++ `extract
 
-def symbolic (mode : Nat) (name : Name) : CoreM Unit := do
-  let t ← IO.monoMsNow
+/-- Only the 64 addressed lanes are used by a column program. -/
+def portion (off z : Nat) := (z >>> (96*off)) &&& ((1 <<< 6144)-1)
+
+def cut (off : Nat) (d : Data) : Data := ⟨portion off d.word, 0⟩
+
+def strips (off : Nat) (xs : Blocks) := xs.map (List.map (cut off))
+
+set_option exponentiation.threshold 6144 in
+theorem lane_cut (d : Data) (off j : Nat) (hj : j < 64) :
+    Tall.component (cut off d) j = Tall.component d (off+j) := by
+  change ((((d.word >>> (96*off)) &&& ((1 <<< 6144)-1)) >>> (96*j)) &&& (2^96-1)) =
+    ((d.word >>> (96*(off+j))) &&& (2^96-1))
+  rw [Nat.shiftLeft_eq,one_mul]
+  apply Nat.eq_of_testBit_eq
+  intro i
+  simp only [Nat.testBit_and,Nat.testBit_shiftRight,Nat.testBit_two_pow_sub_one,
+    Nat.mul_add,Nat.add_assoc]
+  by_cases hi : i < 96
+  · have hh : 96*j+i < 6144 := by omega
+    simp [hi,hh]
+  · simp [hi]
+
+theorem column_cut (ds : List Data) (off j : Nat) (hj : j < 64) :
+    Tall.column (ds.map (cut off)) j = Tall.column ds (off+j) := by
+  induction ds with
+  | nil => rfl
+  | cons d ds ih =>
+    change Tall.component (cut off d) j + (Tall.column (ds.map (cut off)) j <<< 128) =
+      Tall.component d (off+j) + (Tall.column ds (off+j) <<< 128)
+    rw [ih,lane_cut d off j hj]
+
+theorem compiledStrip (xs : Blocks) (off : Nat) (f : Nat → Nat)
+    (he : f = blocked (strips off xs)) (j z : Nat)
+    (hj : Nat.ble (j+1) 64 = true) (hz : f j = z) : Column xs.flatten (off+j) z := by
+  have hf : (strips off xs).flatten = xs.flatten.map (cut off) := by
+    clear he
+    unfold strips
+    induction xs with
+    | nil => rfl
+    | cons l ls ih => simp only [List.map_cons,List.flatten_cons,List.map_append,ih]
+  have h := compiled _ f he j z hz
+  rw [hf] at h
+  change Tall.column xs.flatten (off+j) = z
+  rw [← column_cut _ _ _ (Nat.le_of_ble_eq_true hj)]
+  exact h
+
+def symbolic (vs : Array Nat) (off : Nat) (name : Name) : CoreM Unit := do
   let step := mkApp2 (mkConst ``Nat.mul) (nat 96) (mkBVar 0)
   let mask := nat (2^96-1)
   let add := fun w d x => mkApp2 (mkConst ``Nat.add) d (mkApp2 (mkConst ``Nat.shiftLeft) x (nat w))
   let mut out := nat 0
   let mut part := nat 0
   for i in [:G] do
-    let entry := Prices.rowName i
-    let word ← if mode == 0 then pure (mkApp (mkConst ``Data.word) (mkConst entry)) else do
-      let x ← Weighted.Generation.read entry
-      pure <| if mode == 1 then mkApp2 (mkConst ``Nat.shiftRight) (nat ((x.word<<<16)+i)) (nat 16)
-             else nat x.word
+    -- Distinguish the low limbs of the constants in the reduction cache.
+    let word := mkApp2 (mkConst ``Nat.shiftRight) (nat ((vs[i]! <<< 16)+i)) (nat 16)
     let digit := mkApp2 (mkConst ``Nat.land) (mkApp2 (mkConst ``Nat.shiftRight) word step) mask
     part := add 128 digit part
     if i+1 == G || (i+1)%64 == 0 then
@@ -139,34 +181,39 @@ def symbolic (mode : Nat) (name : Name) : CoreM Unit := do
   let full := mkLambda `j .default nTy out
   let ty := natTo nTy
   define name ty full
+  let xs := mkApp2 (mkConst ``strips) (nat off) (mkConst blocksName)
   let goal := mkApp3 (mkConst ``Eq [.succ .zero]) ty (mkConst name)
-    (mkApp (mkConst ``blocked) (mkConst blocksName))
+    (mkApp (mkConst ``blocked) xs)
   prove (name ++ `ok) goal (refl ty (mkConst name))
-  IO.println s!"symbolic column program {name} verified in {(← IO.monoMsNow)-t} ms"
-  (← IO.getStdout).flush
 
-def fastColumns (lo hi : Nat) (name := fastName) : CoreM Unit := do
+def fastColumns (lo hi : Nat) : CoreM Unit := do
   let t ← IO.monoMsNow
-  let vs ← (Array.range G).mapM fun i => do
+  let rows ← (Array.range G).mapM fun i => do
     let d ← Weighted.Generation.read (Prices.rowName i)
     return d.word
   let spec := mkApp (mkConst ``Column) (mkConst rowsName)
-  for j in [lo:hi] do
-    let mut z := 0
-    for k in [0:(G+63)/64] do
-      let mut a := 0
-      let start := k*64
-      let stop := min G (start+64)
-      for i in [start:stop] do
-        a := (a<<<128)+Lanes.lane 96 vs[i]! j
-      z := (z<<<(128*(stop-start)))+a
-    let pf := mkApp6 (mkConst ``compiled) (mkConst blocksName) (mkConst name) (mkConst (name ++ `ok))
-      (nat j) (nat z) (refl nTy (nat z))
-    let _ ← Index.Build.certified (colName j) nTy (mkApp spec (nat j)) (nat z) pf
-    if j == lo || (j+1)%200 == 0 then
-      IO.println s!"fast transpose {lo}..{j+1} in {(← IO.monoMsNow)-t} ms"
+  for b in [0:(hi-lo+63)/64] do
+    let off := lo+b*64
+    let name := Name.num fastName off
+    let vs := rows.map (portion off)
+    symbolic vs off name
+    for j in [off:min hi (off+64)] do
+      let mut z := 0
+      for k in [0:(G+63)/64] do
+        let mut a := 0
+        let start := k*64
+        let stop := min G (start+64)
+        for i in [start:stop] do
+          a := (a<<<128)+Lanes.lane 96 vs[i]! (j-off)
+        z := (z<<<(128*(stop-start)))+a
+      let y := mkConst (colName j)
+      let pf := mkApp8 (mkConst ``compiledStrip) (mkConst blocksName) (nat off)
+        (mkConst name) (mkConst (name ++ `ok)) (nat (j-off)) y trueRefl (refl nTy y)
+      let _ ← Index.Build.certified (colName j) nTy (mkApp spec (nat j)) (wordExpr z) pf
+    if b % 4 == 0 then
+      IO.println s!"transpose {lo}..{min hi (off+64)} in {(← IO.monoMsNow)-t} ms"
       (← IO.getStdout).flush
-  IO.println s!"fast transpose {lo}..{hi} checked in {(← IO.monoMsNow)-t} ms"
+  IO.println s!"transpose {lo}..{hi} checked in {(← IO.monoMsNow)-t} ms"
   (← IO.getStdout).flush
 
 end Layout

@@ -1,4 +1,5 @@
 module
+public import TrackBatch.CertificateWord
 public import TrackTint.LevelEnds
 import all TrackTint.LevelEnds
 public import TrackTint.Matrix
@@ -85,8 +86,7 @@ open Lean
 
 def valLit (name : Name) : CoreM Nat := do
   let .defnInfo d ← getConstInfo name | throwError "Expected a numeral declaration."
-  let .lit (.natVal n) := d.value | throwError "Expected a raw natural number."
-  return n
+  TrackBatch.CertificateWord.read d.value
 
 def capData (xs ys t name : Name) : CoreM Unit := do
   let now ← IO.monoMsNow

@@ -1,4 +1,5 @@
 module
+public import TrackBatch.CertificateWord
 public import TrackMidpoint.LowAfter
 import all TrackMidpoint.LowAfter
 public import TrackMidpoint.WideBuild
@@ -59,7 +60,7 @@ def setup (name : Name) (A : Array LowRows.Row) (T : Array Nat) (t : Expr) : Cor
   if T.size < A.size then throwError "expected at least {A.size} form rows"
   let sx := side A.size (fun k => A[k]!)
   let id := name ++ `side
-  Build.declare id (mkConst ``Nat) (mkRawNatLit sx)
+  Build.declare id (mkConst ``Nat) (TrackBatch.CertificateWord.encode sx)
   let want := mkApp2 (mkConst ``Low.side) (mkRawNatLit A.size) (mkConst Build.wideName)
   Build.prove (id ++ `ok) (Build.eq (mkConst ``Nat) (mkConst id) want)
     (Build.refl (mkConst ``Nat) (mkConst id))

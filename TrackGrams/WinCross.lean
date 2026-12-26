@@ -117,5 +117,41 @@ theorem check {M : ℕ → Cols.Pair} {B : Chart} {b : Band} {r W : ℕ → ℕ}
   intro i hi j hj
   rw [row_entry hm hs hu hl hQ hbound hq hw i hi j hj,formula_eq hr hi hj]
 
+/-- For the dot products only, use the number of active columns. All the
+other band parameters, in particular the diagonal and radii, stay fixed. -/
+def takeBand (b : Band) (s : ℕ) : Band := { b with s := s }
+
+theorem cross_prefix {Q cap s : ℕ} {u : Big} (hs : cap ≤ s)
+    (hQ : ∀ l, val u l = (Dense.digit 32 Q l : ℤ)) (ht : Q >>> (32*cap) = 0)
+    (B : Chart) (i j : ℕ) : cross B u cap i j = cross B u s i j := by
+  apply Finset.sum_subset (Finset.range_mono hs)
+  intro k _ h
+  have hk : cap ≤ k := Nat.le_of_not_lt (fun lt => h (Finset.mem_range.mpr lt))
+  obtain ⟨l,rfl⟩ := Nat.exists_eq_add_of_le hk
+  rw [hQ]
+  have hz : Dense.digit 32 Q (cap+l) = 0 := by
+    change (Q >>> (32*(cap+l))) &&& (2^32-1) = 0
+    rw [Nat.mul_add,Nat.shiftRight_add,ht]
+    simp
+  rw [hz,Int.natCast_zero,mul_zero]
+
+theorem checkPrefix {M : ℕ → Cols.Pair} {B : Chart} {b : Band} {r W : ℕ → ℕ}
+    {cap : ℕ} (hm : Cols.Correct 91 B M) (hs : b.s ≤ B.size) (hu : b.s ≤ 11200)
+    (hl : 0 < cap) (hc : cap ≤ b.s) {Q q : ℕ} {u v : Big} (ht : Q >>> (32*cap) = 0)
+    (hQ : ∀ l, val u l = (Dense.digit 32 Q l : ℤ))
+    (hbound : ∀ l, Dense.digit 32 Q l ≤ 65536)
+    (hr : ∀ j < 91, val v j = (r j : ℤ))
+    (hq : q = spread cap Q) (hw : Rows M (takeBand b cap) r q W)
+    {p : Gram.Plan} (hp : Gram.verify (matrix W) 172 (2^45) (2^32) p = true) :
+    highCheck B right.size b.s b v u = true := by
+  rw [highCheck,right_size]
+  apply Gram.replay_of_eq _ _ _ _ _ hp
+  intro i hi j hj
+  rw [formula_eq hr hi hj,← cross_prefix hc hQ ht]
+  exact row_entry (b:=takeBand b cap) hm (hc.trans hs) (hc.trans hu) hl
+    hQ hbound hq hw i hi j hj
+
+#print axioms checkPrefix
+
 #print axioms check
 end TrackHigh

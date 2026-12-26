@@ -33,17 +33,21 @@ def upper (id : String) (band : Band) (pilot := false) : CoreM Unit := do
   let w := Name.str `TrackHigh ("W" ++ id)
   let src := Name.str `TrackSlope ("W" ++ id)
   let b := mkConst (Name.str `ThreeSat.Window ("band" ++ id))
-  let s := band.s
+  let width := Name.str `TrackPower ("W" ++ id) ++ `priceWidth
+  let s ← readRaw (← readDefinition width)
+  unless 0 < s && s ≤ band.s do throwError "Invalid high matrix width {s}"
+  let short := mkApp2 (mkConst ``takeBand) b (nat s)
   let M := mkConst `TrackMidpoint.rearColumns
   let bits ← readRaw (← readDefinition (w ++ `radWord))
   let r := Dense.digit 52 bits
   let Q ← readRaw (← readDefinition (src ++ `maxQ))
+  unless Q >>> (32*s) == 0 do throwError "Nonzero price beyond {s}"
   let mut q := 0
   for l in [:s] do
     q := q + ((Dense.digit 32 Q l) <<< (128*l))
   let qname := w ++ `spreadQ
   let price := mkConst qname
-  define qname (mkConst ``Nat) (nat q)
+  define qname (mkConst ``Nat) (wordExpr q)
   let original := mkApp2 (mkConst ``spread) (nat s) (mkConst (src ++ `maxQ))
   prove (w ++ `spread_eq) (numEq price original) (refl price)
   IO.println s!"{w} packed prices in {(← IO.monoMsNow)-t} ms"
@@ -52,7 +56,7 @@ def upper (id : String) (band : Band) (pilot := false) : CoreM Unit := do
   for j in [5:91] do
     let pair ← TrackMidpoint.Build.loadColumn true j
     cols := (cols.push (pair.re.take s)).push (pair.im.take s)
-  let predicate := mkApp4 (mkConst ``RowProp) M b (mkConst (w ++ `rad)) price
+  let predicate := mkApp4 (mkConst ``RowProp) M short (mkConst (w ++ `rad)) price
   let mut rows : Array Nat := #[]
   let mut checked : Array Value := #[]
   let mut makeTime := 0
@@ -69,17 +73,21 @@ def upper (id : String) (band : Band) (pilot := false) : CoreM Unit := do
       word := word + ((h+2^63).toNat <<< (64*j))
     let t1 ← IO.monoMsNow
     let name := Name.num (w ++ `H) i
-    let pf ← certified name (mkConst ``Nat) (mkApp predicate (nat i)) (nat word) trueRefl
-    checked := checked.push pf
+    if pilot then
+      let _ ← certified name (mkConst ``Nat) (mkApp predicate (nat i)) (nat word) trueRefl
+    else
+      define name (mkConst ``Nat) (nat word)
+      checked := checked.push ⟨mkConst name,trueRefl⟩
     rows := rows.push word
-    let t2 ← IO.monoMsNow
     makeTime := makeTime + (t1-t0)
-    checkTime := checkTime + (t2-t1)
-    if i % 16 == 15 || i == 171 || pilot then
-      IO.println s!"{w} up to row {i+1}/172, proposals {makeTime} ms, checks {checkTime} ms"
-      (← IO.getStdout).flush
+    checkTime := checkTime + ((← IO.monoMsNow)-t1)
   unless pilot do
-    let H ← table (w ++ `H) (mkConst ``Nat) predicate checked
+    -- Several adjacent rows use the same reversed spectral columns.
+    let start ← IO.monoMsNow
+    let H ← blockTable (w ++ `H) (mkConst ``Nat) predicate checked 8
+    checkTime := checkTime + ((← IO.monoMsNow)-start)
+    IO.println s!"{w} 172 rows: proposals {makeTime} ms, checks {checkTime} ms"
+    (← IO.getStdout).flush
     let grid := mkApp (mkConst ``matrix) H.data
     Gram.Generation.generate (w ++ `gram) grid 172 (2^45) (2^32) rows
 

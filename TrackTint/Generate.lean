@@ -1,4 +1,5 @@
 module
+public import TrackBatch.CertificateWord
 public import TrackTint.Fit
 import all TrackTint.Fit
 @[expose] public section
@@ -67,7 +68,7 @@ def save (nm : Name) (words : Array Nat) : CoreM Unit := do
   for i in [0:words.size] do
     let k := words.size-1-i
     let n := Name.num nm k
-    literal n words[k]!
+    defineWord n (TrackBatch.CertificateWord.encode words[k]!)
     l := mkApp3 (mkConst ``List.cons [.zero]) nt (mkConst n) l
   addDecl (.defnDecl {
     name:=nm, levelParams:=[], type:=ty, value:=l, hints:=.regular 24, safety:=.safe})

@@ -2,6 +2,9 @@ module
 public import TrackPower.Phases
 import all TrackPower.Phases
 public meta import TrackPower.Phases
+public import TrackMidpoint.EnergyRear
+import all TrackMidpoint.EnergyRear
+public meta import TrackMidpoint.EnergyRear
 public import TrackMidpoint.RearFast
 import all TrackMidpoint.RearFast
 public meta import TrackMidpoint.RearFast

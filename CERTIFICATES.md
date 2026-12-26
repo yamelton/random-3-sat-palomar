@@ -194,11 +194,69 @@ files also contain definitions and proofs. The independent replays used
 selected targets with their dependencies. The complete Solution has yet
 to be checked with these changes.
 
+### Bounding many small terms with one quadratic form
+
+`TrackMidpoint.Energy` partitions the real and imaginary rows by their
+exponential factors. It keeps the original per-row computation for levels
+below 5 in the front table and 7 in the rear table. For each high-grid
+sample a guard checks that the remaining factors have magnitude at most
+2⁻⁵², along with the input word, sum and phase bounds.
+
+For a row above the cutoff, retain the predictor and the real anchor rounded
+down to 50 fractional bits. `component_bound` bounds the discarded phase
+term and the rounding error. It accounts for the original charge radius too.
+If `s` is the adjusted integer predictor, the original squared charge is
+at most 2³²⁷ s² + 2⁴³³ per coordinate. Three extra coordinates incorporate
+the anchor and the two packing biases.
+
+The adjusted predictors are the coordinates of A(u − v), for a fixed matrix
+A and two nonnegative vectors depending on the sample. With G = AᵀA,
+
+```text
+∑ sᵢ² = uᵀGu + vᵀGv − 2uᵀGv.
+```
+
+`energy_eq` proves this formula for the packed implementation, including
+the bounds on 320-bit digits. The kernel checks the partition, the original
+program for the retained rows and each column of G. The sum of squares costs
+three evaluations of a small bilinear form at each eligible sample.
+`finish` proves the resulting upper bound for all inputs. If a guard fails
+or the bound exceeds the budget, `screen` uses the full original calculation.
+`restore_bound` transfers the result to the original sample predicate.
+
+| Table | Original rows | Retained rows | Rows of A | Size of G | One-time preparation |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Front | 3,400 | 641 | 5,518 | 169×169 | 38.854 s |
+| Rear | 5,600 | 1,047 | 9,106 | 94×94 | 38.259 s |
+
+A row contributes two coordinates. Rear counts are before reflection.
+The times cover constructing the block proofs and proposing and checking
+all columns, with one Lean thread and cached inputs. Two separate Lean
+checks also compared both paths at ten points on the high grids. They
+explicitly verified that each point used the indicated branch.
+
+| Grid indices | Original checks | Screened checks |
+| --- | ---: | ---: |
+| Front 1,360, 3,200, 5,030, 6,783 | 2.070 s | 1.102 s |
+| Rear 780, 1,500, 2,400, 3,183 | 2.005 s | 0.775 s |
+| Front 0, fallback | 0.522 s | 0.515 s |
+| Rear 0, fallback | 0.520 s | 0.524 s |
+
+These are times for the indicated samples, excluding imports, one-time
+preparation and separate branch assertions. Lean replay and verified
+con-ron accepted the eight general targets including `restore_bound`
+(6,283 declarations) and a complete 100-row block from each side
+(6,404 and 6,313 declarations). These sets of declarations overlap.
+The two full prepared tables passed Lean's kernel on the original three
+axioms. A full grid run and end-to-end replay are still required.
+
 ## Repeating the checks
 
 After installing the dependencies as described in the README, use
 
 ```sh
+lake build +PortTests.EnergyFront +PortTests.EnergyRear
+lake build +PortTests.EnergyFrontSamples +PortTests.EnergyRearSamples
 lake build +PortTests.Words +PortTests.LanePacking +PortTests.Paired
 lake build +PortTests.Sheets +PortTests.SliceWords +PortTests.TileTail
 lake build +TrackBatch.Replay09

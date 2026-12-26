@@ -60,7 +60,8 @@ run_cmd Lean.Elab.Command.liftCoreM <| Build.generate `Bypass21.Table.rows
 
 noncomputable section
 
-def field (i l : ℕ) :=
+-- The generated rows and packed columns are read only by kernel reduction.
+noncomputable def field (i l : ℕ) :=
   let row := (Nat.rec (motive:=fun _ => List ℕ) rows (fun _ z => z.tail) i).headD 0
   Nat.shiftRight row (Nat.mul 75 l)
 
@@ -102,7 +103,7 @@ theorem b_ok : ∀ i : Fin 97, B i = at36 bw i := by decide +kernel
 theorem r_ok : ∀ i : Fin 71, R i = at36 rw i := by decide +kernel
 theorem l_ok : ∀ l : Fin 25, L l = at36 lw l := by decide +kernel
 
-def lim (j l : ℕ) :=
+noncomputable def lim (j l : ℕ) :=
   at36 bw (j+2+l)^2*10^8 + 98512*(if Grid.improved j l = 0 then at36 rw j*at36 lw l else Grid.improved j l*10^9)
 
 abbrev test (i l : ℕ) :=

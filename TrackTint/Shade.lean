@@ -23,7 +23,8 @@ set_option Elab.async false
 
 run_cmd Lean.Elab.Command.liftCoreM Packed.tint
 
-def word (j : Nat) := (tintRows[j]?).getD 0
+-- The table is a generated kernel declaration without an executable body.
+noncomputable def word (j : Nat) := (tintRows[j]?).getD 0
 def digit (j k : Nat) := Packed.piece (word j) k
 
 theorem raw_eq {j k : Nat} (hj : j < 81) (hk : k < 729) :

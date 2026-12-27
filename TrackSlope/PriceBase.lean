@@ -1,4 +1,5 @@
 module
+public import TrackBatch.CertificateWord
 public import TrackSlope.Quick
 import all TrackSlope.Quick
 public import TrackSlope.Roofs
@@ -81,8 +82,9 @@ open Lean
 
 def numeral (nm : Name) : CoreM ℕ := do
   let .defnInfo d ← getConstInfo nm | throwError "Expected a constant {nm}."
-  let .lit (.natVal x) := d.value | throwError "Expected a natural-number word in {nm}."
-  return x
+  -- The roof is a literal. The gamma table uses TrackTint.Build.save,
+  -- which splits long words into balanced trees of smaller literals.
+  TrackBatch.CertificateWord.read d.value
 
 def data (en wn : Name) : CoreM Unit := do
   let now ← IO.monoMsNow

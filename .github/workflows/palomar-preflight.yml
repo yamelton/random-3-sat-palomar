@@ -1,0 +1,22 @@
+name: Check the price-corrected random 3-SAT proof with Palomar
+on:
+  push:
+    branches:
+      - palomar-preflight-9f41c10
+    paths:
+      - .github/workflows/palomar-preflight.yml
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: yamelton/random-3-sat-palomar
+      commit: '9f41c10e715498a9d488c202d4f5a9aef92fa4c1'
+      pipeline_commit: 'e6254aed82dfc3bace3b4a7109c2c29a1cca56e8'
+      request_id: sat9f41c10e7
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
